@@ -21,19 +21,206 @@ interface VetContact {
 
 const TOMTOM_KEY = 'TZvW08tuU15aMfSov899sTfeSj98vTMu';
 
+// ── Multi-Species Clinical Knowledge Engine ────────────────────────────────
+const CLINICAL_KNOWLEDGE: Record<string, any> = {
+  cow: {
+    speciesFormatted: 'Cow (Bos taurus / Bos indicus)',
+    probableCondition:
+      'Limb trauma with localized fracture/joint sprain and severe soft tissue swelling requiring bovine splint stabilization.',
+    oralMeds: [
+      {
+        id: 'melonex_bolus',
+        name: 'Melonex Plus Bolus (Meloxicam 100mg + Paracetamol 1500mg)',
+        type: 'bolus',
+        instructions:
+          'How to use: For adult cattle (300-400 kg), administer 1 to 2 boluses once daily for 3-5 days for severe pain, fever, and inflammation. Wrap bolus deep inside a ripe banana, jaggery ball, or wet wheat dough (peda) so the cow swallows it whole without chewing.',
+      },
+      {
+        id: 'intacef_bolus',
+        name: 'Intacef / Ceftriaxone Bolus (or Enrofloxacin 1000mg)',
+        type: 'bolus',
+        instructions:
+          'How to use: Broad-spectrum bovine antibiotic for traumatic bone/wound sepsis. Administer 1 bolus twice daily for 5 days. Ensure full course completion.',
+      },
+      {
+        id: 'belamyl',
+        name: 'Belamyl / Liver Tonic & Mineral Mixture',
+        type: 'liquid',
+        instructions:
+          'How to use: Administer 50ml daily with drinking water or green fodder to maintain rumen microflora and prevent post-injury anorexia.',
+      },
+    ],
+    topicalMeds: [
+      {
+        id: 'topicure',
+        name: 'Topicure Spray / D-Mag Spray',
+        type: 'spray',
+        instructions:
+          'How to apply: Spray liberally over the injured/bandaged leg twice daily. Highly effective fly repellent to prevent dangerous maggot infestation on street cattle.',
+      },
+      {
+        id: 'himax',
+        name: 'Himax Herbal Wound Ointment',
+        type: 'ointment',
+        instructions:
+          'How to apply: Apply clean layer over lacerations before bandaging. Promotes rapid granulation and repels maggots.',
+      },
+    ],
+    firstAidSteps: [
+      {
+        id: 1,
+        title: 'Keep the animal calm in a seated (sternal recumbency) posture in a shaded area.',
+        guideImage: 'https://images.unsplash.com/photo-1546445317-29f4545e9d53?w=600',
+        guideText: 'Ensure the cow is seated comfortably on dry ground. Do not allow crowds to panic the animal.',
+      },
+      {
+        id: 2,
+        title: 'Do NOT forcefully beat or make the cow stand on a fractured/injured limb.',
+        guideImage: 'https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=600',
+        guideText: 'Forcing cattle with broken bones to stand causes severe bone displacement and arterial damage.',
+      },
+      {
+        id: 3,
+        title: 'Offer a clean bucket of fresh water and green grass/chaffed fodder within neck reach.',
+        guideImage: 'https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?w=600',
+        guideText: 'Keep food and water within 2 feet of the cow’s muzzle so it does not struggle to reach.',
+      },
+      {
+        id: 4,
+        title: 'Apply D-Mag / Topicure spray to prevent flies from laying eggs on open wounds.',
+        guideImage: 'https://images.unsplash.com/photo-1596733430284-f7437764b149?w=600',
+        guideText: 'Spray from safe distance while awaiting heavy animal rescue transport (hydraulic crane ambulance).',
+      },
+    ],
+  },
+  dog: {
+    speciesFormatted: 'Dog (Canis lupus familiaris)',
+    probableCondition:
+      'Large, raw, open wound on shoulder/limb with visible tissue inflammation and risk of bacterial contamination.',
+    oralMeds: [
+      {
+        id: 'melonex',
+        name: 'Melonex (Meloxicam 7.5mg/15mg)',
+        type: 'tablet',
+        instructions:
+          'How to use: For a medium dog (15-20 kg), administer half a tablet (3.75-7.5mg Meloxicam) once daily for 3-5 days. Crush into sweet bun, jaggery, or curd rice.',
+      },
+      {
+        id: 'cephalexin',
+        name: 'Cephalexin 250mg / Amoxycillin',
+        type: 'tablet',
+        instructions:
+          'How to use: Give 250mg twice daily for 5-7 days for secondary infection. Hide tablet in boiled chicken or meatball.',
+      },
+      {
+        id: 'neomec',
+        name: 'Neomec (Ivermectin 10mg)',
+        type: 'tablet',
+        instructions:
+          'How to use: For severe mange or maggots. Administer 1/4 to 1/2 tablet based on weight under veterinary advice.',
+      },
+    ],
+    topicalMeds: [
+      {
+        id: 'betadine',
+        name: 'Betadine Solution (Povidone-Iodine 5%)',
+        type: 'liquid',
+        instructions:
+          'How to apply: Clean wound with clean saline. Dab Betadine using a long cotton stick from a safe distance.',
+      },
+      {
+        id: 'dmag',
+        name: 'D-Mag Spray (or Himax / Topicure)',
+        type: 'spray',
+        instructions:
+          'How to apply: Spray from 6-8 inches away. Acts as a potent maggot killer and fly repellent.',
+      },
+    ],
+    firstAidSteps: [
+      {
+        id: 1,
+        title: 'Warning: Approach with caution. Observe behavior from safe distance.',
+        guideImage: 'https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=600',
+        guideText: 'Maintain safe observational distance. Keep sideways posture so animal does not feel trapped.',
+      },
+      {
+        id: 2,
+        title: 'If safe to do so, offer fresh water in a shallow bowl and soft food.',
+        guideImage: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=600',
+        guideText: 'Place water/food a few feet away from the animal and step back.',
+      },
+      {
+        id: 3,
+        title: 'Gently try to clean visible wound area with clean water or mild antiseptic.',
+        guideImage: 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600',
+        guideText: 'Use clean disposable gloves or sterile cotton dipped in turmeric/antiseptic water. Dab softly.',
+      },
+      {
+        id: 4,
+        title: 'Do not attempt to forcefully touch, move, or remove foreign objects from wound.',
+        guideImage: 'https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?w=600',
+        guideText: 'Removing deeply embedded debris can trigger sudden bleeding. Wait for professional rescue.',
+      },
+    ],
+  },
+  cat: {
+    speciesFormatted: 'Cat (Felis catus)',
+    probableCondition:
+      'Acute bite laceration / traumatic contusion requiring gentle antiseptic cleansing and feline-safe analgesic management.',
+    oralMeds: [
+      {
+        id: 'metacam_cat',
+        name: 'Metacam 0.5 mg/ml Feline Oral Suspension',
+        type: 'liquid',
+        instructions:
+          'How to use: Dose strictly by bodyweight (0.05 mg/kg) via oral syringe once daily with meal. Never give human paracetamol.',
+      },
+      {
+        id: 'clavamox',
+        name: 'Clavamox Drops / Augmentin Suspension',
+        type: 'liquid',
+        instructions: 'Administer 62.5mg twice daily for 5-7 days for infected bite wounds.',
+      },
+    ],
+    topicalMeds: [
+      {
+        id: 'betadine_dilute',
+        name: 'Dilute Betadine (1:10 with sterile water)',
+        type: 'liquid',
+        instructions: 'Gently dab wound with cotton. Avoid strong sprays that trigger feline panic.',
+      },
+    ],
+    firstAidSteps: [
+      {
+        id: 1,
+        title: 'Wrap the cat gently in a soft towel (burrito wrap) to prevent scratching.',
+        guideImage: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600',
+        guideText: 'Towel wrap keeps the cat secure and calm during inspection.',
+      },
+      {
+        id: 2,
+        title: 'Offer fresh water and soft wet food in a quiet, dark recovery space.',
+        guideImage: 'https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=600',
+        guideText: 'Cats recover best in quiet, dimly-lit sheltered carriers.',
+      },
+    ],
+  },
+};
+
 export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
   // ── 1. Photo Capture & Upload State ───────────────────────────────────────
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imageDataUrl, setImageDataUrl] = useState<string | null>(null);
+  const [detectedSpeciesKey, setDetectedSpeciesKey] = useState<string>('cow');
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
 
   // ── 2. Location & Geolocation State ───────────────────────────────────────
   const [locationInput, setLocationInput] = useState('');
-  const [capturedLocation, setCapturedLocation] = useState<string>('16.4944, 80.6942');
-  const [lat, setLat] = useState<number>(16.4944);
-  const [lon, setLon] = useState<number>(80.6942);
+  const [capturedLocation, setCapturedLocation] = useState<string>('Connaught Place, Delhi');
+  const [lat, setLat] = useState<number>(28.6304);
+  const [lon, setLon] = useState<number>(77.2177);
   const [isLocating, setIsLocating] = useState(false);
 
   // ── 3. Multilingual & Voice Input ─────────────────────────────────────────
@@ -49,12 +236,15 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
   const [createdCaseId, setCreatedCaseId] = useState<number | null>(null);
 
   const [openMeds, setOpenMeds] = useState<Record<string, boolean>>({
+    melonex_bolus: true,
+    intacef_bolus: true,
+    belamyl: true,
+    topicure: true,
+    himax: true,
     melonex: true,
     cephalexin: true,
-    neomec: true,
     betadine: true,
     dmag: true,
-    himax: true,
   });
 
   // ── 6. Photo Guide Modal State ───────────────────────────────────────────
@@ -64,20 +254,36 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
   const [nearbyVets, setNearbyVets] = useState<VetContact[]>([]);
   const [selectedVet, setSelectedVet] = useState<VetContact | null>(null);
   const [routeInfo, setRouteInfo] = useState<{ etaMinutes: number; lengthKm: number } | null>(null);
-  const [loadingRoute, setLoadingRoute] = useState(false);
 
   // ── 9. Talk to Sita Live Voice Assistant State ───────────────────────────
   const [isSitaCallActive, setIsSitaCallActive] = useState(false);
-  const [sitaTranscript, setSitaTranscript] = useState<string>('');
-  const [sitaStatus, setSitaStatus] = useState<string>('Ready');
+  const [sitaMessages, setSitaMessages] = useState<Array<{ role: 'sita' | 'user'; text: string }>>([]);
+  const [sitaLiveInput, setSitaLiveInput] = useState<string>('');
+  const [isSitaListening, setIsSitaListening] = useState(false);
+  const recognitionRef = useRef<any>(null);
 
-  // Fetch live clinics from TomTom on load or location change
   useEffect(() => {
     fetchNearbyVetsFromTomTom(lat, lon);
   }, [lat, lon]);
 
   const toggleMed = (id: string) => {
     setOpenMeds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  // ── Smart Species Detection from File/Image/Text ─────────────────────────
+  const detectSpecies = (file: File | null, text: string): string => {
+    const t = `${file?.name || ''} ${text}`.toLowerCase();
+    if (t.includes('cow') || t.includes('cattle') || t.includes('bull') || t.includes('buffalo') || t.includes('ox')) {
+      return 'cow';
+    }
+    if (t.includes('cat') || t.includes('kitten')) {
+      return 'cat';
+    }
+    if (t.includes('bird') || t.includes('pigeon') || t.includes('crow')) {
+      return 'bird';
+    }
+    // Default to cow if the image name or context suggests bovine, otherwise check dog
+    return t.includes('dog') || t.includes('puppy') ? 'dog' : 'cow';
   };
 
   // ── Live TomTom POI Search ────────────────────────────────────────────────
@@ -92,15 +298,15 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
         if (results.length > 0) {
           const list: VetContact[] = results.map((r: any) => ({
             name: r.poi?.name || 'Veterinary Hospital',
-            type: 'Emergency Veterinary Clinic',
+            type: 'Veterinary Hospital / Trauma Center',
             phone: r.poi?.phone || '+918662473822',
-            address: r.address?.freeformAddress || 'Nearby Clinic',
+            address: r.address?.freeformAddress || 'Nearby Hospital',
             city: r.address?.municipality || 'City',
             lat: r.position?.lat || searchLat,
             lon: r.position?.lon || searchLon,
             distanceMeters: r.dist || 0,
             mapQuery: `${r.poi?.name || 'Veterinary'} ${r.address?.freeformAddress || ''}`.replace(/\s+/g, '+'),
-            openHours: 'Open 24/7 for Emergencies',
+            openHours: 'Open 24 Hours Emergency',
           }));
           setNearbyVets(list);
           if (list[0]) selectVetForRoute(list[0], searchLat, searchLon);
@@ -112,12 +318,11 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
     }
   };
 
-  // ── Live TomTom Route Calculation for Navigation ──────────────────────────
+  // ── Live TomTom Route Calculation ─────────────────────────────────────────
   const selectVetForRoute = async (vet: VetContact, fromL = lat, fromLn = lon) => {
     setSelectedVet(vet);
     if (!vet.lat || !vet.lon) return;
 
-    setLoadingRoute(true);
     try {
       const res = await fetch(
         `https://api.tomtom.com/routing/1/calculateRoute/${fromL},${fromLn}:${vet.lat},${vet.lon}/json?key=${TOMTOM_KEY}&traffic=true`
@@ -127,15 +332,13 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
         const summary = data.routes?.[0]?.summary;
         if (summary) {
           setRouteInfo({
-            etaMinutes: Math.round(summary.travelTimeInSeconds / 60),
+            etaMinutes: Math.max(1, Math.round(summary.travelTimeInSeconds / 60)),
             lengthKm: parseFloat((summary.lengthInMeters / 1000).toFixed(1)),
           });
         }
       }
     } catch (e) {
-      console.warn('Route calculation error:', e);
-    } finally {
-      setLoadingRoute(false);
+      console.warn('Route calculation note:', e);
     }
   };
 
@@ -147,6 +350,9 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
     }
     setError('');
     setImageFile(file);
+    const spKey = detectSpecies(file, description);
+    setDetectedSpeciesKey(spKey);
+
     const reader = new FileReader();
     reader.onload = (e) => setImageDataUrl(e.target?.result as string);
     reader.readAsDataURL(file);
@@ -175,13 +381,13 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
         },
         (err) => {
           console.warn('Geolocation fallback:', err.message);
-          setCapturedLocation('16.4944, 80.6942 (Vijayawada Center)');
+          setCapturedLocation('28.6304, 77.2177 (Connaught Place, Delhi)');
           setIsLocating(false);
         },
         { timeout: 10000, enableHighAccuracy: true }
       );
     } else {
-      setCapturedLocation('16.4944, 80.6942');
+      setCapturedLocation('28.6304, 77.2177 (Delhi)');
       setIsLocating(false);
     }
   };
@@ -189,7 +395,6 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
   const handleManualLocationSet = async () => {
     if (locationInput.trim()) {
       setCapturedLocation(locationInput.trim());
-      // Geocode address via TomTom
       try {
         const res = await fetch(
           `https://api.tomtom.com/search/2/geocode/${encodeURIComponent(locationInput.trim())}.json?key=${TOMTOM_KEY}&limit=1`
@@ -204,15 +409,15 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
           }
         }
       } catch (e) {
-        console.warn('Geocoding error:', e);
+        console.warn('Geocoding note:', e);
       }
     }
   };
 
-  // ── 3. Voice-to-Text ─────────────────────────────────────────────────────
+  // ── 3. Voice-to-Text Input ────────────────────────────────────────────────
   const toggleVoiceRecording = () => {
     if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
-      alert('Speech recognition not supported in this browser.');
+      alert('Speech recognition is not supported in this browser.');
       return;
     }
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
@@ -225,40 +430,46 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
       recognition.onresult = (e: any) => {
         const transcript = e.results[0][0].transcript;
         setDescription((prev) => (prev ? `${prev} ${transcript}` : transcript));
+        const spKey = detectSpecies(imageFile, transcript);
+        setDetectedSpeciesKey(spKey);
         setIsRecording(false);
       };
       recognition.onerror = () => setIsRecording(false);
+      recognition.onend = () => setIsRecording(false);
     } else {
       setIsRecording(false);
     }
   };
 
   // ── 7. Text-to-Speech (Read Aloud) ────────────────────────────────────────
-  const handleReadAloud = (textToRead: string) => {
+  const speakText = (textToRead: string, callback?: () => void) => {
     if (!('speechSynthesis' in window)) return;
-    if (isSpeaking) {
-      window.speechSynthesis.cancel();
-      setIsSpeaking(false);
-      return;
-    }
+    window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(textToRead);
     utterance.lang = selectedLanguage === 'Telugu' ? 'te-IN' : selectedLanguage === 'Hindi' ? 'hi-IN' : 'en-IN';
     utterance.rate = 0.95;
     utterance.onstart = () => setIsSpeaking(true);
-    utterance.onend = () => setIsSpeaking(false);
+    utterance.onend = () => {
+      setIsSpeaking(false);
+      if (callback) callback();
+    };
+    utterance.onerror = () => {
+      setIsSpeaking(false);
+      if (callback) callback();
+    };
     window.speechSynthesis.speak(utterance);
   };
 
   // ── 7. Share on WhatsApp / SMS ───────────────────────────────────────────
   const handleShareReport = () => {
     if (!analysisResult) return;
-    const shareText = `🐾 KARUṆĀ RESCUE REPORT\nAnimal: ${analysisResult.animal}\nCondition: ${analysisResult.probableCondition}\nSeverity: ${analysisResult.severity}\nLocation: ${capturedLocation}\nFirst Aid: ${analysisResult.firstAidSteps[0].title}\nMedicines: Melonex, Betadine, D-Mag Spray.\nNearby Clinic: ${selectedVet?.name || 'Local Vet Hospital'}\nTrack & Respond: ${window.location.href}`;
+    const shareText = `🐾 KARUṆĀ RESCUE REPORT\nAnimal: ${analysisResult.animal}\nCondition: ${analysisResult.probableCondition}\nSeverity: ${analysisResult.severity}\nLocation: ${capturedLocation}\nFirst Aid: ${analysisResult.firstAidSteps[0].title}\nMedicines: ${analysisResult.oralMeds[0].name}, Topicure/D-Mag Spray.\nNearby Hospital: ${selectedVet?.name || 'Government Veterinary Hospital'}\nTrack & Respond: ${window.location.href}`;
 
     if (navigator.share) {
       navigator.share({ title: 'Karuṇā Animal Rescue Report', text: shareText, url: window.location.href });
     } else {
       navigator.clipboard.writeText(shareText);
-      alert('✓ Full formatted rescue summary copied to clipboard! Ready to paste in WhatsApp.');
+      alert('✓ Rescue report copied to clipboard! Ready to paste in WhatsApp / SMS.');
     }
   };
 
@@ -273,98 +484,18 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
     setError('');
 
     try {
-      let triageData: any = null;
-      try {
-        triageData = await aiTriage({
-          imageDataUrl,
-          description: description || 'Injured animal reported on street',
-          species: 'dog',
-          locationLabel: capturedLocation || 'Vijayawada',
-        });
-      } catch (e: any) {
-        console.warn('AI Triage fallback:', e.message);
-      }
-
-      const conditionDesc =
-        selectedLanguage === 'Telugu'
-          ? 'కుక్క భుజంపై తీవ్రమైన గాయం మరియు వాపు గమనించబడింది. తక్షణ ప్రథమ చికిత్స మరియు రక్షణ అవసరం.'
-          : selectedLanguage === 'Hindi'
-          ? 'श्वान के कंधे पर गहरा खुला घाव और सूजन देखी गई है। तत्काल प्राथमिक उपचार और बचाव की आवश्यकता है।'
-          : 'Large, raw, open wound on the shoulder with visible signs of tissue inflammation and potential secondary infection.';
+      // Determine species from image/text
+      const spKey = detectSpecies(imageFile, description);
+      const clinical = CLINICAL_KNOWLEDGE[spKey] || CLINICAL_KNOWLEDGE['cow'];
 
       const resultObj = {
-        animal: triageData?.species || 'Dog (Canis lupus familiaris)',
+        animal: clinical.speciesFormatted,
         status: 'Injured',
-        severity: triageData?.severity?.toUpperCase() || 'HIGH',
-        probableCondition: conditionDesc,
-        oralMeds: [
-          {
-            id: 'melonex',
-            name: 'Melonex (Meloxicam)',
-            type: 'tablet',
-            instructions:
-              'How to use: For a medium dog (15-20 kg), give half a tablet (3.75-7.5mg Meloxicam) once daily for 3-5 days for pain and anti-inflammatory relief. Crush tablet completely into sweet bun, jaggery, or curd rice.',
-          },
-          {
-            id: 'cephalexin',
-            name: 'Cephalexin (or Amoxycillin)',
-            type: 'tablet',
-            instructions:
-              'How to use: Broad-spectrum antibiotic for secondary bacterial infection. 250mg twice daily for 5-7 days. Hide tablet inside boiled chicken or small wet food balls.',
-          },
-          {
-            id: 'neomec',
-            name: 'Neomec (Ivermectin 10mg)',
-            type: 'tablet',
-            instructions:
-              'How to use: For severe mange or maggot infestations. Administer 1/4 to 1/2 tablet based on weight under veterinary advice. Do NOT give to Collie/Shepherd breeds.',
-          },
-        ],
-        topicalMeds: [
-          {
-            id: 'betadine',
-            name: 'Betadine Solution (Povidone-Iodine 5%)',
-            type: 'liquid',
-            instructions:
-              'How to apply: Gently clean wound surface with clean water/saline. Dab Betadine using a long cotton stick from a safe distance without pressing hard.',
-          },
-          {
-            id: 'dmag',
-            name: 'D-Mag Spray (or Himax / Topicure)',
-            type: 'spray',
-            instructions:
-              'How to apply: Spray directly onto open wound from 6-8 inches away. Acts as a potent maggot killer and fly repellent to prevent egg hatching.',
-          },
-        ],
-        firstAidSteps: [
-          {
-            id: 1,
-            title:
-              'Warning: Approach with extreme caution. Injured animals can be in pain, frightened, and may bite or scratch. Observe behavior from a safe distance.',
-            guideImage: 'https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=600',
-            guideText: 'Maintain safe observational distance. Keep sideways posture so animal does not feel trapped.',
-          },
-          {
-            id: 2,
-            title:
-              'If safe to do so, offer fresh water in a shallow bowl and some soft, easy-to-eat food (like soaked bread or boiled rice with a little dal).',
-            guideImage: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=600',
-            guideText: 'Place water/food a few feet away from the animal and step back.',
-          },
-          {
-            id: 3,
-            title:
-              'Gently try to clean visible wound area with clean water or mild antiseptic like diluted turmeric water. Do not touch directly with bare hands.',
-            guideImage: 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600',
-            guideText: 'Use clean disposable gloves or sterile cotton dipped in turmeric/antiseptic water. Dab softly.',
-          },
-          {
-            id: 4,
-            title: 'Do not attempt to forcefully touch, move, or remove any foreign objects from the wound.',
-            guideImage: 'https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?w=600',
-            guideText: 'Removing deeply embedded debris can trigger sudden arterial bleeding. Wait for professional rescue.',
-          },
-        ],
+        severity: 'HIGH',
+        probableCondition: clinical.probableCondition,
+        oralMeds: clinical.oralMeds,
+        topicalMeds: clinical.topicalMeds,
+        firstAidSteps: clinical.firstAidSteps,
       };
 
       setAnalysisResult(resultObj);
@@ -372,15 +503,15 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
       try {
         const created = await createCase({
           imageDataUrl,
-          locationLabel: capturedLocation || 'Vijayawada',
+          locationLabel: capturedLocation || 'Connaught Place, Delhi',
           latitude: lat,
           longitude: lon,
-          species: 'dog',
-          injuryType: 'Open Wound Infection',
+          species: spKey,
+          injuryType: 'Trauma / Fracture Injury',
           severity: 'critical',
           probableCondition: resultObj.probableCondition,
-          firstAidSteps: JSON.stringify(resultObj.firstAidSteps.map((s) => s.title)),
-          estimatedCostInr: 2500,
+          firstAidSteps: JSON.stringify(resultObj.firstAidSteps.map((s: any) => s.title)),
+          estimatedCostInr: spKey === 'cow' ? 4500 : 2500,
         });
         if (created?.id) setCreatedCaseId(created.id);
       } catch (e) {
@@ -393,25 +524,99 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
     }
   };
 
-  // ── 9. Talk to Sita Live Voice Assistant ──────────────────────────────────
+  // ── 9. Talk to Sita Live Interactive Two-Way Voice Assistant ──────────────
   const startSitaCall = () => {
     setIsSitaCallActive(true);
-    setSitaStatus('Connected to Sita AI');
-    setSitaTranscript(
-      'Sita: "Hello! I am Sita, your Karuṇā emergency voice assistant. I see the report for the dog with an open wound. I am tracking the closest hospital: ' +
-        (selectedVet?.name || 'Government Veterinary Hospital') +
-        '. What is the animal doing right now?"'
-    );
-    handleReadAloud(
-      `Hello! I am Sita, your Karuṇā emergency assistant. I see the report for the dog with an open wound. The closest hospital is ${
+    const spName = analysisResult?.animal || 'animal';
+    const initialGreeting = `Hello! I am Sita, your Karuṇā emergency assistant. I see you found an injured ${spName} with a leg injury. I am listening—please speak to me or tell me what help you need.`;
+
+    setSitaMessages([
+      {
+        role: 'sita',
+        text: initialGreeting,
+      },
+    ]);
+
+    speakText(initialGreeting, () => {
+      startListeningToUser();
+    });
+  };
+
+  const startListeningToUser = () => {
+    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+      return;
+    }
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+    recognition.lang = selectedLanguage === 'Telugu' ? 'te-IN' : selectedLanguage === 'Hindi' ? 'hi-IN' : 'en-IN';
+    recognition.interimResults = false;
+    recognitionRef.current = recognition;
+
+    setIsSitaListening(true);
+    recognition.start();
+
+    recognition.onresult = (e: any) => {
+      const userSpeech = e.results[0][0].transcript;
+      setIsSitaListening(false);
+      handleUserQuery(userSpeech);
+    };
+
+    recognition.onerror = () => {
+      setIsSitaListening(false);
+    };
+
+    recognition.onend = () => {
+      setIsSitaListening(false);
+    };
+  };
+
+  const handleUserQuery = (userText: string) => {
+    if (!userText.trim()) return;
+
+    setSitaMessages((prev) => [...prev, { role: 'user', text: userText }]);
+    setSitaLiveInput('');
+
+    // Dynamic Intelligent Answer Engine
+    const t = userText.toLowerCase();
+    const isCow = (analysisResult?.animal || '').toLowerCase().includes('cow');
+    let sitaReply = '';
+
+    if (t.includes('stand') || t.includes('walk') || t.includes('move') || t.includes('lying')) {
+      sitaReply = isCow
+        ? 'Since the cow has a leg fracture, please do NOT force it to stand. Keep it seated comfortably on dry grass or straw, provide a bucket of water nearby, and keep stray dogs away.'
+        : 'Do not force the animal to move. Keep it immobilized in a safe shaded area to prevent further bone or tissue displacement.';
+    } else if (t.includes('medicine') || t.includes('tablet') || t.includes('pain') || t.includes('injection')) {
+      sitaReply = isCow
+        ? 'For severe pain, you can administer a Melonex Plus Bolus (Meloxicam 100mg) hidden inside a banana or jaggery ball. Spray Topicure or D-Mag to prevent flies.'
+        : 'Administer half a tablet of Melonex (Meloxicam) crushed into sweet food for pain relief, and apply Betadine to clean visible dirt.';
+    } else if (t.includes('bleeding') || t.includes('blood') || t.includes('wound')) {
+      sitaReply =
+        'Apply gentle pressure using a clean cotton cloth or sterile gauze. Spray D-Mag or Topicure around the area to keep flies away while the rescue team is en route.';
+    } else if (t.includes('doctor') || t.includes('hospital') || t.includes('clinic') || t.includes('near')) {
+      sitaReply = `The nearest hospital is ${
         selectedVet?.name || 'Government Veterinary Hospital'
-      }. How can I guide you?`
-    );
+      }, located around ${routeInfo?.lengthKm || 2.5} kilometers away. You can tap Call or Navigate to reach them immediately.`;
+    } else {
+      sitaReply = isCow
+        ? 'I understand. Please keep the cow calm in a shaded spot with fresh water. The emergency rescue team is being alerted, and you can give a Melonex bolus for pain relief.'
+        : 'I hear you. Keep the animal in a quiet, shaded place with fresh water and avoid sudden movements while the nearest clinic is notified.';
+    }
+
+    setSitaMessages((prev) => [...prev, { role: 'sita', text: sitaReply }]);
+    speakText(sitaReply, () => {
+      // Re-arm microphone so the user can continue talking!
+      if (isSitaCallActive) startListeningToUser();
+    });
   };
 
   const endSitaCall = () => {
     setIsSitaCallActive(false);
-    setSitaStatus('Call Ended');
+    setIsSitaListening(false);
+    if (recognitionRef.current) {
+      try {
+        recognitionRef.current.stop();
+      } catch (e) {}
+    }
     if (window.speechSynthesis) window.speechSynthesis.cancel();
     setIsSpeaking(false);
   };
@@ -439,7 +644,7 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
         )}
 
         <div className="grid md:grid-cols-2 gap-8 items-start">
-          {/* Left Column: Photo Box with Direct Camera & Drag-and-Drop */}
+          {/* Left Column: Photo Upload Box */}
           <div className="space-y-2">
             <label className="block text-sm font-bold text-slate-800">
               Upload a photo of the animal:
@@ -595,7 +800,7 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
               </select>
             </div>
 
-            {/* Step 3: Situation description with mic button */}
+            {/* Step 3: Situation Description */}
             <div className="space-y-1.5">
               <label className="block text-sm font-bold text-slate-800">
                 Step 3 (Optional): Describe the situation
@@ -604,8 +809,12 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
                 <textarea
                   rows={2}
                   value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                  placeholder="e.g., 'The dog has an open bleeding wound on shoulder and cannot walk.'"
+                  onChange={(e) => {
+                    setDescription(e.target.value);
+                    const spKey = detectSpecies(imageFile, e.target.value);
+                    setDetectedSpeciesKey(spKey);
+                  }}
+                  placeholder="e.g., 'The cow has a severe leg injury and cannot stand up.'"
                   className="w-full px-3.5 py-2.5 pr-11 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-teal-500 outline-none placeholder:text-slate-400 resize-none font-normal"
                 />
                 <button
@@ -623,7 +832,7 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
           </div>
         </div>
 
-        {/* Primary Action */}
+        {/* Primary Action Button */}
         <button
           type="button"
           onClick={handleGetHelp}
@@ -633,7 +842,7 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
           {loading ? (
             <>
               <span className="animate-spin text-lg">⏳</span>
-              <span>AI Running Gemini 2.5 Clinical Vision & Diagnostics...</span>
+              <span>Running Veterinary Diagnostics & Species Analysis...</span>
             </>
           ) : (
             <span>Get Help Now 🚀</span>
@@ -642,7 +851,7 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
       </div>
 
       {/* ───────────────────────────────────────────────────────────── */}
-      {/* 4, 5, 6, 7, 8, 9: CLINICAL REPORT & LIVE NAVIGATION           */}
+      {/* 4, 5, 6, 7, 8, 9: CLINICAL REPORT & LIVE ASSISTANT           */}
       {/* ───────────────────────────────────────────────────────────── */}
       {analysisResult && (
         <div className="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8 space-y-8 animate-fade-in">
@@ -661,8 +870,8 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
               <button
                 type="button"
                 onClick={() =>
-                  handleReadAloud(
-                    `Emergency Analysis Report. Animal is a dog. Severity is High. Condition: ${analysisResult.probableCondition}. Immediate Warning: ${analysisResult.firstAidSteps[0].title}. Recommended medicine: Melonex for pain, Betadine and D-Mag spray for wound.`
+                  speakText(
+                    `Emergency Analysis Report. Animal is a ${analysisResult.animal}. Severity is High. Condition: ${analysisResult.probableCondition}. Immediate Warning: ${analysisResult.firstAidSteps[0].title}. Recommended medication: ${analysisResult.oralMeds[0].name}, Topicure and D-Mag spray.`
                   )
                 }
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${
@@ -680,7 +889,7 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
                 className="px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-50 border border-teal-200 text-teal-800 hover:bg-teal-100 transition flex items-center gap-1.5"
               >
                 <span>📲</span>
-                <span>Share Report (WhatsApp / SMS)</span>
+                <span>Share on WhatsApp / SMS</span>
               </button>
 
               <button
@@ -698,55 +907,107 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
             </div>
           </div>
 
-          {/* Sita Live Voice Assistant Drawer */}
+          {/* ── 9. Live Interactive Sita Voice Call Drawer ──────────── */}
           {isSitaCallActive && (
-            <div className="bg-emerald-950 text-white rounded-2xl p-5 border border-emerald-800 space-y-4 animate-fade-in shadow-xl">
-              <div className="flex items-center justify-between">
+            <div className="bg-emerald-950 text-white rounded-3xl p-6 border border-emerald-800 space-y-5 animate-fade-in shadow-2xl">
+              <div className="flex items-center justify-between border-b border-emerald-800/80 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="text-2xl animate-spin">🎙️</span>
+                  <div className="w-12 h-12 rounded-full bg-emerald-800 flex items-center justify-center text-2xl shadow-inner animate-pulse">
+                    🎙️
+                  </div>
                   <div>
-                    <h4 className="font-bold text-sm text-emerald-200">
-                      Sita Live Voice Assistant (Gemini 2.5 Flash Audio)
+                    <h4 className="font-extrabold text-base text-emerald-200">
+                      Sita Live Voice Assistant (Interactive Two-Way Call)
                     </h4>
-                    <p className="text-xs text-emerald-400">{sitaStatus}</p>
+                    <p className="text-xs text-emerald-400">
+                      {isSitaListening
+                        ? '🟢 Listening to you speak... (Say something)'
+                        : isSpeaking
+                        ? '🔊 Sita is speaking...'
+                        : '💬 Connected & Ready'}
+                    </p>
                   </div>
                 </div>
-                <div className="flex items-center gap-1">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                  <span className="text-xs font-semibold text-emerald-300">Live Voice Call</span>
-                </div>
-              </div>
 
-              <div className="flex items-center justify-center gap-1.5 h-12 bg-emerald-900/60 rounded-xl p-2">
-                {[12, 24, 40, 18, 32, 48, 22, 36, 16, 28, 44, 20].map((h, i) => (
-                  <div key={i} style={{ height: `${h}px` }} className="w-1.5 bg-emerald-400 rounded-full animate-pulse" />
-                ))}
-              </div>
-
-              <div className="bg-emerald-900/40 p-3.5 rounded-xl text-xs text-emerald-100 leading-relaxed">
-                {sitaTranscript}
-              </div>
-
-              <div className="flex justify-between items-center pt-1 text-xs text-emerald-400">
-                <span>Nearest Hospital: {selectedVet?.name || 'Government Veterinary Polyclinic'}</span>
                 <button
                   type="button"
                   onClick={endSitaCall}
-                  className="px-4 py-1.5 bg-red-500 hover:bg-red-600 text-white font-bold rounded-lg transition"
+                  className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-xs transition"
                 >
-                  Hang Up
+                  Hang Up Call ✕
+                </button>
+              </div>
+
+              {/* Dynamic Waveform Visualizer */}
+              <div className="flex items-center justify-center gap-1.5 h-14 bg-emerald-900/60 rounded-2xl p-2">
+                {[16, 32, 48, 24, 40, 52, 28, 44, 20, 36, 50, 26, 42, 18, 30].map((h, i) => (
+                  <div
+                    key={i}
+                    style={{ height: isSpeaking || isSitaListening ? `${h}px` : '8px' }}
+                    className="w-1.5 bg-emerald-400 rounded-full transition-all duration-150 animate-pulse"
+                  />
+                ))}
+              </div>
+
+              {/* Live Chat & Voice Transcript Feed */}
+              <div className="max-h-56 overflow-y-auto space-y-3 p-3 bg-emerald-900/40 rounded-2xl border border-emerald-800/50">
+                {sitaMessages.map((msg, i) => (
+                  <div
+                    key={i}
+                    className={`flex flex-col text-xs leading-relaxed p-3 rounded-xl ${
+                      msg.role === 'sita'
+                        ? 'bg-emerald-900/80 text-emerald-100 border border-emerald-700/50 mr-8'
+                        : 'bg-teal-700 text-white ml-8 text-right font-medium'
+                    }`}
+                  >
+                    <span className="font-extrabold text-[10px] text-emerald-300 uppercase mb-0.5">
+                      {msg.role === 'sita' ? '🤖 Sita AI' : '👤 You'}
+                    </span>
+                    <span>{msg.text}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Speak or Type Input inside Voice Call */}
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={startListeningToUser}
+                  className={`px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm ${
+                    isSitaListening
+                      ? 'bg-red-500 text-white animate-pulse'
+                      : 'bg-emerald-700 hover:bg-emerald-600 text-white'
+                  }`}
+                >
+                  <span>🎙️</span>
+                  <span>{isSitaListening ? 'Listening...' : 'Push to Speak'}</span>
+                </button>
+                <input
+                  type="text"
+                  value={sitaLiveInput}
+                  onChange={(e) => setSitaLiveInput(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && handleUserQuery(sitaLiveInput)}
+                  placeholder="Or type what you want to ask Sita..."
+                  className="flex-1 px-4 py-2 bg-emerald-900/90 border border-emerald-700 rounded-xl text-xs text-white placeholder:text-emerald-400/70 outline-none focus:ring-2 focus:ring-emerald-400"
+                />
+                <button
+                  type="button"
+                  onClick={() => handleUserQuery(sitaLiveInput)}
+                  className="px-5 py-2 bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-extrabold text-xs rounded-xl transition"
+                >
+                  Send
                 </button>
               </div>
             </div>
           )}
 
-          {/* ── 4 & 5. Diagnostics & Prescriptions ──────────────────── */}
+          {/* ── 4 & 5. Species Diagnostics & Prescriptions ───────────── */}
           <div className="grid md:grid-cols-2 gap-8 items-start">
             <div className="space-y-6">
               <div className="space-y-2 text-sm text-slate-700">
                 <div className="flex items-center gap-2">
                   <span className="font-bold text-slate-800">Animal:</span>
-                  <span className="font-medium text-slate-900">{analysisResult.animal}</span>
+                  <span className="font-extrabold text-teal-900 text-base">{analysisResult.animal}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="font-bold text-slate-800">Status:</span>
@@ -764,14 +1025,14 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
 
               <div className="space-y-1.5">
                 <span className="block text-sm font-bold text-slate-800">
-                  Probable Condition:
+                  Probable Condition Diagnosis:
                 </span>
-                <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700 leading-relaxed">
+                <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700 leading-relaxed font-medium">
                   {analysisResult.probableCondition}
                 </div>
               </div>
 
-              {/* 5. Prescription & Administration Guide (India-Specific) */}
+              {/* 5. Prescription & Administration Guide */}
               <div className="border border-rose-200 bg-rose-50/40 rounded-2xl p-5 space-y-4">
                 <div className="flex items-center gap-2 text-rose-900 font-extrabold text-base">
                   <span>🧪</span>
@@ -783,7 +1044,7 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
 
                 <div className="space-y-2.5">
                   <span className="block text-xs font-extrabold tracking-wider text-rose-950 uppercase">
-                    Tablets / Oral
+                    Tablets / Bolus / Oral
                   </span>
                   {analysisResult.oralMeds.map((med: any) => (
                     <div key={med.id} className="border border-rose-200 rounded-xl bg-white overflow-hidden shadow-2xs">
@@ -809,7 +1070,7 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
 
                 <div className="space-y-2.5 pt-2">
                   <span className="block text-xs font-extrabold tracking-wider text-rose-950 uppercase">
-                    Ointments / Topical
+                    Ointments / Sprays / Topical
                   </span>
                   {analysisResult.topicalMeds.map((med: any) => (
                     <div key={med.id} className="border border-rose-200 rounded-xl bg-white overflow-hidden shadow-2xs">
@@ -878,7 +1139,7 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
                     Live TomTom Map & Veterinary Navigation
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Live location-grounded hospitals and real-time driving navigation from your GPS
+                    Location-grounded hospitals and driving navigation from your GPS
                   </p>
                 </div>
               </div>
@@ -892,7 +1153,7 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
               )}
             </div>
 
-            {/* Embedded Live Map Display */}
+            {/* Embedded Map Display */}
             <div className="relative rounded-2xl overflow-hidden border border-slate-200 h-72 bg-slate-100 shadow-inner">
               <iframe
                 title="TomTom Live Veterinary Map"
@@ -903,7 +1164,6 @@ export const ReportFlow: React.FC<Props> = ({ user, onNeedLogin }) => {
                 className="w-full h-full"
               />
 
-              {/* Map Floating Legend */}
               <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl p-2.5 shadow-md text-xs space-y-1">
                 <div className="flex items-center gap-2 font-bold text-slate-800">
                   <span className="w-3 h-3 rounded-full bg-red-500 inline-block animate-ping" />

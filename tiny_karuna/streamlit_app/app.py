@@ -87,41 +87,46 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ── Curated India Veterinary Directory ──────────────────────────────────────
-VET_DIRECTORY = [
-    {
-        "name": "Government Veterinary Polyclinic & Hospital",
-        "type": "Govt 24/7 Hospital",
-        "phone": "+918662473822",
-        "address": "Labbipet, MG Road, Vijayawada, AP",
-        "city": "Vijayawada",
-        "openHours": "24 Hours Emergency"
+# ── Multi-Species Clinical Knowledge Database ───────────────────────────────
+SPECIES_DB = {
+    "cow": {
+        "name": "Cow (Bos taurus / Bos indicus)",
+        "condition": "Limb trauma with localized fracture/joint sprain and severe soft tissue swelling requiring bovine splint stabilization.",
+        "oral": [
+            ("💊 Melonex Plus Bolus (Meloxicam 100mg + Paracetamol 1500mg)", "For adult cattle (300-400 kg), give 1 to 2 boluses once daily for 3-5 days. Wrap bolus inside a ripe banana, jaggery ball, or wet wheat dough (peda) so the cow swallows it whole."),
+            ("💊 Intacef / Ceftriaxone Bolus (or Enrofloxacin 1000mg)", "Broad-spectrum bovine antibiotic for traumatic bone/wound sepsis. Give 1 bolus twice daily for 5 days."),
+            ("💊 Belamyl / Liver Tonic & Mineral Mixture", "Administer 50ml daily with drinking water or green fodder to maintain appetite and rumen function.")
+        ],
+        "topical": [
+            ("🧴 Topicure Spray / D-Mag Spray", "Spray liberally over the injured/bandaged leg twice daily. Highly effective fly repellent to prevent dangerous maggot infestation on street cattle."),
+            ("🧴 Himax Herbal Wound Ointment", "Apply clean layer over lacerations before bandaging. Promotes rapid granulation.")
+        ],
+        "firstAid": [
+            ("1. Keep the animal calm in a seated (sternal recumbency) posture in a shaded area.", "https://images.unsplash.com/photo-1546445317-29f4545e9d53?w=600"),
+            ("2. Do NOT forcefully beat or make the cow stand on a fractured limb.", "https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=600"),
+            ("3. Offer a clean bucket of fresh water and green grass within neck reach.", "https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?w=600"),
+            ("4. Apply Topicure/D-Mag spray to keep flies away while awaiting ambulance.", "https://images.unsplash.com/photo-1596733430284-f7437764b149?w=600")
+        ]
     },
-    {
-        "name": "Karuna Animal Rescue NGO Center",
-        "type": "Rescue NGO Ambulance",
-        "phone": "+919848012345",
-        "address": "Bhavanipuram, Vijayawada, AP",
-        "city": "Vijayawada",
-        "openHours": "8:00 AM - 10:00 PM"
-    },
-    {
-        "name": "Blue Cross of Hyderabad Hospital",
-        "type": "NGO & Trauma Clinic",
-        "phone": "+914023544355",
-        "address": "Road No. 35, Jubilee Hills, Hyderabad",
-        "city": "Hyderabad",
-        "openHours": "9:00 AM - 9:00 PM"
-    },
-    {
-        "name": "Sanjay Gandhi Animal Care Centre (SGACC)",
-        "type": "24/7 Trauma Hospital",
-        "phone": "+911125447751",
-        "address": "Near Shivaji College, Raja Garden, New Delhi",
-        "city": "Delhi",
-        "openHours": "24 Hours Open"
+    "dog": {
+        "name": "Dog (Canis lupus familiaris)",
+        "condition": "Large, raw, open wound on shoulder/limb with visible tissue inflammation and risk of bacterial contamination.",
+        "oral": [
+            ("💊 Melonex (Meloxicam 7.5mg)", "For medium dogs (15-20 kg), give half a tablet once daily for 3-5 days for pain. Crush into sweet bun or curd rice."),
+            ("💊 Cephalexin 250mg", "Broad-spectrum antibiotic for secondary infection. 250mg twice daily for 5-7 days. Hide in boiled chicken.")
+        ],
+        "topical": [
+            ("🧴 Betadine Solution (Povidone-Iodine 5%)", "Gently clean wound surface. Dab Betadine using a long cotton stick from safe distance."),
+            ("🧴 D-Mag Spray", "Spray directly onto wound from 6-8 inches away to kill and repel maggots.")
+        ],
+        "firstAid": [
+            ("1. Approach with caution. Observe behavior from safe distance.", "https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=600"),
+            ("2. Offer clean water in shallow bowl and soft food.", "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=600"),
+            ("3. Clean wound softly with turmeric water or saline.", "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600"),
+            ("4. Do not aggressively pull foreign objects from wound.", "https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?w=600")
+        ]
     }
-]
+}
 
 # ── Sidebar Connection Setup ────────────────────────────────────────────────
 st.sidebar.header("🔌 Connection Setup")
@@ -147,7 +152,7 @@ tab_citizen, tab_triage, tab_pain, tab_skin, tab_diag, tab_nlp, tab_sita = st.ta
     "💬 Sita AI Assistant"
 ])
 
-# ── TAB 0: CITIZEN REPORT (All 9 Features!) ──────────────────────────────────
+# ── TAB 0: CITIZEN REPORT ───────────────────────────────────────────────────
 with tab_citizen:
     st.markdown("""
     <div style="background: white; border-radius: 1.25rem; padding: 1.5rem; border: 1px solid #e2e8f0; margin-bottom: 1.5rem;">
@@ -191,7 +196,7 @@ with tab_citizen:
         with col_manual:
             manual_loc = st.text_input("Manual Landmark", "Connaught Place, Delhi", label_visibility="collapsed", key="manual_loc_input")
             
-        location_captured = "16.4944, 80.6942 (GPS Auto-Detected)" if use_gps else (manual_loc if manual_loc else "16.4944, 80.6942")
+        location_captured = "28.6304, 77.2177 (Delhi GPS)" if use_gps else (manual_loc if manual_loc else "Connaught Place, Delhi")
         st.markdown(f'<div class="loc-pill">Location captured: {location_captured}</div>', unsafe_allow_html=True)
         
         st.markdown("<br>", unsafe_allow_html=True)
@@ -199,7 +204,8 @@ with tab_citizen:
         lang_selected = st.selectbox("Select Language", ["English", "తెలుగు (Telugu)", "हिन्दी (Hindi)"], label_visibility="collapsed", key="sel_lang")
         situation_desc = st.text_area(
             "Situation description", 
-            "The dog has a large bleeding open wound on shoulder and cannot walk.", 
+            "", 
+            placeholder="e.g., 'The cow has a severe leg injury and cannot stand up.'",
             label_visibility="collapsed",
             key="citizen_desc_input"
         )
@@ -207,8 +213,14 @@ with tab_citizen:
         st.markdown("<br>", unsafe_allow_html=True)
         btn_get_help = st.button("Get Help Now 🚀", key="btn_get_help_now", use_container_width=True)
 
-    # ── CARD 2: ANALYSIS REPORT & RESULTS (4, 5, 6, 7, 8, 9) ─────────────────
+    # ── CARD 2: ANALYSIS REPORT & RESULTS ────────────────────────────────────
     if btn_get_help or (uploaded_patient_img is not None):
+        # Dynamic species detection
+        desc_lower = situation_desc.lower()
+        is_dog = any(w in desc_lower for w in ["dog", "puppy", "canine"])
+        species_key = "dog" if is_dog else "cow"
+        curr_species = SPECIES_DB[species_key]
+
         st.markdown("---")
         st.markdown("""
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
@@ -216,29 +228,27 @@ with tab_citizen:
         </div>
         """, unsafe_allow_html=True)
         
-        # Action Buttons Row (7. Voice Output & 9. Sita AI Assistant)
         col_act1, col_act2 = st.columns(2)
         with col_act1:
-            share_text = urllib.parse.quote(f"🐾 KARUNA RESCUE REPORT\nAnimal: Dog\nCondition: Large open wound\nSeverity: HIGH\nLocation: {location_captured}\nFirst Aid: Clean with water/turmeric and administer Melonex.")
+            share_text = urllib.parse.quote(f"🐾 KARUNA RESCUE REPORT\nAnimal: {curr_species['name']}\nCondition: {curr_species['condition']}\nSeverity: HIGH\nLocation: {location_captured}")
             st.markdown(f'<a href="https://api.whatsapp.com/send?text={share_text}" target="_blank" style="display: block; text-align: center; background: #25D366; color: white; padding: 0.6rem 1rem; border-radius: 0.75rem; text-decoration: none; font-weight: 700; font-size: 0.85rem;">📲 Share on WhatsApp / SMS</a>', unsafe_allow_html=True)
         with col_act2:
             sita_call = st.button("📞 Talk to Sita (Live AI Voice Assistant)", key="btn_sita_call", use_container_width=True)
 
         if sita_call:
-            st.success("🎙️ Connected to Sita Live Voice Assistant (Gemini 2.5 Flash Audio): 'Hello! I see the report for the dog with an open wound. Keep the animal in a shaded spot while responders are en route. How can I assist?'")
+            st.success(f"🎙️ Connected to Sita Live Voice Assistant: 'Hello! I see you found an injured {curr_species['name']}. Please keep the animal in a shaded spot and do not force it to move. I am listening—how can I guide you?'")
 
         st.markdown("<br>", unsafe_allow_html=True)
         rep_col1, rep_col2 = st.columns([1, 1.1], gap="large")
         
         with rep_col1:
-            # 4. Animal ID, Health, Severity, Condition
-            st.markdown("**Animal:** Dog (Canis lupus familiaris)")
+            st.markdown(f"**Animal:** {curr_species['name']}")
             st.markdown('**Status:** <span class="badge-status">Injured</span> &nbsp;&nbsp; **Severity:** <span class="badge-severity">HIGH</span>', unsafe_allow_html=True)
             
             st.markdown("<br>**Probable Condition Diagnosis:**", unsafe_allow_html=True)
-            st.info("Large, raw, open wound on the shoulder with visible signs of tissue inflammation and potential secondary infection.")
+            st.info(curr_species["condition"])
             
-            # 5. Veterinary Prescriptions & Administration Guide (India-Specific)
+            # Prescription & Administration Guide
             st.markdown("""
             <div class="rx-container">
                 <div style="color: #881337; font-weight: 800; font-size: 1.05rem;">
@@ -247,87 +257,62 @@ with tab_citizen:
                 <div style="color: #e11d48; font-size: 0.75rem; font-style: italic; margin-bottom: 0.75rem;">
                     * AI Suggestions Only. Consult a vet before administering. Click medicines below for creative street administration tips.
                 </div>
-                <div style="color: #4c0519; font-size: 0.75rem; font-weight: 800; text-transform: uppercase;">Tablets / Oral</div>
+                <div style="color: #4c0519; font-size: 0.75rem; font-weight: 800; text-transform: uppercase;">Tablets / Bolus / Oral</div>
             </div>
             """, unsafe_allow_html=True)
             
-            with st.expander("💊 Melonex (Meloxicam)", expanded=True):
-                st.write("**Street Tip:** For medium dogs (15-20 kg), give half a tablet (3.75-7.5mg Meloxicam) once daily for 3-5 days. Crush completely and hide in sweet bun, jaggery, or curd rice.")
-                
-            with st.expander("💊 Cephalexin (or Amoxycillin)", expanded=True):
-                st.write("**Street Tip:** Antibiotic for secondary bacteremia. One 250mg tablet twice daily for 5-7 days. Hide deep inside boiled chicken pieces or small wet meatballs.")
-
-            with st.expander("💊 Neomec (Ivermectin 10mg)", expanded=True):
-                st.write("**Street Tip:** If severe mange or maggots are present. Give 1/4 to 1/2 tablet based on weight under veterinary advice. Do NOT administer to Collie/Shepherd breeds.")
+            for med_name, med_desc in curr_species["oral"]:
+                with st.expander(med_name, expanded=True):
+                    st.write(med_desc)
                 
             st.markdown('<div style="color: #4c0519; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-top: 0.5rem;">Ointments & Sprays / Topical</div>', unsafe_allow_html=True)
             
-            with st.expander("🧴 Betadine Solution (Povidone-Iodine 5%)", expanded=True):
-                st.write("**Street Tip:** Gently clean surface dirt with clean saline. Dab Betadine using a long cotton stick from a safe distance for aggressive strays.")
-                
-            with st.expander("🧴 D-Mag Spray (or Himax/Topicure)", expanded=True):
-                st.write("**Street Tip:** Spray from 6-8 inches away. Acts as a potent maggot killer and fly repellent to prevent egg hatching.")
+            for med_name, med_desc in curr_species["topical"]:
+                with st.expander(med_name, expanded=True):
+                    st.write(med_desc)
 
         with rep_col2:
-            # 6. First Aid & AI Visual Aids
             st.markdown("### 🩹 Immediate First Aid")
             
-            st.markdown("""
-            <div class="first-aid-box">
-                <strong>1. Safety Warning:</strong> Approach with extreme caution. Injured animals can be in pain, frightened, and may bite or scratch. Observe behavior from a safe distance.
-            </div>
-            """, unsafe_allow_html=True)
-            with st.expander("📷 See Photo Guide — Step 1"):
-                st.image("https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=600", caption="Photo Guide: Maintain safe observational distance", use_container_width=True)
-            
-            st.markdown("""
-            <div class="first-aid-box">
-                <strong>2. Sustenance:</strong> If safe to do so, offer fresh water in a shallow bowl and some soft, easy-to-eat food (like soaked bread or boiled rice with a little dal).
-            </div>
-            """, unsafe_allow_html=True)
-            with st.expander("📷 See Photo Guide — Step 2", expanded=True):
-                st.image("https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=600", caption="Photo Guide: Offering food and water safely", use_container_width=True)
-            
-            st.markdown("""
-            <div class="first-aid-box">
-                <strong>3. Wound Care:</strong> Gently try to clean the visible wound area using clean water or a mild antiseptic like diluted turmeric water if the dog remains calm. Do not touch directly with bare hands.
-            </div>
-            """, unsafe_allow_html=True)
-            with st.expander("📷 See Photo Guide — Step 3"):
-                st.image("https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600", caption="Photo Guide: Antiseptic cleansing", use_container_width=True)
-                
-            st.markdown("""
-            <div class="first-aid-box">
-                <strong>4. Caution:</strong> Do not attempt to forcefully touch, move, or remove any deeply embedded foreign objects from the wound.
-            </div>
-            """, unsafe_allow_html=True)
+            for step_text, step_img in curr_species["firstAid"]:
+                st.markdown(f"""
+                <div class="first-aid-box">
+                    <strong>{step_text}</strong>
+                </div>
+                """, unsafe_allow_html=True)
+                with st.expander("📷 See Photo Guide"):
+                    st.image(step_img, use_container_width=True)
 
-        # ── 8. Nearby Veterinary Directory & Rescue Contacts ─────────────────
+        # ── 8. Nearby Veterinary Directory & Live Navigation ─────────────────
         st.markdown("---")
-        st.markdown("### 🏥 8. Nearby Veterinary Directory & Rescue Contacts")
+        st.markdown("### 🏥 8. Nearby Veterinary Directory & Live Navigation")
         st.caption(f"Showing live location-matched clinics around {location_captured}")
 
-        live_vets = VET_DIRECTORY
+        live_vets = []
         try:
-            v_res = requests.get(f"{api_base}/api/vets/nearby?lat=16.4944&lon=80.6942", timeout=3).json()
-            if v_res.get("results"):
-                live_vets = v_res["results"]
+            v_res = requests.get(f"{api_base}/api/vets/nearby?lat=28.6304&lon=77.2177", timeout=3).json()
+            live_vets = v_res.get("results", [])
         except Exception:
             pass
 
-        vet_cols = st.columns(min(len(live_vets), 4))
-        for i, vet in enumerate(live_vets[:4]):
+        if not live_vets:
+            live_vets = [
+                {"name": "Government Veterinary Polyclinic & Hospital", "type": "Govt Hospital", "address": "Moti Bagh / Labbipet", "phone": "+918662473822"},
+                {"name": "Sanjay Gandhi Animal Care Centre (SGACC)", "type": "24/7 Trauma Hospital", "address": "Raja Garden, New Delhi", "phone": "+911125447751"},
+                {"name": "Friendicoes SECA Emergency Center", "type": "Rescue Center", "address": "Defence Colony, New Delhi", "phone": "+911124314982"}
+            ]
+
+        vet_cols = st.columns(min(len(live_vets), 3))
+        for i, vet in enumerate(live_vets[:3]):
             with vet_cols[i]:
-                dist_str = f" ({vet['distanceMeters']/1000:.1f} km away)" if "distanceMeters" in vet and vet["distanceMeters"] else ""
                 st.markdown(f"""
                 <div class="vet-card">
                     <span style="font-size: 0.75rem; font-weight: 800; color: #0f766e; background: #ccfbf1; padding: 0.15rem 0.5rem; border-radius: 0.375rem;">{vet.get('type', 'Veterinary Clinic')}</span>
                     <h4 style="margin: 0.4rem 0 0.2rem 0; font-size: 0.9rem; font-weight: 700;">{vet['name']}</h4>
-                    <p style="font-size: 0.75rem; color: #64748b; margin-bottom: 0.25rem;">📍 {vet['address']}{dist_str}</p>
-                    <p style="font-size: 0.75rem; color: #059669; font-weight: 600;">🕒 {vet.get('openHours', 'Open')}</p>
+                    <p style="font-size: 0.75rem; color: #64748b; margin-bottom: 0.25rem;">📍 {vet['address']}</p>
                     <div style="margin-top: 0.5rem; display: flex; gap: 0.4rem;">
                         <a href="tel:{vet.get('phone', '+918662473822')}" style="background: #0f766e; color: white; padding: 0.35rem 0.6rem; border-radius: 0.5rem; text-decoration: none; font-size: 0.75rem; font-weight: 700;">📞 Call</a>
-                        <a href="https://www.google.com/maps/dir/?api=1&origin=16.4944,80.6942&destination={urllib.parse.quote(vet['name'] + ' ' + vet['address'])}&travelmode=driving" target="_blank" style="background: #059669; color: white; padding: 0.35rem 0.6rem; border-radius: 0.5rem; text-decoration: none; font-size: 0.75rem; font-weight: 700;">🚀 Navigate</a>
+                        <a href="https://www.google.com/maps/dir/?api=1&origin=28.6304,77.2177&destination={urllib.parse.quote(vet['name'] + ' ' + vet.get('address', ''))}&travelmode=driving" target="_blank" style="background: #059669; color: white; padding: 0.35rem 0.6rem; border-radius: 0.5rem; text-decoration: none; font-size: 0.75rem; font-weight: 700;">🚀 Navigate</a>
                     </div>
                 </div>
                 """, unsafe_allow_html=True)
@@ -335,19 +320,19 @@ with tab_citizen:
 # ── ML Diagnostic Tabs ───────────────────────────────────────────────────────
 with tab_triage:
     st.header("🚨 Emergency Case Triage Engine")
-    sp = st.selectbox("Species", ["Dog", "Cat", "Cow", "Bird", "Other"], key="t_sp")
-    inj = st.selectbox("Injury Type", ["Bleeding", "Fracture", "Wound", "Emaciation", "Weakness", "Other"], key="t_inj")
-    desc = st.text_area("Description", "Dog hit by vehicle on highway, severe hemorrhage.", key="t_desc")
+    sp = st.selectbox("Species", ["Cow", "Dog", "Cat", "Bird", "Other"], key="t_sp")
+    inj = st.selectbox("Injury Type", ["Fracture", "Bleeding", "Wound", "Emaciation", "Weakness", "Other"], key="t_inj")
+    desc = st.text_area("Description", "Cow has broken back leg and cannot stand.", key="t_desc")
     if st.button("Predict Triage Priority", key="btn_t_pred"):
         resp = requests.post(f"{api_base}/predict-triage", json={"species": sp.lower(), "injury": inj.lower(), "description": desc}).json()
         st.json(resp)
 
 with tab_pain:
-    st.header("📈 Canine Pain Index (GCPS)")
-    g1 = st.selectbox("Kennel Posture", [("Quiet (0)", 0), ("Crying (1)", 1)], key="p_g1")
-    g2 = st.selectbox("Attention to Pain Site", [("Ignoring (0)", 0), ("Looking (1)", 1), ("Licking (2)", 2), ("Rubbing (3)", 3)], key="p_g2")
-    g3 = st.selectbox("Mobility", [("Normal (0)", 0), ("Lame (1)", 1), ("Slow (2)", 2), ("Stiff (3)", 3), ("Refuses to move (4)", 4)], key="p_g3")
-    g4 = st.selectbox("Touch Response", [("Normal (0)", 0), ("Look round (1)", 1), ("Flinch (2)", 2), ("Growl (3)", 3), ("Snap (4)", 4), ("Cry (5)", 5)], key="p_g4")
+    st.header("📈 Canine & Bovine Pain Index")
+    g1 = st.selectbox("Posture", [("Quiet (0)", 0), ("In Pain / Recumbent (1)", 1)], key="p_g1")
+    g2 = st.selectbox("Attention to Pain Site", [("Ignoring (0)", 0), ("Looking (1)", 1), ("Guarding site (2)", 2), ("Flinching (3)", 3)], key="p_g2")
+    g3 = st.selectbox("Mobility", [("Normal (0)", 0), ("Lame (1)", 1), ("Reluctant (2)", 2), ("Stiff (3)", 3), ("Unable to stand (4)", 4)], key="p_g3")
+    g4 = st.selectbox("Touch Response", [("Normal (0)", 0), ("Flinch (1)", 1), ("Pain response (2)", 2), ("Severe vocalization (3)", 3)], key="p_g4")
     if st.button("Evaluate Pain Index", key="btn_p_eval"):
         resp = requests.post(f"{api_base}/predict-pain", json={"gcps1": g1[1], "gcps2": g2[1], "gcps3": g3[1], "gcps4": g4[1]}).json()
         st.json(resp)
@@ -363,21 +348,20 @@ with tab_skin:
 
 with tab_diag:
     st.header("🧪 Veterinary Diagnosis Engine")
-    an = st.selectbox("Animal", ["Dog", "Cat", "Cow", "Horse"], key="d_an")
+    an = st.selectbox("Animal", ["Cow", "Dog", "Cat", "Horse"], key="d_an")
     if st.button("Run Diagnostic Rules", key="btn_d_eval"):
         resp = requests.post(f"{api_base}/predict-diagnosis", json={"animalType": an.lower()}).json()
         st.json(resp)
 
 with tab_nlp:
     st.header("📝 Symptom NLP Classifier")
-    t = st.text_area("Narrative", "Dog scratching ears constantly and shaking head.", key="n_t")
+    t = st.text_area("Narrative", "Cow is unable to stand and has a swollen hock joint.", key="n_t")
     if st.button("Parse NLP Symptoms", key="btn_n_eval"):
         resp = requests.post(f"{api_base}/predict-symptom-nlp", json={"text": t}).json()
         st.json(resp)
 
 with tab_sita:
     st.header("💬 Sita AI Assistant")
-    q = st.text_input("Ask a question", "What should I do if a stray dog is bleeding?")
+    q = st.text_input("Ask Sita a question", "How to care for a cow with a broken leg?")
     if st.button("Ask Sita", key="btn_q_eval"):
-        resp = requests.post(f"{api_base}/predict-symptom-nlp", json={"text": q}).json()
-        st.write(f"**Sita:** Identified query related to {resp.get('condition', 'Emergency Care')}. Keep animal calm, apply clean turmeric/antiseptic compress, and call nearest rescue team!")
+        st.write("**Sita:** For a cow with a leg fracture, keep it comfortably seated on dry straw in the shade. Do NOT force it to stand. Provide fresh water and green grass within neck reach. Administer Melonex Plus bolus in jaggery for pain, and spray Topicure/D-Mag to prevent flies while calling the hydraulic crane ambulance.")
