@@ -2,26 +2,41 @@
 # Karuṇā Project Git Ignore File
 # ===================================================
 
-# 📦 Ignore Datasets (Crucial: prevents pushing large files to GitHub)
+# 📦 Large files / Datasets
 datasets/
 *.zip
 *.tar.gz
 *.tgz
 *.rar
 
-# 🐍 Python (Backend AI & Tiny Karuna Backend)
+# 🐍 Python / FastAPI Backend
 __pycache__/
 *.py[cod]
 *$py.class
 venv/
 .venv/
 env/
-.env
+*.egg-info/
+dist/
+build/
+.eggs/
 .pytest_cache/
-runs/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
 *.log
+runs/
 
-# ☕ Spring Boot Java
+# FastAPI secrets (NEVER commit these)
+backend/fastapi/.env
+backend/fastapi/uploads/
+
+# Alembic auto-generated (keep versions/, ignore __pycache__)
+backend/fastapi/alembic/__pycache__/
+backend/fastapi/alembic/versions/__pycache__/
+
+# ☕ Spring Boot Java (archived, not used)
 target/
 .gradle/
 build/
@@ -38,7 +53,8 @@ bin/
 .packages
 .pub-cache/
 .pub/
-/build/
+flutter/.dart_tool/
+flutter/build/
 ios/Flutter/Generated.xcconfig
 ios/Flutter/flutter_export_environment.sh
 macos/Flutter/ephemeral/
@@ -54,6 +70,7 @@ dist/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+.env.local
 
 # ⚙️ OS & IDE Configurations
 .DS_Store
@@ -65,3 +82,9 @@ Thumbs.db
 *.njsproj
 *.sln
 *.swp
+
+# 🤖 ML artifacts
+*.pt
+*.pth
+*.onnx
+yolov8n*.pt

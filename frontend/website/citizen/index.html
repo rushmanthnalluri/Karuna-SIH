@@ -2,26 +2,36 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Karuṇā — Citizen</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f766e'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='30' font-family='Arial' fill='white'%3EK%3C/text%3E%3C/svg%3E" />
+    <meta name="description" content="Karuṇā — AI-assisted community-driven street animal rescue platform" />
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=geist:400,500,600,700&display=swap" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=ADLaM+Display&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <style>
-      html { scroll-behavior: smooth; }
-      body { font-family: 'Noto Sans', sans-serif; }
-      .font-adlam { font-family: 'ADLaM Display', cursive; }
-      @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-      .animate-fade-up { animation: fadeUp 0.6s ease-out both; }
-      .animate-fade-up-d1 { animation-delay: 0.1s; }
-      .animate-fade-up-d2 { animation-delay: 0.2s; }
-      .animate-fade-up-d3 { animation-delay: 0.3s; }
-    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Geist', 'system-ui', 'sans-serif'] },
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease',
+              'slide-up': 'slideUp 0.4s ease',
+              'pulse-soft': 'pulseSoft 2s infinite',
+              'bounce-slow': 'bounce 2s infinite',
+              'confetti': 'confetti 1.5s ease-out forwards',
+            },
+            keyframes: {
+              fadeIn: { from: { opacity: '0' }, to: { opacity: '1' } },
+              slideUp: { from: { opacity: '0', transform: 'translateY(16px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
+              pulseSoft: { '0%,100%': { opacity: '1' }, '50%': { opacity: '0.6' } },
+              confetti: { '0%': { opacity: '1', transform: 'translateY(0)' }, '100%': { opacity: '0', transform: 'translateY(-60px)' } },
+            },
+          },
+        },
+      };
+    </script>
+    <title>Karuṇā · Citizen Portal</title>
   </head>
-  <body class="bg-slate-100 text-slate-800">
+  <body class="bg-slate-50">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

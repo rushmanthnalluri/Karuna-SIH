@@ -3,19 +3,67 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Karuṇā — NGO Dashboard</title>
+    <title>Karuṇā · NGO Dashboard</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f766e'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='30' font-family='Arial' fill='white'%3EK%3C/text%3E%3C/svg%3E" />
+
+    <!-- Geist font from Bunny CDN -->
+    <link rel="preconnect" href="https://fonts.bunny.net" />
+    <link href="https://fonts.bunny.net/css?family=geist:100,200,300,400,500,600,700,800,900&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CDN with custom config -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=ADLaM+Display&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            },
+            colors: {
+              teal: {
+                50:  '#f0fdfa',
+                100: '#ccfbf1',
+                200: '#99f6e4',
+                300: '#5eead4',
+                400: '#2dd4bf',
+                500: '#14b8a6',
+                600: '#0d9488',
+                700: '#0f766e',
+                800: '#115e59',
+                900: '#134e4a',
+                950: '#042f2e',
+              },
+            },
+            keyframes: {
+              'fade-in': { '0%': { opacity: '0', transform: 'translateY(8px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+              'count-up': { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+            },
+            animation: {
+              'fade-in': 'fade-in 0.3s ease-out both',
+            },
+          },
+        },
+      };
+    </script>
+
     <style>
       html { scroll-behavior: smooth; }
-      body { font-family: 'Noto Sans', sans-serif; }
-      .font-adlam { font-family: 'ADLaM Display', cursive; }
+      body { font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; }
+      .font-adlam { font-family: 'Geist', sans-serif; font-weight: 700; letter-spacing: -0.02em; }
+      /* Custom scrollbar */
+      ::-webkit-scrollbar { width: 6px; height: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+      ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+      /* Smooth count-up animation */
+      @keyframes countUp {
+        from { opacity: 0; transform: translateY(6px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      .animate-count { animation: countUp 0.5s ease-out both; }
     </style>
   </head>
-  <body class="bg-slate-100 text-slate-800">
+  <body class="bg-slate-100 text-slate-800 antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

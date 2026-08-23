@@ -1,16 +1,120 @@
 import io
 import os
-import joblib
+import uuid
+import math
+from datetime import datetime, timedelta
+from typing import Optional, List
+
 import pandas as pd
 import numpy as np
 from PIL import Image
-from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Body
+
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Depends, Body, Request
+from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
+
+from sqlalchemy import or_
+from sqlalchemy.orm import Session, joinedload
 from ultralytics import YOLO
 
-app = FastAPI(title="Tiny Karuṇā ML Backend")
+# Database & security utilities
+from database import get_db, engine, Base, JWT_SECRET, MONGODB_URI
+import db_models
+from auth_utils import hash_password, verify_password, create_access_token, create_refresh_token, decode_token, hash_refresh_token
 
-# Enable CORS for easy mobile/local connections
+# Initialize database tables
+try:
+    Base.metadata.create_all(bind=engine)
+    print("🏠 PostgreSQL tables verified/created successfully!")
+except Exception as e:
+    print(f"⚠️ Warning: Database connection/DDL verification failed: {e}")
+
+# Global variables for ML models
+triage_model = None
+pain_model = None
+skin_model = None
+diagnosis_model = None
+symptom_nlp_model = None
+yolo_model = None
+
+# Model paths
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODELS_DIR = os.path.join(BASE_DIR, "models")
+UPLOADS_DIR = os.path.join(BASE_DIR, "uploads")
+
+# Create uploads folder if not exists
+os.makedirs(UPLOADS_DIR, exist_ok=True)
+
+# COCO mappings & scientific names
+SPECIES_CLASSES = {15: "cat", 16: "dog", 17: "horse", 18: "sheep", 19: "cow", 14: "bird"}
+
+SCIENTIFIC_SPECIES = {
+    "dog": "Canis lupus familiaris",
+    "cat": "Felis catus",
+    "cow": "Bos taurus / Bos indicus",
+    "pig": "Sus scrofa domesticus",
+    "horse": "Equus caballus",
+    "sheep": "Ovis aries",
+    "bird": "Aves (Class)",
+    "rabbit": "Oryctolagus cuniculus"
+}
+
+CLINICAL_SKIN = {
+    "dermatitis": "Atopic Dermatitis",
+    "fungal_infections": "Dermatophytosis (Mycosis)",
+    "healthy": "Physiologically Normal Profile",
+    "hypersensitivity": "Allergic Pruritus",
+    "demodicosis": "Demodectic Mange (Acariasis)",
+    "ringworm": "Microsporum canis Infestation"
+}
+
+CLINICAL_SYMPTOMS = {
+    "digestive issues": "Gastroenteritis / Enteropathy",
+    "mobility problems": "Locomotor Claudication",
+    "parasites": "Ectoparasitic Infestation",
+    "ear infections": "Otitis Externa",
+    "skin irritations": "Acute Pruritic Lesions"
+}
+
+CLINICAL_MEDICINES = {
+    "parvovirus": {
+        "firstAid": "Immediate Oral Rehydration Salts (ORS) to control dehydration, warm thermal isolation.",
+        "therapeutics": "Intravenous Fluid Therapy (Ringer's Lactate), Anti-emetics (Maropitant), Broad-spectrum Antibiotics (Ceftriaxone) to prevent secondary bacteremia."
+    },
+    "mastitis": {
+        "firstAid": "Frequent manual stripping of infected quarters, cold clay compress application.",
+        "therapeutics": "Intramammary Antibiotic Infusions (Cloxacillin/Amoxicillin), systemic anti-inflammatories/NSAIDs (Meloxicam)."
+    },
+    "lumpy skin disease": {
+        "firstAid": "Immediate isolation from herd, application of topical antiseptic sprays (Methylene Blue/Povidone Iodine) on skin lesions.",
+        "therapeutics": "NSAIDs (Meloxicam or Flunixin Meglumine) for severe pyrexia (fever), secondary antibacterial cover (Oxytetracycline)."
+    },
+    "influenza": {
+        "firstAid": "Complete physical rest in well-ventilated, dust-free stalls.",
+        "therapeutics": "Antipyretics (Flunixin Meglumine) for controlling fever, bronchodilators (Clenbuterol) if dyspnea is present."
+    },
+    "distemper": {
+        "firstAid": "Fluid maintenance, clean nasal and ocular discharges with warm sterile saline.",
+        "therapeutics": "Antibiotics for secondary bronchial infections, Anticonvulsants (Phenobarbital) if neurological spasms occur."
+    },
+    "gastroenteritis": {
+        "firstAid": "Withhold solid food for 12 hours, offer small frequent sips of electrolyte water.",
+        "therapeutics": "Metronidazole (anti-protozoal/antibiotic), gastric protectants (Sucralfate / Bismuth Subsalicylate)."
+    },
+    "kennel cough": {
+        "firstAid": "Tracheal support (use harness instead of collar), humidify atmospheric air.",
+        "therapeutics": "Doxycycline (antibiotic) for Bordetella, Bronchodilators, mild antitussives (Dextromethorphan)."
+    },
+    "peritonitis": {
+        "firstAid": "High-protein nutritional support, stress-free environment.",
+        "therapeutics": "Experimental antiviral GS-441524 therapy, corticosteroids (Prednisolone) to reduce effusion."
+    }
+}
+
+app = FastAPI(title="Karuṇā Unified Enterprise API", version="1.0.0")
+
+# Enable wide CORS for Flutter and Web clients
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -19,21 +123,30 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Global variables for models
-triage_model = None
-pain_model = None
-skin_model = None
-diagnosis_model = None
-symptom_nlp_model = None
+# Serve static uploaded files
+app.mount("/uploads", StaticFiles(directory=UPLOADS_DIR), name="uploads")
 
-# Model paths
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODELS_DIR = os.path.join(BASE_DIR, "models")
+@app.get("/health")
+@app.get("/")
+def health_endpoint():
+    return {
+        "status": "healthy",
+        "yolo_model_loaded": yolo_model is not None,
+        "triage_model_loaded": triage_model is not None,
+        "pain_model_loaded": pain_model is not None,
+        "skin_model_loaded": skin_model is not None,
+        "diagnosis_model_loaded": diagnosis_model is not None,
+        "symptom_nlp_model_loaded": symptom_nlp_model is not None,
+    }
 
-def load_models():
-    global triage_model, pain_model, skin_model, diagnosis_model, symptom_nlp_model
-    
-    # Load Triage Model
+def load_ml_models():
+    global triage_model, pain_model, skin_model, diagnosis_model, symptom_nlp_model, yolo_model
+    try:
+        yolo_model = YOLO("yolov8n.pt")
+        print("🐾 Loaded Standard YOLOv8 model successfully!")
+    except Exception as e:
+        print(f"⚠️ Error loading YOLOv8: {e}")
+        
     triage_path = os.path.join(MODELS_DIR, "triage_model.joblib")
     if os.path.exists(triage_path):
         try:
@@ -42,7 +155,6 @@ def load_models():
         except Exception as e:
             print(f"⚠️ Error loading triage model: {e}")
             
-    # Load Pain Model
     pain_path = os.path.join(MODELS_DIR, "pain_model.joblib")
     if os.path.exists(pain_path):
         try:
@@ -51,7 +163,6 @@ def load_models():
         except Exception as e:
             print(f"⚠️ Error loading pain model: {e}")
             
-    # Load Skin Disease Classifier (YOLOv8-cls)
     skin_path = os.path.join(MODELS_DIR, "skin_classifier.pt")
     if os.path.exists(skin_path):
         try:
@@ -60,7 +171,6 @@ def load_models():
         except Exception as e:
             print(f"⚠️ Error loading skin model: {e}")
 
-    # Load Veterinary Diagnosis Model
     diag_path = os.path.join(MODELS_DIR, "diagnosis_model.joblib")
     if os.path.exists(diag_path):
         try:
@@ -69,7 +179,6 @@ def load_models():
         except Exception as e:
             print(f"⚠️ Error loading diagnosis model: {e}")
 
-    # Load Symptom NLP Model
     nlp_path = os.path.join(MODELS_DIR, "symptom_nlp_model.joblib")
     if os.path.exists(nlp_path):
         try:
@@ -78,238 +187,1064 @@ def load_models():
         except Exception as e:
             print(f"⚠️ Error loading symptom NLP model: {e}")
 
+# Load ML libraries & models
+import joblib
+
 @app.on_event("startup")
 def startup_event():
-    load_models()
+    load_ml_models()
+    # Seed default user roles and test accounts on boot
+    db = next(get_db())
+    try:
+        # Check if database has any users
+        if db.query(db_models.User).count() == 0:
+            print("🌱 Seeding default database users...")
+            
+            # Create a default location
+            loc = db_models.Location(
+                label="KL University, Vaddeswaram",
+                address_line_1="Green Fields, Vaddeswaram",
+                city="Guntur",
+                state="Andhra Pradesh",
+                latitude=16.4429,
+                longitude=80.6224
+            )
+            db.add(loc)
+            db.commit()
+            db.refresh(loc)
+            
+            # Seed ADMIN
+            admin_user = db_models.User(
+                name="System Administrator",
+                email="admin@karuna.com",
+                password_hash=hash_password("admin123"),
+                role="ADMIN",
+                phone_number="+919999999999",
+                location_id=loc.id
+            )
+            db.add(admin_user)
+            
+            # Seed NGO Operator
+            ngo_user = db_models.User(
+                name="Hope Animal Welfare",
+                email="ngo@karuna.com",
+                password_hash=hash_password("ngo123"),
+                role="NGO",
+                phone_number="+918888888888",
+                location_id=loc.id
+            )
+            db.add(ngo_user)
+            db.commit()
+            db.refresh(ngo_user)
+            
+            # Create NGO record
+            ngo_record = db_models.NGO(
+                name="Hope Animal Rescue NGO",
+                registration_number="NGO-KA-2026-9912",
+                email="ngo@karuna.com",
+                phone_number="+918888888888",
+                description="Primary animal rescue and shelter service.",
+                verified=True
+            )
+            db.add(ngo_record)
+            
+            # Seed Volunteer
+            vol_user = db_models.User(
+                name="Rajesh Kumar",
+                email="volunteer@karuna.com",
+                password_hash=hash_password("volunteer123"),
+                role="VOLUNTEER",
+                phone_number="+917777777777",
+                location_id=loc.id
+            )
+            db.add(vol_user)
+            db.commit()
+            db.refresh(vol_user)
+            
+            vol_record = db_models.Volunteer(
+                user_id=vol_user.id,
+                phone_number="+917777777777",
+                skills="First Aid, Dog Handling",
+                status="AVAILABLE"
+            )
+            db.add(vol_record)
+            
+            # Seed Citizen
+            citizen_user = db_models.User(
+                name="Aarav Sharma",
+                email="citizen@karuna.com",
+                password_hash=hash_password("citizen123"),
+                role="CITIZEN",
+                phone_number="+916666666666",
+                location_id=loc.id
+            )
+            db.add(citizen_user)
+            db.commit()
+            print("✅ Database seeding complete!")
+    except Exception as e:
+        print(f"⚠️ Error seeding database: {e}")
+    finally:
+        db.close()
 
-@app.get("/health")
-def health():
+# 🔐 Dependency: JWT User Verification
+def get_current_user(request: Request, db: Session = Depends(get_db)) -> db_models.User:
+    auth_header = request.headers.get("Authorization")
+    if not auth_header or not auth_header.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Unauthorized: Access Token missing")
+    
+    token = auth_header.split(" ")[1]
+    payload = decode_token(token)
+    if not payload or payload.get("token_type") != "access":
+        raise HTTPException(status_code=401, detail="Unauthorized: Invalid access token")
+        
+    email = payload.get("sub")
+    user = db.query(db_models.User).filter(db_models.User.email == email).first()
+    if not user:
+        raise HTTPException(status_code=401, detail="Unauthorized: User does not exist")
+    return user
+
+# =================================================================
+# 🔐 AUTHENTICATION ROUTERS
+# =================================================================
+
+@app.post("/api/auth/register")
+def register(body: dict = Body(...), db: Session = Depends(get_db)):
+    email = str(body.get("email", "")).strip().lower()
+    name = str(body.get("name", "")).strip()
+    password = str(body.get("password", ""))
+    confirm_password = str(body.get("confirmPassword", ""))
+    
+    if not email or not name or not password:
+        raise HTTPException(status_code=400, detail="Missing required registration fields")
+        
+    # Client contract check: validate passwords match
+    if password != confirm_password:
+        raise HTTPException(status_code=400, detail="Passwords do not match")
+        
+    existing = db.query(db_models.User).filter(db_models.User.email == email).first()
+    if existing:
+        raise HTTPException(status_code=400, detail="Email is already registered")
+        
+    # 🔒 Privilege Escalation Shield (Fixes C2): Force role to CITIZEN
+    user = db_models.User(
+        name=name,
+        email=email,
+        password_hash=hash_password(password),
+        role="CITIZEN"
+    )
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+    
     return {
-        "status": "healthy",
-        "triage_model_loaded": triage_model is not None,
-        "pain_model_loaded": pain_model is not None,
-        "skin_model_loaded": skin_model is not None,
-        "diagnosis_model_loaded": diagnosis_model is not None,
-        "symptom_nlp_model_loaded": symptom_nlp_model is not None
+        "message": "User registered successfully",
+        "userId": user.id,
+        "role": user.role
     }
 
-# 🚨 End Point 1: Emergency Triage Prediction (Text-based)
-@app.post("/predict-triage")
-def predict_triage(
-    species: str = Body(..., embed=True),
-    injury_type: str = Body(..., embed=True),
-    description: str = Body(..., embed=True)
+@app.post("/api/auth/login")
+def login(body: dict = Body(...), db: Session = Depends(get_db)):
+    email = str(body.get("email", "")).strip().lower()
+    password = str(body.get("password", ""))
+    
+    user = db.query(db_models.User).filter(db_models.User.email == email).first()
+    if not user or not verify_password(password, user.password_hash):
+        raise HTTPException(status_code=401, detail="Invalid email or password")
+        
+    access_token = create_access_token({"sub": user.email, "role": user.role})
+    refresh_token = create_refresh_token({"sub": user.email, "role": user.role})
+    
+    # Store refresh token hash (Fixes C4)
+    ref_token_hash = hash_refresh_token(refresh_token)
+    ref_record = db_models.RefreshToken(
+        user_id=user.id,
+        token_hash=ref_token_hash,
+        expires_at=datetime.utcnow() + timedelta(days=7)
+    )
+    db.add(ref_record)
+    db.commit()
+    
+    # Return both fields for Android and Web client compatibility (Fixes C3)
+    return {
+        "accessToken": access_token,
+        "token": access_token,
+        "tokenType": "Bearer",
+        "userId": user.id,
+        "id": user.id,
+        "name": user.name,
+        "email": user.email,
+        "role": user.role
+    }
+
+@app.post("/api/auth/refresh")
+def refresh_token(body: dict = Body(...), db: Session = Depends(get_db)):
+    ref_token = body.get("refreshToken")
+    if not ref_token:
+        raise HTTPException(status_code=400, detail="Refresh Token missing")
+        
+    payload = decode_token(ref_token)
+    if not payload or payload.get("token_type") != "refresh":
+        raise HTTPException(status_code=401, detail="Invalid refresh token")
+        
+    email = payload.get("sub")
+    user = db.query(db_models.User).filter(db_models.User.email == email).first()
+    if not user:
+        raise HTTPException(status_code=401, detail="User not found")
+        
+    # Generate new access token
+    new_access = create_access_token({"sub": user.email, "role": user.role})
+    return {
+        "accessToken": new_access,
+        "token": new_access
+    }
+
+@app.get("/api/auth/me")
+def get_me(user: db_models.User = Depends(get_current_user)):
+    return {
+        "id": user.id,
+        "userId": user.id,
+        "name": user.name,
+        "email": user.email,
+        "role": user.role,
+        "phoneNumber": user.phone_number
+    }
+
+# =================================================================
+# 📋 RESCUE CASE ROUTERS (Contract-Aligned, Fixes C3)
+# =================================================================
+
+# Helper: Format Spring Page object
+def make_spring_page(content: list, page: int, size: int, total_elements: int):
+    total_pages = math.ceil(total_elements / size) if size > 0 else 0
+    return {
+        "content": content,
+        "totalElements": total_elements,
+        "totalPages": total_pages,
+        "size": size,
+        "number": page,
+        "first": page == 0,
+        "last": page >= (total_pages - 1)
+    }
+
+# Helper: Map DB Case model to contract DTO fields
+def format_case_dto(c: db_models.RescueCase) -> dict:
+    return {
+        "id": c.id,
+        "title": c.title,
+        "description": c.description,
+        "status": c.status.lower(),  # Lowercase status for clients (reported, assigned)
+        "severity": c.severity.lower() if c.severity else "routine",
+        "location": c.location,
+        "animalType": c.animal_type or "dog",
+        "imageUrl": c.image_url,
+        "imageDataUrl": c.image_url,  # Alias
+        "locationLabel": c.location_label or c.location,
+        "latitude": c.latitude,
+        "longitude": c.longitude,
+        "species": c.species,
+        "injuryType": c.injury_type,
+        "probableCondition": c.probable_condition,
+        "firstAidSteps": c.first_aid_steps,
+        "estimatedCostInr": c.estimated_cost_inr or 1000,
+        "donatedAmountInr": c.donated_amount_inr or 0,
+        "notes": c.notes,
+        "reporterName": c.reporter.name if c.reporter else "Anonymous",
+        "reporterContact": c.reporter.email if c.reporter else "",
+        "assignedResponder": c.primary_volunteer.user.name if (c.primary_volunteer and c.primary_volunteer.user) else None,
+        "ngo": c.ngo.name if c.ngo else None,
+        "createdAt": c.created_at.isoformat() if c.created_at else None
+    }
+
+@app.post("/api/cases")
+def create_case(body: dict = Body(...), user: db_models.User = Depends(get_current_user), db: Session = Depends(get_db)):
+    title = body.get("title", "Stray animal assistance case")
+    desc = body.get("description", "")
+    
+    # Auto-link location if details exist
+    loc_id = None
+    lat = body.get("latitude")
+    lon = body.get("longitude")
+    loc_label = body.get("locationLabel", body.get("location", "Unknown Street"))
+    
+    if lat is not None and lon is not None:
+        loc = db_models.Location(
+            label=loc_label,
+            latitude=lat,
+            longitude=lon
+        )
+        db.add(loc)
+        db.commit()
+        db.refresh(loc)
+        loc_id = loc.id
+
+    c = db_models.RescueCase(
+        title=title,
+        description=desc,
+        status="reported",
+        location=loc_label,
+        reporter_id=user.id,
+        animal_type=body.get("species", "dog"),
+        severity=body.get("priority", "ROUTINE").lower(),
+        image_url=body.get("imageUrl"),
+        location_label=loc_label,
+        latitude=lat,
+        longitude=lon,
+        species=body.get("species"),
+        injury_type=body.get("injuryType"),
+        probable_condition=body.get("probableCondition"),
+        first_aid_steps=body.get("firstAidSteps"),
+        estimated_cost_inr=body.get("estimatedCostInr"),
+        notes=body.get("notes")
+    )
+    db.add(c)
+    db.commit()
+    db.refresh(c)
+    return format_case_dto(c)
+
+@app.get("/api/cases")
+def list_cases(
+    page: int = 0,
+    size: int = 20,
+    status: Optional[str] = None,
+    ngoId: Optional[int] = None,
+    reporterId: Optional[int] = None,
+    db: Session = Depends(get_db)
 ):
-    global triage_model
-    if triage_model is None:
-        raise HTTPException(status_code=503, detail="Triage model is not loaded.")
+    query = db.query(db_models.RescueCase).options(
+        joinedload(db_models.RescueCase.reporter),
+        joinedload(db_models.RescueCase.primary_volunteer).joinedload(db_models.Volunteer.user),
+        joinedload(db_models.RescueCase.ngo)
+    )
+    
+    if status:
+        query = query.filter(db_models.RescueCase.status == status.lower())
+    if ngoId:
+        query = query.filter(db_models.RescueCase.ngo_id == ngoId)
+    if reporterId:
+        query = query.filter(db_models.RescueCase.reporter_id == reporterId)
         
-    try:
-        input_data = pd.DataFrame([{
-            "species": str(species).lower().strip(),
-            "injury": str(injury_type).lower().strip(),
-            "desc": str(description).lower().strip()
-        }])
-        
-        prediction = triage_model.predict(input_data)[0]
-        probs = triage_model.predict_proba(input_data)[0]
-        confidence = float(max(probs))
-        
-        cost = 5000 if prediction == "critical" else (2500 if prediction == "urgent" else 1000)
-        
-        return {
-            "severity": prediction,
-            "confidence": confidence,
-            "estimatedCostInr": cost,
-            "probableCondition": f"Injured {species} showing signs of {injury_type.replace('_', ' ')}"
-        }
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    total = query.count()
+    results = query.order_by(db_models.RescueCase.created_at.desc()).offset(page * size).limit(size).all()
+    
+    content = [format_case_dto(x) for x in results]
+    return make_spring_page(content, page, size, total)
 
-# 🩺 End Point 2: Clinical Pain Index Calculator
-@app.post("/predict-pain")
-def predict_pain(body: dict = Body(...)):
-    global pain_model
-    if pain_model is None:
-        raise HTTPException(status_code=503, detail="Pain model is not loaded.")
+@app.get("/api/cases/open")
+def list_open_cases(page: int = 0, size: int = 20, db: Session = Depends(get_db)):
+    return list_cases(page=page, size=size, status="reported", db=db)
+
+@app.get("/api/cases/my")
+def list_my_cases(page: int = 0, size: int = 20, user: db_models.User = Depends(get_current_user), db: Session = Depends(get_db)):
+    return list_cases(page=page, size=size, reporterId=user.id, db=db)
+
+@app.get("/api/cases/{id}")
+def get_case(id: int, db: Session = Depends(get_db)):
+    c = db.query(db_models.RescueCase).options(
+        joinedload(db_models.RescueCase.reporter),
+        joinedload(db_models.RescueCase.primary_volunteer).joinedload(db_models.Volunteer.user),
+        joinedload(db_models.RescueCase.ngo)
+    ).filter(db_models.RescueCase.id == id).first()
+    
+    if not c:
+        raise HTTPException(status_code=404, detail="Case not found")
+    return format_case_dto(c)
+
+@app.put("/api/cases/{id}")
+@app.patch("/api/cases/{id}")
+def update_case(id: int, body: dict = Body(...), db: Session = Depends(get_db)):
+    c = db.query(db_models.RescueCase).filter(db_models.RescueCase.id == id).first()
+    if not c:
+        raise HTTPException(status_code=404, detail="Case not found")
         
-    try:
-        breed = str(body.get("breed", "unknown_breed")).lower().strip()
-        sex = str(body.get("sex", "unknown_sex")).lower().strip()
-        neuter_status = str(body.get("neuterStatus", "unknown_status")).lower().strip()
-        
-        weight = body.get("weight")
-        weight = float(weight) if weight is not None else np.nan
-        
-        gcps_1 = int(body.get("gcps1", 0))
-        gcps_2 = int(body.get("gcps2", 0))
-        gcps_3 = int(body.get("gcps3", 0))
-        gcps_4 = int(body.get("gcps4", 0))
-        
-        temperature = body.get("temperature")
-        temperature = float(temperature) if temperature is not None else 38.5
-        
-        heart_rate = body.get("heartRate")
-        heart_rate = float(heart_rate) if heart_rate is not None else 100.0
-        
-        input_data = pd.DataFrame([{
-            "Breed": breed,
-            "Sex": sex,
-            "Neuter status": neuter_status,
-            "Weight": weight,
-            "gcps_1": gcps_1,
-            "gcps_2": gcps_2,
-            "gcps_3": gcps_3,
-            "gcps_4": gcps_4,
-            "temperature": temperature,
-            "heart_rate": heart_rate
-        }])
-        
-        prediction = pain_model.predict(input_data)[0]
-        probs = pain_model.predict_proba(input_data)[0]
-        confidence = float(max(probs))
-        
-        advice = "No immediate pain medication indicated. Monitor closely."
-        if prediction == "moderate":
-            advice = "Moderate pain detected. Keep the animal warm, calm, and consult a vet for pain management."
-        elif prediction == "severe":
-            advice = "WARNING: Severe clinical pain detected! Administer analgesics under vet supervision immediately."
+    for key, val in body.items():
+        if key == "notes":
+            c.notes = val
+        elif key == "status":
+            c.status = str(val).lower()
+        elif key == "estimatedCostInr":
+            c.estimated_cost_inr = int(val)
             
+    db.commit()
+    db.refresh(c)
+    return format_case_dto(c)
+
+@app.post("/api/cases/{id}/status")
+def advance_status(id: int, body: dict = Body(...), db: Session = Depends(get_db)):
+    status = body.get("status")
+    if not status:
+        raise HTTPException(status_code=400, detail="Missing status parameter")
+        
+    c = db.query(db_models.RescueCase).filter(db_models.RescueCase.id == id).first()
+    if not c:
+        raise HTTPException(status_code=404, detail="Case not found")
+        
+    c.status = status.lower()
+    db.commit()
+    db.refresh(c)
+    return format_case_dto(c)
+
+# 📍 Haversine dispatch router: Matches case to the nearest available volunteer
+@app.post("/api/cases/{id}/assign")
+def assign_case(id: int, body: dict = Body(...), db: Session = Depends(get_db)):
+    c = db.query(db_models.RescueCase).filter(db_models.RescueCase.id == id).first()
+    if not c:
+        raise HTTPException(status_code=404, detail="Case not found")
+        
+    # Check if direct primaryVolunteerId is sent by client (Fixes C3)
+    volunteer_id = body.get("primaryVolunteerId")
+    if volunteer_id:
+        vol = db.query(db_models.Volunteer).filter(db_models.Volunteer.id == volunteer_id).first()
+        if vol:
+            c.primary_volunteer_id = vol.id
+            c.status = "assigned"
+            db.commit()
+            db.refresh(c)
+            return format_case_dto(c)
+
+    # Fallback: Autonomous Haversine matching
+    volunteers = db.query(db_models.Volunteer).filter(
+        db_models.Volunteer.status == "AVAILABLE",
+        db_models.Volunteer.active == True
+    ).all()
+    
+    if not volunteers:
+        raise HTTPException(status_code=400, detail="No available volunteers found")
+        
+    # Run Haversine matching
+    case_lat = c.latitude or 16.4429
+    case_lon = c.longitude or 80.6224
+    
+    best_vol = None
+    best_score = float('inf')
+    
+    for v in volunteers:
+        # Get volunteer location (fallback to KL university base if null)
+        v_lat = 16.4429
+        v_lon = 80.6224
+        
+        # Calculate Haversine distance
+        dlat = math.radians(v_lat - case_lat)
+        dlon = math.radians(v_lon - case_lon)
+        a = math.sin(dlat/2)**2 + math.cos(math.radians(case_lat)) * math.cos(math.radians(v_lat)) * math.sin(dlon/2)**2
+        dist = 2 * 6371 * math.asin(math.sqrt(a)) # distance in km
+        
+        # Calculate active caseload penalty (prevent burnout)
+        active_cases_count = db.query(db_models.RescueCase).filter(
+            db_models.RescueCase.primary_volunteer_id == v.id,
+            db_models.RescueCase.status == "assigned"
+        ).count()
+        
+        score = dist + (active_cases_count * 2.5) # 2.5km penalty per active case
+        
+        if score < best_score:
+            best_score = score
+            best_vol = v
+
+    if best_vol:
+        c.primary_volunteer_id = best_vol.id
+        c.status = "assigned"
+        # Mark volunteer busy
+        best_vol.status = "BUSY"
+        db.commit()
+        db.refresh(c)
+        return format_case_dto(c)
+        
+    raise HTTPException(status_code=400, detail="No suitable volunteer could be matched")
+
+# =================================================================
+# 📸 IMAGE UPLOAD ROUTERS (Fixes C3)
+# =================================================================
+
+@app.post("/api/upload/image")
+async def upload_image(file: UploadFile = File(...)):
+    if not file.content_type.startswith("image/"):
+        raise HTTPException(status_code=400, detail="Only image uploads are permitted")
+        
+    ext = os.path.splitext(file.filename)[1] or ".jpg"
+    unique_filename = f"{uuid.uuid4()}{ext}"
+    dest_path = os.path.join(UPLOADS_DIR, unique_filename)
+    
+    try:
+        content = await file.read()
+        with open(dest_path, "wb") as f:
+            f.write(content)
+            
+        image_url = f"http://localhost:8081/uploads/{unique_filename}"
         return {
-            "painLevel": prediction,
-            "confidence": confidence,
-            "advice": advice,
-            "parameters": {
-                "temperature": temperature,
-                "heartRate": heart_rate,
-                "weight": weight if not pd.isna(weight) else None
-            }
+            "imageUrl": image_url,
+            "filename": unique_filename
         }
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail=f"Upload failed: {str(e)}")
 
-# 👁️ End Point 3: Skin Disease Image Classifier
-@app.post("/predict-skin")
-async def predict_skin(file: UploadFile = File(...)):
-    global skin_model
-    if skin_model is None:
-        raise HTTPException(status_code=503, detail="Skin classification model is not loaded.")
+# =================================================================
+# 🏢 NGO, VOLUNTEER, & VET REGISTRIES
+# =================================================================
+
+@app.get("/api/ngos")
+def list_ngos(db: Session = Depends(get_db)):
+    ngos = db.query(db_models.NGO).filter(db_models.NGO.active == True).all()
+    return [{
+        "id": x.id,
+        "name": x.name,
+        "registrationNumber": x.registration_number,
+        "email": x.email,
+        "phoneNumber": x.phone_number,
+        "verified": x.verified
+    } for x in ngos]
+
+@app.get("/api/volunteers")
+def list_volunteers(db: Session = Depends(get_db)):
+    volunteers = db.query(db_models.Volunteer).filter(db_models.Volunteer.active == True).all()
+    return [{
+        "id": x.id,
+        "userId": x.user_id,
+        "name": x.user.name if x.user else "Unknown Volunteer",
+        "email": x.user.email if x.user else "",
+        "status": x.status,
+        "skills": x.skills
+    } for x in volunteers]
+
+# =================================================================
+# 💸 DONATION ROUTERS (Fixes C3)
+# =================================================================
+
+@app.post("/api/donations")
+def create_donation(body: dict = Body(...), user: db_models.User = Depends(get_current_user), db: Session = Depends(get_db)):
+    case_id = body.get("caseId")
+    amount = float(body.get("amount", 0))
+    
+    if not case_id or amount <= 0:
+        raise HTTPException(status_code=400, detail="Invalid donation parameters")
         
+    c = db.query(db_models.RescueCase).filter(db_models.RescueCase.id == case_id).first()
+    if not c:
+        raise HTTPException(status_code=404, detail="Case not found")
+        
+    donation = db_models.Donation(
+        donor_id=user.id,
+        case_id=c.id,
+        amount=amount,
+        currency="INR",
+        status="completed"
+    )
+    db.add(donation)
+    
+    # Increment the case's donated ledger!
+    c.donated_amount_inr = (c.donated_amount_inr or 0) + int(amount)
+    
+    db.commit()
+    db.refresh(donation)
+    
+    return {
+        "id": donation.id,
+        "caseId": donation.case_id,
+        "amount": float(donation.amount),
+        "status": donation.status,
+        "donorName": user.name
+    }
+
+@app.get("/api/donations/case/{case_id}")
+def get_donations_for_case(case_id: int, db: Session = Depends(get_db)):
+    results = db.query(db_models.Donation).options(joinedload(db_models.Donation.donor)).filter(db_models.Donation.case_id == case_id).all()
+    return [{
+        "id": x.id,
+        "amount": float(x.amount),
+        "donorName": x.donor.name if x.donor else "Anonymous",
+        "createdAt": x.created_at.isoformat() if x.created_at else None
+    } for x in results]
+
+# =================================================================
+# 🧬 AI CLINICAL PIPELINE DIAGNOSTIC ENDPOINTS
+# =================================================================
+
+@app.post("/diagnose-image")
+@app.post("/api/ai/analyze-photo")
+async def diagnose_image(
+    file: UploadFile = File(...),
+    description: str = Form("Injured animal on street")
+):
+    global yolo_model, skin_model, symptom_nlp_model, triage_model, pain_model, diagnosis_model
+    
     try:
         contents = await file.read()
         image = Image.open(io.BytesIO(contents)).convert("RGB")
+        desc_text = str(description).strip()
         
-        # Run YOLOv8 classification inference
-        results = skin_model(image)
+        # 1. Species Detection (YOLOv8 Standard)
+        detected_species = "dog"  # Default fallback
+        species_conf = 0.5
         
-        predicted_class = "unknown"
-        confidence = 0.0
+        if yolo_model is not None:
+            yolo_results = yolo_model(image)
+            for result in yolo_results:
+                for box in result.boxes:
+                    cls_id = int(box.cls[0])
+                    if cls_id in SPECIES_CLASSES:
+                        detected_species = SPECIES_CLASSES[cls_id]
+                        species_conf = float(box.conf[0])
+                        break
         
-        for r in results:
-            if r.probs is not None:
-                top1_idx = int(r.probs.top1)
-                confidence = float(r.probs.top1conf)
-                predicted_class = r.names[top1_idx]
+        # Override species if explicitly mentioned in description text
+        desc_lower = desc_text.lower()
+        for sp in ["dog", "cat", "cow", "horse", "sheep", "bird", "pig", "rabbit"]:
+            if sp in desc_lower:
+                detected_species = sp
+                species_conf = 1.0
+                break
+
+        # Brackets styling: "Dog (Canis lupus familiaris)"
+        sci_name = SCIENTIFIC_SPECIES.get(detected_species, "Animal")
+        formatted_species = f"{detected_species.capitalize()} ({sci_name})"
+
+        # 2. Skin Disease Classification (YOLOv8-cls)
+        skin_condition = "Healthy"
+        skin_conf = 0.0
+        
+        if skin_model is not None:
+            skin_results = skin_model(image)
+            for r in skin_results:
+                if r.probs is not None:
+                    top1_idx = int(r.probs.top1)
+                    skin_conf = float(r.probs.top1conf)
+                    skin_condition = r.names[top1_idx]
+                    break
+        
+        # Robust clinical lookup
+        skin_key = skin_condition.lower().strip()
+        clinical_skin_name = CLINICAL_SKIN.get(skin_key, skin_condition)
+        clean_first_skin = skin_condition.replace("_", " ").capitalize()
+        formatted_skin = f"{clean_first_skin} ({clinical_skin_name})"
+
+        # 3. Symptom NLP Parsing
+        nlp_condition = "Unknown"
+        nlp_conf = 0.0
+        
+        if symptom_nlp_model is not None:
+            input_series = pd.Series([desc_text])
+            nlp_pred = symptom_nlp_model.predict(input_series)[0]
+            nlp_probs = symptom_nlp_model.predict_proba(input_series)[0]
+            nlp_conf = float(max(nlp_probs))
+            nlp_condition = nlp_pred
+
+        # Robust NLP lookup
+        nlp_key = nlp_condition.lower().strip()
+        clinical_symptom_name = CLINICAL_SYMPTOMS.get(nlp_key, nlp_condition)
+        clean_first_nlp = nlp_condition.replace("_", " ").capitalize()
+        formatted_symptom = f"{clean_first_nlp} ({clinical_symptom_name})"
+
+        # 4. Emergency Triage Urgency Predictor
+        triage_severity = "routine"
+        triage_conf = 0.0
+        
+        if triage_model is not None:
+            # Map skin condition to core triage injury type
+            injury_mapping = {
+                "Dermatitis": "skin_issue",
+                "Fungal_infections": "skin_issue",
+                "demodicosis": "skin_issue",
+                "ringworm": "skin_issue",
+                "Hypersensitivity": "skin_issue",
+                "Healthy": "other"
+            }
+            mapped_injury = injury_mapping.get(skin_condition, "injury")
+            
+            # NLP keyword adjustments for emergency triage
+            if "bleed" in desc_lower: mapped_injury = "bleeding"
+            elif "fracture" in desc_lower or "broken" in desc_lower or "limp" in desc_lower: mapped_injury = "fracture"
+            elif "wound" in desc_lower: mapped_injury = "wound"
+            elif "starv" in desc_lower or "weak" in desc_lower: mapped_injury = "emaciation"
+            
+            input_triage = pd.DataFrame([{
+                "species": detected_species,
+                "injury": mapped_injury,
+                "desc": desc_text
+            }])
+            triage_severity = triage_model.predict(input_triage)[0]
+            triage_probs = triage_model.predict_proba(input_triage)[0]
+            triage_conf = float(max(triage_probs))
+
+        # 5. Canine Clinical Pain Index
+        pain_level = "mild"
+        pain_conf = 0.0
+        pain_advice = "No immediate pain medication indicated. Monitor closely."
+        
+        # Default vital baselines depending on emergency severity
+        def_temp = 39.7 if triage_severity == "critical" else (39.1 if triage_severity == "urgent" else 38.5)
+        def_hr = 140 if triage_severity == "critical" else (115 if triage_severity == "urgent" else 100)
+        
+        if pain_model is not None:
+            # Extract GCPS points based on description details
+            gcps_1 = 1 if ("cry" in desc_lower or "whimper" in desc_lower) else 0
+            gcps_2 = 2 if ("lick" in desc_lower or "bite" in desc_lower) else (1 if "look" in desc_lower else 0)
+            gcps_3 = 2 if ("limp" in desc_lower or "lame" in desc_lower) else 0
+            gcps_4 = 2 if ("flinch" in desc_lower or "pain" in desc_lower) else 0
+            
+            input_pain = pd.DataFrame([{
+                "Breed": "unknown_breed",
+                "Sex": "unknown_sex",
+                "Neuter status": "unknown_status",
+                "Weight": 15.0,
+                "gcps_1": gcps_1,
+                "gcps_2": gcps_2,
+                "gcps_3": gcps_3,
+                "gcps_4": gcps_4,
+                "temperature": def_temp,
+                "heart_rate": float(def_hr)
+            }])
+            pain_level = pain_model.predict(input_pain)[0]
+            pain_probs = pain_model.predict_proba(input_pain)[0]
+            pain_conf = float(max(pain_probs))
+            
+            if pain_level == "moderate":
+                pain_advice = "Moderate pain. Limit somatic stress, keep isolated, and consult a vet."
+            elif pain_level == "severe":
+                pain_advice = "CRITICAL WARNING: Severe somatic pain. Immediate veterinary analgesia is indicated."
+
+        # 6. Multi-Symptom Vet Diagnosis Predictor
+        diagnosed_disease = "Gastroenteritis"
+        diag_conf = 0.0
+        
+        if diagnosis_model is not None:
+            # Determine symptom flags based on NLP and text keywords
+            has_appetite_loss = 1 if ("appetite" in desc_lower or "eat" in desc_lower) else 0
+            has_vomiting = 1 if "vomit" in desc_lower else 0
+            has_diarrhea = 1 if "diarrhea" in desc_lower else 0
+            has_coughing = 1 if "cough" in desc_lower else 0
+            has_breathing = 1 if ("breath" in desc_lower or "gasp" in desc_lower) else 0
+            has_lameness = 1 if ("limp" in desc_lower or "lame" in desc_lower) else 0
+            has_lesions = 1 if (skin_condition != "Healthy" or "skin" in desc_lower or "wound" in desc_lower) else 0
+            has_nasal = 1 if "nasal" in desc_lower else 0
+            has_eye = 1 if "eye" in desc_lower else 0
+            
+            input_diag = pd.DataFrame([{
+                'Animal_Type': detected_species.capitalize(),
+                'Breed': 'Unknown',
+                'Gender': 'Unknown',
+                'Age': 3.0,
+                'Weight': 15.0,
+                'Body_Temperature': def_temp,
+                'Heart_Rate': float(def_hr),
+                'Symptom_1': 'None',
+                'Symptom_2': 'None',
+                'Symptom_3': 'None',
+                'Symptom_4': 'None',
+                'Appetite_Loss': has_appetite_loss,
+                'Vomiting': has_vomiting,
+                'Diarrhea': has_diarrhea,
+                'Coughing': has_coughing,
+                'Labored_Breathing': has_breathing,
+                'Lameness': has_lameness,
+                'Skin_Lesions': has_lesions,
+                'Nasal_Discharge': has_nasal,
+                'Eye_Discharge': has_eye
+            }])
+            diagnosed_disease = diagnosis_model.predict(input_diag)[0]
+            diag_probs = diagnosis_model.predict_proba(input_diag)[0]
+            diag_conf = float(max(diag_probs))
+            
+        cost = 5000 if triage_severity == "critical" else (2500 if triage_severity == "urgent" else 1000)
+        
+        # Robust disease therapeutics lookup (case-insensitive & partial matching)
+        diag_clean = diagnosed_disease.lower().strip()
+        med_info = None
+        for key, val in CLINICAL_MEDICINES.items():
+            if key in diag_clean or diag_clean in key:
+                med_info = val
                 break
                 
+        if med_info is None:
+            med_info = {
+                "firstAid": "Offer clean water, restrict physical movement, and isolate from healthy animals.",
+                "therapeutics": "Conduct formal veterinary screening. No generic prescription drugs recommended without direct physical assessment."
+            }
+
         return {
-            "skinClass": predicted_class,
-            "confidence": confidence,
-            "message": f"Identified skin condition: {predicted_class} with {confidence*100:.1f}% confidence."
+            "success": True,
+            "species": {
+                "detected": formatted_species,
+                "confidence": species_conf
+            },
+            "skinClassification": {
+                "condition": formatted_skin,
+                "confidence": skin_conf
+            },
+            "symptomNLP": {
+                "condition": formatted_symptom,
+                "confidence": nlp_conf
+            },
+            "triage": {
+                "severity": triage_severity.upper(),
+                "confidence": triage_conf,
+                "estimatedCostInr": cost
+            },
+            "painScale": {
+                "painLevel": pain_level.upper(),
+                "confidence": pain_conf,
+                "advice": pain_advice
+            },
+            "diagnosis": {
+                "disease": diagnosed_disease,
+                "confidence": diag_conf,
+                "firstAid": med_info["firstAid"],
+                "therapeutics": med_info["therapeutics"]
+            }
+        }
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.post("/predict-triage")
+@app.post("/api/ai/analyze")
+async def predict_triage_endpoint(body: dict = Body(...)):
+    global triage_model
+    species = str(body.get("species", "dog")).lower().strip()
+    injury_type = str(body.get("injuryType", body.get("injury_type", "injury"))).lower().strip()
+    description = str(body.get("description", ""))
+    
+    if triage_model is not None:
+        try:
+            input_df = pd.DataFrame([{
+                "species": species,
+                "injury": injury_type,
+                "desc": description
+            }])
+            prediction = triage_model.predict(input_df)[0]
+            probs = triage_model.predict_proba(input_df)[0]
+            conf = float(max(probs))
+        except Exception as e:
+            prediction = "routine"
+            conf = 0.5
+    else:
+        prediction = "routine"
+        conf = 0.5
+        
+    cost = 5000 if prediction == "critical" else (2500 if prediction == "urgent" else 1000)
+    return {
+        "severity": prediction.upper(),
+        "confidence": conf,
+        "estimatedCostInr": cost,
+        "probableCondition": f"Injured {species} showing signs of {injury_type.replace('_', ' ')}",
+        "firstAidSteps": ["Keep the animal warm", "Apply pressure to wounds", "Call local vet/NGO"]
+    }
+
+@app.post("/predict-pain")
+async def predict_pain_endpoint(body: dict = Body(...)):
+    global pain_model
+    breed = str(body.get("breed", "unknown_breed")).lower().strip()
+    sex = str(body.get("sex", "unknown_sex")).lower().strip()
+    neuter_status = str(body.get("neuterStatus", "unknown_status")).lower().strip()
+    weight = float(body.get("weight", 15.0))
+    gcps_1 = int(body.get("gcps1", 0))
+    gcps_2 = int(body.get("gcps2", 0))
+    gcps_3 = int(body.get("gcps3", 0))
+    gcps_4 = int(body.get("gcps4", 0))
+    temperature = float(body.get("temperature", 38.5))
+    heart_rate = float(body.get("heartRate", 100.0))
+    
+    if pain_model is not None:
+        try:
+            input_df = pd.DataFrame([{
+                "Breed": breed,
+                "Sex": sex,
+                "Neuter status": neuter_status,
+                "Weight": weight,
+                "gcps_1": gcps_1,
+                "gcps_2": gcps_2,
+                "gcps_3": gcps_3,
+                "gcps_4": gcps_4,
+                "temperature": temperature,
+                "heart_rate": heart_rate
+            }])
+            prediction = pain_model.predict(input_df)[0]
+            probs = pain_model.predict_proba(input_df)[0]
+            conf = float(max(probs))
+        except Exception as e:
+            prediction = "mild"
+            conf = 0.5
+    else:
+        prediction = "mild"
+        conf = 0.5
+        
+    advice = "No immediate pain medication indicated. Monitor closely."
+    if prediction == "moderate":
+        advice = "Moderate pain. Limit somatic stress, keep isolated, and consult a vet."
+    elif prediction == "severe":
+        advice = "CRITICAL WARNING: Severe somatic pain. Immediate veterinary analgesia is indicated."
+        
+    return {
+        "painLevel": prediction.upper(),
+        "confidence": conf,
+        "advice": advice
+    }
+
+@app.post("/predict-skin")
+async def predict_skin_endpoint(file: UploadFile = File(...)):
+    global skin_model
+    try:
+        contents = await file.read()
+        image = Image.open(io.BytesIO(contents)).convert("RGB")
+        skin_condition = "Healthy"
+        skin_conf = 0.0
+        
+        if skin_model is not None:
+            results = skin_model(image)
+            for r in results:
+                if r.probs is not None:
+                    top1_idx = int(r.probs.top1)
+                    skin_conf = float(r.probs.top1conf)
+                    skin_condition = r.names[top1_idx]
+                    break
+        
+        skin_key = skin_condition.lower().strip()
+        clinical_skin_name = CLINICAL_SKIN.get(skin_key, skin_condition)
+        clean_first_skin = skin_condition.replace("_", " ").capitalize()
+        formatted_skin = f"{clean_first_skin} ({clinical_skin_name})"
+        
+        return {
+            "skinClass": clean_first_skin,
+            "confidence": skin_conf,
+            "message": f"Identified skin condition: {formatted_skin}."
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-# 🩺 End Point 4: Veterinary Disease Diagnosis Classifier
 @app.post("/predict-diagnosis")
-def predict_diagnosis(body: dict = Body(...)):
+async def predict_diagnosis_endpoint(body: dict = Body(...)):
     global diagnosis_model
-    if diagnosis_model is None:
-        raise HTTPException(status_code=503, detail="Diagnosis model is not loaded.")
+    animal_type = str(body.get("animalType", "dog")).capitalize().strip()
+    breed = str(body.get("breed", "Unknown"))
+    gender = str(body.get("gender", "Unknown"))
+    age = float(body.get("age", 3.0))
+    weight = float(body.get("weight", 15.0))
+    temperature = float(body.get("temperature", 38.5))
+    heart_rate = float(body.get("heartRate", 100.0))
+    appetite_loss = int(body.get("appetiteLoss", 0))
+    vomiting = int(body.get("vomiting", 0))
+    diarrhea = int(body.get("diarrhea", 0))
+    coughing = int(body.get("coughing", 0))
+    labored_breathing = int(body.get("laboredBreathing", 0))
+    lameness = int(body.get("lameness", 0))
+    skin_lesions = int(body.get("skinLesions", 0))
+    nasal_discharge = int(body.get("nasalDischarge", 0))
+    eye_discharge = int(body.get("eyeDischarge", 0))
+    
+    if diagnosis_model is not None:
+        try:
+            input_df = pd.DataFrame([{
+                'Animal_Type': animal_type,
+                'Breed': breed,
+                'Gender': gender,
+                'Age': age,
+                'Weight': weight,
+                'Body_Temperature': temperature,
+                'Heart_Rate': heart_rate,
+                'Symptom_1': 'None',
+                'Symptom_2': 'None',
+                'Symptom_3': 'None',
+                'Symptom_4': 'None',
+                'Appetite_Loss': appetite_loss,
+                'Vomiting': vomiting,
+                'Diarrhea': diarrhea,
+                'Coughing': coughing,
+                'Labored_Breathing': labored_breathing,
+                'Lameness': lameness,
+                'Skin_Lesions': skin_lesions,
+                'Nasal_Discharge': nasal_discharge,
+                'Eye_Discharge': eye_discharge
+            }])
+            prediction = diagnosis_model.predict(input_df)[0]
+            probs = diagnosis_model.predict_proba(input_df)[0]
+            conf = float(max(probs))
+        except Exception as e:
+            prediction = "Gastroenteritis"
+            conf = 0.5
+    else:
+        prediction = "Gastroenteritis"
+        conf = 0.5
         
-    try:
-        animal_type = str(body.get("animalType", "dog")).capitalize()
-        breed = str(body.get("breed", "Unknown"))
-        gender = str(body.get("gender", "Unknown"))
-        
-        age = float(body.get("age", 3.0))
-        weight = float(body.get("weight", 10.0))
-        body_temp = float(body.get("temperature", 38.5))
-        heart_rate = float(body.get("heartRate", 100.0))
-        
-        symptom_1 = str(body.get("symptom1", "None"))
-        symptom_2 = str(body.get("symptom2", "None"))
-        symptom_3 = str(body.get("symptom3", "None"))
-        symptom_4 = str(body.get("symptom4", "None"))
-        
-        appetite_loss = int(body.get("appetiteLoss", 0))
-        vomiting = int(body.get("vomiting", 0))
-        diarrhea = int(body.get("diarrhea", 0))
-        coughing = int(body.get("coughing", 0))
-        labored_breathing = int(body.get("laboredBreathing", 0))
-        lameness = int(body.get("lameness", 0))
-        skin_lesions = int(body.get("skinLesions", 0))
-        nasal_discharge = int(body.get("nasalDischarge", 0))
-        eye_discharge = int(body.get("eyeDischarge", 0))
-        
-        input_data = pd.DataFrame([{
-            'Animal_Type': animal_type,
-            'Breed': breed,
-            'Gender': gender,
-            'Age': age,
-            'Weight': weight,
-            'Body_Temperature': body_temp,
-            'Heart_Rate': heart_rate,
-            'Symptom_1': symptom_1,
-            'Symptom_2': symptom_2,
-            'Symptom_3': symptom_3,
-            'Symptom_4': symptom_4,
-            'Appetite_Loss': appetite_loss,
-            'Vomiting': vomiting,
-            'Diarrhea': diarrhea,
-            'Coughing': coughing,
-            'Labored_Breathing': labored_breathing,
-            'Lameness': lameness,
-            'Skin_Lesions': skin_lesions,
-            'Nasal_Discharge': nasal_discharge,
-            'Eye_Discharge': eye_discharge
-        }])
-        
-        prediction = diagnosis_model.predict(input_data)[0]
-        probs = diagnosis_model.predict_proba(input_data)[0]
-        confidence = float(max(probs))
-        
-        return {
-            "disease": prediction,
-            "confidence": confidence,
-            "recommendation": f"Consult a veterinarian. Suspected condition: {prediction}."
+    diag_clean = prediction.lower().strip()
+    med_info = None
+    for key, val in CLINICAL_MEDICINES.items():
+        if key in diag_clean or diag_clean in key:
+            med_info = val
+            break
+            
+    if med_info is None:
+        med_info = {
+            "firstAid": "Offer clean water, restrict movement, and isolate from healthy animals.",
+            "therapeutics": "Conduct formal veterinary screening. No generic prescription drugs recommended."
         }
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    
+    return {
+        "disease": prediction,
+        "confidence": conf,
+        "firstAid": med_info["firstAid"],
+        "therapeutics": med_info["therapeutics"],
+        "recommendation": f"Consult a veterinarian. Suspected condition: {prediction}."
+    }
 
-# 📝 End Point 5: Pet Symptom NLP Classifier
 @app.post("/predict-symptom-nlp")
-def predict_symptom_nlp(
-    text: str = Body(..., embed=True)
-):
+async def predict_symptom_nlp_endpoint(body: dict = Body(...)):
     global symptom_nlp_model
-    if symptom_nlp_model is None:
-        raise HTTPException(status_code=503, detail="Symptom NLP model is not loaded.")
+    text = str(body.get("text", ""))
+    
+    if symptom_nlp_model is not None:
+        try:
+            input_series = pd.Series([text])
+            prediction = symptom_nlp_model.predict(input_series)[0]
+            probs = symptom_nlp_model.predict_proba(input_series)[0]
+            conf = float(max(probs))
+        except Exception as e:
+            prediction = "Unknown"
+            conf = 0.5
+    else:
+        prediction = "Unknown"
+        conf = 0.5
         
-    try:
-        input_data = pd.Series([str(text)])
-        prediction = symptom_nlp_model.predict(input_data)[0]
-        probs = symptom_nlp_model.predict_proba(input_data)[0]
-        confidence = float(max(probs))
+    nlp_key = prediction.lower().strip()
+    clinical_symptom_name = CLINICAL_SYMPTOMS.get(nlp_key, prediction)
+    clean_first_nlp = prediction.replace("_", " ").capitalize()
+    formatted_symptom = f"{clean_first_nlp} ({clinical_symptom_name})"
+    
+    return {
+        "condition": clean_first_nlp,
+        "confidence": conf,
+        "summary": f"Text classified as {formatted_symptom}."
+    }
+
+@app.post("/api/ai/firstaid")
+def first_aid_legacy(body: dict = Body(...)):
+    species = body.get("species", "dog")
+    injury = body.get("injuryDescription", "injury").lower()
+    
+    # Matching logic
+    first_aid = CLINICAL_MEDICINES.get("gastroenteritis")["firstAid"]
+    if "bleed" in injury:
+        first_aid = CLINICAL_MEDICINES.get("lumpy skin disease")["firstAid"]
         
-        return {
-            "condition": prediction,
-            "confidence": confidence,
-            "summary": f"Text classified as {prediction} with {confidence*100:.1f}% confidence."
-        }
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    return {
+        "immediateSteps": [first_aid, "Approach slowly, stabilize structural injuries.", "Notify local NGO responder."],
+        "doNotDo": ["Do not force feed", "Do not drag injured limb", "Do not apply harsh chemicals"],
+        "whenToCallVet": "Immediately if bleeding doesn't stop or breathing is labored.",
+        "estimatedWaitAdvice": "Rest the animal in a shaded location and keep still."
+    }
+
+@app.get("/api/ai/summary/{case_id}")
+def case_summary_legacy(case_id: int, db: Session = Depends(get_db)):
+    c = db.query(db_models.RescueCase).filter(db_models.RescueCase.id == case_id).first()
+    if not c:
+         raise HTTPException(status_code=404, detail="Case not found")
+         
+    return {
+        "headline": f"{c.species.capitalize() if c.species else 'Animal'} Case #{c.id}",
+        "summary": c.description or "Stray animal reported.",
+        "urgencyNote": f"Triage level: {c.severity.upper() if c.severity else 'ROUTINE'}",
+        "progressNote": f"Current status is: {c.status.upper()}",
+        "recommendedNextStep": "Dispatch volunteer or coordinate clinic collection."
+    }
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("main:app", host="0.0.0.0", port=8002, reload=True)
+    # Expose on port 8081 directly to act as full Spring Boot replacement!
+    uvicorn.run("main:app", host="0.0.0.0", port=8081, reload=True)

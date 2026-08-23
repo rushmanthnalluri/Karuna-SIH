@@ -9,3 +9,8 @@ python-multipart
 joblib
 streamlit
 requests
+sqlalchemy
+psycopg2-binary
+pymongo
+python-jose[cryptography]
+passlib[bcrypt]

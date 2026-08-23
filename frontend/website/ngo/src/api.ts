@@ -25,7 +25,57 @@ function authHeaders(): Record<string, string> {
   return t ? { Authorization: `Bearer ${t}`, 'Content-Type': 'application/json' } : { 'Content-Type': 'application/json' };
 }
 
-async function handle(res: Response) {
+// ─── Refresh Token Auth ──────────────────────────────────────────────────
+
+export const refreshAuth = async (): Promise<void> => {
+  const refreshToken = localStorage.getItem('refreshToken');
+  if (!refreshToken) throw new Error('No refresh token');
+  const res = await fetch(`${BASE}/auth/refresh`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ refreshToken }),
+  });
+  if (!res.ok) throw new Error('Refresh failed');
+  const data = await res.json();
+  if (data.token) localStorage.setItem('token', data.token);
+  if (data.refreshToken) localStorage.setItem('refreshToken', data.refreshToken);
+};
+
+export const logout = async (): Promise<void> => {
+  try {
+    await fetch(`${BASE}/auth/logout`, {
+      method: 'POST',
+      headers: authHeaders(),
+    });
+  } catch {
+    // best-effort — ignore network errors
+  } finally {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    localStorage.removeItem('refreshToken');
+  }
+};
+
+// ─── Core fetch helper ───────────────────────────────────────────────────
+
+let _isRefreshing = false;
+
+async function handle(res: Response, retryFn?: () => Promise<Response>): Promise<any> {
+  if (res.status === 401 && retryFn && !_isRefreshing) {
+    _isRefreshing = true;
+    try {
+      await refreshAuth();
+      _isRefreshing = false;
+      const retried = await retryFn();
+      return handle(retried);
+    } catch {
+      _isRefreshing = false;
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      localStorage.removeItem('refreshToken');
+      throw new Error('Session expired. Please log in again.');
+    }
+  }
   if (!res.ok) {
     const body = await res.json().catch(() => ({ message: res.statusText }));
     throw new Error(body.message || 'Request failed');
@@ -34,6 +84,8 @@ async function handle(res: Response) {
   const text = await res.text();
   return text ? JSON.parse(text) : null;
 }
+
+// ─── WebSocket subscriptions ─────────────────────────────────────────────
 
 export const subscribeToCaseUpdates = (onUpdate: () => void) => {
   if (!REALTIME_URL) return () => {};
@@ -62,82 +114,124 @@ export const subscribeToCaseUpdates = (onUpdate: () => void) => {
   };
 };
 
-// ─── Auth ────────────────────────────────────────────────────────────
+// ─── Auth ────────────────────────────────────────────────────────────────
 
-export const login = (email: string, password: string, role?: string) =>
-  fetch(`${BASE}/auth/login`, {
+export const login = (email: string, password: string, role?: string) => {
+  const fn = () => fetch(`${BASE}/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, password, role }),
-  }).then(handle);
+  });
+  return fn().then((res) => handle(res, fn));
+};
 
-export const register = (data: any) =>
-  fetch(`${BASE}/auth/register`, {
+export const register = (data: any) => {
+  const fn = () => fetch(`${BASE}/auth/register`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
-  }).then(handle);
+  });
+  return fn().then((res) => handle(res, fn));
+};
 
-// ─── Cases ───────────────────────────────────────────────────────────
+// ─── Cases ───────────────────────────────────────────────────────────────
 
-export const getCases = () =>
-  fetch(`${BASE}/cases`, { headers: authHeaders() }).then(handle);
+export const getCases = () => {
+  const fn = () => fetch(`${BASE}/cases`, { headers: authHeaders() });
+  return fn().then((res) => handle(res, fn));
+};
 
-export const getOpenCases = () =>
-  fetch(`${BASE}/cases/open`, { headers: authHeaders() }).then(handle);
+export const getOpenCases = () => {
+  const fn = () => fetch(`${BASE}/cases/open`, { headers: authHeaders() });
+  return fn().then((res) => handle(res, fn));
+};
 
-export const getCase = (id: number) =>
-  fetch(`${BASE}/cases/${id}`, { headers: authHeaders() }).then(handle);
+export const getCase = (id: number) => {
+  const fn = () => fetch(`${BASE}/cases/${id}`, { headers: authHeaders() });
+  return fn().then((res) => handle(res, fn));
+};
 
-export const createCase = (data: any) =>
-  fetch(`${BASE}/cases`, {
-    method: 'POST', headers: authHeaders(), body: JSON.stringify(data),
-  }).then(handle);
-
-export const assignCase = (caseId: number, responderId: number) =>
-  fetch(`${BASE}/cases/${caseId}/assign`, {
-    method: 'POST', headers: authHeaders(), body: JSON.stringify({ responderId }),
-  }).then(handle);
-
-export const advanceCase = (caseId: number, event: string) =>
-  fetch(`${BASE}/cases/${caseId}/advance`, {
-    method: 'POST', headers: authHeaders(), body: JSON.stringify({ event }),
-  }).then(handle);
-
-export const addNote = (caseId: number, text: string) =>
-  fetch(`${BASE}/cases/${caseId}/notes`, {
-    method: 'POST', headers: authHeaders(), body: JSON.stringify({ text }),
-  }).then(handle);
-
-// ─── Users (admin) ───────────────────────────────────────────────────
-
-export const getResponders = () =>
-  fetch(`${BASE}/users/responders`, { headers: authHeaders() }).then(handle);
-
-export const getMyCases = () =>
-  fetch(`${BASE}/cases/my`, { headers: authHeaders() }).then(handle);
-
-// ─── Donations ───────────────────────────────────────────────────────
-
-export const getDonations = () =>
-  fetch(`${BASE}/donations`, { headers: authHeaders() }).then(handle);
-
-export const getDonationsForCase = (caseId: number) =>
-  fetch(`${BASE}/donations/case/${caseId}`, { headers: authHeaders() }).then(handle);
-
-// ─── Adoptions ───────────────────────────────────────────────────────
-
-export const getAdoptionsForCase = (caseId: number) =>
-  fetch(`${BASE}/adoptions/case/${caseId}`, { headers: authHeaders() }).then(handle);
-
-export const updateAdoptionStatus = (adoptionId: number, status: string) =>
-  fetch(`${BASE}/adoptions/${adoptionId}`, {
-    method: 'PUT', headers: authHeaders(), body: JSON.stringify({ status }),
-  }).then(handle);
-
-export const getPainIndex = (data: any) =>
-  fetch(`${BASE}/ai/pain-index`, {
+export const createCase = (data: any) => {
+  const fn = () => fetch(`${BASE}/cases`, {
     method: 'POST',
     headers: authHeaders(),
     body: JSON.stringify(data),
-  }).then(handle);
+  });
+  return fn().then((res) => handle(res, fn));
+};
+
+export const assignCase = (caseId: number, responderId: number) => {
+  const fn = () => fetch(`${BASE}/cases/${caseId}/assign`, {
+    method: 'POST',
+    headers: authHeaders(),
+    body: JSON.stringify({ responderId }),
+  });
+  return fn().then((res) => handle(res, fn));
+};
+
+export const advanceCase = (caseId: number, event: string) => {
+  const fn = () => fetch(`${BASE}/cases/${caseId}/advance`, {
+    method: 'POST',
+    headers: authHeaders(),
+    body: JSON.stringify({ event }),
+  });
+  return fn().then((res) => handle(res, fn));
+};
+
+export const addNote = (caseId: number, text: string) => {
+  const fn = () => fetch(`${BASE}/cases/${caseId}/notes`, {
+    method: 'POST',
+    headers: authHeaders(),
+    body: JSON.stringify({ text }),
+  });
+  return fn().then((res) => handle(res, fn));
+};
+
+// ─── Users (admin / NGO) ─────────────────────────────────────────────────
+
+export const getResponders = () => {
+  const fn = () => fetch(`${BASE}/users/responders`, { headers: authHeaders() });
+  return fn().then((res) => handle(res, fn));
+};
+
+export const getMyCases = () => {
+  const fn = () => fetch(`${BASE}/cases/my`, { headers: authHeaders() });
+  return fn().then((res) => handle(res, fn));
+};
+
+// ─── Donations ───────────────────────────────────────────────────────────
+
+export const getDonations = () => {
+  const fn = () => fetch(`${BASE}/donations`, { headers: authHeaders() });
+  return fn().then((res) => handle(res, fn));
+};
+
+export const getDonationsForCase = (caseId: number) => {
+  const fn = () => fetch(`${BASE}/donations/case/${caseId}`, { headers: authHeaders() });
+  return fn().then((res) => handle(res, fn));
+};
+
+// ─── Adoptions ───────────────────────────────────────────────────────────
+
+export const getAdoptionsForCase = (caseId: number) => {
+  const fn = () => fetch(`${BASE}/adoptions/case/${caseId}`, { headers: authHeaders() });
+  return fn().then((res) => handle(res, fn));
+};
+
+export const updateAdoptionStatus = (adoptionId: number, status: string) => {
+  const fn = () => fetch(`${BASE}/adoptions/${adoptionId}`, {
+    method: 'PUT',
+    headers: authHeaders(),
+    body: JSON.stringify({ status }),
+  });
+  return fn().then((res) => handle(res, fn));
+};
+
+export const getPainIndex = (data: any) => {
+  const fn = () => fetch(`${BASE}/ai/pain-index`, {
+    method: 'POST',
+    headers: authHeaders(),
+    body: JSON.stringify(data),
+  });
+  return fn().then((res) => handle(res, fn));
+};

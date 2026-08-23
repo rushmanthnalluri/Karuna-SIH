@@ -60,9 +60,9 @@ class _MainShowcaseScreenState extends State<MainShowcaseScreen> {
             unselectedLabelColor: Colors.white70,
             indicatorColor: Colors.white,
             tabs: [
-              Tab(icon: Icon(Icons.emergency_outlined), text: 'Triage'),
-              Tab(icon: Icon(Icons.favorite_outline), text: 'Pain Index'),
-              Tab(icon: Icon(Icons.image_search_outlined), text: 'Skin CV'),
+              Tab(icon: Icon(Icons.photo_camera_outlined), text: 'AI Scan & Diagnose'),
+              Tab(icon: Icon(Icons.tune_outlined), text: 'Manual Triage'),
+              Tab(icon: Icon(Icons.favorite_outline), text: 'Manual Pain'),
             ],
           ),
         ),
@@ -93,9 +93,9 @@ class _MainShowcaseScreenState extends State<MainShowcaseScreen> {
             Expanded(
               child: TabBarView(
                 children: [
+                  SkinTab(baseUrlController: _apiController),
                   TriageTab(baseUrlController: _apiController),
                   PainIndexTab(baseUrlController: _apiController),
-                  SkinTab(baseUrlController: _apiController),
                 ],
               ),
             ),
@@ -468,7 +468,7 @@ class _PainIndexTabState extends State<PainIndexTab> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('Pain Severity: ${_result!['painLevel']?.toString().toUpperCase()}',
-                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.amber-900)),
+                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.amber)),
                   const SizedBox(height: 6),
                   Text('Confidence Score: ${((_result!['confidence'] ?? 0.0) * 100).toStringAsFixed(1)}%'),
                   const SizedBox(height: 6),
@@ -483,7 +483,7 @@ class _PainIndexTabState extends State<PainIndexTab> {
   }
 }
 
-// 👁️ Tab 3: Skin Disease Classifier
+// 📸 Tab 1: Unified AI Diagnostic Scan
 class SkinTab extends StatefulWidget {
   final TextEditingController baseUrlController;
   const SkinTab({super.key, required this.baseUrlController});
@@ -495,6 +495,7 @@ class SkinTab extends StatefulWidget {
 class _SkinTabState extends State<SkinTab> {
   File? _imageFile;
   final _picker = ImagePicker();
+  final _descController = TextEditingController(text: 'Injured animal on street');
 
   bool _loading = false;
   Map<String, dynamic>? _result;
@@ -515,7 +516,7 @@ class _SkinTabState extends State<SkinTab> {
     }
   }
 
-  Future<void> _uploadAndClassify() async {
+  Future<void> _runUnifiedDiagnosis() async {
     if (_imageFile == null) return;
     
     setState(() {
@@ -525,9 +526,10 @@ class _SkinTabState extends State<SkinTab> {
     });
 
     try {
-      final url = Uri.parse('${widget.baseUrlController.text}/predict-skin');
+      final url = Uri.parse('${widget.baseUrlController.text}/diagnose-image');
       final request = http.MultipartRequest('POST', url);
       request.files.add(await http.MultipartFile.fromPath('file', _imageFile!.path));
+      request.fields['description'] = _descController.text;
 
       final responseStream = await request.send();
       final resp = await http.Response.fromStream(responseStream);
@@ -556,27 +558,32 @@ class _SkinTabState extends State<SkinTab> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            '👁️ Skin Disease Classifier (YOLOv8)',
+            '📸 Unified AI Diagnostic Scan',
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF1E293B)),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 4),
+          const Text(
+            'Take a photo to run all 5 ML models automatically.',
+            style: TextStyle(fontSize: 13, color: Colors.grey),
+          ),
+          const SizedBox(height: 12),
           _card(
             child: Column(
               children: [
                 if (_imageFile == null)
                   Container(
-                    height: 180,
+                    height: 160,
                     width: double.infinity,
                     decoration: BoxDecoration(
-                      color: Colors.grey.shade200,
+                      color: Colors.grey.shade100,
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: const Icon(Icons.image_outlined, size: 64, color: Colors.grey),
+                    child: const Icon(Icons.add_a_photo_outlined, size: 64, color: Colors.grey),
                   )
                 else
                   ClipRRect(
                     borderRadius: BorderRadius.circular(12),
-                    child: Image.file(_imageFile!, height: 180, width: double.infinity, fit: BoxFit.cover),
+                    child: Image.file(_imageFile!, height: 160, width: double.infinity, fit: BoxFit.cover),
                   ),
                 const SizedBox(height: 12),
                 Row(
@@ -594,6 +601,15 @@ class _SkinTabState extends State<SkinTab> {
                     ),
                   ],
                 ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _descController,
+                  decoration: const InputDecoration(
+                    labelText: 'Symptom Description / Situation',
+                    border: OutlineInputBorder(),
+                    isDense: true,
+                  ),
+                ),
               ],
             ),
           ),
@@ -605,37 +621,117 @@ class _SkinTabState extends State<SkinTab> {
               child: ElevatedButton.icon(
                 icon: _loading
                     ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                    : const Icon(Icons.cloud_upload_outlined),
-                label: const Text('Upload & Classify Skin'),
+                    : const Icon(Icons.troubleshoot_outlined),
+                label: const Text('Run Unified AI Diagnosis'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF0F766E),
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
-                onPressed: _loading ? null : _uploadAndClassify,
+                onPressed: _loading ? null : _runUnifiedDiagnosis,
               ),
             ),
           const SizedBox(height: 20),
           if (_result != null) ...[
-            const Text('🔮 Prediction Results', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+            const Text('🔮 Unified Diagnostic Report', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
             const SizedBox(height: 8),
+            
+            // 1. Species & Skin Conditions
+            _card(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        '🐾 Species: ${_result!['species']['detected']}',
+                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                      ),
+                      Text(
+                        '${((_result!['species']['confidence'] ?? 0.0) * 100).toStringAsFixed(1)}% Match',
+                        style: const TextStyle(color: Colors.grey, fontSize: 12),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    'Scientific: ${_result!['species']['scientificName']}',
+                    style: const TextStyle(fontStyle: FontStyle.italic, fontSize: 12, color: Colors.grey),
+                  ),
+                  const Divider(),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        '👁️ Skin Condition: ${_result!['skinClassification']['clinicalName']}',
+                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Colors.teal),
+                      ),
+                      Text(
+                        '${((_result!['skinClassification']['confidence'] ?? 0.0) * 100).toStringAsFixed(1)}% Match',
+                        style: const TextStyle(color: Colors.grey, fontSize: 12),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+
+            // 2. Emergency Triage
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.green.shade50,
-                border: Border.all(color: Colors.green.shade300),
+                color: _result!['triage']['severity'] == 'critical'
+                    ? Colors.red.shade50
+                    : (_result!['triage']['severity'] == 'urgent' ? Colors.orange.shade50 : Colors.green.shade50),
+                border: Border.all(
+                  color: _result!['triage']['severity'] == 'critical'
+                      ? Colors.red.shade300
+                      : (_result!['triage']['severity'] == 'urgent' ? Colors.orange.shade300 : Colors.green.shade300),
+                ),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Condition: ${_result!['skinClass']?.toString().toUpperCase()}',
-                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Color(0xFF16A34A))),
+                  Text(
+                    '🚨 Triage Priority: ${_result!['triage']['severity'].toString().toUpperCase()}',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                      color: _result!['triage']['severity'] == 'critical'
+                          ? Colors.red.shade900
+                          : (_result!['triage']['severity'] == 'urgent' ? Colors.orange.shade900 : Colors.green.shade900),
+                    ),
+                  ),
                   const SizedBox(height: 6),
-                  Text('Confidence Score: ${((_result!['confidence'] ?? 0.0) * 100).toStringAsFixed(1)}%'),
+                  Text('Estimated Cost: INR ${_result!['triage']['estimatedCostInr']}'),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+
+            // 3. Clinical Vet Diagnosis & Pain
+            _card(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '🧪 Suspected Disease: ${_result!['diagnosis']['disease']}',
+                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: Colors.blue),
+                  ),
                   const SizedBox(height: 6),
-                  Text(_result!['message'] ?? '', style: const TextStyle(fontStyle: FontStyle.italic)),
+                  Text('🩹 First-Aid: ${_result!['diagnosis']['firstAid']}', style: const TextStyle(fontSize: 13)),
+                  const SizedBox(height: 6),
+                  Text('💊 Therapeutics (Rx): ${_result!['diagnosis']['therapeutics']}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
+                  const Divider(),
+                  Text(
+                    '🩺 Clinical Pain scale: ${_result!['painScale']['painLevel'].toString().toUpperCase()}',
+                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: Colors.deepOrange),
+                  ),
+                  const SizedBox(height: 6),
+                  Text('Pain Advice: ${_result!['painScale']['advice']}', style: const TextStyle(fontSize: 13, fontStyle: FontStyle.italic)),
                 ],
               ),
             ),
@@ -670,7 +766,7 @@ Widget _errorAlert(String msg) {
   return Container(
     width: double.infinity,
     padding: const EdgeInsets.all(12),
-    margin: const EdgeInsets.bottom(16),
+    margin: const EdgeInsets.only(bottom: 16),
     decoration: BoxDecoration(
       color: Colors.red.shade50,
       border: Border.all(color: Colors.red.shade300),
