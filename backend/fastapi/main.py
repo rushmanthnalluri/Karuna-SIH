@@ -55,6 +55,11 @@ app.include_router(ai.router)
 app.include_router(vets.router)
 
 
+@app.get("/api/health")
+async def health_check():
+    return {"status": "ok"}
+
+
 @app.websocket("/ws")
 async def websocket_endpoint(websocket: WebSocket):
     await manager.connect(websocket)

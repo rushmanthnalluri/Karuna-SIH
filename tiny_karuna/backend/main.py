@@ -1214,20 +1214,165 @@ async def predict_symptom_nlp_endpoint(body: dict = Body(...)):
     }
 
 @app.post("/api/ai/firstaid")
-def first_aid_legacy(body: dict = Body(...)):
-    species = body.get("species", "dog")
-    injury = body.get("injuryDescription", "injury").lower()
-    
-    # Matching logic
-    first_aid = CLINICAL_MEDICINES.get("gastroenteritis")["firstAid"]
-    if "bleed" in injury:
-        first_aid = CLINICAL_MEDICINES.get("lumpy skin disease")["firstAid"]
-        
+async def first_aid_legacy(body: dict = Body(...)):
+    """
+    Sita AI -- Groq (llama-3.3-70b-versatile) -> Gemini 1.5 Flash -> species fallback.
+    Get free Groq key (no CC): https://console.groq.com/keys
+    """
+    import httpx as _httpx
+
+    species = str(body.get("species", "animal")).strip()
+    injury = str(body.get("injuryDescription", "")).strip()
+    location_ctx = str(body.get("locationContext", "street / public place")).strip()
+    language = str(body.get("language", "English")).strip()
+
+    system_prompt = (
+        "You are Sita, a warm and calm AI animal rescue guide for Karuna -- "
+        "an Indian street animal rescue platform. "
+        "You help citizens who have found injured stray animals. "
+        "Respond in clear, simple language a non-expert can follow on the street. "
+        "If the user writes in Hindi or Telugu, reply in the same language. "
+        "Keep replies concise: 3-5 numbered steps maximum. "
+        "Never recommend home surgery. Always advise contacting a local vet or NGO."
+    )
+    user_message = (
+        f"Animal: {species}\n"
+        f"Situation: {injury}\n"
+        f"Location: {location_ctx}\n"
+        f"Language preference: {language}\n\n"
+        "What should the person do right now? Give numbered steps."
+    )
+
+    def _parse(text):
+        parsed = [
+            l.strip().lstrip("*-+\xe2\x80\xa2123456789. ").strip()
+            for l in text.splitlines()
+            if l.strip() and len(l.strip()) > 10
+        ]
+        return parsed if parsed else [text.strip()]
+
+    # 1. Groq (fastest, free, no CC needed)
+    groq_key = os.getenv("GROQ_API_KEY", "")
+    if groq_key:
+        try:
+            async with _httpx.AsyncClient(timeout=15) as client:
+                resp = await client.post(
+                    "https://api.groq.com/openai/v1/chat/completions",
+                    headers={"Authorization": f"Bearer {groq_key}", "Content-Type": "application/json"},
+                    json={
+                        "model": "llama-3.3-70b-versatile",
+                        "messages": [
+                            {"role": "system", "content": system_prompt},
+                            {"role": "user", "content": user_message},
+                        ],
+                        "temperature": 0.4,
+                        "max_tokens": 512,
+                    },
+                )
+            if resp.status_code == 200:
+                text_out = resp.json()["choices"][0]["message"]["content"].strip()
+                if text_out:
+                    return {
+                        "immediateSteps": _parse(text_out),
+                        "doNotDo": ["Do not apply human medicines without vet advice", "Do not force-feed an unconscious animal"],
+                        "whenToCallVet": "Contact the nearest vet or Karuna NGO if bleeding is heavy or breathing is labored.",
+                        "estimatedWaitAdvice": "Keep the animal calm, shaded, and still until help arrives.",
+                        "source": "groq",
+                        "rawText": text_out,
+                    }
+        except Exception as e:
+            print(f"Groq Sita failed: {e}")
+
+    # 2. Gemini fallback
+    gemini_key = os.getenv("GEMINI_API_KEY", "")
+    if gemini_key:
+        try:
+            async with _httpx.AsyncClient(timeout=15) as client:
+                resp = await client.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={gemini_key}",
+                    json={
+                        "contents": [{"parts": [{"text": f"{system_prompt}\n\n{user_message}"}]}],
+                        "generationConfig": {"temperature": 0.4, "maxOutputTokens": 512},
+                    },
+                )
+            if resp.status_code == 200:
+                text_out = (
+                    resp.json().get("candidates", [{}])[0]
+                    .get("content", {}).get("parts", [{}])[0]
+                    .get("text", "").strip()
+                )
+                if text_out:
+                    return {
+                        "immediateSteps": _parse(text_out),
+                        "doNotDo": ["Do not apply human medicines without vet advice", "Do not force-feed an unconscious animal"],
+                        "whenToCallVet": "Contact the nearest vet or Karuna NGO if bleeding is heavy or breathing is labored.",
+                        "estimatedWaitAdvice": "Keep the animal calm, shaded, and still until help arrives.",
+                        "source": "gemini",
+                        "rawText": text_out,
+                    }
+        except Exception as e:
+            print(f"Gemini Sita failed: {e}")
+
+    # 3. Species-specific structured fallback (always works offline)
+    _FB = {
+        "dog": {
+            "steps": [
+                "Approach slowly and calmly -- do not run or shout near the dog.",
+                "Offer clean water in a shallow container and soft food if available.",
+                "Gently clean visible wounds with diluted turmeric water or saline.",
+                "Do not pull embedded objects -- stabilize and call a vet.",
+                "Contact your nearest Karuna NGO for emergency dispatch.",
+            ],
+            "doNot": ["Do not force-feed", "Do not drag the injured limb", "Do not apply Dettol directly"],
+        },
+        "cat": {
+            "steps": [
+                "Wrap the cat gently in a soft towel to prevent scratching.",
+                "Place in a dark, quiet box with air holes -- darkness calms cats.",
+                "Do NOT use Dettol, Savlon, or Tea Tree oil -- toxic to cats.",
+                "Offer water via syringe only; do not force-feed.",
+                "Transport to the nearest vet clinic immediately.",
+            ],
+            "doNot": ["Do not use Dettol or Tea Tree oil", "Do not force-feed", "Do not leave unattended outdoors"],
+        },
+        "cow": {
+            "steps": [
+                "Keep the cow calm and seated (sternal recumbency) in a shaded area.",
+                "Do NOT force the animal to stand on an injured limb.",
+                "Offer fresh water and green fodder within neck reach.",
+                "Apply D-Mag or Topicure spray to keep flies away from wounds.",
+                "Call a large-animal vet or NGO with a hydraulic crane ambulance.",
+            ],
+            "doNot": ["Do not beat or force movement", "Do not apply harsh chemicals", "Do not leave without shade"],
+        },
+        "horse": {
+            "steps": [
+                "Keep the horse completely still -- running on a fracture is fatal.",
+                "Support the injured limb gently without applying pressure to it.",
+                "Call an equine vet immediately -- this is an emergency.",
+                "For colic: walk slowly, do not let the horse roll.",
+                "Stay with the horse and keep it calm.",
+            ],
+            "doNot": ["Do not allow running", "Do not splint yourself", "Do not leave unattended"],
+        },
+        "bird": {
+            "steps": [
+                "Place the bird in a dark cardboard box with air holes.",
+                "Keep warm with a wrapped hot water bottle under half the box.",
+                "Do NOT force water -- birds easily aspirate.",
+                "Do NOT straighten a broken wing without vet guidance.",
+                "Contact an avian vet or wildlife rescue immediately.",
+            ],
+            "doNot": ["Do not force-feed water", "Do not fix wing yourself", "Do not expose to bright light"],
+        },
+    }
+    fb = _FB.get(species.lower(), _FB["dog"])
     return {
-        "immediateSteps": [first_aid, "Approach slowly, stabilize structural injuries.", "Notify local NGO responder."],
-        "doNotDo": ["Do not force feed", "Do not drag injured limb", "Do not apply harsh chemicals"],
-        "whenToCallVet": "Immediately if bleeding doesn't stop or breathing is labored.",
-        "estimatedWaitAdvice": "Rest the animal in a shaded location and keep still."
+        "immediateSteps": fb["steps"],
+        "doNotDo": fb["doNot"],
+        "whenToCallVet": "Immediately if bleeding does not stop or breathing is labored.",
+        "estimatedWaitAdvice": "Rest the animal in a shaded location and keep still.",
+        "source": "fallback",
     }
 
 @app.get("/api/ai/summary/{case_id}")

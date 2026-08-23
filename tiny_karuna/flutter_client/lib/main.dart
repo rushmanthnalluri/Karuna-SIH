@@ -644,9 +644,11 @@ class _SkinTabState extends State<SkinTab> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        '🐾 Species: ${_result!['species']['detected']}',
-                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                      Expanded(
+                        child: Text(
+                          '🐾 ${_result!['species']['detected'] ?? 'Unknown Species'}',
+                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                        ),
                       ),
                       Text(
                         '${((_result!['species']['confidence'] ?? 0.0) * 100).toStringAsFixed(1)}% Match',
@@ -654,16 +656,12 @@ class _SkinTabState extends State<SkinTab> {
                       ),
                     ],
                   ),
-                  Text(
-                    'Scientific: ${_result!['species']['scientificName']}',
-                    style: const TextStyle(fontStyle: FontStyle.italic, fontSize: 12, color: Colors.grey),
-                  ),
                   const Divider(),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        '👁️ Skin Condition: ${_result!['skinClassification']['clinicalName']}',
+                        '👁️ Skin: ${_result!['skinClassification']['condition'] ?? 'N/A'}',
                         style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Colors.teal),
                       ),
                       Text(
@@ -682,13 +680,13 @@ class _SkinTabState extends State<SkinTab> {
               width: double.infinity,
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: _result!['triage']['severity'] == 'critical'
+                color: (_result!['triage']['severity'] ?? '').toString().toLowerCase() == 'critical'
                     ? Colors.red.shade50
-                    : (_result!['triage']['severity'] == 'urgent' ? Colors.orange.shade50 : Colors.green.shade50),
+                    : ((_result!['triage']['severity'] ?? '').toString().toLowerCase() == 'urgent' ? Colors.orange.shade50 : Colors.green.shade50),
                 border: Border.all(
-                  color: _result!['triage']['severity'] == 'critical'
+                  color: (_result!['triage']['severity'] ?? '').toString().toLowerCase() == 'critical'
                       ? Colors.red.shade300
-                      : (_result!['triage']['severity'] == 'urgent' ? Colors.orange.shade300 : Colors.green.shade300),
+                      : ((_result!['triage']['severity'] ?? '').toString().toLowerCase() == 'urgent' ? Colors.orange.shade300 : Colors.green.shade300),
                 ),
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -696,13 +694,13 @@ class _SkinTabState extends State<SkinTab> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '🚨 Triage Priority: ${_result!['triage']['severity'].toString().toUpperCase()}',
+                    '🚨 Triage Priority: ${(_result!['triage']['severity'] ?? 'UNKNOWN').toString().toUpperCase()}',
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 16,
-                      color: _result!['triage']['severity'] == 'critical'
+                      color: (_result!['triage']['severity'] ?? '').toString().toLowerCase() == 'critical'
                           ? Colors.red.shade900
-                          : (_result!['triage']['severity'] == 'urgent' ? Colors.orange.shade900 : Colors.green.shade900),
+                          : ((_result!['triage']['severity'] ?? '').toString().toLowerCase() == 'urgent' ? Colors.orange.shade900 : Colors.green.shade900),
                     ),
                   ),
                   const SizedBox(height: 6),

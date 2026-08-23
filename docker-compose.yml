@@ -42,26 +42,22 @@ services:
 
   backend:
     build:
-      context: ./backend/springboot
+      context: ./backend/fastapi
       dockerfile: Dockerfile
     container_name: karuna-backend
     ports:
       - "8081:8081"
-    env_file:
-      - ./backend/springboot/.env
     environment:
-      - SPRING_PROFILES_ACTIVE=prod
-      - KARUNA_JWT_SECRET=replace-with-at-least-32-random-characters
-      - KARUNA_UPLOAD_BASE_URL=http://localhost:8081
+      - DATABASE_URL=postgresql+asyncpg://karuna:replace-with-a-local-password@postgres:5432/karuna
+      - JWT_SECRET=replace-with-at-least-32-random-characters
+      - JWT_ISSUER=karuna
+      - ALLOWED_ORIGINS=http://localhost:3001,http://localhost:3002,http://localhost:5173,http://localhost:5174
+      - SERVER_PORT=8081
     depends_on:
       postgres:
         condition: service_healthy
-      mongodb:
-        condition: service_started
       ai-service:
         condition: service_started
-    volumes:
-      - ./backend/springboot/uploads:/app/uploads
     restart: unless-stopped
 
 volumes:
