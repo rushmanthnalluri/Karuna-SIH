@@ -239,3 +239,4 @@ Maintained by the **Karuna Team**.
   - Phase 2: AI Features (rescue triage, animal prediction, Sita chatbot)
   - Phase 3: Integrations (file upload, WebSocket, email, background jobs)
   - Phase 4: Production (Docker, K8s, monitoring, CI/CD)
+"# Karuna-SIH" 
