@@ -1,0 +1,59 @@
+{
+ "agent_id": "agent-058",
+ "task": "Team F independent registry verification: re-evaluate winning checkpoint (EXP-007 train/weights/best.pt; models/candidates/skin_classifier_v2.pt absent) on canonical VALIDATION split (n=428, datasets/manifest_seed.json role VALIDATION) with own eval loop + sklearn metrics, compare vs experiments/EXP-007/record.json. No run_train.py, no record.json numbers used in evaluation. Holdouts untouched.",
+ "status": "completed",
+ "timestamp": "2026-08-25T12:13:13Z",
+ "samples_evaluated": 428,
+ "findings": [
+  "Checkpoint identity verified: sha256(best.pt)=f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d, identical to record.json checkpoint_sha256.",
+  "Independent eval (own loop, ultralytics inference only for checkpoint loading, sklearn metrics): val_top1=0.8949 vs record 0.8949 -> MATCH.",
+  "val_macroF1=0.8799 vs record 0.8799 -> MATCH.",
+  "Per-class recall MATCH on all 6 classes: Dermatitis 0.8506, Fungal_infections 0.6667, Healthy 0.9130, Hypersensitivity 0.9677, demodicosis 0.9885, ringworm 0.9245 (identical to record).",
+  "Per-class precision/f1/support also identical for all classes.",
+  "Full 6x6 confusion matrix identical to record (383/428 correct; errors concentrated in Fungal_infections 16/48 misclassified).",
+  "VALIDATION manifest integrity: 428/428 files present, supports match record (87/48/69/31/87/106).",
+  "REPRODUCIBILITY GATE: PASS. EXP-007 record.json numbers are exactly reproducible; EXP-007 stands as verified winner (0.8949 top1 / 0.8799 macroF1)."
+ ],
+ "metrics": {
+  "checkpoint_sha256_match": true,
+  "n_val": 428,
+  "val_top1_independent": 0.8949,
+  "val_top1_record": 0.8949,
+  "val_top1_match": true,
+  "val_macroF1_independent": 0.8799,
+  "val_macroF1_record": 0.8799,
+  "val_macroF1_match": true,
+  "per_class_recall_match": {
+   "Dermatitis": true,
+   "Fungal_infections": true,
+   "Healthy": true,
+   "Hypersensitivity": true,
+   "demodicosis": true,
+   "ringworm": true
+  },
+  "confusion_matrix_match": true,
+  "per_class_recalls_independent": {
+   "Dermatitis": 0.8506,
+   "Fungal_infections": 0.6667,
+   "Healthy": 0.913,
+   "Hypersensitivity": 0.9677,
+   "demodicosis": 0.9885,
+   "ringworm": 0.9245
+  },
+  "reproducibility_gate": "PASS"
+ },
+ "failures": [],
+ "evidence": [
+  "experiments/EXP-007/train/weights/best.pt (sha256 f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d, matches record)",
+  "datasets/manifest_seed.json role=VALIDATION, n=428, 0 missing files",
+  "experiments/EXP-007/record.json (comparison target only)",
+  "Independent eval via heredoc python on .venv-eval (torch 2.13.0+cpu, ultralytics 8.4.127, sklearn 1.9.0), exit code 0, all 428 images scored",
+  "models/candidates/skin_classifier_v2.pt not present -> fell back to EXP-007 best.pt per assignment"
+ ],
+ "confidence": 0.99,
+ "limitations": [
+  "models/candidates/skin_classifier_v2.pt does not exist yet, so verification targeted EXP-007 train/weights/best.pt; if agent-054 later writes v2, it needs a separate verification pass.",
+  "Eval used CPU torch 2.13.0+cpu with ultralytics 8.4.127 default predict settings (imgsz default); exact match confirms the record was produced under the same convention.",
+  "Only top-1 argmax predictions compared; per-image probability vectors were not diffed against the original run (no stored reference exists)."
+ ]
+}

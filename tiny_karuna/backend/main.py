@@ -1,5 +1,6 @@
 import io
 import os
+import re
 import uuid
 import math
 from datetime import datetime, timedelta
@@ -7,7 +8,7 @@ from typing import Optional, List
 
 import pandas as pd
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Depends, Body, Request
 from fastapi.responses import JSONResponse
@@ -17,6 +18,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import or_
 from sqlalchemy.orm import Session, joinedload
 from ultralytics import YOLO
+
+# Phase-2 safety stack: quality -> OOD (raw MSP) -> calibrated uncertainty band
+from skin_gate import SkinGate
 
 # Database & security utilities
 from database import get_db, engine, Base, JWT_SECRET, MONGODB_URI
@@ -37,6 +41,7 @@ skin_model = None
 diagnosis_model = None
 symptom_nlp_model = None
 yolo_model = None
+skin_gate = None
 
 # Model paths
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -45,6 +50,11 @@ UPLOADS_DIR = os.path.join(BASE_DIR, "uploads")
 
 # Create uploads folder if not exists
 os.makedirs(UPLOADS_DIR, exist_ok=True)
+
+# Team J, Wave 4b upload hardening caps (agent-093 DoS finding: an 8000x8000
+# upload caused ~+1.5GB transient RSS; no wire-size or pixel-count cap existed).
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MB wire cap
+MAX_IMAGE_PIXELS = 20_000_000        # decoded-pixel cap (20 MP)
 
 # COCO mappings & scientific names
 SPECIES_CLASSES = {15: "cat", 16: "dog", 17: "horse", 18: "sheep", 19: "cow", 14: "bird"}
@@ -140,7 +150,7 @@ def health_endpoint():
     }
 
 def load_ml_models():
-    global triage_model, pain_model, skin_model, diagnosis_model, symptom_nlp_model, yolo_model
+    global triage_model, pain_model, skin_model, diagnosis_model, symptom_nlp_model, yolo_model, skin_gate
     try:
         yolo_model = YOLO("yolov8n.pt")
         print("🐾 Loaded Standard YOLOv8 model successfully!")
@@ -170,6 +180,16 @@ def load_ml_models():
             print("🐾 Loaded YOLOv8 Skin Disease model successfully!")
         except Exception as e:
             print(f"⚠️ Error loading skin model: {e}")
+
+    # Arm the Phase-2 safety gate on the freshly loaded skin model.
+    # Gate unavailable => endpoints fail CLOSED (503), never bypassed.
+    skin_gate = None
+    if skin_model is not None:
+        try:
+            skin_gate = SkinGate(skin_model, os.path.join(BASE_DIR, "gate_thresholds.json"))
+            print("🛡️ Skin safety gate armed (quality -> OOD -> calibrated uncertainty).")
+        except Exception as e:
+            print(f"⚠️ Error arming skin safety gate: {e}")
 
     diag_path = os.path.join(MODELS_DIR, "diagnosis_model.joblib")
     if os.path.exists(diag_path):
@@ -758,6 +778,50 @@ def get_donations_for_case(case_id: int, db: Session = Depends(get_db)):
 # 🧬 AI CLINICAL PIPELINE DIAGNOSTIC ENDPOINTS
 # =================================================================
 
+def _prepare_image(contents: bytes) -> Image.Image:
+    """Decode upload bytes into an RGB PIL image — Team J (Wave 4b) hardening:
+    - decoded-pixel DoS cap BEFORE full decode (agent-093: 8000x8000 upload
+      -> ~+1.5GB transient RSS); raises HTTP 413 when over MAX_IMAGE_PIXELS.
+    - EXIF orientation applied (agent-093 LOW: JPEGs were assessed sideways).
+    - alpha flattened onto white (agent-093: fully-transparent PNGs gamed the
+      sharpness check with invisible garbage RGB).
+    Decode errors propagate to the caller (converted to a sanitized 400 there).
+    """
+    image = Image.open(io.BytesIO(contents))
+    if image.width * image.height > MAX_IMAGE_PIXELS:
+        raise HTTPException(status_code=413, detail="Uploaded image exceeds the maximum supported resolution.")
+    image = ImageOps.exif_transpose(image)
+    if image.mode in ("RGBA", "LA") or (image.mode == "P" and "transparency" in image.info):
+        rgba = image.convert("RGBA")
+        background = Image.new("RGB", rgba.size, (255, 255, 255))
+        background.paste(rgba, mask=rgba.split()[-1])
+        return background
+    return image.convert("RGB")
+
+
+def _coerce_float(value, field: str, lo: float = None, hi: float = None, lo_exclusive: bool = False) -> float:
+    """Team J (agent-086 type-juggling fix): non-numeric, non-finite or
+    out-of-range input yields a sanitized HTTP 422 instead of an unhandled 500."""
+    try:
+        v = float(value)
+    except (TypeError, ValueError, OverflowError):
+        raise HTTPException(status_code=422, detail=f"Field '{field}' must be a valid number.")
+    if not math.isfinite(v):
+        raise HTTPException(status_code=422, detail=f"Field '{field}' must be a valid number.")
+    if lo is not None and (v <= lo if lo_exclusive else v < lo):
+        raise HTTPException(status_code=422, detail=f"Field '{field}' is outside the allowed range.")
+    if hi is not None and v > hi:
+        raise HTTPException(status_code=422, detail=f"Field '{field}' is outside the allowed range.")
+    return v
+
+
+def _coerce_int(value, field: str) -> int:
+    """Team J (agent-086 type-juggling fix): see _coerce_float."""
+    try:
+        return int(value)
+    except (TypeError, ValueError, OverflowError):
+        raise HTTPException(status_code=422, detail=f"Field '{field}' must be a valid integer.")
+
 @app.post("/diagnose-image")
 @app.post("/api/ai/analyze-photo")
 async def diagnose_image(
@@ -768,8 +832,30 @@ async def diagnose_image(
     
     try:
         contents = await file.read()
-        image = Image.open(io.BytesIO(contents)).convert("RGB")
+        # Team J (agent-093): wire-size DoS cap before any decode work.
+        if len(contents) > MAX_UPLOAD_BYTES:
+            raise HTTPException(status_code=413, detail="Uploaded file exceeds the maximum allowed size (10 MB).")
+        try:
+            image = _prepare_image(contents)
+        except HTTPException:
+            raise
+        except Exception:
+            raise HTTPException(status_code=400, detail="Uploaded file is not a valid or supported image.")
         desc_text = str(description).strip()
+
+        # Skin classifier is the core of image diagnosis: fail CLOSED when unavailable
+        # (previously this silently returned "Healthy"/0.0 — see OOS evaluation audit).
+        if skin_model is None:
+            raise HTTPException(status_code=503, detail="Skin classification model is unavailable. Image diagnosis is temporarily disabled.")
+        # Fail CLOSED when the safety gate is not armed: never serve ungated output.
+        if skin_gate is None:
+            raise HTTPException(status_code=503, detail="Skin safety gate is unavailable. Image diagnosis is temporarily disabled.")
+
+        # Phase-2 safety gate: quality -> OOD (raw MSP) -> calibrated uncertainty.
+        # Rejections return HTTP 200 with a status:'rejected' body (client-compatible).
+        gate_result = skin_gate.evaluate(image)
+        if gate_result["status"] == "rejected":
+            return gate_result
         
         # 1. Species Detection (YOLOv8 Standard)
         detected_species = "dog"  # Default fallback
@@ -785,10 +871,11 @@ async def diagnose_image(
                         species_conf = float(box.conf[0])
                         break
         
-        # Override species if explicitly mentioned in description text
+        # Override species if explicitly mentioned in description text.
+        # Word-boundary matching: prevents 'cat' matching inside 'cattle'/'cataract' etc.
         desc_lower = desc_text.lower()
         for sp in ["dog", "cat", "cow", "horse", "sheep", "bird", "pig", "rabbit"]:
-            if sp in desc_lower:
+            if re.search(rf"\b{sp}\b", desc_lower):
                 detected_species = sp
                 species_conf = 1.0
                 break
@@ -798,17 +885,11 @@ async def diagnose_image(
         formatted_species = f"{detected_species.capitalize()} ({sci_name})"
 
         # 2. Skin Disease Classification (YOLOv8-cls)
-        skin_condition = "Healthy"
-        skin_conf = 0.0
-        
-        if skin_model is not None:
-            skin_results = skin_model(image)
-            for r in skin_results:
-                if r.probs is not None:
-                    top1_idx = int(r.probs.top1)
-                    skin_conf = float(r.probs.top1conf)
-                    skin_condition = r.names[top1_idx]
-                    break
+        # Dedup (agent-087 double-inference finding): reuse the safety gate's
+        # own forward pass. status == "ok" guarantees the gate ran inference on
+        # this exact image; top1 label/conf are identical to a fresh call.
+        skin_condition = gate_result["top1_label"]
+        skin_conf = gate_result["top1_conf_raw"]
         
         # Robust clinical lookup
         skin_key = skin_condition.lower().strip()
@@ -961,13 +1042,21 @@ async def diagnose_image(
 
         return {
             "success": True,
+            "verdict": gate_result["verdict"],
+            "quality": gate_result["quality"],
+            "oodScore": gate_result["oodScore"],
+            "calibratedConfidence": gate_result["calibratedConfidence"],
+            "uncertain": gate_result["uncertain"],
+            "escalate": gate_result["escalate"],
             "species": {
                 "detected": formatted_species,
                 "confidence": species_conf
             },
             "skinClassification": {
                 "condition": formatted_skin,
-                "confidence": skin_conf
+                "confidence": skin_conf,
+                "uncertain": skin_conf < 0.5,
+                "lowConfidenceWarning": (gate_result["message"] if gate_result["uncertain"] else ("Low model confidence — treat this result as unreliable and consult a veterinarian." if skin_conf < 0.5 else None))
             },
             "symptomNLP": {
                 "condition": formatted_symptom,
@@ -988,11 +1077,21 @@ async def diagnose_image(
                 "confidence": diag_conf,
                 "firstAid": med_info["firstAid"],
                 "therapeutics": med_info["therapeutics"]
+            },
+            "modelsUsed": {
+                "species_yolo": yolo_model is not None,
+                "skin_classifier": skin_model is not None,
+                "symptom_nlp": symptom_nlp_model is not None,
+                "triage": triage_model is not None,
+                "pain": pain_model is not None,
+                "diagnosis": diagnosis_model is not None
             }
         }
-        
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=500, detail="Image diagnosis failed due to an internal error.")
 
 @app.post("/predict-triage")
 @app.post("/api/ai/analyze")
@@ -1002,22 +1101,19 @@ async def predict_triage_endpoint(body: dict = Body(...)):
     injury_type = str(body.get("injuryType", body.get("injury_type", "injury"))).lower().strip()
     description = str(body.get("description", ""))
     
-    if triage_model is not None:
-        try:
-            input_df = pd.DataFrame([{
-                "species": species,
-                "injury": injury_type,
-                "desc": description
-            }])
-            prediction = triage_model.predict(input_df)[0]
-            probs = triage_model.predict_proba(input_df)[0]
-            conf = float(max(probs))
-        except Exception as e:
-            prediction = "routine"
-            conf = 0.5
-    else:
-        prediction = "routine"
-        conf = 0.5
+    if triage_model is None:
+        raise HTTPException(status_code=503, detail="Triage model is unavailable.")
+    try:
+        input_df = pd.DataFrame([{
+            "species": species,
+            "injury": injury_type,
+            "desc": description
+        }])
+        prediction = triage_model.predict(input_df)[0]
+        probs = triage_model.predict_proba(input_df)[0]
+        conf = float(max(probs))
+    except Exception:
+        raise HTTPException(status_code=502, detail="Triage inference failed.")
         
     cost = 5000 if prediction == "critical" else (2500 if prediction == "urgent" else 1000)
     return {
@@ -1034,37 +1130,35 @@ async def predict_pain_endpoint(body: dict = Body(...)):
     breed = str(body.get("breed", "unknown_breed")).lower().strip()
     sex = str(body.get("sex", "unknown_sex")).lower().strip()
     neuter_status = str(body.get("neuterStatus", "unknown_status")).lower().strip()
-    weight = float(body.get("weight", 15.0))
-    gcps_1 = int(body.get("gcps1", 0))
-    gcps_2 = int(body.get("gcps2", 0))
-    gcps_3 = int(body.get("gcps3", 0))
-    gcps_4 = int(body.get("gcps4", 0))
-    temperature = float(body.get("temperature", 38.5))
-    heart_rate = float(body.get("heartRate", 100.0))
+    # Team J (agent-086): sanitized 422 on type-juggled / out-of-range numerics.
+    weight = _coerce_float(body.get("weight", 15.0), "weight", lo=0.0, lo_exclusive=True)
+    gcps_1 = _coerce_int(body.get("gcps1", 0), "gcps1")
+    gcps_2 = _coerce_int(body.get("gcps2", 0), "gcps2")
+    gcps_3 = _coerce_int(body.get("gcps3", 0), "gcps3")
+    gcps_4 = _coerce_int(body.get("gcps4", 0), "gcps4")
+    temperature = _coerce_float(body.get("temperature", 38.5), "temperature", lo=30.0, hi=45.0)
+    heart_rate = _coerce_float(body.get("heartRate", 100.0), "heartRate", lo=20.0, hi=300.0)
     
-    if pain_model is not None:
-        try:
-            input_df = pd.DataFrame([{
-                "Breed": breed,
-                "Sex": sex,
-                "Neuter status": neuter_status,
-                "Weight": weight,
-                "gcps_1": gcps_1,
-                "gcps_2": gcps_2,
-                "gcps_3": gcps_3,
-                "gcps_4": gcps_4,
-                "temperature": temperature,
-                "heart_rate": heart_rate
-            }])
-            prediction = pain_model.predict(input_df)[0]
-            probs = pain_model.predict_proba(input_df)[0]
-            conf = float(max(probs))
-        except Exception as e:
-            prediction = "mild"
-            conf = 0.5
-    else:
-        prediction = "mild"
-        conf = 0.5
+    if pain_model is None:
+        raise HTTPException(status_code=503, detail="Pain model is unavailable.")
+    try:
+        input_df = pd.DataFrame([{
+            "Breed": breed,
+            "Sex": sex,
+            "Neuter status": neuter_status,
+            "Weight": weight,
+            "gcps_1": gcps_1,
+            "gcps_2": gcps_2,
+            "gcps_3": gcps_3,
+            "gcps_4": gcps_4,
+            "temperature": temperature,
+            "heart_rate": heart_rate
+        }])
+        prediction = pain_model.predict(input_df)[0]
+        probs = pain_model.predict_proba(input_df)[0]
+        conf = float(max(probs))
+    except Exception:
+        raise HTTPException(status_code=502, detail="Pain inference failed.")
         
     advice = "No immediate pain medication indicated. Monitor closely."
     if prediction == "moderate":
@@ -1080,34 +1174,75 @@ async def predict_pain_endpoint(body: dict = Body(...)):
 
 @app.post("/predict-skin")
 async def predict_skin_endpoint(file: UploadFile = File(...)):
-    global skin_model
+    global skin_model, skin_gate
+
+    # Fail CLOSED: never report a fabricated "Healthy" when the model is down
+    # (previously returned HTTP 200 "Healthy"/0.0 — critical fail-open flaw
+    # identified by the OOS evaluation, see karuna-oos-evaluation/audit_report.json).
+    if skin_model is None:
+        raise HTTPException(status_code=503, detail="Skin classification model is unavailable.")
+    # Fail CLOSED when the safety gate is not armed: never serve ungated output.
+    if skin_gate is None:
+        raise HTTPException(status_code=503, detail="Skin safety gate is unavailable. Image screening is temporarily disabled.")
+
     try:
         contents = await file.read()
-        image = Image.open(io.BytesIO(contents)).convert("RGB")
-        skin_condition = "Healthy"
-        skin_conf = 0.0
-        
-        if skin_model is not None:
-            results = skin_model(image)
-            for r in results:
-                if r.probs is not None:
-                    top1_idx = int(r.probs.top1)
-                    skin_conf = float(r.probs.top1conf)
-                    skin_condition = r.names[top1_idx]
-                    break
-        
+        # Team J (agent-093): wire-size DoS cap before any decode work.
+        if len(contents) > MAX_UPLOAD_BYTES:
+            raise HTTPException(status_code=413, detail="Uploaded file exceeds the maximum allowed size (10 MB).")
+        try:
+            image = _prepare_image(contents)
+        except HTTPException:
+            raise
+        except Exception:
+            raise HTTPException(status_code=400, detail="Uploaded file is not a valid or supported image.")
+
+        # Phase-2 safety gate: quality -> OOD (raw MSP) -> calibrated uncertainty.
+        # Rejections return HTTP 200 with a status:'rejected' body (client-compatible).
+        gate_result = skin_gate.evaluate(image)
+        if gate_result["status"] == "rejected":
+            return gate_result
+
+        # Dedup (agent-087 double-inference finding): reuse the gate's forward
+        # pass — identical top1 label/conf to a fresh skin_model(image) call.
+        skin_condition = gate_result["top1_label"]
+        skin_conf = gate_result["top1_conf_raw"]
+
         skin_key = skin_condition.lower().strip()
         clinical_skin_name = CLINICAL_SKIN.get(skin_key, skin_condition)
         clean_first_skin = skin_condition.replace("_", " ").capitalize()
         formatted_skin = f"{clean_first_skin} ({clinical_skin_name})"
-        
+
+        # Input-quality gate: the classifier was trained at 128px; far smaller
+        # sources lose lesion texture and collapse to overconfident predictions.
+        quality_warning = None
+        if max(image.size) < 96:
+            quality_warning = "Image resolution is very low; skin-condition predictions on low-resolution images are unreliable."
+
+        # `uncertain`/`escalate` are driven by the Phase-2 gate's calibrated
+        # uncertainty band (supersedes the old raw-conf < 0.5 heuristic).
+        uncertain = gate_result["uncertain"]
+        if uncertain:
+            low_conf_warning = gate_result["message"]  # vet-confirmation wording
+        else:
+            low_conf_warning = ("Low model confidence — treat this result as unreliable and consult a veterinarian." if skin_conf < 0.5 else None)
         return {
             "skinClass": clean_first_skin,
             "confidence": skin_conf,
-            "message": f"Identified skin condition: {formatted_skin}."
+            "uncertain": uncertain,
+            "lowConfidenceWarning": low_conf_warning,
+            "inputQualityWarning": quality_warning,
+            "message": f"Identified skin condition: {formatted_skin}.",
+            "verdict": gate_result["verdict"],
+            "quality": gate_result["quality"],
+            "oodScore": gate_result["oodScore"],
+            "calibratedConfidence": gate_result["calibratedConfidence"],
+            "escalate": gate_result["escalate"],
         }
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=500, detail="Skin classification failed due to an internal error.")
 
 @app.post("/predict-diagnosis")
 async def predict_diagnosis_endpoint(body: dict = Body(...)):
@@ -1115,53 +1250,51 @@ async def predict_diagnosis_endpoint(body: dict = Body(...)):
     animal_type = str(body.get("animalType", "dog")).capitalize().strip()
     breed = str(body.get("breed", "Unknown"))
     gender = str(body.get("gender", "Unknown"))
-    age = float(body.get("age", 3.0))
-    weight = float(body.get("weight", 15.0))
-    temperature = float(body.get("temperature", 38.5))
-    heart_rate = float(body.get("heartRate", 100.0))
-    appetite_loss = int(body.get("appetiteLoss", 0))
-    vomiting = int(body.get("vomiting", 0))
-    diarrhea = int(body.get("diarrhea", 0))
-    coughing = int(body.get("coughing", 0))
-    labored_breathing = int(body.get("laboredBreathing", 0))
-    lameness = int(body.get("lameness", 0))
-    skin_lesions = int(body.get("skinLesions", 0))
-    nasal_discharge = int(body.get("nasalDischarge", 0))
-    eye_discharge = int(body.get("eyeDischarge", 0))
+    # Team J (agent-086): sanitized 422 on type-juggled / out-of-range numerics.
+    age = _coerce_float(body.get("age", 3.0), "age", lo=0.0, hi=60.0)
+    weight = _coerce_float(body.get("weight", 15.0), "weight", lo=0.0, lo_exclusive=True)
+    temperature = _coerce_float(body.get("temperature", 38.5), "temperature", lo=30.0, hi=45.0)
+    heart_rate = _coerce_float(body.get("heartRate", 100.0), "heartRate", lo=20.0, hi=300.0)
+    appetite_loss = _coerce_int(body.get("appetiteLoss", 0), "appetiteLoss")
+    vomiting = _coerce_int(body.get("vomiting", 0), "vomiting")
+    diarrhea = _coerce_int(body.get("diarrhea", 0), "diarrhea")
+    coughing = _coerce_int(body.get("coughing", 0), "coughing")
+    labored_breathing = _coerce_int(body.get("laboredBreathing", 0), "laboredBreathing")
+    lameness = _coerce_int(body.get("lameness", 0), "lameness")
+    skin_lesions = _coerce_int(body.get("skinLesions", 0), "skinLesions")
+    nasal_discharge = _coerce_int(body.get("nasalDischarge", 0), "nasalDischarge")
+    eye_discharge = _coerce_int(body.get("eyeDischarge", 0), "eyeDischarge")
     
-    if diagnosis_model is not None:
-        try:
-            input_df = pd.DataFrame([{
-                'Animal_Type': animal_type,
-                'Breed': breed,
-                'Gender': gender,
-                'Age': age,
-                'Weight': weight,
-                'Body_Temperature': temperature,
-                'Heart_Rate': heart_rate,
-                'Symptom_1': 'None',
-                'Symptom_2': 'None',
-                'Symptom_3': 'None',
-                'Symptom_4': 'None',
-                'Appetite_Loss': appetite_loss,
-                'Vomiting': vomiting,
-                'Diarrhea': diarrhea,
-                'Coughing': coughing,
-                'Labored_Breathing': labored_breathing,
-                'Lameness': lameness,
-                'Skin_Lesions': skin_lesions,
-                'Nasal_Discharge': nasal_discharge,
-                'Eye_Discharge': eye_discharge
-            }])
-            prediction = diagnosis_model.predict(input_df)[0]
-            probs = diagnosis_model.predict_proba(input_df)[0]
-            conf = float(max(probs))
-        except Exception as e:
-            prediction = "Gastroenteritis"
-            conf = 0.5
-    else:
-        prediction = "Gastroenteritis"
-        conf = 0.5
+    if diagnosis_model is None:
+        raise HTTPException(status_code=503, detail="Diagnosis model is unavailable.")
+    try:
+        input_df = pd.DataFrame([{
+            'Animal_Type': animal_type,
+            'Breed': breed,
+            'Gender': gender,
+            'Age': age,
+            'Weight': weight,
+            'Body_Temperature': temperature,
+            'Heart_Rate': heart_rate,
+            'Symptom_1': 'None',
+            'Symptom_2': 'None',
+            'Symptom_3': 'None',
+            'Symptom_4': 'None',
+            'Appetite_Loss': appetite_loss,
+            'Vomiting': vomiting,
+            'Diarrhea': diarrhea,
+            'Coughing': coughing,
+            'Labored_Breathing': labored_breathing,
+            'Lameness': lameness,
+            'Skin_Lesions': skin_lesions,
+            'Nasal_Discharge': nasal_discharge,
+            'Eye_Discharge': eye_discharge
+        }])
+        prediction = diagnosis_model.predict(input_df)[0]
+        probs = diagnosis_model.predict_proba(input_df)[0]
+        conf = float(max(probs))
+    except Exception:
+        raise HTTPException(status_code=502, detail="Diagnosis inference failed.")
         
     diag_clean = prediction.lower().strip()
     med_info = None
@@ -1189,18 +1322,15 @@ async def predict_symptom_nlp_endpoint(body: dict = Body(...)):
     global symptom_nlp_model
     text = str(body.get("text", ""))
     
-    if symptom_nlp_model is not None:
-        try:
-            input_series = pd.Series([text])
-            prediction = symptom_nlp_model.predict(input_series)[0]
-            probs = symptom_nlp_model.predict_proba(input_series)[0]
-            conf = float(max(probs))
-        except Exception as e:
-            prediction = "Unknown"
-            conf = 0.5
-    else:
-        prediction = "Unknown"
-        conf = 0.5
+    if symptom_nlp_model is None:
+        raise HTTPException(status_code=503, detail="Symptom NLP model is unavailable.")
+    try:
+        input_series = pd.Series([text])
+        prediction = symptom_nlp_model.predict(input_series)[0]
+        probs = symptom_nlp_model.predict_proba(input_series)[0]
+        conf = float(max(probs))
+    except Exception:
+        raise HTTPException(status_code=502, detail="Symptom NLP inference failed.")
         
     nlp_key = prediction.lower().strip()
     clinical_symptom_name = CLINICAL_SYMPTOMS.get(nlp_key, prediction)

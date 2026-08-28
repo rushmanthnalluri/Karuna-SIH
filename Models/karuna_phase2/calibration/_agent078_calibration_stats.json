@@ -1,0 +1,90 @@
+{
+ "n_cal": 432,
+ "n_fit": 215,
+ "n_eval": 217,
+ "classes": {
+  "0": "Dermatitis",
+  "1": "Fungal_infections",
+  "2": "Healthy",
+  "3": "Hypersensitivity",
+  "4": "demodicosis",
+  "5": "ringworm"
+ },
+ "temperature": 1.2500000000000007,
+ "fit": {
+  "nll_T1": 0.35443413257598877,
+  "nll_T": 0.34238022806389024,
+  "ece_T1": 0.05657303998636648,
+  "ece_T": 0.0526572294013445,
+  "acc_T1": 0.8930232558139535,
+  "acc_T": 0.8930232558139535
+ },
+ "eval": {
+  "nll_T1": 0.40296444296836853,
+  "nll_T": 0.38436028361320496,
+  "ece_T1": 0.06695794207709178,
+  "ece_T": 0.05276658609166124,
+  "acc_T1": 0.8663594470046083,
+  "acc_T": 0.8663594470046083
+ },
+ "band_edges": {
+  "high_ge": 0.75,
+  "medium_ge": 0.3
+ },
+ "bands_fit": {
+  "high": {
+   "n": 173,
+   "correctness": 0.953757225433526,
+   "mean_conf": 0.956051766872406
+  },
+  "medium": {
+   "n": 41,
+   "correctness": 0.6341463414634146,
+   "mean_conf": 0.6075098514556885
+  },
+  "low": {
+   "n": 1,
+   "correctness": 1.0,
+   "mean_conf": 0.29792338609695435
+  }
+ },
+ "bands_eval": {
+  "high": {
+   "n": 176,
+   "correctness": 0.9488636363636364,
+   "mean_conf": 0.9557792544364929
+  },
+  "medium": {
+   "n": 40,
+   "correctness": 0.525,
+   "mean_conf": 0.5633929967880249
+  },
+  "low": {
+   "n": 1,
+   "correctness": 0.0,
+   "mean_conf": 0.2939404845237732
+  }
+ },
+ "margin_scan_fit": [
+  {
+   "margin_lt": 0.05,
+   "n": 3,
+   "correctness": 0.6666666666666666
+  },
+  {
+   "margin_lt": 0.1,
+   "n": 7,
+   "correctness": 0.5714285714285714
+  },
+  {
+   "margin_lt": 0.15,
+   "n": 8,
+   "correctness": 0.5
+  },
+  {
+   "margin_lt": 0.2,
+   "n": 8,
+   "correctness": 0.5
+  }
+ ]
+}

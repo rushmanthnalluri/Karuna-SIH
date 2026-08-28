@@ -1,0 +1,40 @@
+{
+ "model_id": "skin_classifier_v3 (EXP-E, phase-3 winner)",
+ "frozen_utc": "2026-08-28T15:42:49.300154+00:00",
+ "sha256": "ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd",
+ "role": "ROLLBACK BASELINE \u2014 never overwritten, never retrained",
+ "sealed_metrics": {
+  "holdoutB": {
+   "coverage_valid": 0.7206,
+   "acc_on_valid": 0.9615,
+   "acc_on_accepted": 0.9396,
+   "contract_aware_system": 0.8282,
+   "ece_T1.1": 0.1489
+  },
+  "holdoutA": {
+   "false_reassurance": "0/33",
+   "confident_false_accepts": "5/31 (cal>=0.8)",
+   "ood_capture": "24/31"
+  },
+  "attack_corpus_confident_unsupported": "8/263",
+  "panel_confident_FA": "8/27",
+  "validation_contract_aware": {
+   "top1": 0.9175,
+   "macroF1": 0.8851
+  }
+ },
+ "gate_config": {
+  "quality": "min_dim 224, sharpness 38.59, brightness [29.40,196.97], clip 0.35",
+  "ood": "argmax==Unsupported -> MSP<0.54959 -> Mahalanobis>81.732",
+  "temperature": 1.1,
+  "band": [
+   0.3,
+   0.69
+  ]
+ },
+ "source_artifacts": [
+  "karuna_phase3/models/candidates/MODEL_CARD_v3.json",
+  "karuna_phase3/validation/holdoutB_v3_benchmark.json",
+  "karuna_phase3/validation/holdoutA_v3_eval.json"
+ ]
+}

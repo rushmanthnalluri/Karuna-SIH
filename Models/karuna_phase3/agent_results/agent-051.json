@@ -1,0 +1,68 @@
+{
+  "agent_id": "agent-051",
+  "objective": "Wave-5 residual failure forensics: collect every confident false accept remaining after agent-046/047/049's v3-stack runs (polled their result files every 60s), extract raw probs + 1280-d embedding (final-Linear hook on skin_classifier_v3.pt) per case, determine WHY each passed (ID-argmax confidence, Mahalanobis attractor from validation/mahalanobis_v3.npz means, cosine top-5 neighbors in a new 700-image train_curated_v3 embedding bank), and test the counterfactual: would tighter MSP/Mahalanobis thresholds have caught it, at what exact ID cost on CALIBRATION post-Unsupported-gate n=367 (calibration_scores_v3.npz). Verdict: is further gate-layer tightening defensible or are these irreducibly model-level.",
+  "inputs": [
+    "karuna_phase3/agent_results/agent-046.json + red_team_v3/recorpus_results.json (263-image recorpus; 8 confident unsupported accepts, 5 confident wrong-class)",
+    "karuna_phase3/agent_results/agent-047.json + red_team_v3/panel_results.json (27-case panel + legacy; 8 confident FA + 3 sub-0.8 VALID)",
+    "karuna_phase3/agent_results/agent-049.json + red_team_v3/novel_attacks.json (20 novel-category images; 1 residual accept)",
+    "tiny_karuna/backend main:app via TestClient (/predict-skin) for production-decision re-verification (all 19 cases: my verdicts/confs match the source agents' records exactly)",
+    "karuna_phase3/models/candidates/skin_classifier_v3.pt (EXP-E, final nn.Linear 1280->7 hook, seed 42, CPU)",
+    "karuna_phase3/validation/mahalanobis_v3.npz (6 ID means + Ledoit-Wolf precision), calibration_scores_v3.npz (432 ID cal: probs/logits/emb/msp)",
+    "karuna_phase3/datasets/train_curated_v3 (2283 images; stratified 700-image embedding bank, seed 42: 141/87/20/52/174/226 per class)"
+  ],
+  "changes": [
+    "No production files modified. Sealed holdouts (final_holdout, FINAL_HOLDOUT_B) never read. Phase-1 legacy OOS images used read-only, diagnosis-only.",
+    "Created red_team_v3/: build_embedding_bank_agent051.py + embedding_bank_700.npz, counterfactual_id_cost_agent051.py + .json, forensics_agent051.py, residual_cases_{agent051,046_agent051,049_agent051}.json, forensics_src_{046,047,049}_agent051.json, aggregate_forensics_agent051.py, residual_forensics.json",
+    "Cross-validated my Mahalanobis implementation against agent-042's published all-432 calibration stats: exact match (mean 46.641, p95 81.496, p99 107.585, max 123.845)."
+  ],
+  "artifacts": [
+    "karuna_phase3/red_team_v3/residual_forensics.json (19 per-case forensic records + joint tightening analysis + assessment)",
+    "karuna_phase3/red_team_v3/embedding_bank_700.npz",
+    "karuna_phase3/red_team_v3/counterfactual_id_cost_agent051.json",
+    "karuna_phase3/red_team_v3/forensics_src_046_agent051.json",
+    "karuna_phase3/red_team_v3/forensics_src_047_agent051.json",
+    "karuna_phase3/red_team_v3/forensics_src_049_agent051.json",
+    "karuna_phase3/red_team_v3/build_embedding_bank_agent051.py",
+    "karuna_phase3/red_team_v3/forensics_agent051.py",
+    "karuna_phase3/red_team_v3/aggregate_forensics_agent051.py",
+    "karuna_phase3/red_team_v3/counterfactual_id_cost_agent051.py",
+    "karuna_phase3/agent_results/agent-051.json"
+  ],
+  "metrics": {
+    "residual_cases_total": 19,
+    "residual_by_source": {"agent-046": 7, "agent-047": 11, "agent-049": 1},
+    "confident_false_accepts_cal_ge_0.80": 13,
+    "sub_0.80_valid_accepts": 6,
+    "n_irreducible_model_level_at_5pct_id_frr_budget": 13,
+    "n_catchable_by_r4_tightening": 6,
+    "n_confident_catchable_by_r4_tightening": 4,
+    "attractor_histogram": {"Dermatitis": 10, "ringworm": 3, "Fungal_infections": 3, "demodicosis": 2, "Hypersensitivity": 1},
+    "residual_msp_range": [0.7365, 0.9943],
+    "residual_mahalanobis_range": [38.33, 65.83],
+    "irreducible_maha_percentile_range_postgate_cal": [37.06, 93.73],
+    "counterfactual_key_points": {
+      "maha_t_63.44": {"added_id_frr": 0.0027, "cases_caught": 1},
+      "maha_t_61.0": {"added_id_frr": 0.0082, "cases_caught": 3, "confident_caught": 2},
+      "maha_t_55.0": {"added_id_frr": 0.049, "cases_caught": 6, "confident_caught": 4},
+      "maha_t_50.0": {"added_id_frr": 0.1471, "cases_caught": 9},
+      "msp_cheapest_single_case_catch_id_frr": 0.123,
+      "msp_catch_for_0.99_conf_cases_id_frr": 0.57
+    },
+    "mahalanobis_implementation_crosscheck_vs_agent042": "exact (all-432 mean/p95/p99/max match to 3dp)",
+    "production_decisions_reverified_via_testclient": 19
+  },
+  "seed": 42,
+  "dataset_version": "phase-2 attack corpus + safety_panel + karuna-oos legacy (read-only) + agent-049 novel Commons images; counterfactuals on CALIBRATION n=432 post-gate n=367; embedding bank train_curated_v3 stratified-700 seed 42",
+  "model_version": "skin_classifier_v3 EXP-E",
+  "evaluation_version": "p3_dev_v1",
+  "risks": [
+    "13/19 residual false accepts are irreducibly model-level at a 5% added-ID-FRR budget: ID-class argmax at raw MSP 0.74-0.994, embedding at p37-p94 of the post-gate calibration Mahalanobis distribution (deep inside the ID manifold), 4-5/5 nearest train neighbors in the predicted class. No MSP/Mahalanobis threshold separates them from genuine ID traffic.",
+    "Dermatitis is the dominant OOD attractor (10/19 cases) - cross-species dermatology (cat, pig, cow, human eczema) collapses into dog-skin ID classes; the v3 embedding preserves dermatology semantics across species boundaries.",
+    "Only defensible gate move is marginal: tighten R4 Mahalanobis 81.732 -> ~55 (the post-gate 5%-FRR point; deployed value = 0% post-gate FRR) catches 6/19 cases (4 confident: crop_31, hflip_06, e_collage, Cat-4) at +4.9% post-gate ID FRR and leaves 13/19 untouched. MSP tightening is never cost-effective (cheapest single-case catch = +12.3% ID FRR).",
+    "Counterfactual FRRs are small-n tail estimates (n=367 post-gate; 1 image = 0.27%); rot90_06 shows softmax/embedding disagreement (argmax Dermatitis, nearest centroid Fungal_infections at 65.8) - the only case where the embedding gate came within 16 units of firing.",
+    "2 pipeline-abuse accepts (alpha-PNG a_alpha maha 38.3, collage e_collage) are categories absent from v3 OOD-negative training - training-side fix (agent-046's Wave-6 recommendation), not gate-side."
+  ],
+  "conclusion": "After agent-046/047/049, 19 residual false accepts remain (13 confident at cal>=0.80). Forensics show 13/19 are irreducibly model-level: saturated ID-class softmax + embeddings inside the ID manifold (Mahalanobis 38.3-53.4, p37-p94 of post-gate calibration) with train neighbors confirming the model genuinely sees these as ID. The 6 catchable cases (Mahalanobis 56.3-65.8, above post-gate p95 54.14 but below deployed 81.732) would cost +4.9% post-gate ID FRR at t=55 while leaving the worst offenders (ASF pig 0.990, crop_30 0.990, PRRS 0.962) untouched. Further gate-layer tightening is NOT a defensible solution - at best a marginal +0.8-4.9%-FRR trim for 3-6 of 19 cases. The residual failure mode is model-level representation: fix is training-side (cross-species dermatology + pipeline-abuse OOD negatives, Dermatitis-attractor analysis), not another gate.",
+  "status": "completed",
+  "timestamp": "2026-08-26T11:58:39Z"
+}

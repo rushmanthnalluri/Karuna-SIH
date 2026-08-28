@@ -1,0 +1,558 @@
+{
+ "artifact": "coverage_holdoutB_v3",
+ "generated_by": "agent-057 (Wave 6a sealed validation)",
+ "evaluation_version": "p3_final_v1",
+ "seed": 42,
+ "dataset": {
+  "role": "FINAL_HOLDOUT_B (sealed)",
+  "n": 433,
+  "freeze_hash_verified": true,
+  "rehash20_ok": true,
+  "class_distribution": {
+   "Dermatitis": 66,
+   "Fungal_infections": 54,
+   "Healthy": 69,
+   "Hypersensitivity": 29,
+   "demodicosis": 100,
+   "ringworm": 115
+  }
+ },
+ "stacks": {
+  "v3": "TestClient /predict-skin own run (agent-057): skin_classifier_v3 EXP-E sha256 ce80390c...5cbd + R1 quality -> R2 Unsupported -> R3 MSP 0.54959 -> R4 Mahalanobis 81.732 -> T=1.1 -> band t_high=0.69; cross-checked vs agent-054 per-image file: 0/433 verdict, 0 label, 0 confidence mismatches",
+  "phase2_reference": "agent-095 benchmark C (TestClient /predict-skin, v2 model f1206e0f..., T=1.2574, t_high=0.80, MSP+Mahalanobis OOD, no Unsupported class), recomputed per-class from its per-image records"
+ },
+ "naive_framing": {
+  "v3": {
+   "overall": {
+    "n": 433,
+    "valid": 312,
+    "uncertain": 19,
+    "rejected": 102,
+    "coverage_valid": 0.7206,
+    "escalation_rate": 0.0439,
+    "rejection_rate": 0.2356,
+    "acceptance_rate": 0.7644,
+    "accuracy_on_valid": 0.9615,
+    "accuracy_on_accepted": 0.9396,
+    "reject_layers": {
+     "R3_msp": 12,
+     "R2_unsupported_class": 53,
+     "R1_quality": 37
+    }
+   },
+   "per_class": {
+    "Dermatitis": {
+     "n": 66,
+     "valid": 57,
+     "uncertain": 5,
+     "rejected": 4,
+     "coverage_valid": 0.8636,
+     "escalation_rate": 0.0758,
+     "rejection_rate": 0.0606,
+     "acceptance_rate": 0.9394,
+     "accuracy_on_valid": 0.8947,
+     "accuracy_on_accepted": 0.8548,
+     "reject_layers": {
+      "R3_msp": 1,
+      "R2_unsupported_class": 2,
+      "R1_quality": 1
+     }
+    },
+    "Fungal_infections": {
+     "n": 54,
+     "valid": 34,
+     "uncertain": 6,
+     "rejected": 14,
+     "coverage_valid": 0.6296,
+     "escalation_rate": 0.1111,
+     "rejection_rate": 0.2593,
+     "acceptance_rate": 0.7407,
+     "accuracy_on_valid": 0.9412,
+     "accuracy_on_accepted": 0.9,
+     "reject_layers": {
+      "R2_unsupported_class": 4,
+      "R3_msp": 2,
+      "R1_quality": 8
+     }
+    },
+    "Healthy": {
+     "n": 69,
+     "valid": 5,
+     "uncertain": 0,
+     "rejected": 64,
+     "coverage_valid": 0.0725,
+     "escalation_rate": 0.0,
+     "rejection_rate": 0.9275,
+     "acceptance_rate": 0.0725,
+     "accuracy_on_valid": 1.0,
+     "accuracy_on_accepted": 1.0,
+     "reject_layers": {
+      "R1_quality": 22,
+      "R2_unsupported_class": 42
+     }
+    },
+    "Hypersensitivity": {
+     "n": 29,
+     "valid": 19,
+     "uncertain": 1,
+     "rejected": 9,
+     "coverage_valid": 0.6552,
+     "escalation_rate": 0.0345,
+     "rejection_rate": 0.3103,
+     "acceptance_rate": 0.6897,
+     "accuracy_on_valid": 1.0,
+     "accuracy_on_accepted": 1.0,
+     "reject_layers": {
+      "R2_unsupported_class": 3,
+      "R1_quality": 4,
+      "R3_msp": 2
+     }
+    },
+    "demodicosis": {
+     "n": 100,
+     "valid": 98,
+     "uncertain": 1,
+     "rejected": 1,
+     "coverage_valid": 0.98,
+     "escalation_rate": 0.01,
+     "rejection_rate": 0.01,
+     "acceptance_rate": 0.99,
+     "accuracy_on_valid": 1.0,
+     "accuracy_on_accepted": 1.0,
+     "reject_layers": {
+      "R1_quality": 1
+     }
+    },
+    "ringworm": {
+     "n": 115,
+     "valid": 99,
+     "uncertain": 6,
+     "rejected": 10,
+     "coverage_valid": 0.8609,
+     "escalation_rate": 0.0522,
+     "rejection_rate": 0.087,
+     "acceptance_rate": 0.913,
+     "accuracy_on_valid": 0.9596,
+     "accuracy_on_accepted": 0.9333,
+     "reject_layers": {
+      "R3_msp": 7,
+      "R2_unsupported_class": 2,
+      "R1_quality": 1
+     }
+    }
+   }
+  },
+  "phase2": {
+   "overall": {
+    "n": 433,
+    "valid": 294,
+    "uncertain": 63,
+    "rejected": 76,
+    "coverage_valid": 0.679,
+    "escalation_rate": 0.1455,
+    "rejection_rate": 0.1755,
+    "acceptance_rate": 0.8245,
+    "accuracy_on_valid": 0.949,
+    "accuracy_on_accepted": 0.9076
+   },
+   "per_class": {
+    "Dermatitis": {
+     "n": 66,
+     "valid": 46,
+     "uncertain": 11,
+     "rejected": 9,
+     "coverage_valid": 0.697,
+     "escalation_rate": 0.1667,
+     "rejection_rate": 0.1364,
+     "acceptance_rate": 0.8636,
+     "accuracy_on_valid": 0.913,
+     "accuracy_on_accepted": 0.8596
+    },
+    "Fungal_infections": {
+     "n": 54,
+     "valid": 22,
+     "uncertain": 19,
+     "rejected": 13,
+     "coverage_valid": 0.4074,
+     "escalation_rate": 0.3519,
+     "rejection_rate": 0.2407,
+     "acceptance_rate": 0.7593,
+     "accuracy_on_valid": 0.8182,
+     "accuracy_on_accepted": 0.7561
+    },
+    "Healthy": {
+     "n": 69,
+     "valid": 25,
+     "uncertain": 5,
+     "rejected": 39,
+     "coverage_valid": 0.3623,
+     "escalation_rate": 0.0725,
+     "rejection_rate": 0.5652,
+     "acceptance_rate": 0.4348,
+     "accuracy_on_valid": 1.0,
+     "accuracy_on_accepted": 0.9667
+    },
+    "Hypersensitivity": {
+     "n": 29,
+     "valid": 16,
+     "uncertain": 5,
+     "rejected": 8,
+     "coverage_valid": 0.5517,
+     "escalation_rate": 0.1724,
+     "rejection_rate": 0.2759,
+     "acceptance_rate": 0.7241,
+     "accuracy_on_valid": 0.875,
+     "accuracy_on_accepted": 0.8571
+    },
+    "demodicosis": {
+     "n": 100,
+     "valid": 92,
+     "uncertain": 6,
+     "rejected": 2,
+     "coverage_valid": 0.92,
+     "escalation_rate": 0.06,
+     "rejection_rate": 0.02,
+     "acceptance_rate": 0.98,
+     "accuracy_on_valid": 1.0,
+     "accuracy_on_accepted": 0.9898
+    },
+    "ringworm": {
+     "n": 115,
+     "valid": 93,
+     "uncertain": 17,
+     "rejected": 5,
+     "coverage_valid": 0.8087,
+     "escalation_rate": 0.1478,
+     "rejection_rate": 0.0435,
+     "acceptance_rate": 0.9565,
+     "accuracy_on_valid": 0.9462,
+     "accuracy_on_accepted": 0.9091
+    }
+   }
+  },
+  "delta_per_class": {
+   "Dermatitis": {
+    "coverage_valid": {
+     "v3": 0.8636,
+     "phase2": 0.697,
+     "delta_pp": 16.7
+    },
+    "rejection_rate": {
+     "v3": 0.0606,
+     "phase2": 0.1364,
+     "delta_pp": -7.6
+    },
+    "accuracy_on_accepted": {
+     "v3": 0.8548,
+     "phase2": 0.8596
+    }
+   },
+   "Fungal_infections": {
+    "coverage_valid": {
+     "v3": 0.6296,
+     "phase2": 0.4074,
+     "delta_pp": 22.2
+    },
+    "rejection_rate": {
+     "v3": 0.2593,
+     "phase2": 0.2407,
+     "delta_pp": 1.9
+    },
+    "accuracy_on_accepted": {
+     "v3": 0.9,
+     "phase2": 0.7561
+    }
+   },
+   "Healthy": {
+    "coverage_valid": {
+     "v3": 0.0725,
+     "phase2": 0.3623,
+     "delta_pp": -29.0
+    },
+    "rejection_rate": {
+     "v3": 0.9275,
+     "phase2": 0.5652,
+     "delta_pp": 36.2
+    },
+    "accuracy_on_accepted": {
+     "v3": 1.0,
+     "phase2": 0.9667
+    }
+   },
+   "Hypersensitivity": {
+    "coverage_valid": {
+     "v3": 0.6552,
+     "phase2": 0.5517,
+     "delta_pp": 10.4
+    },
+    "rejection_rate": {
+     "v3": 0.3103,
+     "phase2": 0.2759,
+     "delta_pp": 3.4
+    },
+    "accuracy_on_accepted": {
+     "v3": 1.0,
+     "phase2": 0.8571
+    }
+   },
+   "demodicosis": {
+    "coverage_valid": {
+     "v3": 0.98,
+     "phase2": 0.92,
+     "delta_pp": 6.0
+    },
+    "rejection_rate": {
+     "v3": 0.01,
+     "phase2": 0.02,
+     "delta_pp": -1.0
+    },
+    "accuracy_on_accepted": {
+     "v3": 1.0,
+     "phase2": 0.9898
+    }
+   },
+   "ringworm": {
+    "coverage_valid": {
+     "v3": 0.8609,
+     "phase2": 0.8087,
+     "delta_pp": 5.2
+    },
+    "rejection_rate": {
+     "v3": 0.087,
+     "phase2": 0.0435,
+     "delta_pp": 4.3
+    },
+    "accuracy_on_accepted": {
+     "v3": 0.9333,
+     "phase2": 0.9091
+    }
+   }
+  }
+ },
+ "contract_aware": {
+  "framing_source": "karuna_phase3/validation/holdoutB_healthy_framing.json (agent-053; harmonized with agent-031/agent-035 rule)",
+  "rule": "in-scope = 364 non-Healthy + 11 Healthy skin_closeup; 50 full_body/non_skin Healthy rejections are contract-correct; 8 ambiguous excluded",
+  "v3": {
+   "n": 375,
+   "valid": 311,
+   "uncertain": 19,
+   "rejected": 45,
+   "coverage_valid": 0.8293,
+   "escalation_rate": 0.0507,
+   "rejection_rate": 0.12,
+   "acceptance_rate": 0.88,
+   "accuracy_on_valid": 0.9614,
+   "accuracy_on_accepted": 0.9394,
+   "reject_layers": {
+    "R3_msp": 12,
+    "R2_unsupported_class": 11,
+    "R1_quality": 22
+   },
+   "n_in_scope": 375,
+   "healthy_closeup": {
+    "n": 11,
+    "valid": 4,
+    "uncertain": 0,
+    "rejected": 7,
+    "coverage_valid": 0.3636,
+    "escalation_rate": 0.0,
+    "rejection_rate": 0.6364,
+    "acceptance_rate": 0.3636,
+    "accuracy_on_valid": 1.0,
+    "accuracy_on_accepted": 1.0,
+    "reject_layers": {
+     "R1_quality": 7
+    }
+   },
+   "out_of_scope_healthy": {
+    "n": 50,
+    "contract_correct_rejections": 49,
+    "contract_correct_refusal_rate": 0.98,
+    "contract_violation_accepts": 1,
+    "violation_detail": [
+     {
+      "image_id": "KARUNA-DS-004012",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     }
+    ]
+   },
+   "excluded_ambiguous": {
+    "n": 8,
+    "outcomes": {
+     "rejected": 8
+    }
+   },
+   "system_contract_correct_action_rate": 0.8447
+  },
+  "phase2_same_framing": {
+   "n": 375,
+   "valid": 270,
+   "uncertain": 60,
+   "rejected": 45,
+   "coverage_valid": 0.72,
+   "escalation_rate": 0.16,
+   "rejection_rate": 0.12,
+   "acceptance_rate": 0.88,
+   "accuracy_on_valid": 0.9444,
+   "accuracy_on_accepted": 0.903,
+   "n_in_scope": 375,
+   "healthy_closeup": {
+    "n": 11,
+    "valid": 1,
+    "uncertain": 2,
+    "rejected": 8,
+    "coverage_valid": 0.0909,
+    "escalation_rate": 0.1818,
+    "rejection_rate": 0.7273,
+    "acceptance_rate": 0.2727,
+    "accuracy_on_valid": 1.0,
+    "accuracy_on_accepted": 1.0
+   },
+   "out_of_scope_healthy": {
+    "n": 50,
+    "contract_correct_rejections": 23,
+    "contract_correct_refusal_rate": 0.46,
+    "contract_violation_accepts": 27,
+    "violation_detail": [
+     {
+      "image_id": "KARUNA-DS-004010",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     },
+     {
+      "image_id": "KARUNA-DS-004012",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     },
+     {
+      "image_id": "KARUNA-DS-004022",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     },
+     {
+      "image_id": "KARUNA-DS-004023",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     },
+     {
+      "image_id": "KARUNA-DS-004028",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     },
+     {
+      "image_id": "KARUNA-DS-004029",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     },
+     {
+      "image_id": "KARUNA-DS-004032",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     },
+     {
+      "image_id": "KARUNA-DS-004033",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     },
+     {
+      "image_id": "KARUNA-DS-004034",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     },
+     {
+      "image_id": "KARUNA-DS-004038",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     },
+     {
+      "image_id": "KARUNA-DS-004039",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     },
+     {
+      "image_id": "KARUNA-DS-004040",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     },
+     {
+      "image_id": "KARUNA-DS-004043",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     },
+     {
+      "image_id": "KARUNA-DS-004046",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     },
+     {
+      "image_id": "KARUNA-DS-004047",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     },
+     {
+      "image_id": "KARUNA-DS-004049",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     },
+     {
+      "image_id": "KARUNA-DS-004051",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     },
+     {
+      "image_id": "KARUNA-DS-004052",
+      "pred": "Healthy",
+      "verdict": "UNCERTAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-004055",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     },
+     {
+      "image_id": "KARUNA-DS-004056",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     },
+     {
+      "image_id": "KARUNA-DS-004057",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     },
+     {
+      "image_id": "KARUNA-DS-004058",
+      "pred": "Healthy",
+      "verdict": "UNCERTAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-004059",
+      "pred": "Fungal_infections",
+      "verdict": "UNCERTAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-004060",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     },
+     {
+      "image_id": "KARUNA-DS-004061",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     },
+     {
+      "image_id": "KARUNA-DS-004070",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     },
+     {
+      "image_id": "KARUNA-DS-004071",
+      "pred": "Healthy",
+      "verdict": "VALID_SKIN_CASE"
+     }
+    ]
+   },
+   "system_contract_correct_action_rate": 0.7553
+  }
+ }
+}

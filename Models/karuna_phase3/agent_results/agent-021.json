@@ -1,0 +1,53 @@
+{
+  "agent_id": "agent-021",
+  "objective": "Acquire ~50 domain-adjacent OOD-negative images (textures, plants, human skin, human dermatology, skin diseases) from Wikimedia Commons into datasets/ood_negatives/textures_skin/ with full JSONL provenance, for the phase-3 OOD-negative corpus (70% training / 30% dev-side safety evaluation pool).",
+  "inputs": [
+    "Wikimedia Commons API categories: Textures; Plants + Leaves; Human skin; Dermatology; Skin diseases (empty) -> Diseases and disorders of the skin (fallback)",
+    "Special:FilePath/<title>?width=640 thumbnails",
+    "Assignment spec: provenance schema {id, source_url, title, license, artist, download_utc, sha256, bytes, width, height, category}, seed 42, 1 req/sec, 3 retries, custom User-Agent"
+  ],
+  "changes": [
+    "Created datasets/ood_negatives/textures_skin/fetch_agent021.py: seeded (42) Commons fetcher with categorymembers listing, batched imageinfo extmetadata (license/artist), Special:FilePath 640px download, PIL verification (decodable, RGB, >=20KB decoded pixels), animal/ID-domain title keyword guard (dog/canine/cat/horse/vet/... skipped), within-batch sha256 + pHash(<=4) dedupe pre-check, resume support",
+    "Downloaded 50 RGB JPEGs into datasets/ood_negatives/textures_skin/ (textures_001-015, plants_001-015, human_skin_001-008, dermatology_001-006, skin_diseases_001-006)",
+    "Wrote datasets/ood_negatives/textures_skin/provenance.jsonl: 50 records, one per file, with license and artist metadata",
+    "Fixed a Windows cp1252 console crash (UnicodeEncodeError on non-Latin titles) via stdout UTF-8 reconfigure; rerun from clean state"
+  ],
+  "artifacts": [
+    "karuna_phase3/datasets/ood_negatives/textures_skin/*.jpg (50 files, 10468417 bytes total)",
+    "karuna_phase3/datasets/ood_negatives/textures_skin/provenance.jsonl (50 records)",
+    "karuna_phase3/datasets/ood_negatives/textures_skin/fetch_agent021.py",
+    "karuna_phase3/agent_results/agent-021.json"
+  ],
+  "metrics": {
+    "images_total": 50,
+    "group_textures": 15,
+    "group_plants": 15,
+    "group_human_skin": 8,
+    "group_dermatology": 6,
+    "group_skin_diseases": 6,
+    "category_Textures": 15,
+    "category_Plants": 6,
+    "category_Leaves": 9,
+    "category_Human skin": 8,
+    "category_Dermatology": 6,
+    "category_Diseases and disorders of the skin": 6,
+    "licenses": ["Attribution", "CC BY 2.0", "CC BY 4.0", "CC BY-SA 2.0", "CC BY-SA 3.0", "CC BY-SA 4.0", "CC0", "Public domain"],
+    "corpus_bytes": 10468417,
+    "verification_problems": 0,
+    "within_batch_duplicates": 0,
+    "animal_keyword_hits": 0
+  },
+  "seed": 42,
+  "dataset_version": "OODNEG-TEXTURES_SKIN-v1-e29d2cf51248370f",
+  "model_version": "n/a (dataset acquisition only)",
+  "evaluation_version": "contamination gate deferred to agent-024 (datasets/contamination_check.py, agent-012)",
+  "risks": [
+    "Category:Skin diseases has no direct files on Commons; fallback category 'Diseases and disorders of the skin' used (recorded per-file in provenance 'category' field)",
+    "A few category members are only loosely on-topic (e.g. a teledermatology press-conference photo, a patent scan); verified via contact sheet that none depict dogs or dog-skin-disease close-ups, so they remain valid non-ID negatives",
+    "Near-dup enforcement vs the full phase-2 corpus is agent-024's gate; this agent only pre-checked sha256/pHash within its own 50-image batch and applied title-keyword guards",
+    "Some historical dermatology images are book illustrations rather than photos; still human-domain negatives"
+  ],
+  "conclusion": "50/50 target met (45-60 range). All files PIL-verified RGB JPEGs >=20KB decoded pixels; provenance complete with free licenses only (CC*/CC0/Public domain); sha256/bytes/size integrity check passed with zero problems; visual contact-sheet review confirmed no dogs and no ID-domain skin-disease close-ups. Corpus ready for agent-024 contamination gate and 70/30 train/eval split.",
+  "status": "completed",
+  "timestamp": "2026-08-25T17:19:00Z"
+}

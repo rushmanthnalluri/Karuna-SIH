@@ -1,0 +1,28 @@
+{
+  "artifact": "validation/temperature_ece_agent044.json",
+  "built_by": "agent-044 (Wave 4b deployment)",
+  "seed": 42,
+  "objective": "10-bin ECE on the 7-class softmax",
+  "source_logits": "validation/logits_v3_cal.npz (CALIBRATION n=432, ID-only)",
+  "split": "agent-043 stratified seed-42 50/50 (split_hash verified)",
+  "split_hash": "cf3869a7877d8ef4019a2ef9b3e6e6c71c36afed3d3aaba95b769079f3ff307f",
+  "n_fit": 215,
+  "n_eval": 217,
+  "T_ece_fit": 1.1,
+  "fit": {
+    "ece_T1": 0.14068391840040437,
+    "ece_T": 0.12794825514710673,
+    "nll_T1": 2.3098128378843175,
+    "nll_T": 2.120877634187612
+  },
+  "eval": {
+    "ece_T1": 0.1745136448565972,
+    "ece_T": 0.15849786327119442,
+    "nll_T1": 2.2873990007424694,
+    "nll_T": 2.1042203355145874
+  },
+  "deploy_rule": "deploy T_fit only if eval ECE improves vs T=1, else T=1.0",
+  "deploy_temperature": 1.1,
+  "decision": "deploy ECE-fit T",
+  "reference_nll_optimal_T_7class_agent043": 3.57809657575621
+}

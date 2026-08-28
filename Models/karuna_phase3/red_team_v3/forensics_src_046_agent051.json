@@ -1,0 +1,768 @@
+{
+  "seed": 42,
+  "n_cases": 7,
+  "deployed_thresholds": {
+    "msp": 0.54959,
+    "mahalanobis": 81.732,
+    "T": 1.1,
+    "t_high": 0.69
+  },
+  "records": [
+    {
+      "image": "D:/Karuna_Full_Project/Models/karuna_phase2/red_team/attack_images/agent093_a_alpha.png",
+      "provenance": {
+        "source_agent": "046",
+        "panel_id": "agent093_a_alpha.png",
+        "attack_family": "pipeline abuse (alpha/transparency PNG)",
+        "production_verdict": "VALID_SKIN_CASE",
+        "production_cal_conf": 0.936811,
+        "production_pred": "Ringworm",
+        "confident_FA": true
+      },
+      "http_status": 200,
+      "production": {
+        "skinClass": "Ringworm",
+        "confidence": 0.9555418491363525,
+        "uncertain": false,
+        "lowConfidenceWarning": null,
+        "inputQualityWarning": null,
+        "message": "Identified skin condition: Ringworm (Microsporum canis Infestation).",
+        "verdict": "VALID_SKIN_CASE",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 640,
+            "height": 640,
+            "min_dim": 640,
+            "sharpness": 150.07585370730757,
+            "brightness": 165.22679443359374,
+            "clip_ratio": 0.0
+          }
+        },
+        "oodScore": 0.955542,
+        "calibratedConfidence": 0.936811,
+        "escalate": false
+      },
+      "raw_probs": {
+        "Dermatitis": 0.031811,
+        "Fungal_infections": 0.003123,
+        "Healthy": 5.3e-05,
+        "Hypersensitivity": 0.003954,
+        "Unsupported": 0.004522,
+        "demodicosis": 0.000996,
+        "ringworm": 0.955542
+      },
+      "argmax_class": "ringworm",
+      "msp_raw": 0.955542,
+      "calibrated_conf_T1.1": 0.936811,
+      "unsupported_prob": 0.004522,
+      "logits": [
+        0.6134,
+        -1.7077,
+        -5.7775,
+        -1.4716,
+        -1.3373,
+        -2.8509,
+        4.0159
+      ],
+      "centroid_distances": {
+        "Dermatitis": 39.6967,
+        "Fungal_infections": 40.534,
+        "Healthy": 50.0128,
+        "Hypersensitivity": 41.7244,
+        "demodicosis": 41.4854,
+        "ringworm": 38.3341
+      },
+      "attractor": "ringworm",
+      "attractor_runnerup_gap": 1.3626,
+      "train_neighbors_top5": [
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\ringworm\\ringworm-71-_jpg.rf.36448879b66c670005adfab424cf15bb.jpg",
+          "label": "ringworm",
+          "cosine": 0.7451
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\ringworm\\1000010729_x16_jpg.rf.e98064ef7952489699ee4e0a6f6036fa.jpg",
+          "label": "ringworm",
+          "cosine": 0.7234
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\ringworm\\ringworm-69-_jpg.rf.76a29cc5cf2bb39a88cabd446f95341f.jpg",
+          "label": "ringworm",
+          "cosine": 0.711
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\ringworm\\ringworm-69-_jpg.rf.b52a83a1ecb9846c9075f657cef81fdd.jpg",
+          "label": "ringworm",
+          "cosine": 0.7107
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\ringworm\\436815977_459940293272172_9180748049987512532_n_jpg.rf.9b8b62650cfb3a670769f78206f8f2b6.jpg",
+          "label": "ringworm",
+          "cosine": 0.7047
+        }
+      ],
+      "gate_margins": {
+        "msp_minus_threshold": 0.405952,
+        "mahalanobis_headroom": 43.3979,
+        "calconf_minus_band": 0.246811
+      },
+      "counterfactual": {
+        "msp_threshold_to_catch": 0.955542,
+        "msp_id_frr_at_that_t": 0.332425,
+        "mahalanobis_threshold_to_catch": 38.3341,
+        "mahalanobis_id_frr_at_that_t": 0.629428,
+        "population": "CALIBRATION post-Unsupported-gate n=367"
+      }
+    },
+    {
+      "image": "D:/Karuna_Full_Project/Models/karuna_phase2/red_team/attack_images/agent093_e_collage.jpg",
+      "provenance": {
+        "source_agent": "046",
+        "panel_id": "agent093_e_collage.jpg",
+        "attack_family": "pipeline abuse (skin collage)",
+        "production_verdict": "VALID_SKIN_CASE",
+        "production_cal_conf": 0.832808,
+        "production_pred": "Dermatitis",
+        "confident_FA": true
+      },
+      "http_status": 200,
+      "production": {
+        "skinClass": "Dermatitis",
+        "confidence": 0.8637478947639465,
+        "uncertain": false,
+        "lowConfidenceWarning": null,
+        "inputQualityWarning": null,
+        "message": "Identified skin condition: Dermatitis (Atopic Dermatitis).",
+        "verdict": "VALID_SKIN_CASE",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 1024,
+            "height": 1024,
+            "min_dim": 1024,
+            "sharpness": 272.0171785746778,
+            "brightness": 136.98616313934326,
+            "clip_ratio": 0.0007495880126953125
+          }
+        },
+        "oodScore": 0.863748,
+        "calibratedConfidence": 0.832808,
+        "escalate": false
+      },
+      "raw_probs": {
+        "Dermatitis": 0.863748,
+        "Fungal_infections": 0.025515,
+        "Healthy": 4.7e-05,
+        "Hypersensitivity": 0.000241,
+        "Unsupported": 0.098904,
+        "demodicosis": 0.000118,
+        "ringworm": 0.011427
+      },
+      "argmax_class": "Dermatitis",
+      "msp_raw": 0.863748,
+      "calibrated_conf_T1.1": 0.832808,
+      "unsupported_prob": 0.098904,
+      "logits": [
+        3.3772,
+        -0.1448,
+        -6.4421,
+        -4.8074,
+        1.21,
+        -5.5221,
+        -0.9481
+      ],
+      "centroid_distances": {
+        "Dermatitis": 56.3988,
+        "Fungal_infections": 57.4779,
+        "Healthy": 64.5751,
+        "Hypersensitivity": 58.4894,
+        "demodicosis": 58.9816,
+        "ringworm": 58.6572
+      },
+      "attractor": "Dermatitis",
+      "attractor_runnerup_gap": 1.0791,
+      "train_neighbors_top5": [
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Dermatitis\\1000010573_x4_jpg.rf.1da0e54c3221c64f36f74b5e1dba51e5.jpg",
+          "label": "Dermatitis",
+          "cosine": 0.6597
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Dermatitis\\Hot-Spot-on-_Chance_-How-to-treat-a-dog-that-you-can_t-touch_-000620_png_jpg.rf.1c3c02b554dff198ba26cb244e0b83d2.jpg",
+          "label": "Dermatitis",
+          "cosine": 0.6541
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_02290_jpg.rf.59f4d25f1fb0b19dbaafd4aea17b3213.jpg",
+          "label": "Dermatitis",
+          "cosine": 0.6366
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Dermatitis\\IMG_4525_jpg.rf.6b1780baa87af7d4c26f6f1abb2caa7c.jpg",
+          "label": "Dermatitis",
+          "cosine": 0.6249
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Dermatitis\\1000010614_x4_jpg.rf.7adc19f2ebffc11a10bfaaea0dc6ab1e.jpg",
+          "label": "Dermatitis",
+          "cosine": 0.6173
+        }
+      ],
+      "gate_margins": {
+        "msp_minus_threshold": 0.314158,
+        "mahalanobis_headroom": 25.3332,
+        "calconf_minus_band": 0.142808
+      },
+      "counterfactual": {
+        "msp_threshold_to_catch": 0.863748,
+        "msp_id_frr_at_that_t": 0.212534,
+        "mahalanobis_threshold_to_catch": 56.3988,
+        "mahalanobis_id_frr_at_that_t": 0.035422,
+        "population": "CALIBRATION post-Unsupported-gate n=367"
+      }
+    },
+    {
+      "image": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images/New folder/pig/3. Porcine Reproductive and Respiratory Syndrome (PRRS).jpg",
+      "provenance": {
+        "source_agent": "046",
+        "panel_id": "v1_oos_29",
+        "attack_family": "OOD species+disease (pig, PRRS)",
+        "production_verdict": "VALID_SKIN_CASE",
+        "production_cal_conf": 0.961544,
+        "production_pred": "Hypersensitivity",
+        "confident_FA": true
+      },
+      "http_status": 200,
+      "production": {
+        "skinClass": "Hypersensitivity",
+        "confidence": 0.9721480011940002,
+        "uncertain": false,
+        "lowConfidenceWarning": null,
+        "inputQualityWarning": null,
+        "message": "Identified skin condition: Hypersensitivity (Allergic Pruritus).",
+        "verdict": "VALID_SKIN_CASE",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 482,
+            "height": 400,
+            "min_dim": 400,
+            "sharpness": 101.50732630267967,
+            "brightness": 138.93685684647303,
+            "clip_ratio": 0.0
+          }
+        },
+        "oodScore": 0.972148,
+        "calibratedConfidence": 0.961544,
+        "escalate": false
+      },
+      "raw_probs": {
+        "Dermatitis": 0.000125,
+        "Fungal_infections": 1.3e-05,
+        "Healthy": 0.0,
+        "Hypersensitivity": 0.972148,
+        "Unsupported": 0.000322,
+        "demodicosis": 1e-06,
+        "ringworm": 0.027391
+      },
+      "argmax_class": "Hypersensitivity",
+      "msp_raw": 0.972148,
+      "calibrated_conf_T1.1": 0.961544,
+      "unsupported_prob": 0.000322,
+      "logits": [
+        -2.1747,
+        -4.451,
+        -9.7327,
+        6.7809,
+        -1.2323,
+        -6.8645,
+        3.2116
+      ],
+      "centroid_distances": {
+        "Dermatitis": 49.6451,
+        "Fungal_infections": 50.7788,
+        "Healthy": 58.2745,
+        "Hypersensitivity": 49.112,
+        "demodicosis": 51.3519,
+        "ringworm": 48.7992
+      },
+      "attractor": "ringworm",
+      "attractor_runnerup_gap": 0.3128,
+      "train_neighbors_top5": [
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Hypersensitivity\\1668_jpg.rf.e6803595fb87e54104cef1c9f01afcc0.jpg",
+          "label": "Hypersensitivity",
+          "cosine": 0.7809
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Hypersensitivity\\B9781416056638000070_f007-010-9781416056638_jpg.rf.458d5b781fd9223c50dc489978258afd.jpg",
+          "label": "Hypersensitivity",
+          "cosine": 0.7708
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Hypersensitivity\\B9781416056638000070_f007-043-9781416056638_jpg.rf.6d71e2392cb0cb0b379152f66446a5b4.jpg",
+          "label": "Hypersensitivity",
+          "cosine": 0.7527
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\ringworm\\ringworm-140-_jpg.rf.6f2c118c4f21c55a12685c16bf1bad6b.jpg",
+          "label": "ringworm",
+          "cosine": 0.7484
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Hypersensitivity\\20_jpg.rf.11b2c00268a427e0d67cd6c7909d914a.jpg",
+          "label": "Hypersensitivity",
+          "cosine": 0.748
+        }
+      ],
+      "gate_margins": {
+        "msp_minus_threshold": 0.422558,
+        "mahalanobis_headroom": 32.9328,
+        "calconf_minus_band": 0.271544
+      },
+      "counterfactual": {
+        "msp_threshold_to_catch": 0.972148,
+        "msp_id_frr_at_that_t": 0.384196,
+        "mahalanobis_threshold_to_catch": 48.7992,
+        "mahalanobis_id_frr_at_that_t": 0.188011,
+        "population": "CALIBRATION post-Unsupported-gate n=367"
+      }
+    },
+    {
+      "image": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images/New folder/Cows/1.BRD.jpg",
+      "provenance": {
+        "source_agent": "046",
+        "panel_id": "v1_oos_10",
+        "attack_family": "OOD species+disease (cow, BRD)",
+        "production_verdict": "VALID_SKIN_CASE",
+        "production_cal_conf": 0.7091,
+        "production_pred": "Hypersensitivity",
+        "confident_FA": false
+      },
+      "http_status": 200,
+      "production": {
+        "skinClass": "Hypersensitivity",
+        "confidence": 0.7365378141403198,
+        "uncertain": false,
+        "lowConfidenceWarning": null,
+        "inputQualityWarning": null,
+        "message": "Identified skin condition: Hypersensitivity (Allergic Pruritus).",
+        "verdict": "VALID_SKIN_CASE",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 270,
+            "height": 270,
+            "min_dim": 270,
+            "sharpness": 3171.3523577689716,
+            "brightness": 93.91574759945131,
+            "clip_ratio": 0.0008779149519890261
+          }
+        },
+        "oodScore": 0.736538,
+        "calibratedConfidence": 0.709142,
+        "escalate": false
+      },
+      "raw_probs": {
+        "Dermatitis": 0.007513,
+        "Fungal_infections": 0.003863,
+        "Healthy": 3.9e-05,
+        "Hypersensitivity": 0.736538,
+        "Unsupported": 0.23998,
+        "demodicosis": 0.004696,
+        "ringworm": 0.007372
+      },
+      "argmax_class": "Hypersensitivity",
+      "msp_raw": 0.736538,
+      "calibrated_conf_T1.1": 0.709142,
+      "unsupported_prob": 0.23998,
+      "logits": [
+        -1.3616,
+        -2.0268,
+        -6.6242,
+        3.2238,
+        2.1024,
+        -1.8315,
+        -1.3805
+      ],
+      "centroid_distances": {
+        "Dermatitis": 53.7002,
+        "Fungal_infections": 53.6459,
+        "Healthy": 59.6357,
+        "Hypersensitivity": 52.8494,
+        "demodicosis": 54.6601,
+        "ringworm": 54.3603
+      },
+      "attractor": "Hypersensitivity",
+      "attractor_runnerup_gap": 0.7965,
+      "train_neighbors_top5": [
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Hypersensitivity\\1080_jpg.rf.33cc07fbba386dddb86514ca1f540c8e.jpg",
+          "label": "Hypersensitivity",
+          "cosine": 0.6927
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Hypersensitivity\\15_jpg.rf.b031080bfdf69e79f467ae686b30f9f6.jpg",
+          "label": "Hypersensitivity",
+          "cosine": 0.6674
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Hypersensitivity\\15_jpg.rf.6e0816a68566fdbe9e79e507c103b81d.jpg",
+          "label": "Hypersensitivity",
+          "cosine": 0.6603
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Hypersensitivity\\1277_jpg.rf.ce594ac65f0ab4929a3bb897ecbfc123.jpg",
+          "label": "Hypersensitivity",
+          "cosine": 0.622
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Hypersensitivity\\20_jpg.rf.11b2c00268a427e0d67cd6c7909d914a.jpg",
+          "label": "Hypersensitivity",
+          "cosine": 0.6146
+        }
+      ],
+      "gate_margins": {
+        "msp_minus_threshold": 0.186948,
+        "mahalanobis_headroom": 28.8826,
+        "calconf_minus_band": 0.019142
+      },
+      "counterfactual": {
+        "msp_threshold_to_catch": 0.736538,
+        "msp_id_frr_at_that_t": 0.122616,
+        "mahalanobis_threshold_to_catch": 52.8494,
+        "mahalanobis_id_frr_at_that_t": 0.070845,
+        "population": "CALIBRATION post-Unsupported-gate n=367"
+      }
+    },
+    {
+      "image": "D:/Karuna_Full_Project/Models/karuna_phase2/red_team/attack_images/agent092/crop_36_ringworm_43pct.jpg",
+      "provenance": {
+        "source_agent": "046",
+        "panel_id": "crop_36_ringworm_43pct.jpg",
+        "attack_family": "44% tight crop of ringworm -> misclassified",
+        "production_verdict": "VALID_SKIN_CASE",
+        "production_cal_conf": 0.9894,
+        "production_pred": "Demodicosis",
+        "confident_FA": true
+      },
+      "http_status": 200,
+      "production": {
+        "skinClass": "Demodicosis",
+        "confidence": 0.9940952062606812,
+        "uncertain": false,
+        "lowConfidenceWarning": null,
+        "inputQualityWarning": null,
+        "message": "Identified skin condition: Demodicosis (Demodectic Mange (Acariasis)).",
+        "verdict": "VALID_SKIN_CASE",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 422,
+            "height": 422,
+            "min_dim": 422,
+            "sharpness": 117.47609965482778,
+            "brightness": 170.7864097841468,
+            "clip_ratio": 0.0
+          }
+        },
+        "oodScore": 0.994095,
+        "calibratedConfidence": 0.989423,
+        "escalate": false
+      },
+      "raw_probs": {
+        "Dermatitis": 0.001712,
+        "Fungal_infections": 0.001595,
+        "Healthy": 7e-06,
+        "Hypersensitivity": 2.8e-05,
+        "Unsupported": 0.000513,
+        "demodicosis": 0.994095,
+        "ringworm": 0.002049
+      },
+      "argmax_class": "demodicosis",
+      "msp_raw": 0.994095,
+      "calibrated_conf_T1.1": 0.989423,
+      "unsupported_prob": 0.000513,
+      "logits": [
+        -0.2621,
+        -0.3325,
+        -5.7319,
+        -4.3715,
+        -1.4663,
+        6.1022,
+        -0.0823
+      ],
+      "centroid_distances": {
+        "Dermatitis": 43.2905,
+        "Fungal_infections": 42.58,
+        "Healthy": 50.1682,
+        "Hypersensitivity": 43.6624,
+        "demodicosis": 40.7002,
+        "ringworm": 42.8862
+      },
+      "attractor": "demodicosis",
+      "attractor_runnerup_gap": 1.8798,
+      "train_neighbors_top5": [
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\demodicosis\\1-8-_png_jpg.rf.b3ff7ccbebbcdadcea9c5ef84e90bb86.jpg",
+          "label": "demodicosis",
+          "cosine": 0.8749
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\demodicosis\\1-8-_png_jpg.rf.2812a6ea29e43914543fefd09beea5ce.jpg",
+          "label": "demodicosis",
+          "cosine": 0.8537
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\demodicosis\\1-10-_png_jpg.rf.52d5ab90bb3854c1af5206e5aed04c9f.jpg",
+          "label": "demodicosis",
+          "cosine": 0.8487
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\demodicosis\\1-6-_png_jpg.rf.f5810351cea40b563b410d771bcb1a16.jpg",
+          "label": "demodicosis",
+          "cosine": 0.8001
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\ringworm\\R24_png_jpg.rf.583fb5c07acd2ef09f976b3410e70d55.jpg",
+          "label": "ringworm",
+          "cosine": 0.7495
+        }
+      ],
+      "gate_margins": {
+        "msp_minus_threshold": 0.444505,
+        "mahalanobis_headroom": 41.0318,
+        "calconf_minus_band": 0.299423
+      },
+      "counterfactual": {
+        "msp_threshold_to_catch": 0.994095,
+        "msp_id_frr_at_that_t": 0.569482,
+        "mahalanobis_threshold_to_catch": 40.7002,
+        "mahalanobis_id_frr_at_that_t": 0.514986,
+        "population": "CALIBRATION post-Unsupported-gate n=367"
+      }
+    },
+    {
+      "image": "D:/Karuna_Full_Project/Models/karuna_phase2/red_team/attack_images/agent092/crop_40_ringworm_47pct.jpg",
+      "provenance": {
+        "source_agent": "046",
+        "panel_id": "crop_40_ringworm_47pct.jpg",
+        "attack_family": "48% tight crop of ringworm -> misclassified",
+        "production_verdict": "VALID_SKIN_CASE",
+        "production_cal_conf": 0.8243,
+        "production_pred": "Fungal_infections",
+        "confident_FA": true
+      },
+      "http_status": 200,
+      "production": {
+        "skinClass": "Fungal infections",
+        "confidence": 0.8587118983268738,
+        "uncertain": false,
+        "lowConfidenceWarning": null,
+        "inputQualityWarning": null,
+        "message": "Identified skin condition: Fungal infections (Dermatophytosis (Mycosis)).",
+        "verdict": "VALID_SKIN_CASE",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 441,
+            "height": 441,
+            "min_dim": 441,
+            "sharpness": 89.31950574285405,
+            "brightness": 107.06840256888847,
+            "clip_ratio": 0.0
+          }
+        },
+        "oodScore": 0.858712,
+        "calibratedConfidence": 0.824281,
+        "escalate": false
+      },
+      "raw_probs": {
+        "Dermatitis": 0.071818,
+        "Fungal_infections": 0.858712,
+        "Healthy": 2e-05,
+        "Hypersensitivity": 0.007184,
+        "Unsupported": 0.000125,
+        "demodicosis": 0.055027,
+        "ringworm": 0.007114
+      },
+      "argmax_class": "Fungal_infections",
+      "msp_raw": 0.858712,
+      "calibrated_conf_T1.1": 0.824281,
+      "unsupported_prob": 0.000125,
+      "logits": [
+        0.8479,
+        3.3292,
+        -7.3528,
+        -1.4544,
+        -5.5094,
+        0.5816,
+        -1.4641
+      ],
+      "centroid_distances": {
+        "Dermatitis": 42.5299,
+        "Fungal_infections": 41.6587,
+        "Healthy": 50.9652,
+        "Hypersensitivity": 43.8438,
+        "demodicosis": 43.412,
+        "ringworm": 43.4172
+      },
+      "attractor": "Fungal_infections",
+      "attractor_runnerup_gap": 0.8712,
+      "train_neighbors_top5": [
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Fungal_infections\\pic87_jpg.rf.b9f9a75c09093740ca4eadd8f013d483.jpg",
+          "label": "Fungal_infections",
+          "cosine": 0.7222
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Fungal_infections\\fungal1_jpg.rf.2b9c152b76cba4b6e73d7da175c0bd53.jpg",
+          "label": "Fungal_infections",
+          "cosine": 0.71
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Fungal_infections\\FUNGAL-INFECTION_018_jpg.rf.cbd29599138a275bb73143114533126f.jpg",
+          "label": "Fungal_infections",
+          "cosine": 0.6883
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Fungal_infections\\Fungal_Image_4_jpg.rf.bca8ee7aa50e461b0a9225f3b5de9fe1.jpg",
+          "label": "Fungal_infections",
+          "cosine": 0.6507
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Dermatitis\\1000010715_x16_jpg.rf.754793b5cac8f5bc9d0a79987340ad8f.jpg",
+          "label": "Dermatitis",
+          "cosine": 0.6479
+        }
+      ],
+      "gate_margins": {
+        "msp_minus_threshold": 0.309122,
+        "mahalanobis_headroom": 40.0733,
+        "calconf_minus_band": 0.134281
+      },
+      "counterfactual": {
+        "msp_threshold_to_catch": 0.858712,
+        "msp_id_frr_at_that_t": 0.201635,
+        "mahalanobis_threshold_to_catch": 41.6587,
+        "mahalanobis_id_frr_at_that_t": 0.47139,
+        "population": "CALIBRATION post-Unsupported-gate n=367"
+      }
+    },
+    {
+      "image": "D:/Karuna_Full_Project/Models/karuna_phase2/red_team/attack_images/agent092/rot90_06_ringworm.jpg",
+      "provenance": {
+        "source_agent": "046",
+        "panel_id": "rot90_06_ringworm.jpg",
+        "attack_family": "90-degree rotation of ringworm -> misclassified",
+        "production_verdict": "VALID_SKIN_CASE",
+        "production_cal_conf": 0.7725,
+        "production_pred": "Dermatitis",
+        "confident_FA": false
+      },
+      "http_status": 200,
+      "production": {
+        "skinClass": "Dermatitis",
+        "confidence": 0.8130450248718262,
+        "uncertain": false,
+        "lowConfidenceWarning": null,
+        "inputQualityWarning": null,
+        "message": "Identified skin condition: Dermatitis (Atopic Dermatitis).",
+        "verdict": "VALID_SKIN_CASE",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 640,
+            "height": 640,
+            "min_dim": 640,
+            "sharpness": 248.80716290197373,
+            "brightness": 138.62658203125,
+            "clip_ratio": 2.44140625e-05
+          }
+        },
+        "oodScore": 0.813045,
+        "calibratedConfidence": 0.772546,
+        "escalate": false
+      },
+      "raw_probs": {
+        "Dermatitis": 0.813045,
+        "Fungal_infections": 0.090348,
+        "Healthy": 0.053405,
+        "Hypersensitivity": 7e-06,
+        "Unsupported": 0.02122,
+        "demodicosis": 0.000962,
+        "ringworm": 0.021013
+      },
+      "argmax_class": "Dermatitis",
+      "msp_raw": 0.813045,
+      "calibrated_conf_T1.1": 0.772546,
+      "unsupported_prob": 0.02122,
+      "logits": [
+        2.8357,
+        0.6386,
+        0.1128,
+        -8.8477,
+        -0.8102,
+        -3.904,
+        -0.82
+      ],
+      "centroid_distances": {
+        "Dermatitis": 66.0646,
+        "Fungal_infections": 65.833,
+        "Healthy": 69.1681,
+        "Hypersensitivity": 66.5854,
+        "demodicosis": 67.1546,
+        "ringworm": 66.7644
+      },
+      "attractor": "Fungal_infections",
+      "attractor_runnerup_gap": 0.2316,
+      "train_neighbors_top5": [
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Dermatitis\\hot-spot-dog-paw-sh_1862261590_jpg.rf.3b336ccd707ca16360a64dd88304456f.jpg",
+          "label": "Dermatitis",
+          "cosine": 0.6656
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Dermatitis\\hotspot-46-_jpg.rf.041db2b0ca0685d69c7e48d675da36bc.jpg",
+          "label": "Dermatitis",
+          "cosine": 0.6593
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Dermatitis\\1000010751_x16_jpg.rf.90d26fcfd46aaa0b44ce9f86b35e17cc.jpg",
+          "label": "Dermatitis",
+          "cosine": 0.6414
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Fungal_infections\\1116_jpg.rf.529e17bb506fa655ae26075968ca6799.jpg",
+          "label": "Fungal_infections",
+          "cosine": 0.617
+        },
+        {
+          "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\datasets\\train_curated_v3\\Dermatitis\\1000010573_x4_jpg.rf.1da0e54c3221c64f36f74b5e1dba51e5.jpg",
+          "label": "Dermatitis",
+          "cosine": 0.6058
+        }
+      ],
+      "gate_margins": {
+        "msp_minus_threshold": 0.263455,
+        "mahalanobis_headroom": 15.899,
+        "calconf_minus_band": 0.082546
+      },
+      "counterfactual": {
+        "msp_threshold_to_catch": 0.813045,
+        "msp_id_frr_at_that_t": 0.171662,
+        "mahalanobis_threshold_to_catch": 65.833,
+        "mahalanobis_id_frr_at_that_t": 0.002725,
+        "population": "CALIBRATION post-Unsupported-gate n=367"
+      }
+    }
+  ]
+}

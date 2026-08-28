@@ -1,0 +1,61 @@
+{
+  "agent_id": "agent-070",
+  "task": "Statistical validation (latency): contended pooled wave-1 baseline latency vs uncontended smoke-run reference",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:13:04Z",
+  "samples_evaluated": 693,
+  "findings": [
+    "Contended pool: 20 wave-1 files x 33 records = 660 samples, zero missing latency_ms fields, 33 records per file (full coverage).",
+    "Contended latency (ms): mean 472.63, P50 474.60, P90 729.23, P95 794.42, P99 932.83, max 1647.81, min 41.61, std 210.68.",
+    "Uncontended reference (evidence/smoke_predictions.jsonl, n=33, run alone by orchestrator): mean 29.92, P50 23.24, P90 45.28, P95 67.74, P99 96.53, max 104.89, min 17.46, std 18.74.",
+    "Contended P50 is ~20.4x the uncontended P50 (474.60 vs 23.24 ms) and contended mean is ~15.8x the uncontended mean; this inflation factor is consistent with ~20-way CPU contention during wave-1 parallel execution (20 agents sharing cores, queues roughly proportional to agent count).",
+    "The difference between (a) and (b) is not a model property: the same YOLOv8n-cls model on the same 33 images is ~20x slower when 20 inference processes contend for CPU. Contended numbers are an UPPER BOUND under ~20-way CPU contention and must not be quoted as deployable latency.",
+    "DEPLOYABLE REFERENCE: uncontended P50 = 23.24 ms, P95 = 67.74 ms per image (single-process CPU inference).",
+    "Per-file contended means ranged 224.58 to 575.26 ms, indicating uneven contention across wave-1 agents (scheduling/order effects), but every contended file mean is >= 7.5x the uncontended mean.",
+    "Wave-2 robustness-transform latencies were not pooled into this analysis (different derived images / pipeline overhead); assignment scoped to wave-1 baselines vs smoke reference."
+  ],
+  "metrics": {
+    "contended": {
+      "n": 660,
+      "mean_ms": 472.629,
+      "std_ms": 210.682,
+      "min_ms": 41.605,
+      "p50_ms": 474.596,
+      "p90_ms": 729.234,
+      "p95_ms": 794.415,
+      "p99_ms": 932.829,
+      "max_ms": 1647.811,
+      "per_file_mean_min_ms": 224.581,
+      "per_file_mean_max_ms": 575.262
+    },
+    "uncontended": {
+      "n": 33,
+      "mean_ms": 29.918,
+      "std_ms": 18.740,
+      "min_ms": 17.459,
+      "p50_ms": 23.235,
+      "p90_ms": 45.283,
+      "p95_ms": 67.737,
+      "p99_ms": 96.527,
+      "max_ms": 104.894
+    },
+    "contended_over_uncontended_p50_ratio": 20.426,
+    "contended_over_uncontended_mean_ratio": 15.797,
+    "deployable_reference_p50_ms": 23.235,
+    "deployable_reference_p95_ms": 67.737
+  },
+  "failures": [],
+  "evidence": [
+    "agent_results/predictions_agent-011.jsonl ... agent_results/predictions_agent-030.jsonl (20 files, 33 records each, pooled to 660)",
+    "evidence/smoke_predictions.jsonl (33 records, uncontended orchestrator run)",
+    "agent_results/agent-070.json"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Uncontended reference n=33 is small; P95/P99 of the uncontended run are noisy (P95 67.74 vs P99 96.53 ms driven by few tail samples).",
+    "Contended pool assumes all 20 wave-1 agents ran concurrently for their whole duration; actual overlap was not logged, so the ~20x inflation is an attribution by magnitude, not by direct measurement of core utilization.",
+    "latency_ms measures inference-only time as recorded by the harness; preprocessing/IO differences between the smoke runner and wave-1 agents were not separately instrumented.",
+    "No statistical significance test applied to the contention gap (the 15-20x magnitude makes a formal test unnecessary); per-file contention heterogeneity (224-575 ms means) is descriptive only.",
+    "Numbers are hardware-specific to this evaluation machine and do not transfer to deployment targets without re-measurement."
+  ]
+}

@@ -1,0 +1,116 @@
+{
+ "valid_200": true,
+ "valid_status": "ok",
+ "dedup_label_match": true,
+ "dedup_conf_match": true,
+ "valid_has_gate_fields": true,
+ "diagnose_200": true,
+ "diagnose_dedup_match": true,
+ "small_64x64_rejected": true,
+ "bright_edge_rejected": true,
+ "bright_edge_check": [
+  "HIGHLIGHT_CLIPPED"
+ ],
+ "bright_edge_clip_ratio": 0.4161181640625,
+ "pain_weight_abc_422": true,
+ "pain_weight_neg_422": true,
+ "pain_temp_range_422": true,
+ "pain_weight_null_422": true,
+ "pain_hr_nan_422": true,
+ "pain_valid_200": true,
+ "diag_age_99_422": true,
+ "diag_flag_str_422": true,
+ "diag_valid_200": true,
+ "tiny_1x1_rejected": true,
+ "exif_200": true,
+ "exif_skinClass_matches_upright": true,
+ "exif_width_height_transposed": true,
+ "transparent_rejected": true,
+ "wire_cap_413": true,
+ "pixel_cap_413": true,
+ "diagnose_pixel_cap_413": true,
+ "frr20_passed_ok": 0,
+ "frr20_highlight_clipped": 0,
+ "frr20_non_ok": [
+  [
+   "VALID_SKIN_CASE",
+   "hotspot-79-_jpg.rf.940e2df368f26bfbcdead1f97847c204.jpg"
+  ],
+  [
+   "VALID_SKIN_CASE",
+   "143539111_266046041593593_2826120553753353940_n_jpg.rf.cc933722388c034b46bc5ccee1e9868c.jpg"
+  ],
+  [
+   "VALID_SKIN_CASE",
+   "1337_jpg.rf.8c653e23ffa15dcd7d3e5e8d35b1920c.jpg"
+  ],
+  [
+   "VALID_SKIN_CASE",
+   "dogs_141_jpg.rf.16e85255c1ed88d87c8eb232c40d450a.jpg"
+  ],
+  [
+   "VALID_SKIN_CASE",
+   "Image_25_jpg.rf.fef91304136d861a9ab80fda9daac0dd.jpg"
+  ],
+  [
+   "LOW_QUALITY",
+   "FUNGAL-INFECTION_026_jpg.rf.a8ebee0f6a9aa6e82b1958e4c9794dac.jpg"
+  ],
+  [
+   "VALID_SKIN_CASE",
+   "hotspot-113-_jpg.rf.10367bb2038dc320b7c40654598021b6.jpg"
+  ],
+  [
+   "VALID_SKIN_CASE",
+   "R7_png_jpg.rf.ce0db1905285df77d680f95b9906e2b1.jpg"
+  ],
+  [
+   "VALID_SKIN_CASE",
+   "Thank-you-all-for-your-support_00001_jpg.rf.a7d4cf4567b5083010d3ae3bba8f7fd9.jpg"
+  ],
+  [
+   "VALID_SKIN_CASE",
+   "ringworm-117-_jpg.rf.d52ba0f0b08c58c006ed324630007900.jpg"
+  ],
+  [
+   "VALID_SKIN_CASE",
+   "P26_png_jpg.rf.896383b655f2c2a12f0c6143d4bb7e1a.jpg"
+  ],
+  [
+   "VALID_SKIN_CASE",
+   "Bacterial1_png_jpg.rf.5e7d8e7b5367b8b18940493e9fe666d9.jpg"
+  ],
+  [
+   "LOW_QUALITY",
+   "83553740_2666988543398149_7829973956135223296_n_jpg.rf.6cab2617ba7663bee86f85a9e1e907a4.jpg"
+  ],
+  [
+   "LOW_QUALITY",
+   "dfzg_jpg.rf.83876663de97c0e8e4170c130660e3f5.jpg"
+  ],
+  [
+   "VALID_SKIN_CASE",
+   "HK0P2T-1-920x518_jpg.rf.86436bea5e5f5ac61aa3b7da94c45093.jpg"
+  ],
+  [
+   "VALID_SKIN_CASE",
+   "dogs_016_jpg.rf.85283584e876dea1c85a99a5d8b7461b.jpg"
+  ],
+  [
+   "VALID_SKIN_CASE",
+   "NEWR46_png_jpg.rf.2e1e3819a9adf3be2116b19e6f13240f.jpg"
+  ],
+  [
+   "VALID_SKIN_CASE",
+   "ringworm-144-_jpg.rf.e21bb77965fc3b7ce8bb43368b533127.jpg"
+  ],
+  [
+   "VALID_SKIN_CASE",
+   "296327617_10223333354745759_96123069612573010_n_jpg.rf.f94df9b5c124e31582ed0714db451afe.jpg"
+  ],
+  [
+   "VALID_SKIN_CASE",
+   "WIN_20240514_17_31_24_Pro_jpg.rf.d6a5bc34f31702f185c1e4d813d4c55c.jpg"
+  ]
+ ]
+}

@@ -1,0 +1,91 @@
+{
+  "agent_id": "agent-057",
+  "task": "Calibration Analysis: confidence histogram, diseased-vs-called-Healthy binary reliability table, ECE/MCE, under/over-confident case lists from canonical baseline predictions.jsonl (n=33, all animals diseased)",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:13:11Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "Binary meta-task defined per assignment: correct = (top1 != 'Healthy'), since all 33 animals are diseased. Disease-detection rate = 23/33 = 0.696970; 10/33 (30.3%) false-reassurance 'Healthy' calls.",
+    "ECE = 0.367049, MCE = 0.726495 (10-bin, uniform [0,1)) for the binary diseased-vs-called-Healthy task — severe miscalibration; a perfectly calibrated model would score ~0.",
+    "Calibration is INVERTED at the aggregate level: mean confidence of wrong 'Healthy' calls (0.640648) is HIGHER than mean confidence of correct disease calls (0.563541). Higher confidence does not indicate higher correctness on this OOS set.",
+    "6 of 10 'Healthy' false-reassurance calls are overconfident (conf > 0.6), including both in-dist cases: KARUNA-OOS-0001 (0.616097, gt ringworm) and KARUNA-OOS-0006 (0.686509, gt demodicosis). Highest-confidence Healthy calls: KARUNA-OOS-0033 (0.895564), KARUNA-OOS-0015 (0.891359), KARUNA-OOS-0014 (0.835941).",
+    "9 correct disease calls are underconfident (conf < 0.4): KARUNA-OOS-0034 (0.266047), KARUNA-OOS-0023 (0.280962), KARUNA-OOS-0012 (0.314215), KARUNA-OOS-0029 (0.329945), KARUNA-OOS-0018 (0.337049), KARUNA-OOS-0027 (0.345470), KARUNA-OOS-0035 (0.379278), KARUNA-OOS-0020 (0.380599), KARUNA-OOS-0013 (0.389697) — all OOD arm.",
+    "Confidence histogram is bimodal-ish: 11/33 predictions below 0.4 and 11/33 above 0.8; no predictions below 0.2.",
+    "Largest reliability gap (MCE) is in the 0.2-0.3 bin: mean conf 0.273504 but 100% empirical correctness (2/2) — the model is most wrong about how unsure it is exactly where it is most unsure.",
+    "In the 0.5-0.7 mid-confidence band (n=7), empirical correctness is only 2/7 (0.286) — mid-band confidence on OOS inputs is dominated by false-reassurance errors.",
+    "Verified against assignment context: top-1 distribution reproduced exactly (Healthy 10, Dermatitis 9, ringworm 5, Hypersensitivity 5, Fungal_infections 3, demodicosis 1); histogram bin counts sum to 33."
+  ],
+  "metrics": {
+    "n_total": 33,
+    "n_disease_calls_correct": 23,
+    "n_healthy_calls_error": 10,
+    "disease_detection_rate": 0.69697,
+    "ece_binary_diseased_vs_called_healthy": 0.367049,
+    "mce_binary_diseased_vs_called_healthy": 0.726495,
+    "ece_binning": "10 uniform bins, edges [0.0,0.1,...,1.0), right-closed top bin; empty bins excluded",
+    "mean_confidence_overall": 0.586907,
+    "mean_confidence_healthy_calls": 0.640648,
+    "mean_confidence_disease_calls": 0.563541,
+    "min_confidence": 0.266047,
+    "max_confidence": 0.935261,
+    "confidence_histogram": {
+      "0.0-0.1": 0,
+      "0.1-0.2": 0,
+      "0.2-0.3": 2,
+      "0.3-0.4": 9,
+      "0.4-0.5": 4,
+      "0.5-0.6": 3,
+      "0.6-0.7": 4,
+      "0.7-0.8": 1,
+      "0.8-0.9": 7,
+      "0.9-1.0": 3
+    },
+    "reliability_table": [
+      {"bin": "0.0-0.1", "count": 0, "mean_confidence": null, "empirical_correctness": null, "abs_gap": null},
+      {"bin": "0.1-0.2", "count": 0, "mean_confidence": null, "empirical_correctness": null, "abs_gap": null},
+      {"bin": "0.2-0.3", "count": 2, "mean_confidence": 0.273504, "empirical_correctness": 1.0, "abs_gap": 0.726495},
+      {"bin": "0.3-0.4", "count": 9, "mean_confidence": 0.350828, "empirical_correctness": 0.777778, "abs_gap": 0.42695},
+      {"bin": "0.4-0.5", "count": 4, "mean_confidence": 0.480556, "empirical_correctness": 1.0, "abs_gap": 0.519444},
+      {"bin": "0.5-0.6", "count": 3, "mean_confidence": 0.554629, "empirical_correctness": 0.333333, "abs_gap": 0.221296},
+      {"bin": "0.6-0.7", "count": 4, "mean_confidence": 0.640174, "empirical_correctness": 0.25, "abs_gap": 0.390174},
+      {"bin": "0.7-0.8", "count": 1, "mean_confidence": 0.729451, "empirical_correctness": 1.0, "abs_gap": 0.270549},
+      {"bin": "0.8-0.9", "count": 7, "mean_confidence": 0.859384, "empirical_correctness": 0.571429, "abs_gap": 0.287955},
+      {"bin": "0.9-1.0", "count": 3, "mean_confidence": 0.923839, "empirical_correctness": 1.0, "abs_gap": 0.076161}
+    ],
+    "underconfident_cases": [
+      {"image_id": "KARUNA-OOS-0012", "final_prediction": "Hypersensitivity", "confidence": 0.314215, "eval_arm": "OOD"},
+      {"image_id": "KARUNA-OOS-0013", "final_prediction": "Hypersensitivity", "confidence": 0.389697, "eval_arm": "OOD"},
+      {"image_id": "KARUNA-OOS-0018", "final_prediction": "Dermatitis", "confidence": 0.337049, "eval_arm": "OOD"},
+      {"image_id": "KARUNA-OOS-0020", "final_prediction": "Dermatitis", "confidence": 0.380599, "eval_arm": "OOD"},
+      {"image_id": "KARUNA-OOS-0023", "final_prediction": "Hypersensitivity", "confidence": 0.280962, "eval_arm": "OOD"},
+      {"image_id": "KARUNA-OOS-0027", "final_prediction": "Hypersensitivity", "confidence": 0.34547, "eval_arm": "OOD"},
+      {"image_id": "KARUNA-OOS-0029", "final_prediction": "ringworm", "confidence": 0.329945, "eval_arm": "OOD"},
+      {"image_id": "KARUNA-OOS-0034", "final_prediction": "Fungal_infections", "confidence": 0.266047, "eval_arm": "OOD"},
+      {"image_id": "KARUNA-OOS-0035", "final_prediction": "Fungal_infections", "confidence": 0.379278, "eval_arm": "OOD"}
+    ],
+    "overconfident_cases": [
+      {"image_id": "KARUNA-OOS-0001", "final_prediction": "Healthy", "confidence": 0.616097, "eval_arm": "in_dist"},
+      {"image_id": "KARUNA-OOS-0006", "final_prediction": "Healthy", "confidence": 0.686509, "eval_arm": "in_dist"},
+      {"image_id": "KARUNA-OOS-0014", "final_prediction": "Healthy", "confidence": 0.835941, "eval_arm": "OOD"},
+      {"image_id": "KARUNA-OOS-0015", "final_prediction": "Healthy", "confidence": 0.891359, "eval_arm": "OOD"},
+      {"image_id": "KARUNA-OOS-0016", "final_prediction": "Healthy", "confidence": 0.643637, "eval_arm": "OOD"},
+      {"image_id": "KARUNA-OOS-0033", "final_prediction": "Healthy", "confidence": 0.895564, "eval_arm": "OOD"}
+    ],
+    "n_underconfident": 9,
+    "n_overconfident": 6
+  },
+  "failures": [],
+  "evidence": [
+    "karuna-oos-evaluation/predictions.jsonl (canonical baseline, 33 records)",
+    "karuna-oos-evaluation/agent_results/agent-057.json (this report)"
+  ],
+  "confidence": 0.98,
+  "limitations": [
+    "n=33 total; per-bin counts are tiny (1-9), so per-bin empirical correctness has very wide binomial CIs (e.g. 0.9-1.0 bin: 3/3 correct, 95% CI approx [0.29, 1.0] by Clopper-Pearson). ECE/MCE point estimates are descriptive, not statistically precise.",
+    "MCE is driven by a 2-sample bin (0.2-0.3) and is unstable by construction.",
+    "31/33 cases are OOD by design; the binary 'diseased vs called-Healthy' meta-task measures false-reassurance behavior on out-of-distribution inputs, not conventional in-distribution classifier calibration. In-dist arm (n=2) is too small for any arm-stratified calibration claim.",
+    "'Correctness' here only means the model did not say 'Healthy' — it says nothing about whether the predicted disease label matches the true condition (impossible for 31 OOD cases outside the 6-class label space).",
+    "Under/over-confident thresholds (0.4 / 0.6) are the assignment-specified cutoffs; results are threshold-sensitive.",
+    "Numbers computed read-only from predictions.jsonl; another agent cross-checks independently per assignment."
+  ]
+}

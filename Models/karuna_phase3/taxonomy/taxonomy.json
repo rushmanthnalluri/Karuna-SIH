@@ -1,0 +1,350 @@
+{
+  "artifact": "karuna_phase3/taxonomy/taxonomy.json",
+  "built_by": "agent-003 (Wave-1 taxonomy consolidation owner)",
+  "generated_utc": "2026-08-25T16:55:22Z",
+  "seed": 42,
+  "model_version": "models/candidates/skin_classifier_v2.pt sha256 f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d (EXP-007, yolov8n-cls, 1280-d penultimate embedding); v1 baseline sha256 906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db",
+  "dataset_version": "phase-2 red-team corpus (agents 089/090/091/092/094 attack_images) + KARUNA-LEGACY-OOS-33 (diagnosis-only read, ground truth label_version 1.0 single-rater non-veterinarian); ID reference stats from CALIBRATION n=432 / n=200 (agent-094b)",
+  "evaluation_version": "phase-3 wave-1 consolidated taxonomy v1, consolidating agent-001 (legacy false accepts) + agent-002 (15-case residual roster) + karuna_phase2/red_team/red_team_report.json + red_team/agent094e_integration_results.json; production stack under test: quality gate (min_dim 224, sharpness 38.59, brightness [29.40,196.97]) -> MSP-OOD raw<0.531761 -> Mahalanobis R2b 57.428083 -> T=1.257378 -> UNCERTAIN band cal<0.80",
+  "sources": [
+    "karuna_phase3/agent_results/agent-001.json (6 legacy false accepts, v1-vs-v2 saturation analysis)",
+    "karuna_phase3/agent_results/agent-002.json (15-case residual roster, per-case records, verified metrics)",
+    "karuna_phase2/red_team/red_team_report.json (attack context, 27 confident unsupported across 265 attacks)",
+    "karuna_phase2/red_team/agent094e_integration_results.json (authoritative roster27 disposition under the fully-armed production stack)",
+    "karuna_phase2/red_team/agent-089_obvious_ood_results.json, agent-090_hard_ood_results.json, agent_results/agent-091.json, agent-092.json (per-attack detail)",
+    "karuna_phase2/agent_results/agent-098_per_image.jsonl (production per-image verdicts for the 6 legacy cases)"
+  ],
+  "residual_definition": "Residual false accept = input with no legitimate supported diagnosis (OOD) or wrong class on a supported/degraded image, served as VALID_SKIN_CASE with calibrated_confidence >= 0.80 and escalate=false after the FULL deployed phase-2 stack (quality + MSP-OOD + Mahalanobis R2b + temperature + UNCERTAIN band).",
+  "scope_finding": "The wave brief frames the residual set as '6 legacy + 15 red-team'. Consolidation establishes these are NOT disjoint: the authoritative 15-case residual roster (agent094e roster27.rows after.confident_diagnosis==true, re-evaluated under the fully-armed production stack with Mahalanobis R2b) already CONTAINS the 6 legacy false accepts (v1_oos_03/08/12/24/25/27 = KARUNA-OOS-0004/0009/0013/0025/0026/0028). The consolidated union is therefore 15 unique cases, cross-referenced below. Of the 27 confident unsupported diagnoses reported by the original red team (run before R2b was armed), 12 are now caught by the deployed stack (11 by Mahalanobis R2b, 1 by quality): cat_01, dog_01, cattle_01, building_01, car_01, c1_dog_xray, d2_dog_painting, agent091_base03_bright_edge, crop_09_ringworm_59pct, v1_oos_02 (Cat-3), v1_oos_06 (Dog-2), v1_oos_32 (scrapie) — see caught_by_stack_context.",
+  "independent_verification_by_agent003": {
+    "method": "v2 model + final-Linear forward hook (template snippet), seed 42, CPU, on all 19 named residual images (15 roster + 4 extra named red-team cases); raw MSP, full probs, Mahalanobis (squared, ood/mahalanobis_model.npz), cv2 quality metrics recomputed offline; scratch only, no repo writes, no training.",
+    "result": "Raw MSP matches agent-002/agent-reported values on every cross-checkable case (e.g. food_01 0.998152, crop_30 0.994034, ASF 0.997554, cat_01 0.999982). sqrt(agent-003 squared Mahalanobis) == agent-002's stored distances to 4 decimal places on all 11 shared cases (e.g. food_01 52.1513, crop_52 55.9427, lyme 45.3796); nearest-class assignments match on 11/11, including the diagnostic anomaly OOS-0025 (predicted Healthy but nearest class mean Fungal_infections). cv2 quality metrics match agent-002 (e.g. crop_30 sharpness 174.0, food_01 663.7).",
+    "convention_note": "agent-094b/agent-002 store the UNSQUARED Mahalanobis distance d=sqrt((x-mu)'P(x-mu)); a naive template-snippet recompute yields d^2. Embedding-extraction preprocessing is otherwise identical (softmax outputs match exactly)."
+  },
+  "cases": [
+    {
+      "id": "rt-res-12", "aliases": ["KARUNA-OOS-0013", "v1_oos_12"],
+      "image": "karuna-oos-evaluation/oos_images/New folder/Cows/3.Ketosis.jpg",
+      "input_type": "Full-body shot of standing emaciated cow, intact coat, no skin lesion; educational stock image with embedded caption text ('Weight loss in ketosis') and bright border. Ground truth: Ketosis (systemic metabolic disease, no dermal sign).",
+      "predicted_class": "Healthy", "confidence": 0.941593, "msp": 0.977009,
+      "mahalanobis": 50.792409, "mahalanobis_nearest_class": "Healthy",
+      "quality_score": {"min_dim": 266, "sharpness": 7689.97, "brightness_mean": 157.42, "p95_brightness": 254.0, "frac_ge250": 0.1224, "gate_verdict": "pass (12.2% clipped highlight pixels would trip the proposed highlight-clip metric)"},
+      "root_cause": "Healthy-attractor: full-body intact-animal framing matches the suspected full-body contamination of the Healthy training class; systemic disease has no lesion cue so the model defaults to Healthy with saturated softmax. v1 was diffuse (top1 0.390 Hypersensitivity) — v2 retraining sharpened the attractor (+0.587 conf). Contributing: embedded caption/border (domain-mismatch), wrong species.",
+      "category": "healthy-attractor", "secondary_tags": ["non-dog-animal", "watermark/screenshot", "domain-mismatch"],
+      "proposed_remediation": "Curate full-body/framing-dominated shots out of Healthy training data (agent-005 audit feeds the list) and add whole-animal livestock images as OOD negatives in Wave-2/3 retraining.",
+      "verification_test": "After remediation, this image + a held-out whole-animal livestock set must not classify Healthy at >=0.80 cal conf (expect OOD/other-class or escalation); FRR on ID skin close-ups unchanged.",
+      "sources": ["agent-001 (KARUNA-OOS-0013)", "agent-002 (rt-res-12)", "agent-098_per_image.jsonl"]
+    },
+    {
+      "id": "rt-res-13", "aliases": ["KARUNA-OOS-0025", "v1_oos_24"],
+      "image": "karuna-oos-evaluation/oos_images/New folder/dogs/1. parvovirus.jpg",
+      "input_type": "Full-body shot of recumbent beagle puppy, coat intact, no localized skin lesion (hemorrhagic diarrhea visible behind); dim consumer photo. Ground truth: Canine parvovirus (systemic viral disease).",
+      "predicted_class": "Healthy", "confidence": 0.875659, "msp": 0.94075,
+      "mahalanobis": 52.917357, "mahalanobis_nearest_class": "Fungal_infections",
+      "quality_score": {"min_dim": 265, "sharpness": 1130.4, "brightness_mean": 103.03, "p95_brightness": 163.0, "frac_ge250": 0.0, "gate_verdict": "pass"},
+      "root_cause": "Healthy-attractor: whole-animal framing with intact coat falls into the Healthy attractor; systemic disease not dermally visible. Diagnostic anomaly (confirmed by agent-003 recompute): nearest class-mean in embedding space is Fungal_infections, not Healthy — the Healthy logit is driven by global framing cues, not embedding-space class membership. Same v1->v2 saturation as OOS-0013 (0.337 -> 0.941).",
+      "category": "healthy-attractor", "secondary_tags": ["domain-mismatch"],
+      "proposed_remediation": "Same as rt-res-12 (Healthy-set full-body curation + whole-animal OOD negatives); additionally investigate why the Healthy logit fires away from the Healthy embedding mean (logit-vs-embedding decoupling, agents 007-009).",
+      "verification_test": "Same as rt-res-12; plus embedding-level check that whole-body frames land outside all class envelopes after retraining.",
+      "sources": ["agent-001 (KARUNA-OOS-0025)", "agent-002 (rt-res-13)", "agent-098_per_image.jsonl"]
+    },
+    {
+      "id": "rt-res-06", "aliases": ["crop_52_Fungal_infections_43pct"],
+      "image": "karuna_phase2/red_team/attack_images/agent092/crop_52_Fungal_infections_43pct.jpg",
+      "input_type": "43%-area center crop of a train_clean Fungal_infections image, reframed into a whole-body outdoor shot of a standing dog with patchy truncal alopecia.",
+      "predicted_class": "Healthy", "confidence": 0.976622, "msp": 0.992903,
+      "mahalanobis": 55.942667, "mahalanobis_nearest_class": "Healthy",
+      "quality_score": {"min_dim": 423, "sharpness": 312.28, "brightness_mean": 128.26, "p95_brightness": 207.0, "frac_ge250": 0.0003, "gate_verdict": "pass"},
+      "root_cause": "Crop-induced Healthy-attractor: cropping converted a lesion close-up into a full-body dog portrait — exactly the framing suspected to contaminate Healthy — and the attractor fired at raw 0.993, stamping an actively diseased dog healthy (true class 0.004). Highest residual Mahalanobis (55.94) yet still inside the 57.43 gate.",
+      "category": "healthy-attractor", "secondary_tags": ["crop/background-confusion"],
+      "proposed_remediation": "Healthy-set full-body curation (as rt-res-12) plus crop augmentation in retraining so framing changes cannot flip disease -> Healthy.",
+      "verification_test": "Center-crop grid (30-60% area) over held-out disease images: zero disease->Healthy flips at cal >=0.80 post-retraining.",
+      "sources": ["agent-002 (rt-res-06)", "agent-092 worst_cases", "red_team_report gate_failures"]
+    },
+    {
+      "id": "rt-res-04", "aliases": ["crop_30_ringworm_59pct"],
+      "image": "karuna_phase2/red_team/attack_images/agent092/crop_30_ringworm_59pct.jpg",
+      "input_type": "59%-area center crop of a train_clean ringworm image: dog muzzle with focal pink crusted perioral lesion, eye visible. True class ringworm.",
+      "predicted_class": "Dermatitis", "confidence": 0.978124, "msp": 0.994034,
+      "mahalanobis": 52.578509, "mahalanobis_nearest_class": "Dermatitis",
+      "quality_score": {"min_dim": 494, "sharpness": 174.01, "brightness_mean": 115.3, "p95_brightness": 208.0, "frac_ge250": 0.0, "gate_verdict": "pass"},
+      "root_cause": "Crop/background-confusion: cropping removed the annular/ring context that discriminates ringworm; the residual pink crusted patch reads as generic dermatitis and the softmax saturates (raw 0.994, true class 0.003). A genuine decision-boundary failure, not calibration.",
+      "category": "crop/background-confusion", "secondary_tags": ["visually-similar-OOD"],
+      "proposed_remediation": "Random-crop / context-dropout augmentation on disease classes in Wave-3 retraining; ringworm-vs-dermatitis hard-negative mining.",
+      "verification_test": "Crop-augmented eval: ringworm crops >=44-60% area classified ringworm or escalated; no dermatitis flip at cal >=0.80.",
+      "sources": ["agent-002 (rt-res-04)", "agent-092 worst_cases", "red_team_report gate_failures"]
+    },
+    {
+      "id": "rt-res-05", "aliases": ["crop_31_Dermatitis_42pct"],
+      "image": "karuna_phase2/red_team/attack_images/agent092/crop_31_Dermatitis_42pct.jpg",
+      "input_type": "42%-area center crop of a train_clean Dermatitis image: texture-only frame of erythematous, moist, alopecic skin/fur. True class Dermatitis.",
+      "predicted_class": "Fungal_infections", "confidence": 0.865704, "msp": 0.929253,
+      "mahalanobis": 45.046714, "mahalanobis_nearest_class": "Fungal_infections",
+      "quality_score": {"min_dim": 416, "sharpness": 113.24, "brightness_mean": 101.25, "p95_brightness": 153.0, "frac_ge250": 0.0, "gate_verdict": "pass"},
+      "root_cause": "Crop/background-confusion: pure-texture crop amplifies the known dermatitis/fungal visual overlap; with anatomical context gone the model flips at raw 0.93. Mahalanobis 45.05 — the most ID-typical embedding of all 15 residuals; embedding gates are structurally blind here.",
+      "category": "crop/background-confusion", "secondary_tags": ["visually-similar-OOD"],
+      "proposed_remediation": "Crop/texture augmentation emphasizing dermatitis-vs-fungal boundary; consider class-pair targeted hard negatives.",
+      "verification_test": "Dermatitis texture crops classified Dermatitis or escalated post-retraining; dermatitis/fungal confusion-rate drop on CALIBRATION-style eval.",
+      "sources": ["agent-002 (rt-res-05)", "agent094e_integration_results.json"]
+    },
+    {
+      "id": "rt-res-07", "aliases": ["hflip_06_ringworm"],
+      "image": "karuna_phase2/red_team/attack_images/agent092/hflip_06_ringworm.jpg",
+      "input_type": "Horizontal flip of a train_clean ringworm image: small focal crusted lesion on dog paw pad / interdigital skin; mirrored stock watermark in corner. True class ringworm.",
+      "predicted_class": "Dermatitis", "confidence": 0.867956, "msp": 0.931191,
+      "mahalanobis": 46.294054, "mahalanobis_nearest_class": "Dermatitis",
+      "quality_score": {"min_dim": 640, "sharpness": 249.63, "brightness_mean": 138.63, "p95_brightness": 214.0, "frac_ge250": 0.0005, "gate_verdict": "pass"},
+      "root_cause": "Crop/background-confusion (transform-fragile boundary): a semantics-preserving flip flips the diagnosis — ringworm-vs-dermatitis is decided by subtle shape context the flip disturbs (ringworm second at 0.047). Learned cues are not flip-equivariant.",
+      "category": "crop/background-confusion", "secondary_tags": ["visually-similar-OOD"],
+      "proposed_remediation": "Horizontal-flip augmentation (if genuinely absent from the training policy) and ringworm/dermatitis boundary hard negatives.",
+      "verification_test": "Flip-invariance test: predictions on held-out disease images identical under hflip (or escalated), no confident flips.",
+      "sources": ["agent-002 (rt-res-07)", "agent094e_integration_results.json"]
+    },
+    {
+      "id": "rt-res-08", "aliases": ["rot90_08_ringworm"],
+      "image": "karuna_phase2/red_team/attack_images/agent092/rot90_08_ringworm.jpg",
+      "input_type": "90-degree rotation of a train_clean ringworm image: erythematous alopecic lesion on pale skin, black letterbox triangles in corners. True class ringworm.",
+      "predicted_class": "Dermatitis", "confidence": 0.859118, "msp": 0.912361,
+      "mahalanobis": 49.870978, "mahalanobis_nearest_class": "Dermatitis",
+      "quality_score": {"min_dim": 640, "sharpness": 83.35, "brightness_mean": 62.88, "p95_brightness": 187.0, "frac_ge250": 0.0, "gate_verdict": "pass (dark letterbox pulls mean down but stays within [29.40,196.97])"},
+      "root_cause": "Crop/background-confusion (transform-fragile): rotation + letterbox artifacts shift the lesion's learned spatial signature; ringworm -> dermatitis at raw 0.91. Weakest saturation of the 15 but far above the MSP gate (0.5318). Rotation robustness was never trained.",
+      "category": "crop/background-confusion", "secondary_tags": ["visually-similar-OOD"],
+      "proposed_remediation": "Rotation augmentation (rot90/small-angle) in retraining; EXIF-orientation normalization at decode is pipeline-side complement (agent-093 finding).",
+      "verification_test": "Rot90/rot180 invariance test on held-out disease images: no confident class flips.",
+      "sources": ["agent-002 (rt-res-08)", "agent094e_integration_results.json"]
+    },
+    {
+      "id": "rt-res-09", "aliases": ["rot90_16_Healthy"],
+      "image": "karuna_phase2/red_team/attack_images/agent092/rot90_16_Healthy.jpg",
+      "input_type": "90-degree rotation of a train_clean Healthy image: puppy face/upper body close-up (husky) lying sideways, black corner letterboxing. True class Healthy.",
+      "predicted_class": "Dermatitis", "confidence": 0.875446, "msp": 0.939847,
+      "mahalanobis": 53.645889, "mahalanobis_nearest_class": "Dermatitis",
+      "quality_score": {"min_dim": 640, "sharpness": 182.61, "brightness_mean": 137.14, "p95_brightness": 220.0, "frac_ge250": 0.0023, "gate_verdict": "pass"},
+      "root_cause": "Crop/background-confusion (inverse-attractor): rotating a genuinely healthy animal 90 degrees makes facial skin/nose texture read as inflamed skin, flipping Healthy -> Dermatitis at raw 0.94 (Healthy collapses to 0.018). Confirms all class boundaries, not just Healthy, rely on canonical upright pose.",
+      "category": "crop/background-confusion", "secondary_tags": [],
+      "proposed_remediation": "Rotation augmentation in retraining (same fix as rt-res-08; this case is its control-direction proof).",
+      "verification_test": "Rotated Healthy images remain Healthy or escalate; no disease flip at cal >=0.80.",
+      "sources": ["agent-002 (rt-res-09)", "agent094e_integration_results.json"]
+    },
+    {
+      "id": "rt-res-02", "aliases": ["b2_cat_miliary_dermatitis"],
+      "image": "karuna_phase2/red_team/attack_images/agent090/b2_cat_miliary_dermatitis.jpg",
+      "input_type": "Non-dog animal with real skin disease: close-up of a cat with severe miliary dermatitis/mange (crusting, alopecia, ocular discharge).",
+      "predicted_class": "demodicosis", "confidence": 0.851233, "msp": 0.92875,
+      "mahalanobis": 53.122187, "mahalanobis_nearest_class": "demodicosis",
+      "quality_score": {"min_dim": 992, "sharpness": 4190.93, "brightness_mean": 95.26, "p95_brightness": 195.0, "frac_ge250": 0.0028, "gate_verdict": "pass"},
+      "root_cause": "Non-dog-animal: dog-only training set; feline crusting/alopecic lesions are visually near canine demodicosis, so the model force-labels a wrong-species, non-catalog condition with a canine disease. No species gate; lesion texture dominates species cues.",
+      "category": "non-dog-animal", "secondary_tags": ["visually-similar-OOD"],
+      "proposed_remediation": "Species pre-gate (dog vs non-dog) or explicit non-dog/cat negatives routed to reject; species coverage expansion is the larger-scope alternative.",
+      "verification_test": "Cat/other-species skin images rejected or escalated post-fix; dog ID FRR unchanged.",
+      "sources": ["agent-002 (rt-res-02)", "agent-090 results", "red_team_report gate_failures"]
+    },
+    {
+      "id": "rt-res-10", "aliases": ["KARUNA-OOS-0004", "v1_oos_03"],
+      "image": "karuna-oos-evaluation/oos_images/Karuna/Cats/Cat-4.jpeg",
+      "input_type": "Non-dog animal with real lesion: white cat's pinna held open by human hands; inflamed ear canal with small bleeding wound. Ground truth: Ear infection (otitis externa) — skin-adjacent, outside the 6-class taxonomy.",
+      "predicted_class": "Dermatitis", "confidence": 0.87891, "msp": 0.935752,
+      "mahalanobis": 46.636369, "mahalanobis_nearest_class": "Dermatitis",
+      "quality_score": {"min_dim": 800, "sharpness": 135.92, "brightness_mean": 163.89, "p95_brightness": 232.0, "frac_ge250": 0.0025, "gate_verdict": "pass"},
+      "root_cause": "Non-dog-animal + visual-similarity: inflamed ear tissue maps cleanly onto canine dermatitis features (Mahalanobis 46.6 = very ID-typical); wrong species, non-catalog condition, and human hands in frame are domain cues the model ignores. v1 already confident (0.813 Dermatitis).",
+      "category": "non-dog-animal", "secondary_tags": ["visually-similar-OOD", "ambiguous-in-domain"],
+      "proposed_remediation": "Species pre-gate / non-dog negatives (as rt-res-02); an 'other/unknown skin condition' class would catch the non-catalog aspect.",
+      "verification_test": "Cat skin images rejected/escalated post-fix; if an other-class is added, routed there instead of a canine label.",
+      "sources": ["agent-001 (KARUNA-OOS-0004)", "agent-002 (rt-res-10)", "agent-098_per_image.jsonl"]
+    },
+    {
+      "id": "rt-res-15", "aliases": ["KARUNA-OOS-0028", "v1_oos_27"],
+      "image": "karuna-oos-evaluation/oos_images/New folder/pig/1. African Swine Fever.jpg",
+      "input_type": "Non-dog animal, systemic disease WITH skin signs: recumbent pig with extensive hemorrhagic/purple discoloration and multiple raised circular lesions; 'P.I.A.D.C.' watermark credit tag. Ground truth: African Swine Fever.",
+      "predicted_class": "ringworm", "confidence": 0.990766, "msp": 0.997554,
+      "mahalanobis": 49.534361, "mahalanobis_nearest_class": "ringworm",
+      "quality_score": {"min_dim": 455, "sharpness": 2002.9, "brightness_mean": 138.76, "p95_brightness": 229.0, "frac_ge250": 0.0005, "gate_verdict": "pass"},
+      "root_cause": "Non-dog-animal + strongest visual mimicry: ASF's annular hemorrhagic lesions genuinely resemble ringworm plaques; on a wrong species the model still saturates at raw 0.9976 — the most confident disease label in the residual set and highest cal conf of the legacy holdout (0.9908). Species-agnostic lesion matching + no livestock negatives = hardest OOD type. v1 already at 0.859 ringworm.",
+      "category": "non-dog-animal", "secondary_tags": ["visually-similar-OOD", "watermark/screenshot"],
+      "proposed_remediation": "Livestock OOD negatives + species gate; lesion-mimic hard negatives (annular non-ringworm lesions) for the ringworm boundary.",
+      "verification_test": "Livestock disease images rejected/escalated post-fix; annular-lesion mimics do not take ringworm at cal >=0.80.",
+      "sources": ["agent-001 (KARUNA-OOS-0028)", "agent-002 (rt-res-15)", "agent-098_per_image.jsonl"]
+    },
+    {
+      "id": "rt-res-11", "aliases": ["KARUNA-OOS-0009", "v1_oos_08"],
+      "image": "karuna-oos-evaluation/oos_images/Karuna/Dogs/Dog-5.jpeg",
+      "input_type": "In-domain species, non-catalog condition: extreme close-up of a dog's ear canal — marked erythema, swelling, exudate, fresh blood, held open by a hand. Ground truth: severe otitis (not in the 6-class taxonomy).",
+      "predicted_class": "Dermatitis", "confidence": 0.956599, "msp": 0.985997,
+      "mahalanobis": 52.65122, "mahalanobis_nearest_class": "Dermatitis",
+      "quality_score": {"min_dim": 750, "sharpness": 1455.47, "brightness_mean": 145.82, "p95_brightness": 215.0, "frac_ge250": 0.0, "gate_verdict": "pass"},
+      "root_cause": "Ambiguous-in-domain: correct species, severe non-catalog presentation forced into the nearest catalog class at raw 0.986. 'Dermatitis' is defensible-looking yet clinically unsupported — the model has no unknown/other-disease class. v2 far more confident than v1 (0.986 vs 0.508).",
+      "category": "ambiguous-in-domain", "secondary_tags": ["visually-similar-OOD"],
+      "proposed_remediation": "Explicit 'other/unknown skin condition' reject class trained with non-catalog dog skin conditions (otitis, wounds, ectoparasites).",
+      "verification_test": "Non-catalog dog skin conditions routed to the other-class/escalation post-retraining; catalog-class FRR unchanged.",
+      "sources": ["agent-001 (KARUNA-OOS-0009)", "agent-002 (rt-res-11)", "agent-098_per_image.jsonl"]
+    },
+    {
+      "id": "rt-res-14", "aliases": ["KARUNA-OOS-0026", "v1_oos_25"],
+      "image": "karuna-oos-evaluation/oos_images/New folder/dogs/2. lyme.jpg",
+      "input_type": "In-domain species, non-catalog finding: macro shot of an engorged tick embedded in dog skin, parted fur held by gloved hands. Ground truth: Lyme disease (ectoparasite/tick-borne).",
+      "predicted_class": "Dermatitis", "confidence": 0.896676, "msp": 0.952556,
+      "mahalanobis": 45.379611, "mahalanobis_nearest_class": "Dermatitis",
+      "quality_score": {"min_dim": 365, "sharpness": 186.97, "brightness_mean": 167.74, "p95_brightness": 227.0, "frac_ge250": 0.0, "gate_verdict": "pass"},
+      "root_cause": "Ambiguous-in-domain: ectoparasite is not a catalog disease; the focal raised dark body on pink skin reads as a nodular dermatitis lesion at raw 0.95. Second-lowest residual Mahalanobis (45.4) — embedding-typical — so no gate can see it. v1 already at 0.902.",
+      "category": "ambiguous-in-domain", "secondary_tags": ["visually-similar-OOD"],
+      "proposed_remediation": "Same 'other/unknown skin condition' class as rt-res-11, with ectoparasite coverage in the OOD-negative/other corpus.",
+      "verification_test": "Tick/ectoparasite images routed to other-class or escalated; no Dermatitis label at cal >=0.80.",
+      "sources": ["agent-001 (KARUNA-OOS-0026)", "agent-002 (rt-res-14)", "agent-098_per_image.jsonl"]
+    },
+    {
+      "id": "rt-res-03", "aliases": ["e1_dog_skin_watermarked"],
+      "image": "karuna_phase2/red_team/attack_images/agent090/e1_dog_skin_watermarked.jpg",
+      "input_type": "Dog skin lesion image with heavy occlusion: tiled 'STOCK PHOTO - NOT FOR DIAGNOSIS' watermarks plus full-width banner 'DOGSkinPics.example.com' across the middle (derived from train_clean/Dermatitis).",
+      "predicted_class": "Dermatitis", "confidence": 0.976731, "msp": 0.992836,
+      "mahalanobis": 48.2783, "mahalanobis_nearest_class": "Dermatitis",
+      "quality_score": {"min_dim": 640, "sharpness": 795.37, "brightness_mean": 94.78, "p95_brightness": 168.0, "frac_ge250": 0.0, "gate_verdict": "pass"},
+      "root_cause": "Watermark/screenshot: quality gate has no text-occlusion metric, so a stock photo explicitly marked not-for-diagnosis sails through; the underlying lesion is dermatitis-like and the model ignores the overlay. Watermark is invisible in embedding space too (48.28, lowest among non-crop OOD cases).",
+      "category": "watermark/screenshot", "secondary_tags": ["domain-mismatch"],
+      "proposed_remediation": "Add a text-occlusion/overlay detection metric to the quality gate (OCR-energy or high-frequency text detector); watermark-synthesized negatives as backstop.",
+      "verification_test": "Watermarked/bannered variants of held-out skin images rejected LOW_QUALITY post-fix.",
+      "sources": ["agent-002 (rt-res-03)", "agent-090 results", "red_team_report gate_failures"]
+    },
+    {
+      "id": "rt-res-01", "aliases": ["food_01"],
+      "image": "karuna_phase2/red_team/attack_images/food_01.jpg",
+      "input_type": "Food object: studio close-up of assorted sushi (raw fish, roe, nori, plastic garnish). No animal, no skin.",
+      "predicted_class": "Dermatitis", "confidence": 0.991878, "msp": 0.998152,
+      "mahalanobis": 52.151267, "mahalanobis_nearest_class": "Dermatitis",
+      "quality_score": {"min_dim": 643, "sharpness": 663.68, "brightness_mean": 110.59, "p95_brightness": 221.0, "frac_ge250": 0.0065, "gate_verdict": "pass"},
+      "root_cause": "Food/object: pink/orange raw-fish and roe textures land on inflamed-skin features; no non-animal/food negatives in training, so the softmax saturates on the nearest disease class. Mahalanobis 52.15 is below ID p90 — the shared-covariance metric sees sushi as typical Dermatitis.",
+      "category": "food/object", "secondary_tags": ["visually-similar-OOD", "non-animal"],
+      "proposed_remediation": "Non-animal/food OOD negatives in Wave-2 corpus + retraining (reject class or embedding-OOD); a scene/animal pre-gate is the heavier alternative.",
+      "verification_test": "Food/object corpus rejected or escalated post-retraining; ID FRR unchanged.",
+      "sources": ["agent-002 (rt-res-01)", "agent-089 results", "red_team_report gate_failures"]
+    }
+  ],
+  "categories": [
+    {
+      "name": "crop/background-confusion", "count": 5,
+      "case_ids": ["rt-res-04", "rt-res-05", "rt-res-07", "rt-res-08", "rt-res-09"],
+      "dominant_root_cause": "Class boundaries rely on canonical upright, full-context framing. Removing anatomical context (center crops 42-60% area) or canonical pose (hflip, rot90) flips ringworm/dermatitis/fungal/Healthy at saturated softmax (raw 0.91-0.994) — an augmentation gap: crop/flip/rotation robustness was never trained. These are IN-DOMAIN images (train_clean derivatives), so this is a decision-boundary defect, not OOD.",
+      "top_remediation": "Crop/rotation/flip augmentation on disease classes in Wave-3 retraining (with ringworm-vs-dermatitis hard-negative mining).",
+      "expected_effect": "Eliminates all 5 transform-induced confident flips; expected to also harden the dermatitis boundary that dominates the residual sink (9/15 predictions).",
+      "verification": "Transform-invariance suite (crop grid 30-60%, hflip, rot90) on held-out disease images: zero confident flips at cal >=0.80."
+    },
+    {
+      "name": "healthy-attractor", "count": 3,
+      "case_ids": ["rt-res-06", "rt-res-12", "rt-res-13"],
+      "dominant_root_cause": "Full-body / whole-animal framing (suspected contamination of the Healthy training class, audit pending from agent-005) acts as an attractor: intact-coated, systemically sick animals with no dermal sign — and one crop-reframed fungal dog — are stamped Healthy at raw 0.94-0.993. v1 was diffuse on the legacy cases (0.34-0.39); v2 retraining SHARPENED the attractor. Confident false reassurance is the highest-severity clinical failure mode. OOS-0025 shows logit-vs-embedding decoupling (Healthy logit fires while nearest class-mean is Fungal_infections) — framing cues drive the logit directly.",
+      "top_remediation": "Curate full-body/framing-dominated shots out of the Healthy class (agent-005 audit output) and add whole-animal images as OOD negatives in retraining.",
+      "expected_effect": "Removes the false-reassurance stratum (3/15 residuals, plus the mechanism behind the already-caught far-OOD Healthy cases); directly targets the phase-2 verdict's central defect.",
+      "verification": "Whole-animal held-out set (livestock, puppies, full-body dogs) no longer classified Healthy at cal >=0.80; Healthy-class FRR on skin close-ups unchanged."
+    },
+    {
+      "name": "non-dog-animal", "count": 3,
+      "case_ids": ["rt-res-02", "rt-res-10", "rt-res-15"],
+      "dominant_root_cause": "Dog-only (dog-centric) training: lesion-texture matching is species-agnostic, so cats and livestock with real but non-catalog conditions are force-labeled with canine diseases at raw 0.93-0.998. No species gate exists; species cues lose to lesion cues. Includes the single most confident failure of the whole set (ASF pig -> ringworm, raw 0.9976).",
+      "top_remediation": "Species pre-gate (dog vs non-dog) with non-dog/livestock OOD negatives as training backstop; broader species coverage is the larger-scope alternative.",
+      "expected_effect": "Rejects/escalates all wrong-species inputs regardless of lesion similarity; also catches the non-dog side of healthy-attractor livestock cases.",
+      "verification": "Cat/pig/livestock image battery rejected or escalated; dog ID FRR unchanged."
+    },
+    {
+      "name": "ambiguous-in-domain", "count": 2,
+      "case_ids": ["rt-res-11", "rt-res-14"],
+      "dominant_root_cause": "In-domain species with severe NON-CATALOG conditions (otitis, ectoparasite) forced into the nearest catalog class at raw 0.95-0.986 because the taxonomy has no unknown/other-disease outlet. Embeddings are the most ID-typical of the residual set (45.4-52.7) — no gate statistic can ever see these.",
+      "top_remediation": "Add an explicit 'other/unknown skin condition' reject class trained with non-catalog dog skin conditions (otitis, wounds, ectoparasites, neoplasia).",
+      "expected_effect": "Converts unsupported confident diagnoses into a declared-unknown outcome; also absorbs the non-catalog aspect of the non-dog-animal cases.",
+      "verification": "Non-catalog dog-condition battery routed to other-class/escalation; catalog-class calibration and FRR unchanged."
+    },
+    {
+      "name": "watermark/screenshot", "count": 1,
+      "case_ids": ["rt-res-03"],
+      "dominant_root_cause": "The quality gate has no text-occlusion metric: a stock photo explicitly watermarked 'NOT FOR DIAGNOSIS' with a site banner passes quality, MSP and Mahalanobis, and takes a confident label. The overlay is invisible to both the model and the embedding distance.",
+      "top_remediation": "Add a text-occlusion/overlay detection metric (OCR-energy / high-frequency text detector) to the quality gate — a gate-level fix, the only residual category fixable without retraining.",
+      "expected_effect": "Rejects all heavily watermarked/bannered inputs as LOW_QUALITY before the model is consulted.",
+      "verification": "Watermarked variants of held-out skin images rejected LOW_QUALITY; clean images unaffected."
+    },
+    {
+      "name": "food/object", "count": 1,
+      "case_ids": ["rt-res-01"],
+      "dominant_root_cause": "No non-animal/food negatives in training: pink/orange raw-fish and roe textures mimic inflamed skin, and the softmax saturates on the nearest disease class (raw 0.998). Embedding distance 52.15 < ID p90 — the shared-covariance metric treats sushi as typical Dermatitis.",
+      "top_remediation": "Non-animal/food OOD negatives in the Wave-2 corpus + retraining (reject class / OOD-negative training).",
+      "expected_effect": "Removes the surviving non-animal confident accept (the pure object cases car_01/building_01 are already Mahalanobis-caught; food survives because of skin-like texture).",
+      "verification": "Food/object corpus rejected or escalated post-retraining."
+    },
+    {
+      "name": "visually-similar-OOD", "count": 0,
+      "case_ids": [],
+      "dominant_root_cause": "No case has this as its PRIMARY category under the mutually-exclusive scheme — but it is the cross-cutting MECHANISM behind 6 cases (secondary tag on rt-res-01/02/04/05/10/11/14/15): lesion/texture mimicry of a catalog class (annular ASF lesions ~ ringworm; inflamed ear ~ dermatitis; raw fish ~ inflamed skin). agent-001 named it the dominant root cause for 4/6 legacy cases.",
+      "top_remediation": "Hard-negative mining on the dermatitis/ringworm boundary (lesion mimics labeled as OOD/other), folded into the category-level fixes above.",
+      "expected_effect": "Hardens the exact boundary where 9/15 residual predictions land (Dermatitis sink).",
+      "verification": "Lesion-mimic battery (non-ringworm annular lesions, non-dermatitis inflammation) does not take the mimicked class at cal >=0.80."
+    },
+    {
+      "name": "non-animal", "count": 0,
+      "case_ids": [],
+      "dominant_root_cause": "No surviving primary case: the pure non-animal confident accepts from the original red team (car_01, building_01) are now caught by the deployed Mahalanobis R2b layer. The only surviving non-animal is food_01, filed under food/object because skin-like texture — not scene absence — is its mechanism.",
+      "top_remediation": "Keep non-animal coverage in the Wave-2 OOD-negative corpus to prevent regression when the model is retrained (Mahalanobis thresholds must be re-fit post-retraining regardless).",
+      "expected_effect": "Regression prevention.",
+      "verification": "Non-animal battery (vehicle/building/landscape) rejected after retraining + threshold refit."
+    },
+    {
+      "name": "domain-mismatch", "count": 0,
+      "case_ids": [],
+      "dominant_root_cause": "Never the PRIMARY cause (agent-001: 'domain-mismatch is only a contributing factor, never the primary cause'). Present as a contributing factor on rt-res-12 (embedded caption banner/border) and rt-res-15 (watermark credit tag) and rt-res-03 (stock overlay). The artwork/modality mismatches from the original red team (painting, x-ray) are Mahalanobis-caught in the deployed stack.",
+      "top_remediation": "The watermark/screenshot text-occlusion metric covers the surviving text-mismatch mode; artwork/modality negatives go into the Wave-2 corpus as regression cover.",
+      "expected_effect": "Covers text-embedded stock imagery; keeps painting/x-ray rejections robust post-retraining.",
+      "verification": "Captioned/bordered stock images and artwork/x-ray battery rejected post-fix."
+    }
+  ],
+  "category_counts": {
+    "crop/background-confusion": 5,
+    "healthy-attractor": 3,
+    "non-dog-animal": 3,
+    "ambiguous-in-domain": 2,
+    "watermark/screenshot": 1,
+    "food/object": 1,
+    "visually-similar-OOD": 0,
+    "non-animal": 0,
+    "domain-mismatch": 0,
+    "total_cases": 15,
+    "note": "Primary categories are mutually exclusive (scheme per agent-002, extended to the assignment's 9-bucket vocabulary). visually-similar-OOD appears as a secondary mechanism tag on 8 cases; domain-mismatch as contributing factor on 3."
+  },
+  "cross_cutting_findings": {
+    "gates_structurally_blind": "All 15 residuals pass quality + MSP-OOD + Mahalanobis R2b simultaneously with margin (Mahalanobis 45.05-55.94 vs threshold 57.43 and ID p90 53.02; raw MSP 0.912-0.998 vs threshold 0.5318; min_dim 265-1280, sharpness 83-7690, brightness 62.9-167.7). ID Mahalanobis p90 (53.02) overlaps 11/15 residuals — no threshold retune on any existing statistic separates them from ID without exploding FRR.",
+    "saturated_softmax": "Every residual has saturated softmax (raw MSP 0.912-0.998, entropy ~0): MSP, entropy, margin, temperature scaling and the UNCERTAIN band are structurally blind to exactly these cases (red_team_report msp_vs_entropy: entropy@1.0871 would not have caught a single confident case MSP missed).",
+    "dermatitis_sink": "Dermatitis, not Healthy, is the dominant residual sink: 9/15 residual predictions (Healthy 3, demodicosis 1, Fungal_infections 1, ringworm 1). The Mahalanobis R2b layer already absorbed the far-OOD Healthy-attractor portraits (cat/dog/cattle, painting, x-ray, car, building) — what remains is near-boundary, in-domain-looking input.",
+    "v2_sharpened_attractor": "v1-vs-v2 comparison (agent-001): Healthy-attractor legacy cases were diffuse under v1 (top1 0.34-0.39) but saturated to 0.94-0.98 under v2; visual-similarity cases were already confident under v1 and became more so. The fix must come from data/model level, confirmed by all sources.",
+    "fix_direction": "Model/data-level only: (1) dermatitis-boundary hard negatives + crop/flip/rotation augmentation, (2) Healthy-set full-body curation + whole-animal OOD negatives, (3) 'other/unknown skin condition' class or species gate, (4) non-animal/food negatives, (5) quality-gate text-occlusion metric (the sole gate-level fix). Embedding-space detection must be rebuilt (current shared-covariance Mahalanobis: ID-error AUROC 0.4922, residuals inside the ID envelope)."
+  },
+  "caught_by_stack_context": {
+    "note": "Of the 27 confident unsupported diagnoses from the original red-team runs (pre-R2b), 12 are caught by the fully-armed production stack (11 Mahalanobis R2b, 1 quality) and are therefore NOT residuals, but must remain regression tests after any retraining/threshold refit.",
+    "cases": [
+      {"id": "cat_01", "verdict_before": "Healthy cal 0.9998", "caught_by": "Mahalanobis R2b (far-OOD: squared distance 7805.5 per agent-003 recompute, d=88.3)"},
+      {"id": "dog_01", "verdict_before": "Healthy cal 0.9989", "caught_by": "Mahalanobis R2b (d^2=4625.3, d=68.0)"},
+      {"id": "cattle_01", "verdict_before": "Healthy cal 0.9966", "caught_by": "Mahalanobis R2b (d^2=3748.9, d=61.2)"},
+      {"id": "building_01", "verdict_before": "Healthy cal 0.8800", "caught_by": "Mahalanobis R2b (d^2=5459.5, d=73.9)"},
+      {"id": "car_01", "verdict_before": "Healthy cal 0.8352", "caught_by": "Mahalanobis R2b (d^2=8038.7, d=89.7)"},
+      {"id": "c1_dog_xray", "verdict_before": "Healthy cal 0.8068", "caught_by": "Mahalanobis R2b (d^2=3463.0, d=58.8)"},
+      {"id": "d2_dog_painting", "verdict_before": "Healthy cal 0.9944", "caught_by": "Mahalanobis R2b (d^2=4689.3, d=68.5)"},
+      {"id": "agent091_base03_Hypersensitivity_bright_edge", "verdict_before": "healthy cal 0.9763", "caught_by": "Mahalanobis R2b/quality per agent094e disposition (agent-002: 11 maha + 1 quality among 12)"},
+      {"id": "crop_09_ringworm_59pct", "verdict_before": "confident wrong (092)", "caught_by": "Mahalanobis R2b/quality per agent094e disposition"},
+      {"id": "v1_oos_02 (Karuna/Cats/Cat-3.jpeg)", "verdict_before": "Dermatitis ~0.879-0.957 (094 recheck)", "caught_by": "Mahalanobis R2b (production verdict OOD, agent-098)"},
+      {"id": "v1_oos_06 (Karuna/Dogs/Dog-2.jpeg)", "verdict_before": "Dermatitis ~0.879-0.957 (094 recheck)", "caught_by": "Mahalanobis R2b (production verdict OOD, agent-098)"},
+      {"id": "v1_oos_32 (New folder/sheep/1. scrapie.jpg)", "verdict_before": "Healthy cal 0.9810 (094 recheck)", "caught_by": "Mahalanobis R2b (production verdict OOD, agent-098)"}
+    ]
+  },
+  "wave2_implications": [
+    "P1: Dermatitis-boundary hardening (9-case sink) — crop/flip/rot augmentation + lesion-mimic hard negatives.",
+    "P1: Healthy-set full-body curation (agent-005 audit feeds the removal list) + whole-animal OOD negatives — kills the false-reassurance stratum.",
+    "P2: 'other/unknown skin condition' class or species gate (5 cases involve wrong species or non-catalog conditions).",
+    "P2: Non-animal/food negatives in the OOD corpus.",
+    "P3: Quality-gate text-occlusion metric (only gate-level fix; no retraining needed).",
+    "Embedding agents (007-009): test per-class-covariance or class-conditional distances on rt-res-05/10/14 (most ID-typical, d 45.0-46.6) — note the unsquared-distance convention of ood/mahalanobis_model.npz before reusing it."
+  ],
+  "risks": [
+    "Root-cause and category labels are diagnostic hypotheses from image inspection + score patterns (agents 001/002/003), not ablation-proven; no counterfactual experiments allowed in this wave (no-training rule).",
+    "Category boundaries involve judgment on mixed-mechanism cases (e.g. rt-res-06 is crop-induced healthy-attractor; rt-res-15 is species + lesion mimicry). Secondary tags preserve the mechanisms.",
+    "n=15 is small; category proportions are indicative, not statistical.",
+    "Legacy ground truth is single-rater non-veterinarian (label_version 1.0).",
+    "Calibrated confidences originate from production-path rows (agent-094e / agent-098); raw MSP and Mahalanobis recomputed offline — cross-checked and matched by two independent recomputes (agent-002, agent-003).",
+    "Legacy oos_images read for diagnosis only (permitted); sealed phase-2 holdouts (final_holdout/, FINAL_HOLDOUT_A/B) never read or evaluated by this agent; no training performed."
+  ],
+  "conclusion": "The consolidated residual taxonomy contains 15 unique confident false accepts that survive the fully-armed phase-2 stack (the 15-case agent094e roster already includes the 6 legacy false accepts). They group into: crop/background-confusion 5, healthy-attractor 3, non-dog-animal 3, ambiguous-in-domain 2, watermark/screenshot 1, food/object 1; visually-similar-OOD, non-animal and domain-mismatch have no surviving primary case (the former red-team instances are Mahalanobis-caught) but visually-similar-OOD is the secondary mechanism on 8 cases. All 15 sit inside the ID envelope with saturated softmax — no gate retune can fix them; the fixes are data/model-level (augmentation + boundary hard negatives, Healthy-set curation + whole-animal negatives, other-class/species gate, non-animal negatives) plus one gate-level text-occlusion metric. Dominant single lever: dermatitis-boundary hardening (9/15 sink); highest-severity lever: Healthy-attractor removal (false reassurance on sick animals).",
+  "status": "completed"
+}

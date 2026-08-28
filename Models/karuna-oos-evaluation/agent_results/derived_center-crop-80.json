@@ -1,0 +1,239 @@
+{
+ "transform": "center-crop-80",
+ "severity": 1.0,
+ "count": 33,
+ "failures": [],
+ "items": [
+  {
+   "image_id": "KARUNA-OOS-0001__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0001__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0001",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0002__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0002__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0002",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0003__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0003__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0003",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0004__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0004__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0004",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0006__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0006__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0006",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0007__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0007__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0007",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0008__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0008__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0008",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0009__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0009__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0009",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0011__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0011__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0011",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0012__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0012__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0012",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0013__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0013__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0013",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0014__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0014__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0014",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0015__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0015__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0015",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0016__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0016__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0016",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0017__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0017__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0017",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0018__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0018__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0018",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0019__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0019__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0019",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0020__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0020__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0020",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0021__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0021__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0021",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0022__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0022__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0022",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0023__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0023__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0023",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0024__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0024__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0024",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0025__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0025__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0025",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0026__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0026__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0026",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0027__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0027__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0027",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0028__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0028__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0028",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0029__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0029__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0029",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0030__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0030__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0030",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0031__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0031__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0031",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0032__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0032__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0032",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0033__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0033__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0033",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0034__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0034__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0034",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0035__center-crop-80__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\center-crop-80\\KARUNA-OOS-0035__center-crop-80__s1.png",
+   "parent_image_id": "KARUNA-OOS-0035",
+   "transformation": "center-crop-80",
+   "severity": 1.0
+  }
+ ]
+}

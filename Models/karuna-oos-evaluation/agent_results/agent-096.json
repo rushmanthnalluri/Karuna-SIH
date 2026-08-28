@@ -1,0 +1,53 @@
+{
+ "agent_id": "agent-096",
+ "task": "review_board_robustness_validity",
+ "status": "completed",
+ "timestamp": "2026-08-24T17:37:26Z",
+ "samples_evaluated": 6,
+ "findings": [
+  "Transforms are genuinely applied and deterministic: regenerated 5 derived images in-memory (downscale-32, occlusion-25, jpeg-q10, gaussian-noise, perspective-tilt) via tools/transform.py and all 5 matched the on-disk PNGs byte-for-byte (sha256). Seeding via sha256(image_id|transform) is sound.",
+  "Visual spot-checks (6 images across downscale-32, downscale-64, gaussian-blur, perspective-tilt, rotate-15, occlusion-25, jpeg-q10) confirm correct application: perspective-tilt geometry correct, rotate-15 has black corner fill, occlusion-25 is a clean black square, downscale-32 is an unrecognizable smear with zero lesion texture.",
+  "Verified against agent_results/predictions_downscale-32.jsonl: all 33/33 predictions are Healthy, mean conf 0.9381 (headline '~0.96' is slightly off; report mean_conf_delta 0.3512 is the defensible number). Note the 'collapse' = 23 disease->Healthy flips + 10 baseline calls that were ALREADY Healthy (the false-reassurance set) + 2 in-dist already Healthy; 0 Healthy->disease flips.",
+  "Rankings in robustness_report.json are internally consistent: spot-checked arithmetic (downscale-32 23/33=0.697, 23/31=0.7419; gaussian-blur 19/33=0.5758) matches, and the report uses recomputed values where per-agent summaries disagreed (10 small <=2pp discrepancies, disclosed in validation_discrepancies).",
+  "downscale-32/downscale-64 are kill-shots, not deployment conditions: YOLOv8n-cls resizes inputs to ~224px, so a 32px source stretched to 224 destroys essentially all diagnostic texture - no human could diagnose the derived image either. The real finding is 'total information loss -> CONFIDENT Healthy' (Healthy acts as an attractor class), not 'low-resolution inputs are misclassified'.",
+  "The blanket claim of 'systematic disease->Healthy bias under perturbation' is overstated: it holds for information-destroying transforms (downscale-32 100% of flips to Healthy, downscale-64 81%) but NOT for geometric ones - center-crop-60 has 0 disease->Healthy and 8 Healthy->disease flips (it partially REPAIRED baseline false-reassurance), rotate-15 0 vs 5. Bias direction depends on transform type.",
+  "Implementation nits in tools/transform.py (none material at severity=1.0 as used): (a) occlusion-25 only occludes 25% area on SQUARE images - on 2048x1366 images it covers 16.7% (side scales with min(h,w)); the label overstates severity for non-square inputs; (b) jpeg severity math quality=max(1,int(q/sev)) is directionally correct but non-linear and untested since only sev=1 was run; (c) rotate-15 black (0,0,0) corner fill is an unrealistic artifact; (d) rotate-90 uses expand=True (swaps dimensions) while rotate-15 keeps canvas - inconsistent; (e) downscale forces square (s,s), discarding aspect ratio mid-pipeline.",
+  "Single-severity-per-transform design is honestly disclosed in the report's statistical_caveats, but it still means 'transform_ranking_by_damage' is a ranking of 20 arbitrary (transform, severity) POINTS, not of transform families; equal-sounding severities (blur radius 2.5 vs 32px downscale) are not calibrated to a common perceptual dose."
+ ],
+ "metrics": {
+  "derived_images_visually_checked": 6,
+  "deterministic_regeneration_matches": 5,
+  "deterministic_regeneration_attempts": 5,
+  "downscale32_healthy_share_verified": 1.0,
+  "downscale32_mean_conf_verified": 0.9381,
+  "occlusion25_true_area_fraction_3to2_image": 0.167
+ },
+ "failures": [
+  "Headline '~0.96 conf' for downscale-32 not exactly reproduced (verified 0.9381 mean).",
+  "'systematic disease->Healthy bias' fails for geometric transforms (center-crop-60, rotate-15 flip Healthy->disease).",
+  "occlusion-25 mislabeled for non-square images (16.7% actual on 3:2)."
+ ],
+ "evidence": [
+  "tools/transform.py:27-76 (apply()), :15-17 (seed_for)",
+  "robustness_report.json transform_ranking_by_damage + per_transform + validation_discrepancies",
+  "agent_results/predictions_downscale-32.jsonl (33 rows, all top1_label=Healthy, mean conf 0.9381)",
+  "derived_images/{downscale-32,downscale-64,gaussian-blur,perspective-tilt,rotate-15,occlusion-25,jpeg-q10}/ spot-checks",
+  "in-memory sha256 regeneration check of 5 derived PNGs (all byte-identical)"
+ ],
+ "confidence": 0.85,
+ "limitations": [
+  "Visual checks covered 6 of 660 derived images; byte-level determinism verified on 5.",
+  "Did not re-run model inference; relied on stored predictions_downscale-32.jsonl for the collapse claim.",
+  "Cannot assess what severity would be 'realistic' for each transform family without a severity sweep, which does not exist."
+ ],
+ "review_verdict": {
+  "trustworthy": "partially",
+  "reasoning": "Mechanics are solid: transforms correctly applied, byte-level deterministic, report arithmetic checks out, discrepancies disclosed and recomputed values used. But the two loudest robustness conclusions are overstated: (1) downscale-32/64 are artificial kill-shots (below any plausible deployment input given the model's own 224px resize); the publishable finding is 'information destruction yields CONFIDENT Healthy predictions' - a calibration/attractor-class failure - not a realistic-deployment failure; (2) the 'systematic disease->Healthy bias' is real only for information-destroying transforms; geometric transforms flip both directions and center-crop-60 actually fixed baseline false-reassurance. The transform 'damage ranking' is a ranking of arbitrary single-severity points and must be labeled as such.",
+  "must_fix_before_publish": [
+   "Reframe downscale-32/64 results as a stress/information-destruction test showing confident-Healthy attractor behavior, not a realistic deployment condition; correct the '~0.96' headline to the verified 0.938 mean or state which number is used.",
+   "Qualify the disease->Healthy bias claim: state it holds for information-destroying transforms and that geometric transforms (center-crop-60, rotate-15) flipped Healthy->disease, partially repairing baseline errors.",
+   "Label transform_ranking_by_damage as single-severity-point ranking; either run severity sweeps for the top transforms or explicitly decline to rank transform families.",
+   "Note occlusion-25 covers ~17% (not 25%) of area on non-square images, or rename/fix the area computation."
+  ]
+ }
+}

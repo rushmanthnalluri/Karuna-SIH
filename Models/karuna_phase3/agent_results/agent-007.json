@@ -1,0 +1,54 @@
+{
+  "agent_id": "agent-007",
+  "objective": "Quantify why OOD inputs land on the Healthy class: embedding-space geometry of the v2 skin classifier (per-class centroids, cluster spread, failure-to-centroid distances, Healthy full-body vs skin-closeup subcluster correlation).",
+  "inputs": [
+    "karuna_phase2/models/candidates/skin_classifier_v2.pt (EXP-007, sha256 f1206e0f...77ed8d)",
+    "karuna_phase2/datasets/train_clean/<class> (300 imgs, 50/class, seed 42)",
+    "karuna_phase2/red_team/attack_images/ (15 agent-089 obvious-OOD + 11 agent-090 hard-OOD + 1 id-control)",
+    "karuna-oos-evaluation legacy OOS images via dataset_manifest.json (34 imgs, read-only diagnosis; never trained on)",
+    "healthy_visual_subgroups.json (own visual labels; agent-004/005/006 audit files absent at run time)"
+  ],
+  "changes": [],
+  "artifacts": [
+    "karuna_phase3/embedding/agent-007/step1_extract.py",
+    "karuna_phase3/embedding/agent-007/step2_analyze.py",
+    "karuna_phase3/embedding/agent-007/embeddings.npz (361x1280 penultimate embeddings + probs)",
+    "karuna_phase3/embedding/agent-007/manifest.csv",
+    "karuna_phase3/embedding/agent-007/healthy_visual_subgroups.json",
+    "karuna_phase3/embedding/agent-007/geometry_metrics.json",
+    "karuna_phase3/embedding/agent-007/per_failure_distances.csv"
+  ],
+  "metrics": {
+    "n_train": 300,
+    "n_ood": 60,
+    "intra_class_spread_mean_cos_dist": {"Dermatitis": 0.2797, "Fungal_infections": 0.3153, "Healthy": 0.317, "Hypersensitivity": 0.3175, "demodicosis": 0.2309, "ringworm": 0.2586},
+    "healthy_is_broadest_but_tied": "Healthy spread 0.317 ~= Hypersensitivity 0.3175 ~= Fungal 0.3153; not a unique outlier by global spread",
+    "ood_v2pred_Healthy_frac": 0.4833,
+    "healthy_predicted_failures_n": 29,
+    "healthy_failures_nearest_centroid_is_Healthy_frac": 0.9655,
+    "healthy_failures_mean_dist_to_healthy_centroid": 0.3761,
+    "healthy_train_radius_mean": 0.317,
+    "healthy_failures_within_2x_radius_frac": 1.0,
+    "nearest_centroid_vs_softmax_argmax_agreement_ood": 0.9,
+    "named_failures_all_14_nearest_centroid_Healthy": true,
+    "named_failures_dist_to_healthy_range": [0.2128, 0.4827],
+    "healthy_train_visual_labels_n20": {"full_body": 11, "portrait": 5, "closeup": 3, "invalid": 1},
+    "healthy_failures_closer_to_fullbody_than_closeup_frac": 0.8966,
+    "healthy_failures_mean_pairwise_dist": {"to_fullbody": 0.5229, "to_portrait": 0.554, "to_closeup": 0.6532},
+    "mean_emb_norm_train_Healthy": 43.4,
+    "mean_emb_norm_train_Healthy_is_max_of_classes": true
+  },
+  "seed": 42,
+  "dataset_version": "train_clean (phase-2) seed-42 stratified 50/class sample; OOD = red_team attack_images rt089+rt090 sets + karuna-oos-evaluation legacy manifest (34 imgs)",
+  "model_version": "skin_classifier_v2.pt sha256 f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d (EXP-007, YOLOv8n-cls, input 128, 6 classes)",
+  "evaluation_version": "agent-007-geometry-v1 (penultimate 1280-d embeddings, L2-normalized cosine, seed 42, CPU)",
+  "risks": [
+    "Healthy full_body/portrait/closeup labels are agent-007's own visual classification of 20 images (audit files from agent-004/005/006 were absent); n=20 is small, closeup subgroup n=3",
+    "legacy OOS v2 predictions recomputed here may differ from phase-1 logs (different preprocessing/gates)",
+    "centroids estimated from 50 imgs/class; 128px input limits fine detail",
+    "one named failure (c1_dog_xray) is closer to closeup than full_body - attractor mechanism is not uniform"
+  ],
+  "conclusion": "The Healthy attractor is geometrically confirmed and explained by data contamination, not by unique cluster breadth. (1) 29/60 OOD (48.3%) are v2-predicted Healthy; 96.6% of them have Healthy as the NEAREST class centroid (overall nearest-centroid/softmax-argmax agreement on OOD = 90%), landing at mean cosine dist 0.376 vs Healthy train radius 0.317 - absorbed at the cluster edge, all within 2x radius, where softmax then saturates (mean conf 0.861, several >0.99). (2) Healthy's global intra-class spread (0.317) is the joint-highest but essentially tied with Hypersensitivity (0.3175) and Fungal (0.3153), so raw breadth alone is NOT the cause; the cause is its multimodal substructure. (3) 11/20 visually audited Healthy train images are full-body/scene shots (only 3/20 skin closeups), forming a coherent full-body subcluster (intra spread 0.220); 89.7% of Healthy-predicted failures sit closer to that full-body subcluster (mean 0.523) than to skin closeups (0.653). All 14 named failures (cat_01, cattle, dog portraits a1-a4, painting d2, car, building, Ketosis OOS-0013, parvo OOS-0025, scrapie OOS-0033) have Healthy as nearest centroid at rank 1. Fix direction for Wave 2+: purge/relabel full-body images from Healthy and/or add OOD negatives near the full-body subcluster; a distance-to-centroid gate at ~1.2x class radius would flag most of these failures.",
+  "status": "completed",
+  "timestamp": "2026-08-25T16:51:35Z"
+}

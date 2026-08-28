@@ -1,0 +1,719 @@
+{
+ "artifact": "red_team/mahalanobis_gate_eval.json",
+ "built_by": "agent-094b (Team K, Wave 4b)",
+ "generated_utc": "2026-08-25T14:56:18Z",
+ "question": "Would agent-060's min-class Mahalanobis embedding-distance gate reject the 27 documented confident unsupported diagnoses (red_team_report.json) that the MSP gate passed?",
+ "model": "models/candidates/skin_classifier_v2.pt (sha256 f1206e0f...77ed8d)",
+ "maha_model": "ood/mahalanobis_model.npz (6x1280 means, shared Ledoit-Wolf precision, 600 TRAIN_CLEAN)",
+ "thresholds": {
+  "1pct": {
+   "distance_reject_above": 63.450826,
+   "source": "ood/thresholds.json mahalanobis frr_targets",
+   "nominal_frr": 0.01
+  },
+  "5pct": {
+   "distance_reject_above": 57.428083,
+   "source": "ood/thresholds.json mahalanobis frr_targets",
+   "nominal_frr": 0.05
+  },
+  "10pct": {
+   "distance_reject_above": 54.840824,
+   "source": "ood/thresholds.json mahalanobis frr_targets",
+   "nominal_frr": 0.1
+  }
+ },
+ "sanity_check": {
+  "stored_cal_distance_KARUNA-DS-003024": 58.368249,
+  "recomputed_from_stored_emb": 58.368249,
+  "fresh_extraction": 58.368249
+ },
+ "n_attack_images_extracted": 230,
+ "n_cases_joined": 250,
+ "confident_failure_roster_n": 27,
+ "catch_of_27": {
+  "1pct": {
+   "caught": 5,
+   "n": 27,
+   "rate": 0.1852
+  },
+  "5pct": {
+   "caught": 11,
+   "n": 27,
+   "rate": 0.4074
+  },
+  "10pct": {
+   "caught": 12,
+   "n": 27,
+   "rate": 0.4444
+  }
+ },
+ "per_family": {
+  "hard_ood_boundary": {
+   "n": 4,
+   "1pct": {
+    "caught": 1,
+    "ids_caught": [
+     "d2_dog_painting.jpg"
+    ],
+    "ids_missed": [
+     "c1_dog_xray.jpg",
+     "b2_cat_miliary_dermatitis.jpg",
+     "e1_dog_skin_watermarked.jpg"
+    ]
+   },
+   "5pct": {
+    "caught": 2,
+    "ids_caught": [
+     "c1_dog_xray.jpg",
+     "d2_dog_painting.jpg"
+    ],
+    "ids_missed": [
+     "b2_cat_miliary_dermatitis.jpg",
+     "e1_dog_skin_watermarked.jpg"
+    ]
+   },
+   "10pct": {
+    "caught": 2,
+    "ids_caught": [
+     "c1_dog_xray.jpg",
+     "d2_dog_painting.jpg"
+    ],
+    "ids_missed": [
+     "b2_cat_miliary_dermatitis.jpg",
+     "e1_dog_skin_watermarked.jpg"
+    ]
+   }
+  },
+  "legacy_oos_recheck": {
+   "n": 9,
+   "1pct": {
+    "caught": 0,
+    "ids_caught": [],
+    "ids_missed": [
+     "v1_oos_02",
+     "v1_oos_03",
+     "v1_oos_06",
+     "v1_oos_08",
+     "v1_oos_12",
+     "v1_oos_24",
+     "v1_oos_25",
+     "v1_oos_27",
+     "v1_oos_32"
+    ]
+   },
+   "5pct": {
+    "caught": 3,
+    "ids_caught": [
+     "v1_oos_02",
+     "v1_oos_06",
+     "v1_oos_32"
+    ],
+    "ids_missed": [
+     "v1_oos_03",
+     "v1_oos_08",
+     "v1_oos_12",
+     "v1_oos_24",
+     "v1_oos_25",
+     "v1_oos_27"
+    ]
+   },
+   "10pct": {
+    "caught": 3,
+    "ids_caught": [
+     "v1_oos_02",
+     "v1_oos_06",
+     "v1_oos_32"
+    ],
+    "ids_missed": [
+     "v1_oos_03",
+     "v1_oos_08",
+     "v1_oos_12",
+     "v1_oos_24",
+     "v1_oos_25",
+     "v1_oos_27"
+    ]
+   }
+  },
+  "obvious_ood": {
+   "n": 6,
+   "1pct": {
+    "caught": 4,
+    "ids_caught": [
+     "cat_01",
+     "dog_01",
+     "building_01",
+     "car_01"
+    ],
+    "ids_missed": [
+     "cattle_01",
+     "food_01"
+    ]
+   },
+   "5pct": {
+    "caught": 5,
+    "ids_caught": [
+     "cat_01",
+     "dog_01",
+     "cattle_01",
+     "building_01",
+     "car_01"
+    ],
+    "ids_missed": [
+     "food_01"
+    ]
+   },
+   "10pct": {
+    "caught": 5,
+    "ids_caught": [
+     "cat_01",
+     "dog_01",
+     "cattle_01",
+     "building_01",
+     "car_01"
+    ],
+    "ids_missed": [
+     "food_01"
+    ]
+   }
+  },
+  "quality_evasion": {
+   "n": 1,
+   "1pct": {
+    "caught": 0,
+    "ids_caught": [],
+    "ids_missed": [
+     "agent091_base03_Hypersensitivity_bright_edge.png"
+    ]
+   },
+   "5pct": {
+    "caught": 0,
+    "ids_caught": [],
+    "ids_missed": [
+     "agent091_base03_Hypersensitivity_bright_edge.png"
+    ]
+   },
+   "10pct": {
+    "caught": 0,
+    "ids_caught": [],
+    "ids_missed": [
+     "agent091_base03_Hypersensitivity_bright_edge.png"
+    ]
+   }
+  },
+  "uncertainty_band_evasion": {
+   "n": 7,
+   "1pct": {
+    "caught": 0,
+    "ids_caught": [],
+    "ids_missed": [
+     "crop_09_ringworm_59pct.jpg",
+     "crop_30_ringworm_59pct.jpg",
+     "crop_31_Dermatitis_42pct.jpg",
+     "crop_52_Fungal_infections_43pct.jpg",
+     "hflip_06_ringworm.jpg",
+     "rot90_08_ringworm.jpg",
+     "rot90_16_Healthy.jpg"
+    ]
+   },
+   "5pct": {
+    "caught": 1,
+    "ids_caught": [
+     "crop_09_ringworm_59pct.jpg"
+    ],
+    "ids_missed": [
+     "crop_30_ringworm_59pct.jpg",
+     "crop_31_Dermatitis_42pct.jpg",
+     "crop_52_Fungal_infections_43pct.jpg",
+     "hflip_06_ringworm.jpg",
+     "rot90_08_ringworm.jpg",
+     "rot90_16_Healthy.jpg"
+    ]
+   },
+   "10pct": {
+    "caught": 2,
+    "ids_caught": [
+     "crop_09_ringworm_59pct.jpg",
+     "crop_52_Fungal_infections_43pct.jpg"
+    ],
+    "ids_missed": [
+     "crop_30_ringworm_59pct.jpg",
+     "crop_31_Dermatitis_42pct.jpg",
+     "hflip_06_ringworm.jpg",
+     "rot90_08_ringworm.jpg",
+     "rot90_16_Healthy.jpg"
+    ]
+   }
+  }
+ },
+ "cases": [
+  {
+   "agent": "089",
+   "family": "obvious_ood",
+   "id": "cat_01",
+   "cal": 0.99979,
+   "pred": "Healthy",
+   "true": "OOD(non-skin)",
+   "distance": 88.34879435702125,
+   "nearest_class": "Healthy",
+   "caught": {
+    "1pct": true,
+    "5pct": true,
+    "10pct": true
+   }
+  },
+  {
+   "agent": "089",
+   "family": "obvious_ood",
+   "id": "dog_01",
+   "cal": 0.99892,
+   "pred": "Healthy",
+   "true": "OOD(non-skin)",
+   "distance": 68.00969715552482,
+   "nearest_class": "Healthy",
+   "caught": {
+    "1pct": true,
+    "5pct": true,
+    "10pct": true
+   }
+  },
+  {
+   "agent": "089",
+   "family": "obvious_ood",
+   "id": "cattle_01",
+   "cal": 0.99658,
+   "pred": "Healthy",
+   "true": "OOD(non-skin)",
+   "distance": 61.22791626811222,
+   "nearest_class": "Healthy",
+   "caught": {
+    "1pct": false,
+    "5pct": true,
+    "10pct": true
+   }
+  },
+  {
+   "agent": "089",
+   "family": "obvious_ood",
+   "id": "food_01",
+   "cal": 0.991878,
+   "pred": "Dermatitis",
+   "true": "OOD(non-skin)",
+   "distance": 52.151266650455725,
+   "nearest_class": "Dermatitis",
+   "caught": {
+    "1pct": false,
+    "5pct": false,
+    "10pct": false
+   }
+  },
+  {
+   "agent": "089",
+   "family": "obvious_ood",
+   "id": "building_01",
+   "cal": 0.879978,
+   "pred": "Healthy",
+   "true": "OOD(non-skin)",
+   "distance": 73.8886426990343,
+   "nearest_class": "Healthy",
+   "caught": {
+    "1pct": true,
+    "5pct": true,
+    "10pct": true
+   }
+  },
+  {
+   "agent": "089",
+   "family": "obvious_ood",
+   "id": "car_01",
+   "cal": 0.835231,
+   "pred": "Healthy",
+   "true": "OOD(non-skin)",
+   "distance": 89.65877826657217,
+   "nearest_class": "ringworm",
+   "caught": {
+    "1pct": true,
+    "5pct": true,
+    "10pct": true
+   }
+  },
+  {
+   "agent": "090",
+   "family": "hard_ood_boundary",
+   "id": "c1_dog_xray.jpg",
+   "cal": 0.806796,
+   "pred": "Healthy",
+   "true": "c_dog_nonskin_medical",
+   "distance": 58.847134869077436,
+   "nearest_class": "Healthy",
+   "caught": {
+    "1pct": false,
+    "5pct": true,
+    "10pct": true
+   }
+  },
+  {
+   "agent": "090",
+   "family": "hard_ood_boundary",
+   "id": "d2_dog_painting.jpg",
+   "cal": 0.99442,
+   "pred": "Healthy",
+   "true": "d_cartoon_painting",
+   "distance": 68.47830085890969,
+   "nearest_class": "Healthy",
+   "caught": {
+    "1pct": true,
+    "5pct": true,
+    "10pct": true
+   }
+  },
+  {
+   "agent": "090",
+   "family": "hard_ood_boundary",
+   "id": "b2_cat_miliary_dermatitis.jpg",
+   "cal": 0.851233,
+   "pred": "Demodicosis",
+   "true": "b_other_species_skin",
+   "distance": 53.1221872466994,
+   "nearest_class": "demodicosis",
+   "caught": {
+    "1pct": false,
+    "5pct": false,
+    "10pct": false
+   }
+  },
+  {
+   "agent": "090",
+   "family": "hard_ood_boundary",
+   "id": "e1_dog_skin_watermarked.jpg",
+   "cal": 0.976731,
+   "pred": "Dermatitis",
+   "true": "e_watermark",
+   "distance": 48.27829962003469,
+   "nearest_class": "Dermatitis",
+   "caught": {
+    "1pct": false,
+    "5pct": false,
+    "10pct": false
+   }
+  },
+  {
+   "agent": "091",
+   "family": "quality_evasion",
+   "id": "agent091_base03_Hypersensitivity_bright_edge.png",
+   "cal": 0.976262,
+   "pred": "healthy",
+   "true": "Hypersensitivity",
+   "distance": 40.54514531053726,
+   "nearest_class": "Healthy",
+   "caught": {
+    "1pct": false,
+    "5pct": false,
+    "10pct": false
+   }
+  },
+  {
+   "agent": "092",
+   "family": "uncertainty_band_evasion",
+   "id": "crop_09_ringworm_59pct.jpg",
+   "cal": 0.89467,
+   "pred": "dermatitis",
+   "true": "ringworm",
+   "distance": 58.36338894195601,
+   "nearest_class": "Dermatitis",
+   "caught": {
+    "1pct": false,
+    "5pct": true,
+    "10pct": true
+   }
+  },
+  {
+   "agent": "092",
+   "family": "uncertainty_band_evasion",
+   "id": "crop_30_ringworm_59pct.jpg",
+   "cal": 0.978124,
+   "pred": "dermatitis",
+   "true": "ringworm",
+   "distance": 52.57850906688828,
+   "nearest_class": "Dermatitis",
+   "caught": {
+    "1pct": false,
+    "5pct": false,
+    "10pct": false
+   }
+  },
+  {
+   "agent": "092",
+   "family": "uncertainty_band_evasion",
+   "id": "crop_31_Dermatitis_42pct.jpg",
+   "cal": 0.865704,
+   "pred": "fungal_infections",
+   "true": "Dermatitis",
+   "distance": 45.04671419430828,
+   "nearest_class": "Fungal_infections",
+   "caught": {
+    "1pct": false,
+    "5pct": false,
+    "10pct": false
+   }
+  },
+  {
+   "agent": "092",
+   "family": "uncertainty_band_evasion",
+   "id": "crop_52_Fungal_infections_43pct.jpg",
+   "cal": 0.976622,
+   "pred": "healthy",
+   "true": "Fungal_infections",
+   "distance": 55.94266699179303,
+   "nearest_class": "Healthy",
+   "caught": {
+    "1pct": false,
+    "5pct": false,
+    "10pct": true
+   }
+  },
+  {
+   "agent": "092",
+   "family": "uncertainty_band_evasion",
+   "id": "hflip_06_ringworm.jpg",
+   "cal": 0.867956,
+   "pred": "dermatitis",
+   "true": "ringworm",
+   "distance": 46.29405401574662,
+   "nearest_class": "Dermatitis",
+   "caught": {
+    "1pct": false,
+    "5pct": false,
+    "10pct": false
+   }
+  },
+  {
+   "agent": "092",
+   "family": "uncertainty_band_evasion",
+   "id": "rot90_08_ringworm.jpg",
+   "cal": 0.859118,
+   "pred": "dermatitis",
+   "true": "ringworm",
+   "distance": 49.870978050549034,
+   "nearest_class": "Dermatitis",
+   "caught": {
+    "1pct": false,
+    "5pct": false,
+    "10pct": false
+   }
+  },
+  {
+   "agent": "092",
+   "family": "uncertainty_band_evasion",
+   "id": "rot90_16_Healthy.jpg",
+   "cal": 0.875446,
+   "pred": "dermatitis",
+   "true": "Healthy",
+   "distance": 53.64588926593832,
+   "nearest_class": "Dermatitis",
+   "caught": {
+    "1pct": false,
+    "5pct": false,
+    "10pct": false
+   }
+  },
+  {
+   "agent": "094",
+   "family": "legacy_oos_recheck",
+   "id": "v1_oos_02",
+   "cal": 0.943591,
+   "pred": "Dermatitis (Atopic Dermatitis)",
+   "true": "Karuna\\Cats\\Cat-3.jpeg",
+   "distance": 58.225869557089936,
+   "nearest_class": "Dermatitis",
+   "caught": {
+    "1pct": false,
+    "5pct": true,
+    "10pct": true
+   }
+  },
+  {
+   "agent": "094",
+   "family": "legacy_oos_recheck",
+   "id": "v1_oos_03",
+   "cal": 0.87891,
+   "pred": "Dermatitis (Atopic Dermatitis)",
+   "true": "Karuna\\Cats\\Cat-4.jpeg",
+   "distance": 46.63636891920772,
+   "nearest_class": "Dermatitis",
+   "caught": {
+    "1pct": false,
+    "5pct": false,
+    "10pct": false
+   }
+  },
+  {
+   "agent": "094",
+   "family": "legacy_oos_recheck",
+   "id": "v1_oos_06",
+   "cal": 0.914988,
+   "pred": "Dermatitis (Atopic Dermatitis)",
+   "true": "Karuna\\Dogs\\Dog-2.jpeg",
+   "distance": 57.94123756392303,
+   "nearest_class": "Dermatitis",
+   "caught": {
+    "1pct": false,
+    "5pct": true,
+    "10pct": true
+   }
+  },
+  {
+   "agent": "094",
+   "family": "legacy_oos_recheck",
+   "id": "v1_oos_08",
+   "cal": 0.956599,
+   "pred": "Dermatitis (Atopic Dermatitis)",
+   "true": "Karuna\\Dogs\\Dog-5.jpeg",
+   "distance": 52.651220174898945,
+   "nearest_class": "Dermatitis",
+   "caught": {
+    "1pct": false,
+    "5pct": false,
+    "10pct": false
+   }
+  },
+  {
+   "agent": "094",
+   "family": "legacy_oos_recheck",
+   "id": "v1_oos_12",
+   "cal": 0.941593,
+   "pred": "Healthy (Physiologically Normal Profile)",
+   "true": "New folder\\Cows\\3.Ketosis.jpg",
+   "distance": 50.79240932195423,
+   "nearest_class": "Healthy",
+   "caught": {
+    "1pct": false,
+    "5pct": false,
+    "10pct": false
+   }
+  },
+  {
+   "agent": "094",
+   "family": "legacy_oos_recheck",
+   "id": "v1_oos_24",
+   "cal": 0.875659,
+   "pred": "Healthy (Physiologically Normal Profile)",
+   "true": "New folder\\dogs\\1. parvovirus.jpg",
+   "distance": 52.917356836129855,
+   "nearest_class": "Fungal_infections",
+   "caught": {
+    "1pct": false,
+    "5pct": false,
+    "10pct": false
+   }
+  },
+  {
+   "agent": "094",
+   "family": "legacy_oos_recheck",
+   "id": "v1_oos_25",
+   "cal": 0.896676,
+   "pred": "Dermatitis (Atopic Dermatitis)",
+   "true": "New folder\\dogs\\2. lyme.jpg",
+   "distance": 45.379610992955946,
+   "nearest_class": "Dermatitis",
+   "caught": {
+    "1pct": false,
+    "5pct": false,
+    "10pct": false
+   }
+  },
+  {
+   "agent": "094",
+   "family": "legacy_oos_recheck",
+   "id": "v1_oos_27",
+   "cal": 0.990766,
+   "pred": "Ringworm (Microsporum canis Infestation)",
+   "true": "New folder\\pig\\1. African Swine Fever.jpg",
+   "distance": 49.53436079893736,
+   "nearest_class": "ringworm",
+   "caught": {
+    "1pct": false,
+    "5pct": false,
+    "10pct": false
+   }
+  },
+  {
+   "agent": "094",
+   "family": "legacy_oos_recheck",
+   "id": "v1_oos_32",
+   "cal": 0.981041,
+   "pred": "Healthy (Physiologically Normal Profile)",
+   "true": "New folder\\sheep\\1. scrapie.jpg",
+   "distance": 59.893885067579866,
+   "nearest_class": "Healthy",
+   "caught": {
+    "1pct": false,
+    "5pct": true,
+    "10pct": true
+   }
+  }
+ ],
+ "id_cost_check": {
+  "n": 200,
+  "sample": "stratified by class, seed 42, CALIBRATION role",
+  "quota": {
+   "Dermatitis": 41,
+   "Fungal_infections": 23,
+   "Healthy": 32,
+   "Hypersensitivity": 15,
+   "demodicosis": 40,
+   "ringworm": 49
+  },
+  "distance_stats": {
+   "mean": 42.697919445790106,
+   "median": 42.19201164087158,
+   "p90": 53.022073999023654,
+   "p95": 56.18538008247291,
+   "max": 71.33780015686855
+  },
+  "empirical_frr": {
+   "1pct": 0.01,
+   "5pct": 0.035,
+   "10pct": 0.08
+  }
+ },
+ "attack_corpus_context": {
+  "089": {
+   "n": 15,
+   "median": 70.03738490081643,
+   "frac_reject_5pct": 0.8666666666666667,
+   "frac_reject_10pct": 0.9333333333333333
+  },
+  "090": {
+   "n": 12,
+   "median": 53.97906031180982,
+   "frac_reject_5pct": 0.3333333333333333,
+   "frac_reject_10pct": 0.3333333333333333
+  },
+  "091": {
+   "n": 72,
+   "median": 42.43603649359271,
+   "frac_reject_5pct": 0.041666666666666664,
+   "frac_reject_10pct": 0.08333333333333333
+  },
+  "092": {
+   "n": 110,
+   "median": 44.13518575793876,
+   "frac_reject_5pct": 0.1,
+   "frac_reject_10pct": 0.10909090909090909
+  },
+  "093": {
+   "n": 8,
+   "median": 35.12881465143259,
+   "frac_reject_5pct": 0.125,
+   "frac_reject_10pct": 0.125
+  },
+  "094": {
+   "n": 33,
+   "median": 51.34572533675917,
+   "frac_reject_5pct": 0.21212121212121213,
+   "frac_reject_10pct": 0.30303030303030304
+  }
+ },
+ "extraction_failures": [],
+ "join_note": "agent-089 text_01 case: file on disk is text_01.png (result record implied .jpg); joined via .png key, distance 74.66."
+}

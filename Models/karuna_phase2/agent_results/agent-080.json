@@ -1,0 +1,44 @@
+{
+  "agent_id": "agent-080",
+  "task": "Team I consolidation: merge agent-075..078 into calibration/calibration_report.json (canonical temperature result, method disagreement + adjudication, confidence policy, open items)",
+  "status": "completed",
+  "timestamp": "2026-08-25T13:56:45Z",
+  "samples_evaluated": 0,
+  "findings": [
+    "Consolidated Team I into calibration/calibration_report.json. Canonical result: temperature T=1.2574 fit by agent-075 on CAL_FIT (216, stratified seed 42), verified by agent-076 on held-out CAL_EVAL (216): ECE 0.0570->0.0321, MCE 0.3531->0.2935, Brier 0.1925->0.1889, NLL -4.66%, top-1 0.8704 unchanged. Reliability diagram: calibration/reliability_v2.png.",
+    "Recorded the disagreement: agent-077 on its own split found temperature T=0.798 harmful (eval ECE 0.0861 vs baseline 0.0673), vector scaling best (ECE 0.0224, Brier 0.1811, NLL 0.3504), isotonic overfit (fit->eval NLL 0.256->0.568).",
+    "Recorded orchestrator adjudication: adopt temperature (1 param, monotone, canonical-split verified on ALL metrics); vector scaling gain is split-sensitive at n=216 and is logged as a future candidate pending more data / repeated-split variance; isotonic rejected.",
+    "Confidence communication policy (agent-078) captured: calibrated_confidence = 'NOT a medical probability'; bands >=0.75 -> 94.9% correct (n=176); 0.30-0.75 -> 52.5% correct (n=40) -> mandatory vet-confirmation wording; <0.30 -> abstention routing.",
+    "Open items recorded: band re-grounding on canonical T=1.2574 values (agent-078 used its own T=1.25 split); OOD-side calibration unknown; low band unobserved ID (n=1); MCE unstable at n=216."
+  ],
+  "metrics": {
+    "canonical_T": 1.2573781426917823,
+    "cal_eval_ece_before": 0.0570,
+    "cal_eval_ece_after": 0.0321,
+    "cal_eval_mce_before": 0.3531,
+    "cal_eval_mce_after": 0.2935,
+    "cal_eval_brier_before": 0.1925,
+    "cal_eval_brier_after": 0.1889,
+    "cal_eval_nll_delta_pct": -4.66,
+    "cal_eval_top1": 0.8704,
+    "agent077_vector_scaling_ece": 0.0224,
+    "adjudication": "temperature_scaling_adopted"
+  },
+  "failures": [],
+  "evidence": [
+    "calibration/calibration_report.json",
+    "calibration/temperature.json",
+    "calibration/confidence_policy.json",
+    "calibration/reliability_v2.png",
+    "agent_results/agent-075.json",
+    "agent_results/agent-076.json",
+    "agent_results/agent-077.json",
+    "agent_results/agent-078.json"
+  ],
+  "confidence": 0.9,
+  "limitations": [
+    "Pure consolidation; no new computation or re-fitting performed.",
+    "agent-078's bands rest on a different split/T (1.25, 215/217) than the canonical artifact; re-grounding is an open item, not resolved here.",
+    "Holdouts untouched per protocol."
+  ]
+}

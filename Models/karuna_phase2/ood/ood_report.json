@@ -1,0 +1,105 @@
+{
+  "report": "Team G — OOD / abstention system consolidated report",
+  "generated_utc": "2026-08-25T13:58:49Z",
+  "generated_by": "agent-068 (Team G report owner)",
+  "model": "models/candidates/skin_classifier_v2.pt (EXP-007, yolov8n-cls, sha256 f1206e0f...77ed8d)",
+  "fit_data": "ID only — datasets/manifest_seed.json role CALIBRATION (N=432); Mahalanobis additionally fit on 600 stratified TRAIN_CLEAN embeddings (100/class, seed 42). No OOD data, no holdout data (final_holdout/, FINAL_HOLDOUT_A/B) touched.",
+  "determinism": "seed 42, CPU-only, TEMPLATE SNIPPET extraction (forward hook on final nn.Linear)",
+  "score_types_evaluated": ["msp", "margin", "entropy", "energy", "mahalanobis"],
+  "calibration_baseline": {
+    "n": 432,
+    "top1_accuracy": 0.8796,
+    "n_errors": 52,
+    "base_error_rate": 0.1204,
+    "score_distributions": {
+      "msp": {"mean": 0.9127, "std": 0.1488, "p1": 0.3930, "p5": 0.5361, "p50": 0.9891, "p95": 0.99998, "reject_direction": "reject if < threshold"},
+      "margin": {"mean": 0.8559, "std": 0.2417, "p1": 0.0460, "p5": 0.2912, "p50": 0.9824, "p95": 0.99997, "reject_direction": "reject if < threshold"},
+      "entropy": {"mean": 0.2566, "std": 0.3607, "p1": 0.00008, "p5": 0.00022, "p50": 0.0669, "p95": 1.0838, "reject_direction": "reject if > threshold"},
+      "energy": {"mean": -6.0291, "std": 2.4299, "p1": -11.2388, "p5": -10.2856, "p50": -5.7286, "p95": -2.5605, "reject_direction": "reject if > threshold"},
+      "mahalanobis": {"mean": 42.651, "std": 9.185, "p50": 42.314, "p95": 57.295, "p99": 63.257, "reject_direction": "reject if > threshold"}
+    }
+  },
+  "id_only_error_detection_auroc": {
+    "margin": 0.8531,
+    "msp": 0.8528,
+    "entropy": 0.8500,
+    "energy": 0.8012,
+    "mahalanobis": 0.4922,
+    "note": "AUROC of score vs the 52 CALIBRATION misclassifications (ID-only; no OOD data). margin/msp/entropy differ by <0.005 over 52 errors — a statistical tie. Verified by agent-068 recompute from ood/calibration_scores.npz (exact match to 4 dp)."
+  },
+  "threshold_table": {
+    "convention": "inverted_cdf quantile on 432 CALIBRATION scores; achieved empirical FRR lands just under nominal targets (0.93%/4.86%/9.95%) due to discrete quantiles",
+    "msp": {"1pct": {"threshold": 0.377273, "achieved_frr": 0.009259}, "5pct": {"threshold": 0.531761, "achieved_frr": 0.048611}, "10pct": {"threshold": 0.67822, "achieved_frr": 0.099537}},
+    "margin": {"1pct": {"threshold": 0.041387, "achieved_frr": 0.009259}, "5pct": {"threshold": 0.289716, "achieved_frr": 0.048611}, "10pct": {"threshold": 0.447653, "achieved_frr": 0.099537}},
+    "entropy": {"1pct": {"threshold": 1.361871, "achieved_frr": 0.009259}, "5pct": {"threshold": 1.087085, "achieved_frr": 0.048611}, "10pct": {"threshold": 0.867251, "achieved_frr": 0.099537}},
+    "energy": {"1pct": {"threshold": -2.05414, "achieved_frr": 0.009259}, "5pct": {"threshold": -2.55291, "achieved_frr": 0.048611}, "10pct": {"threshold": -2.976852, "achieved_frr": 0.099537}},
+    "mahalanobis": {"1pct": {"threshold": 63.450826, "achieved_frr": 0.009259}, "5pct": {"threshold": 57.428083, "achieved_frr": 0.048611}, "10pct": {"threshold": 54.840824, "achieved_frr": 0.099537}},
+    "rounding_note": "thresholds.json stores 6-dp rounded values. One float32 CALIBRATION score sits exactly on the 5% quantile (msp 0.5317608, entropy 1.0870851). Strict-inequality application of the rounded thresholds rejects 22/432 (FRR 5.09%) instead of 21/432 (4.86%); composition becomes msp 12/22 errors, entropy 13/22. Reported composition below uses the exact-quantile convention (21 rejects per score); both conventions agree entropy > msp on error concentration."
+  },
+  "primary_selection": {
+    "primary": "msp",
+    "primary_threshold_5pct_frr": 0.531761,
+    "alternate": "entropy",
+    "alternate_threshold_5pct_frr": 1.087085,
+    "backup": "margin",
+    "avoid": "energy",
+    "adjudication": "Orchestrator adjudication of agent-061 (recommends msp primary, margin backup, by AUROC ranking) vs agent-064 (recommends entropy primary, msp backup, by reject composition/fairness): AUROCs are tied within noise (<0.005 over 52 errors), so separability cannot decide it. MSP is selected as PRIMARY because it is the standard, simplest score (single softmax value) and matches the shipped reference implementation ood/ood_gate.py (agent-063) and the 5%-FRR threshold 0.5318 already integrated downstream. Entropy is retained as the named ALTERNATE: it has the best reject composition — 13/21 rejects are true errors (61.9%, 25% of all errors caught) vs msp 11/21 (52.4%) — and the fewest harmful rejections (8/21). Red team (wave 4) MUST test both msp and entropy on true OOD data; switching is one constructor arg (score_type='entropy') in ood_gate.py.",
+    "reject_composition_5pct_exact_quantile": {
+      "msp": {"n_rejected": 21, "errors_among_rejects": 11, "error_frac": 0.5238, "harmful_rejects": 10},
+      "margin": {"n_rejected": 21, "errors_among_rejects": 10, "error_frac": 0.4762, "harmful_rejects": 11},
+      "entropy": {"n_rejected": 21, "errors_among_rejects": 13, "error_frac": 0.619, "harmful_rejects": 8},
+      "energy": {"n_rejected": 21, "errors_among_rejects": 11, "error_frac": 0.5238, "harmful_rejects": 10}
+    }
+  },
+  "id_sanity": {
+    "source": "agent-065 (MSP gate, 5%-FRR threshold 0.536061 under linear-quantile convention, seed 42)",
+    "train_clean": {"n": 300, "overall_acceptance": 0.9733, "per_class": {"Dermatitis": 0.98, "Fungal_infections": 0.96, "Healthy": 0.96, "Hypersensitivity": 0.98, "demodicosis": 1.0, "ringworm": 0.96}},
+    "validation_first100": {"n": 100, "overall_acceptance": 0.96, "classes_covered": ["Dermatitis 0.9655 (84/87)", "Fungal_infections 0.9231 (12/13)"], "note": "manifest order covers only 2 of 6 classes in the first 100"},
+    "classes_below_90pct": [],
+    "note": "agent-065 ran before agent-061's thresholds.json existed and used the linear-interpolation 5th percentile (0.536061, FRR 5.09%) rather than the canonical inverted_cdf value 0.531761 (FRR 4.86%). The canonical gate is slightly more lenient, so these acceptance rates are a conservative bound; all classes clear 90% under both."
+  },
+  "per_class_fairness": {
+    "source": "agent-064, 5% FRR thresholds, CALIBRATION",
+    "headline": "Fungal_infections (minority, n=49) carries the highest class FRR for every score (12.2% msp / 12.2% margin / 14.3% entropy / 16.3% energy), but this tracks its 32.7% class error rate — most Fungal rejects are genuine errors (entropy: 6 of 7). Its HARMFUL FRR (rejected while correctly classified) is only ~2.0% for msp/margin/entropy.",
+    "energy_fairness_defect": "energy has the most harmful minority-class rejections: 4 of 8 Fungal rejects were correctly classified (harmful FRR 8.2%) plus Hypersensitivity harmful FRR 6.3%, and the weakest error correlation (p=1.8e-12 vs ~1e-16). Avoid energy.",
+    "small_cell_caveat": "per-class reject counts are 1-8, so per-class FRR estimates carry wide binomial CIs (Fungal n=49: ±~9%)"
+  },
+  "uncertainty_band": {
+    "source": "agent-066, ood/uncertainty_band.json",
+    "score": "msp (uncalibrated)",
+    "t_low": 0.30,
+    "t_high": 0.80,
+    "expected_escalation_rate": 0.1736,
+    "expected_reject_rate_id": 0.0,
+    "error_rate_in_band": 0.4533,
+    "error_rate_above_band": 0.0504,
+    "baseline_error": 0.1204,
+    "fraction_errors_captured_in_band": 0.6538,
+    "alternative": "t_high=0.84 -> 19.9% escalation, 69.2% error capture, 4.6% accept error, if reviewer capacity allows ~20%",
+    "summary": "Band [0.30, 0.80] escalates 17.4% of ID traffic (target 15-25%) while capturing 65.4% of all errors; auto-accept region error drops 12.0% -> 5.0%. t_low=0.30 is a principled floor (no ID calibration sample scores below 0.3128) guarding degenerate/OOD inputs."
+  },
+  "mahalanobis_verdict": {
+    "fit": "class-conditional means + shared covariance (Ledoit-Wolf shrinkage 0.0871) on 1280-d embeddings, 600 stratified TRAIN_CLEAN images",
+    "id_error_signal": "NONE — AUROC 0.4922 (chance) for predicting CALIBRATION misclassification; misclassified mean distance 40.9 vs correct 42.9; point-biserial r=-0.070 (p=0.144, n.s.); Mann-Whitney p=0.573",
+    "cal_vs_train_gap": "CALIBRATION distances ~2x TRAIN distances (mean 42.65 vs 21.46): finite-sample inflation from fitting a 1280-d covariance on 600 samples; thresholds must come from CALIBRATION percentiles, not TRAIN",
+    "decision": "Retained ONLY as a future true-OOD candidate. It is not usable for ID error/confidence gating; its OOD-side discrimination is untested and deferred to red team. Do not deploy it as a confidence signal."
+  },
+  "artifacts": {
+    "ood/calibration_scores.npz": "union-schema score store (432 images: probs, logits, embeddings 432x1280, msp/margin/entropy/energy, y_true/y_pred/correct, image_ids) — agent-059/061",
+    "ood/thresholds.json": "canonical per-score thresholds at 1/5/10% FRR — agent-061",
+    "ood/mahalanobis_model.npz + ood/mahalanobis_calibration_scores.json": "agent-060",
+    "ood/gate_logic_spec.json": "4-verdict decision table (LOW_QUALITY > OOD > UNCERTAIN > VALID_SKIN_CASE), fail-closed defaults — agent-062",
+    "ood/ood_gate.py": "reference gate implementation, primary=msp from thresholds.json — agent-063",
+    "ood/uncertainty_band.json": "MSP escalation band — agent-066"
+  },
+  "limitations": [
+    "ID-only fitting: every threshold, AUROC, fairness number, and the uncertainty band come from in-distribution CALIBRATION data (N=432). True OOD rejection power is unvalidated — deferred to red team (wave 4) and Team L (holdouts).",
+    "Error-detection AUROC ranking rests on only 52 misclassifications; margin/msp/entropy differences (<0.005) are noise.",
+    "Thresholds fit and evaluated on the same 432 images, so overall empirical FRR is ~5% by construction; only per-class distribution and reject composition are informative, and per-class cells are small (wide binomial CIs).",
+    "Uncertainty band is defined on uncalibrated MSP; Team I temperature scaling (T=1.2574) shifts MSP values — if the band is applied to calibrated confidences it must be re-derived on calibrated probabilities.",
+    "agent-065 ID-sanity numbers used the linear-quantile threshold 0.536061 (gate replicated pre-thresholds.json), a conservative bound vs the canonical 0.531761.",
+    "Energy is unbounded and logit-scale dependent; its reference stats do not transfer across models.",
+    "Mahalanobis covariance fit on 600 samples (100/class) in 1280-d; full-train fit could shrink the train/cal distance gap."
+  ],
+  "source_agents": ["agent-059", "agent-060", "agent-061", "agent-062", "agent-063", "agent-064", "agent-065", "agent-066"]
+}

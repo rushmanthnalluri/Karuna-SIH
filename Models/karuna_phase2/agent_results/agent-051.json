@@ -1,0 +1,56 @@
+{
+ "agent_id": "agent-051",
+ "task": "EXP-005: isolate resolution effect (imgsz 128->224), yolov8n-cls, datasets/train_clean, 3 epochs, seed 42; VALIDATION-only evaluation vs EXP-002 and EXP-004",
+ "status": "completed",
+ "timestamp": "2026-08-25T11:57:59Z",
+ "samples_evaluated": 428,
+ "findings": [
+  "EXP-005 (imgsz 224, no aug): val_top1=0.8107, val_macroF1=0.7410 on n=428 VALIDATION images",
+  "vs EXP-002 (identical config at imgsz 128: 0.7991/0.7149): resolution gives +1.16pp top1, +2.61pp macroF1 -- a small but real gain",
+  "vs EXP-004 (imgsz 128 + augmentation: 0.8715/0.8441): EXP-005 is far worse (-6.08pp top1, -10.31pp macroF1); augmentation dominates resolution as an improvement lever",
+  "Weak-class recalls: Fungal_infections 0.4167 (up from 0.25 in EXP-002, still below EXP-004 0.6042); Hypersensitivity 0.3226 (DOWN from 0.4194 in EXP-002 and far below EXP-004 0.8065) -- higher resolution did not help, and hurt Hypersensitivity",
+  "Texture-dependent classes remain the bottleneck: Fungal_infections and Hypersensitivity are the two lowest recalls; confusion pairs persist (Fungal->Healthy 10, Fungal->ringworm 10, Hypersensitivity->ringworm 11)",
+  "demodicosis recall reached 1.0; Healthy improved to 0.9275; Dermatitis recall dropped to 0.7701 (from 0.8736 in EXP-002)",
+  "Training took 1083s on CPU (faster than the 1.5-3h estimate); run completed cleanly, record.json + registry.json written by canonical runner"
+ ],
+ "metrics": {
+  "val_top1": 0.8107,
+  "val_macroF1": 0.741,
+  "n_val": 428,
+  "training_duration_s": 1083.0,
+  "per_class_recall": {
+   "Dermatitis": 0.7701,
+   "Fungal_infections": 0.4167,
+   "Healthy": 0.9275,
+   "Hypersensitivity": 0.3226,
+   "demodicosis": 1.0,
+   "ringworm": 0.934
+  },
+  "per_class_f1": {
+   "Dermatitis": 0.8121,
+   "Fungal_infections": 0.5405,
+   "Healthy": 0.8649,
+   "Hypersensitivity": 0.4762,
+   "demodicosis": 0.9206,
+   "ringworm": 0.8319
+  },
+  "vs_EXP-002": {"delta_top1": 0.0116, "delta_macroF1": 0.0261, "delta_fungal_recall": 0.1667, "delta_hypersensitivity_recall": -0.0968},
+  "vs_EXP-004": {"delta_top1": -0.0608, "delta_macroF1": -0.1031, "delta_fungal_recall": -0.1875, "delta_hypersensitivity_recall": -0.4839},
+  "verdict": "Resolution alone (128->224) yields marginal gain over EXP-002 but does not approach EXP-004 (augmentation); not sufficient to rescue texture-dependent weak classes. Recommend combining imgsz 224 WITH the EXP-004 augmentation recipe as the next candidate."
+ },
+ "failures": [],
+ "evidence": [
+  "experiments/EXP-005/record.json",
+  "experiments/EXP-005/train/results.csv",
+  "experiments/registry.json",
+  "experiments/EXP-002/record.json",
+  "experiments/EXP-004/record.json"
+ ],
+ "confidence": 0.95,
+ "limitations": [
+  "Single seed (42), 3 epochs only; small VALIDATION set (n=428), weak-class supports are small (Fungal 48, Hypersensitivity 31) so recall deltas of +/-1 image move recall by ~2-3pp",
+  "Ran concurrently with one other training on 2 CPU lanes, so wall-clock (1083s) is not a clean speed measurement",
+  "Holdouts untouched; all comparisons are VALIDATION-only per protocol",
+  "The ultralytics-internal final-val used an auto 80/20 split (datasets/train_clean_split, pre-existing from EXP-004's run), but record.json metrics come from the seed-42 VALIDATION manifest and are unaffected"
+ ]
+}

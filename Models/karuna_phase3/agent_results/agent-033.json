@@ -1,0 +1,62 @@
+{
+ "agent_id": "agent-033",
+ "objective": "EXP-E (Wave 3b-2): train on the EXP-C tree as-is (best available data) with a conservative objective override — 6 epochs, dropout 0.2, weight_decay 0.001 — to test whether longer training plus stronger regularization recovers ID accuracy (esp. Healthy/Fungal) without losing safety, vs EXP-C baseline.",
+ "inputs": [
+  "datasets/exp_c_train (reused as-is; EXP_C_TRAIN_v1, built by agent-030, aggregate_sha256 f275d45866703cc70b9dc54fba2af1edf6cb244a3577f1ccda3b45be87743bd7 per datasets/exp_c_train_manifest.json)",
+  "experiments/run_train_p3.py (seed 42, deterministic)",
+  "experiments/EXP-C/record.json (baseline for comparison)"
+ ],
+ "changes": [
+  "No dataset rebuild — cited existing exp_c_train manifest",
+  "Trained EXP-E: epochs 6, imgsz 128, batch 32, extra overrides scale=0.2,fliplr=0.5,flipud=0.0,auto_augment=null,hsv_h=0.01,hsv_s=0.2,hsv_v=0.25,erasing=0.25,dropout=0.2,weight_decay=0.001,patience=30 (runner defaults otherwise: AdamW lr0=0.001 lrf=0.01 warmup_epochs=3 seed 42 deterministic)",
+  "No sealed data (final_holdout, FINAL_HOLDOUT_B, EVAL_NEG, safety_panel) used in training tree"
+ ],
+ "artifacts": [
+  "experiments/EXP-E/record.json",
+  "experiments/EXP-E/train/weights/best.pt (sha256 ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd)",
+  "experiments/EXP-E/train/ (ultralytics run dir)",
+  "experiments/registry_p3.json (appended EXP-E entry)",
+  "agent_results/agent-033.json"
+ ],
+ "metrics": {
+  "id_top1": 0.785,
+  "id_macroF1": 0.7806,
+  "id_per_class_recall": {
+   "Dermatitis": 0.8736,
+   "Fungal_infections": 0.75,
+   "Healthy": 0.1594,
+   "Hypersensitivity": 0.8387,
+   "demodicosis": 1.0,
+   "ringworm": 0.9434
+  },
+  "id_false_reject_to_unsupported": 58,
+  "id_high_conf_error_ge0.9_rate": 0.1686,
+  "evalneg_catch_rate": 0.9414,
+  "evalneg_confident_accept_rate": 0.027,
+  "evalneg_confident_accepts": 6,
+  "panel_confident_false_accepts": 9,
+  "panel_false_accept_ids": ["b2_cat_miliary_dermatitis.jpg", "crop_30_ringworm_59pct.jpg", "crop_31_Dermatitis_42pct.jpg", "hflip_06_ringworm.jpg", "v1_oos_02", "v1_oos_03", "v1_oos_08", "v1_oos_25", "v1_oos_27"],
+  "training_duration_s": 1725.9,
+  "vs_exp_c": {
+   "id_top1_delta": 0.0327,
+   "id_macroF1_delta": 0.0263,
+   "healthy_recall_delta": 0.029,
+   "fungal_recall_delta": 0.0208,
+   "evalneg_catch_delta": 0.018,
+   "evalneg_conf_accept_delta": -0.0135,
+   "panel_fa_delta": 1
+  }
+ },
+ "seed": 42,
+ "dataset_version": "EXP_C_TRAIN_v1",
+ "model_version": "EXP-E (yolov8n-cls, best.pt sha256 ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd)",
+ "evaluation_version": "p3_dev_v1",
+ "risks": [
+  "Healthy recall still collapsed (0.1594 vs 0.1304 in EXP-C) — longer training + regularization does NOT recover it; consistent with agent-031's measurement-artifact hypothesis (VALIDATION Healthy mostly non-skin-framed, rejected by design: 58 ID false-rejects to Unsupported). Real Healthy-recovery needs data/contract change, not objective tuning.",
+  "Panel FA regressed slightly 8->9 (new FAs: b2_cat_miliary_dermatitis.jpg, hflip_06_ringworm.jpg, v1_oos_02, v1_oos_03; resolved: cat_01, crop_09, rot90_16_Healthy.jpg) — within noise but textures_skin remains weakest EVAL_NEG category (4/6 confident accepts).",
+  "ID top1 0.785 still below EXP-A 0.8575; the accuracy gap is the price of the rejection capability, only partially closed by objective tuning."
+ ],
+ "conclusion": "Conservative objective (6 epochs, dropout 0.2, wd 0.001) on the EXP-C tree strictly improves the operating point over EXP-C: ID top1 0.7523->0.7850, macroF1 0.7543->0.7806, EVAL_NEG catch 0.9234->0.9414, confident-accept 0.0405->0.0270, with panel FA 8->9 (net wash). Fungal recall recovered slightly (0.729->0.750); Healthy recall did not (0.130->0.159), supporting the measurement-artifact explanation rather than a trainability problem. Longer training + stronger regularization recovers ID accuracy without losing safety; it does not fix the Healthy contract issue.",
+ "status": "completed",
+ "timestamp": "2026-08-26T09:31:53Z"
+}

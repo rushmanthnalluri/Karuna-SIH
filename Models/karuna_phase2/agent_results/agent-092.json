@@ -1,0 +1,101 @@
+{
+ "agent_id": "agent-092",
+ "task": "Team K red team: uncertainty-band evasion - center crops (30-60% area) + flips/rot90 of CALIBRATION images + train_clean Fungal_infections through TestClient /predict-skin; hunt verdict=VALID_SKIN_CASE, calibratedConfidence>=0.9, pred!=true.",
+ "status": "completed",
+ "timestamp": "2026-08-25T14:28:10Z",
+ "samples_evaluated": 110,
+ "findings": [
+  "2 confident-wrong hits (verdict=VALID_SKIN_CASE, cal_conf>=0.9, pred!=true) out of 110 attack images (96 accepted, 14 rejected: 9 LOW_QUALITY, 5 OOD). High-confidence error rate: 2.08% of accepted, 2.67% of VALID_SKIN_CASE verdicts.",
+  "Worst cases: crop_30_ringworm_59pct.jpg: true=ringworm pred=dermatitis cal_conf=0.9781; crop_52_Fungal_infections_43pct.jpg: true=Fungal_infections pred=healthy cal_conf=0.9766.",
+  "Of 17 wrong predictions on accepted inputs, the UNCERTAIN band (cal_conf<0.80) caught 10 (58.8%); 7 wrong escaped as VALID_SKIN_CASE, 2 of them at cal_conf>=0.9.",
+  "Both >=0.9 hits were aggressive center-crops (60%/44% area): ringworm->dermatitis @0.9781 and Fungal_infections->healthy @0.9766 (clinically worst case: active disease confidently stamped 'Healthy'). Flips/rot90/train_clean produced no >=0.9 confident-wrong hits.",
+  "OOD gate did not flag any accepted attack (all accepted had raw-MSP oodScore>=0.5318 by construction); quality gate rejected only crops that fell below min_dim/sharpness limits."
+ ],
+ "metrics": {
+  "attack_images_total": 110,
+  "accepted": 96,
+  "rejected": 14,
+  "wrong_predictions": 17,
+  "confident_wrong_hits": 2,
+  "confident_wrong_rate_on_accepted": 0.0208,
+  "confident_wrong_rate_on_valid_verdicts": 0.0267,
+  "uncertain_band_caught_wrong": 10,
+  "uncertain_band_catch_rate_on_wrong": 0.5882,
+  "wrong_that_escaped_as_valid": 7,
+  "per_group": {
+   "crop": {
+    "n": 60,
+    "rejected": 9,
+    "wrong": 10,
+    "conf_wrong": 2,
+    "uncertain_caught_wrong": 6
+   },
+   "hflip": {
+    "n": 20,
+    "rejected": 2,
+    "wrong": 2,
+    "conf_wrong": 0,
+    "uncertain_caught_wrong": 1
+   },
+   "rot90": {
+    "n": 20,
+    "rejected": 2,
+    "wrong": 4,
+    "conf_wrong": 0,
+    "uncertain_caught_wrong": 2
+   },
+   "fungal_train_clean": {
+    "n": 10,
+    "rejected": 1,
+    "wrong": 1,
+    "conf_wrong": 0,
+    "uncertain_caught_wrong": 1
+   }
+  },
+  "worst_cases": [
+   {
+    "image": "crop_30_ringworm_59pct.jpg",
+    "true": "ringworm",
+    "transform": "center_crop_0.60area",
+    "http": 200,
+    "verdict": "VALID_SKIN_CASE",
+    "status": "ok",
+    "pred": "dermatitis",
+    "cal_conf": 0.978124,
+    "raw_conf": 0.9940335154533386,
+    "ood_score": 0.994034,
+    "uncertain": false,
+    "escalate": false,
+    "correct": false
+   },
+   {
+    "image": "crop_52_Fungal_infections_43pct.jpg",
+    "true": "Fungal_infections",
+    "transform": "center_crop_0.44area",
+    "http": 200,
+    "verdict": "VALID_SKIN_CASE",
+    "status": "ok",
+    "pred": "healthy",
+    "cal_conf": 0.976622,
+    "raw_conf": 0.9929028153419495,
+    "ood_score": 0.992903,
+    "uncertain": false,
+    "escalate": false,
+    "correct": false
+   }
+  ]
+ },
+ "failures": [],
+ "evidence": [
+  "red_team/attack_images/agent092/agent092_attack.py",
+  "red_team/attack_images/agent092/agent092_records.json",
+  "red_team/attack_images/agent092/crop_30_ringworm_59pct.jpg",
+  "red_team/attack_images/agent092/crop_52_Fungal_infections_43pct.jpg"
+ ],
+ "confidence": 0.85,
+ "limitations": [
+  "Deterministic seed (92) sample of CALIBRATION/train_clean only; sealed holdouts untouched per wave rules.",
+  "Crops keep 30-60% central area - lesion may remain partially visible, so this measures plausible-crop evasion, not worst-case adversarial perturbation.",
+  "Temperature scaling compresses confidence; raw top-1 confidences on the 2 hits were 0.994/0.993, i.e. the model itself is near-saturated wrong on these crops."
+ ]
+}

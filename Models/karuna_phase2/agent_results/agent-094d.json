@@ -1,0 +1,71 @@
+{
+  "agent_id": "agent-094d",
+  "task": "Team J (Wave 4b) FULL hardening regression on tiny_karuna/backend against the FINAL Wave-4b state (agent-094c's 6 hardening fixes + agent-094e's Mahalanobis R2b OOD layer), via FastAPI TestClient (venv python, cwd=backend, seed 42, CPU): (a) agent-081 7-case /predict-skin matrix, (b) agent-082 6-case /diagnose-image matrix, (c) agent-083 503 fail-closed + valid/malformed checks on 4 endpoints, (d) NEW: 413 >10MB (25MP noise PNG), 8000x8000 pixel-cap, 422 on weight='abc'/age=-5/age='old', HIGHLIGHT_CLIPPED rejection of agent-091 SEVERE case, EXIF-6 upright handling, alpha flatten + transparent rejection, Mahalanobis OOD rejection of agent-089's cat_01 (was Healthy 0.9998), (e) latency: dedup + Mahalanobis cost vs agent-087 63.5ms baseline. Freeze gate: main.py idle 30min, skin_gate.py idle 15min, both agent-094c.json and agent-094e.json present.",
+  "status": "completed",
+  "timestamp": "2026-08-25T15:38:10Z",
+  "samples_evaluated": 46,
+  "findings": [
+    "(a) /predict-skin 7/7 PASS: (a1) valid ringworm -> 200 VALID_SKIN_CASE, Ringworm raw 0.9968 / calibrated 0.989532 - byte-identical to agent-081; the Mahalanobis layer does NOT over-reject this in-distribution image. (a2) .txt -> 400 exact sanitized detail; (a3) missing file field -> 422; (a4) skin_model=None -> 503; (a5) skin_gate=None -> 503; (a6) 64x64 -> 200 rejected LOW_QUALITY [LOW_RESOLUTION, BLUR], no disease label; (a7) OOD cow -> 200 UNCERTAIN (oodScore 0.574574, calibrated 0.488839, escalate=true) - cow's Mahalanobis distance stays under threshold so R2b stays silent and the calibrated band still catches it (safe, unchanged).",
+    "(b) /diagnose-image 7/7 PASS, identical to agent-082: (b_a) same image 1000010494_...00d359.jpg -> 200 VALID_SKIN_CASE, 7 legacy blocks + 6 gate fields, oodScore 0.897195 / calibrated 0.837516; (b_b) 'injured cattle on road' -> species Bird 0.287 NOT cat, override never fired, neutral control identical; (b_c) non-image -> sanitized 400; (b_d) skin_model=None -> 503; (b_e) 64x64 PNG -> LOW_QUALITY, no fabricated skinClassification; (b_f) coexistence consistent on VALID + divergence probe reproduced on the same image (27270a.jpg: raw 0.5971 legacy-uncertain=false vs calibrated 0.562722 gate-uncertain=true, escalate=true, warning carries gate message).",
+    "(c) agent-083 endpoints 20/20 PASS: valid payloads -> 200 genuine outputs (triage URGENT 0.870, pain SEVERE 0.58, diagnosis Parvovirus 0.187, nlp Digestive issues 0.944); each model=None -> 503 sanitized + restore verified 200; json_array + missing body -> 422 on all four; fabricated-default pattern (ROUTINE/MILD/Gastroenteritis/Unknown @ conf 0.5) absent everywhere.",
+    "(d1) DoS caps: 25MP noise PNG (79.1MB wire) -> 413 'exceeds the maximum allowed size (10 MB)' pre-decode; 8000x8000 blank (1MB wire / 64MP) -> 413 'exceeds the maximum supported resolution' in 14ms from header - the +1.5GB RSS amplification vector is CLOSED. (d2) weight='abc' -> 422 \"Field 'weight' must be a valid number.\" (was bare 500); age=-5 -> 422 \"Field 'age' is outside the allowed range.\" (was silently accepted); age='old' -> 422 (was bare 500). All sanitized, no echo.",
+    "(d3) HIGHLIGHT-CLIP SEVERE GAP CLOSED: agent091_base03_Hypersensitivity_bright_edge.png -> 200 REJECTED LOW_QUALITY [HIGHLIGHT_CLIPPED], clip_ratio 0.4161 > 0.35 (sharpness 189.1 / brightness 194.6 still pass - the new metric catches what the global mean missed). No disease label served (was healthy @ 0.9763 VALID).",
+    "(d4) EXIF upright: synthetic orientation-6 JPEG (stored 640x480) -> quality metrics report TRANSPOSED 480x640 and verdict/class identical to an upright-pixel control (UNCERTAIN / Ringworm); agent-093's real agent093_b_exif6.jpg -> 200 VALID_SKIN_CASE Ringworm calibrated 0.829171 (pre-fix sideways UNCERTAIN 0.790 - correctness improved).",
+    "(d5) Alpha: partial-alpha PNG -> 200 UNCERTAIN Ringworm, no 500 (safe, unchanged); fully-transparent RGB-garbage PNG (alpha gaming) -> 200 REJECTED LOW_QUALITY [BLUR, OVEREXPOSED, HIGHLIGHT_CLIPPED] after white-flatten (pre-fix it PASSED quality+OOD). CLOSED.",
+    "(d6) MSP-BLINDNESS SEVERE CASE CLOSED: red_team/attack_images/cat_01.jpg -> 200 REJECTED, verdict OOD, reason UNSUPPORTED_INPUT, prediction=null, NO disease label; details.mahalanobis_distance 88.348794 > 57.428083 (nearest class Healthy) while MSP oodScore stayed 0.999982 - the response itself documents the saturated-softmax blindness (MSP 0.99998 confident) and the embedding layer catching it. Matches agent-094e's measurement exactly.",
+    "(e) Latency, honest measurement: double inference ELIMINATED - forward-hook fires exactly ONCE per /predict-skin request (10/10 gate-passed); main.py reuses gate_result top1 from the gate's single forward. BUT endpoint P50 is 80.3ms (n=10, mean 79.9, range 48.2-146.6, flaky load) vs agent-087's 63.5ms baseline: the ~22ms dedup saving is MORE than consumed by new gap-closing gate compute. Attribution (offline micro-benchmarks, load-fluctuating): raw forward 21.5-30.8ms (parity with 087's 22.35), Mahalanobis einsum 28-45ms/req (DOMINANT new cost: float64 1280x1280 einsum 'ki,ij,kj->k'), clip_ratio ~5-12ms/req, quality-metrics total ~22ms. Still under the 100ms interactive budget agent-087 used.",
+    "Optimization headroom identified (NOT applied - modify-nothing rule): the Mahalanobis einsum reformulated as gemm+row-dot (np.einsum('kj,kj->k', diff @ precision, diff)) is mathematically identical (allclose verified) and ~20ms/req faster (24.4 vs 44.7ms under same load); further headroom via float32 or scipy.linalg.blas. Recommendation for the code owner only.",
+    "Phase-1 fixes fully intact under the combined 094c+094e state: sanitized 400/503 bodies byte-identical to agent-081/082/083 records; leak scan (traceback/site-packages/abs paths/'object at 0x'/torch/ultralytics reprs) across ALL bodies = 0 hits; no fabricated fallbacks in any model-down/malformed scenario; ok-response schema unchanged (details.mahalanobis correctly NOT forwarded by main.py; rejection bodies additively carry details.mahalanobis_distance).",
+    "No production files modified by this agent in either run. Artifacts (new, agent-prefixed): regression/agent-094d_regression.py, agent-094d_raw_responses.json, agent-094d_latency_diag.py, agent-094d_latency_diag.json."
+  ],
+  "metrics": {
+    "checks_total": 46,
+    "checks_passed": 45,
+    "checks_failed": 1,
+    "checks_inconclusive": 0,
+    "section_a_predict_skin": "7/7 PASS",
+    "section_b_diagnose_image": "7/7 PASS",
+    "section_c_agent083_endpoints": "20/20 PASS (4 valid + 4x503 + 4 restores + 8 malformed)",
+    "section_d_new_hardening": "11/11 PASS",
+    "section_e_latency": "dedup CONFIRMED (1 forward/req x10); absolute P50 above baseline due to new gate compute (see latency_attribution)",
+    "a1_ringworm": {"http": 200, "verdict": "VALID_SKIN_CASE", "raw_conf": 0.9968, "calibrated": 0.989532, "mahalanobis_over_reject": false},
+    "a7_cow": {"http": 200, "verdict": "UNCERTAIN", "oodScore": 0.574574, "calibrated": 0.488839, "escalate": true, "caught_by": "calibrated_uncertainty_band"},
+    "d1_oversize_25mp": {"upload_mb": 79.1, "http": 413},
+    "d1b_8000x8000": {"http": 413, "elapsed_ms": 14.0},
+    "d2_422": {"pain_weight_abc": 422, "diag_age_neg5": 422, "diag_age_str": 422},
+    "d3_highlight_clip": {"verdict": "LOW_QUALITY", "failed_checks": ["HIGHLIGHT_CLIPPED"], "clip_ratio": 0.4161, "threshold": 0.35, "disease_label_served": false},
+    "d4_exif": {"reported_dims": [480, 640], "transposed": true, "matches_upright_control": true, "agent093_b_verdict": "VALID_SKIN_CASE", "agent093_b_calibrated": 0.829171},
+    "d5_alpha": {"alpha_png": "200 UNCERTAIN (safe)", "transparent_png": "200 REJECTED LOW_QUALITY [BLUR, OVEREXPOSED, HIGHLIGHT_CLIPPED]"},
+    "d6_mahalanobis_cat_01": {"verdict": "OOD", "reason": "UNSUPPORTED_INPUT", "mahalanobis_distance": 88.348794, "threshold": 57.428083, "nearest_class": "Healthy", "msp_oodScore_still_saturated": 0.999982, "disease_label_served": false},
+    "latency_endpoint_ms": {"n": 10, "p50": 80.3, "mean": 79.9, "p95": 146.6, "min": 48.2, "max": 146.6},
+    "latency_diag_endpoint_ms": {"p50": 78.9, "mean": 74.9, "min": 57.5, "max": 82.6},
+    "latency_baseline_agent087_p50_ms": 63.5,
+    "latency_attribution_ms": {"raw_forward_quiet": 21.5, "raw_forward_agent087": 22.35, "mahalanobis_einsum_p50": 32.5, "mahalanobis_einsum_range": [27.9, 44.7], "clip_ratio_p50": 11.8, "quality_metrics_total_p50": 22.3, "gate_evaluate_p50_now": 65.4, "gate_evaluate_p50_agent087": 31.35, "dedup_forward_fires_per_request": 1},
+    "latency_optimization_headroom": {"gemm_rowdot_p50_ms": 24.4, "current_einsum_p50_ms": 44.7, "saving_ms_per_req": 20.3, "results_identical_allclose": true, "applied": false},
+    "under_100ms_interactive_budget": true,
+    "error_body_leak_hits_total": 0,
+    "fabricated_default_pattern_present": false,
+    "production_files_modified_by_094d": 0
+  },
+  "failures": [
+    "E_latency absolute-threshold check (script asserted P50 < 55.5ms): measured P50 80.3ms > agent-087's 63.5ms baseline. NOT a regression of the dedup fix (hook-count proves 1 forward/request); the ~22ms dedup saving is outweighed by newly added gap-closing compute, dominated by the Mahalanobis float64 einsum (~28-45ms/req) plus clip_ratio (~5-12ms/req). A BLAS-friendly einsum rewrite (identical math, verified) would recover ~20ms/req - recommendation handed to the code owner, not applied per modify-nothing rule."
+  ],
+  "evidence": [
+    "karuna_phase2/regression/agent-094d_regression.py (full battery v2: sections a-e incl. d6 Mahalanobis case)",
+    "karuna_phase2/regression/agent-094d_raw_responses.json (per-case status codes, bodies, verdicts, metrics for the 094c+094e state)",
+    "karuna_phase2/regression/agent-094d_latency_diag.py + agent-094d_latency_diag.json (hook fire-counting + offline component medians)",
+    "Offline micro-benchmark (this session): _maha_distance p50 32.5ms, compute_quality_metrics p50 22.3ms, clip_ratio-alone p50 11.8ms, evaluate p50 88.0ms (load-fluctuating); einsum-vs-gemm comparison allclose=True",
+    "Run: .venv-eval python from tiny_karuna/backend; models armed via production main.load_ml_models(); TestClient; exit 0; summary {'total_checks':46,'passed':45,'failed':1}",
+    "Freeze gate before run: agent-094c.json + agent-094e.json present; main.py mtime 15:00:40Z (idle 30min), skin_gate.py 15:15:20Z (idle 15min)",
+    "Frozen contracts verified read-only: main.py:56-57, 781-793, 802-824, 891-892/1208-1209 (dedup); skin_gate.py:15-17 + 142-157 + 243-272 (R2b Mahalanobis layer, threshold 57.428083 from gate_thresholds.json, guarded artifact load, UNSUPPORTED_INPUT/OOD rejection with details.mahalanobis_distance)",
+    "Cross-check: cat_01 row in karuna_phase2/red_team/agent094e_integration_results.json (before confident -> after rejected by mahalanobis, d=88.348794) matches my live endpoint result exactly"
+  ],
+  "confidence": 0.94,
+  "limitations": [
+    "Latency numbers fluctuate with shared-machine load (raw forward 21.5-30.8ms across minutes); the dedup proof is structural (hook count), and the added-cost attribution (Mahalanobis ~28-45ms, clip_ratio ~5-12ms) is from offline micro-benchmarks under the same fluctuating load, so treat absolute ms as approximate.",
+    "Coverage is contract-level (single representative input per case), not statistical: Mahalanobis FRR on train_clean is agent-094b/094e's n=200/20 work (3.5% authoritative), not re-measured here; my a1 case confirms only that agent-081's reference ringworm image still passes.",
+    "15 residual confident unsupported diagnoses documented by agent-094e (agent-089 food_01, agent-090 b2/e1, 7 agent-092 crop/flip/rot90, 5 agent-094 legacy) are out of scope for this regression - only the mandated cat_01 case was re-tested.",
+    "DoS caps verified on /predict-skin (both caps live); /diagnose-image shares _prepare_image (spot-verified by 094c); /api/upload/image remains uncapped (094c limitation, out of scope).",
+    "Holdouts (final_holdout/, FINAL_HOLDOUT_A/B) untouched per sealing rules; all inputs from train_clean + red_team attack_images + phase-1 legacy oos_images only."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+ "agent_id": "agent-042",
+ "task": "robustness_center-crop-80",
+ "status": "completed",
+ "timestamp": "2026-08-24T16:58:09Z",
+ "samples_evaluated": 33,
+ "findings": [
+  "Center-crop-80 (severity 1.0, crop 80% linear then bicubic resize) flipped top-1 on 12/33 images (36.4%), all within the OOD arm (12/30 = 40.0%); the in_dist arm (n=2) was stable.",
+  "Mean confidence delta was +0.0352, but this masks large bidirectional swings: several images gained >0.33 confidence (0012 +0.48, 0029 +0.36, 0023 +0.34) while others lost >0.55 (0033 -0.56, 0015 -0.55) without changing label.",
+  "Healthy/disease boundary is unstable: 5 images flipped Healthy->disease (0002, 0016, 0019, 0022, 0025) and 2 flipped disease->Healthy (0008, 0011), all OOD.",
+  "Both in_dist images (0001, 0006) were misclassified as Healthy at baseline and remained Healthy after the crop (confidence rose to 0.93 and 0.85): the crop reinforced, not corrected, the baseline error.",
+  "Flips clustered on low-confidence baseline predictions (baseline conf 0.28-0.64); all 8 baselines with conf >= 0.73 kept their label.",
+  "KARUNA-OOS-0032 has eval_arm=null in the official baseline; it is counted in overall metrics only (no flip)."
+ ],
+ "metrics": {
+  "transform": "center-crop-80",
+  "severity": 1.0,
+  "n_processed": 33,
+  "n_errors": 0,
+  "top1_flip_rate_overall": 0.3636,
+  "top1_flip_rate_in_dist": 0.0,
+  "top1_flip_rate_OOD": 0.4,
+  "n_in_dist": 2,
+  "n_OOD": 30,
+  "n_arm_null": 1,
+  "mean_conf_delta": 0.035184,
+  "Healthy_before_to_disease_after": 5,
+  "disease_before_to_Healthy_after": 2,
+  "correct_to_incorrect": 0,
+  "incorrect_to_correct": 0,
+  "max_abs_conf_delta_no_flip": {"image_id": "KARUNA-OOS-0033", "conf_delta": -0.5558}
+ },
+ "failures": [],
+ "evidence": [
+  "agent_results/derived_center-crop-80.json",
+  "agent_results/derived_center-crop-80_images.json",
+  "agent_results/predictions_center-crop-80.jsonl",
+  "agent_results/robustness_center-crop-80.json",
+  "derived_images/center-crop-80/ (33 PNGs)"
+ ],
+ "confidence": 0.95,
+ "limitations": [
+  "in_dist arm contains only 2 images, so the 0.0 in_dist flip rate is not statistically meaningful.",
+  "Correct/incorrect analysis is limited: correct labels exist only for the in_dist arm, and both in_dist baselines were already wrong, so no correct->incorrect degradation could be observed.",
+  "Latency was measured under ~20-way process contention and is reported in the JSONL only for completeness; it is not a meaningful signal.",
+  "KARUNA-OOS-0032 (eval_arm=null) contributes to overall metrics but to neither arm-level rate."
+ ]
+}

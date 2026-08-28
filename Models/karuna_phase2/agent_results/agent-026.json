@@ -1,0 +1,51 @@
+{
+ "agent_id": "agent-026",
+ "task": "Team C ringworm weakness deep-dive: (a) visual comparison of 15 ringworm vs 15 Fungal_infections vs 15 Dermatitis TRAIN images (seed 42); (b) baseline skin_classifier_original.pt inference on 100 random TRAIN ringworm images (seed 42); (c) coherence verdict and root-cause analysis of phase-1 ringworm weakness. TRAIN images only.",
+ "status": "completed",
+ "timestamp": "2026-08-25T07:26:00Z",
+ "samples_evaluated": 145,
+ "findings": [
+  "Baseline on 100 seed-42 TRAIN ringworm: top-1 = ringworm 91, Dermatitis 7, demodicosis 2, Fungal_infections 0. Mean top-1 conf 0.914 (median 0.982); conf 0.940 when correct vs 0.654 when wrong; on the 9 misses ringworm prob was 0.15-0.47, i.e. ringworm stayed rank-2 on most errors.",
+  "Visual (15 ringworm, seed 42): ~10/15 are a tight, coherent prototype - focal annular/circular alopecic-scaly lesions (muzzle, ear, elbow, flank). The tail is heterogeneous: severe ulcerative muzzle/lip lesion (ringworm-32, misclassified Dermatitis @0.78), periocular crusting/alopecia on a black dog that looks like demodicosis (ringworm-77, appears twice in-sample as two augmentations of one photo), diffuse non-annular erythema (hotspot-16), and a 'paw cbd' watermarked marketing photo (ringworm-118, misclassified Dermatitis @0.71).",
+  "Label-noise evidence: 2 files named hotspot-16/hotspot-17 sit inside the ringworm TRAIN folder (hot spot = acute moist dermatitis, a Dermatitis presentation). Ringworm TRAIN merges >=4 source collections with different naming (ringworm-NNN 231, R/NEWR series 221, 1000010xxx_x16 numeric 51, facebook-numeric/other 286).",
+  "Diversity inflation: ringworm TRAIN has 791 images but only 380 unique pre-augmentation base photos (48%); 261 base names are duplicated 2-7x (copy histogram 2x:147, 3x:90, 4x:14, 5x:9, 7x:1). Ringworm is the LARGEST TRAIN class (791/3022 = 26.2%), so phase-1 weakness is not a class-count problem.",
+  "Class-overlap structure: Fungal_infections is visually Malassezia-style - diffuse/greasy erythema, widespread alopecia, low-res whole-body shots, some paper-figure captions, one near-black Wood's-lamp frame - far from ringworm's focal close-ups (0/100 confusion). Dermatitis is a broad morphologic grab-bag (hot spots, moist erythema, interdigital lesions, irregular alopecic patches, 4 near-duplicate video stills with yellow caption text, and annular-ish lesions e.g. Bacteria3) that absorbs the atypical ringworm tail: 7/9 ringworm errors land on Dermatitis.",
+  "Coherence verdict: PARTIALLY COHERENT. A strong annular-lesion core (~2/3 of the sample) gives high train fit, but a non-annular atypical tail plus suspected mislabels and augmentation duplication make the learned boundary rest on a single visual prototype.",
+  "Why phase-1 ringworm was weak: (1) prototype overfit - the model keys on the annular lesion; real-world/atypical ringworm (ulcerative, periocular, diffuse, early-stage) lacks the ring and defaults to Dermatitis, the broad 'red inflamed skin' class; (2) effective diversity is only ~380 unique photos despite being the largest class, so generalization to the legacy real-photo holdout is poor; (3) etiologic-vs-morphologic label scheme (ringworm is a cause, Dermatitis an appearance) guarantees boundary cases an inflamed ringworm lesion satisfies both; (4) minor label noise (hotspot-named files, watermarked stock photo) adds irreducible error. The 91% train fit shows the weakness is a data-representation/definition problem, not under-training."
+ ],
+ "metrics": {
+  "infer_sample_n": 100,
+  "infer_seed": 42,
+  "top1_ringworm": 91,
+  "top1_Dermatitis": 7,
+  "top1_demodicosis": 2,
+  "top1_Fungal_infections": 0,
+  "top1conf_mean": 0.9139,
+  "top1conf_median": 0.9815,
+  "top1conf_mean_when_correct": 0.9397,
+  "top1conf_mean_when_wrong": 0.6535,
+  "ringworm_prob_range_on_misses": [0.152, 0.471],
+  "train_ringworm_images": 791,
+  "train_ringworm_unique_base_photos": 380,
+  "train_ringworm_duplicated_base_names": 261,
+  "train_class_counts": {"Dermatitis": 546, "Fungal_infections": 375, "Healthy": 492, "Hypersensitivity": 230, "demodicosis": 588, "ringworm": 791},
+  "hotspot_named_files_in_ringworm_train": 2,
+  "visual_samples_per_class_seed42": 15,
+  "ringworm_visual_prototypical_annular": 10,
+  "ringworm_visual_atypical_or_suspect": 5
+ },
+ "failures": [],
+ "evidence": [
+  "agent_results/agent-026.json (this file; per-image predictions embedded below)",
+  "models/baseline/skin_classifier_original.pt (read-only; ultralytics cls, names {0:Dermatitis,1:Fungal_infections,2:Healthy,3:Hypersensitivity,4:demodicosis,5:ringworm})",
+  "misses: 1000010651_x16->Dermatitis 0.684 (ringworm_p 0.303); ringworm-32->Dermatitis 0.782 (0.210); ringworm-118->Dermatitis 0.709 (0.261); 1000010667_x16->Dermatitis 0.487 (0.471); 1000010654_x16->Dermatitis 0.843 (0.152); 1000010776_x16->Dermatitis 0.418 (0.255); R16_png->demodicosis 0.631 (0.340); 1000011963_x4->Dermatitis 0.795 (0.202); R15_png->demodicosis 0.532 (0.389)",
+  "visual sets (seed 42, 15/class): ringworm incl. ringworm-141/-77/-74/-32/-118, NEWR4, NEWR34, R10, hotspot-16; Fungal_infections incl. FUNGAL-INFECTION_003/005/013/040/044/056, pic13/53/68/78, 1134/1154/1147/1672; Dermatitis incl. HOT-SPOT 000482/000485/000496/000504 (4 near-duplicate captioned video stills), Bacteria3, bacc2, hotspot-72, IMG_4525, 1000010xxx_x4 series"
+ ],
+ "confidence": 0.82,
+ "limitations": [
+  "Visual judgments are by a non-veterinarian AI on 640x640 roboflow-preprocessed images; annular/atypical call is qualitative.",
+  "100-image inference covers TRAIN only by design; generalization claims about phase-1 are inferred from data structure, not from holdout evaluation (holdouts untouched).",
+  "Mislabel suspicion (hotspot-16/17, watermark stock photo) is based on filename/visual heuristics, not ground-truth re-diagnosis.",
+  "Augmentation-duplicate counting uses pre-'.rf.' base filenames as the photo-identity key; unlinked near-duplicates with different base names would not be caught."
+ ]
+}

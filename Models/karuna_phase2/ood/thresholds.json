@@ -1,0 +1,167 @@
+{
+ "artifact": "ood/thresholds.json",
+ "built_by": "agent-061 (Team G)",
+ "fit_data": "CALIBRATION split (ID only, N=432) \u2014 datasets/manifest_seed.json role=CALIBRATION",
+ "model": "models/candidates/skin_classifier_v2.pt (sha256 f1206e0f...77ed8d)",
+ "seed": 42,
+ "scores": {
+  "msp": {
+   "reject_direction": "reject if score < threshold (LOW msp = suspicious)",
+   "frr_targets": {
+    "1pct": {
+     "threshold": 0.377273,
+     "achieved_empirical_frr": 0.009259
+    },
+    "5pct": {
+     "threshold": 0.531761,
+     "achieved_empirical_frr": 0.048611
+    },
+    "10pct": {
+     "threshold": 0.67822,
+     "achieved_empirical_frr": 0.099537
+    }
+   },
+   "separability": {
+    "n_errors": 52,
+    "auroc_error_detection": 0.8528,
+    "mean_correct": 0.939747,
+    "mean_errors": 0.714945,
+    "median_correct": 0.993293,
+    "median_errors": 0.725717
+   }
+  },
+  "margin": {
+   "reject_direction": "reject if score < threshold (LOW margin = suspicious)",
+   "frr_targets": {
+    "1pct": {
+     "threshold": 0.041387,
+     "achieved_empirical_frr": 0.009259
+    },
+    "5pct": {
+     "threshold": 0.289716,
+     "achieved_empirical_frr": 0.048611
+    },
+    "10pct": {
+     "threshold": 0.447653,
+     "achieved_empirical_frr": 0.099537
+    }
+   },
+   "separability": {
+    "n_errors": 52,
+    "auroc_error_detection": 0.8531,
+    "mean_correct": 0.898924,
+    "mean_errors": 0.541713,
+    "median_correct": 0.988729,
+    "median_errors": 0.566194
+   }
+  },
+  "entropy": {
+   "reject_direction": "reject if score > threshold (HIGH entropy = suspicious)",
+   "frr_targets": {
+    "1pct": {
+     "threshold": 1.361871,
+     "achieved_empirical_frr": 0.009259
+    },
+    "5pct": {
+     "threshold": 1.087085,
+     "achieved_empirical_frr": 0.048611
+    },
+    "10pct": {
+     "threshold": 0.867251,
+     "achieved_empirical_frr": 0.099537
+    }
+   },
+   "separability": {
+    "n_errors": 52,
+    "auroc_error_detection": 0.85,
+    "mean_correct": 0.19117,
+    "mean_errors": 0.734879,
+    "median_correct": 0.045684,
+    "median_errors": 0.745328
+   }
+  },
+  "energy": {
+   "reject_direction": "reject if score > threshold (HIGH energy = suspicious)",
+   "frr_targets": {
+    "1pct": {
+     "threshold": -2.05414,
+     "achieved_empirical_frr": 0.009259
+    },
+    "5pct": {
+     "threshold": -2.55291,
+     "achieved_empirical_frr": 0.048611
+    },
+    "10pct": {
+     "threshold": -2.976852,
+     "achieved_empirical_frr": 0.099537
+    }
+   },
+   "separability": {
+    "n_errors": 52,
+    "auroc_error_detection": 0.8012,
+    "mean_correct": -6.322476,
+    "mean_errors": -3.885583,
+    "median_correct": -6.206105,
+    "median_errors": -3.432259
+   }
+  },
+  "mahalanobis": {
+   "reject_direction": "reject if score > threshold (HIGH mahalanobis = suspicious)",
+   "frr_targets": {
+    "1pct": {
+     "threshold": 63.450826,
+     "achieved_empirical_frr": 0.009259
+    },
+    "5pct": {
+     "threshold": 57.428083,
+     "achieved_empirical_frr": 0.048611
+    },
+    "10pct": {
+     "threshold": 54.840824,
+     "achieved_empirical_frr": 0.099537
+    }
+   },
+   "separability": {
+    "n_errors": 52,
+    "auroc_error_detection": 0.4922,
+    "mean_correct": 42.890097,
+    "mean_errors": 40.903586,
+    "median_correct": 42.314469,
+    "median_errors": 42.145167
+   }
+  }
+ },
+ "recommendation": {
+  "primary": "msp",
+  "backup": "margin",
+  "ranking_by_error_detection_auroc": [
+   {
+    "score": "margin",
+    "auroc": 0.8531
+   },
+   {
+    "score": "msp",
+    "auroc": 0.8528
+   },
+   {
+    "score": "entropy",
+    "auroc": 0.85
+   },
+   {
+    "score": "energy",
+    "auroc": 0.8012
+   },
+   {
+    "score": "mahalanobis",
+    "auroc": 0.4922
+   }
+  ],
+  "rationale": "Ranked by AUROC of detecting CALIBRATION misclassifications from the score alone (ID-only; no OOD data used). margin/msp/entropy AUROCs differ by <0.005 over just 52 errors -> statistical tie, so the simplest, most standard score (msp, a single softmax value) is primary; margin is backup (near-identical separability, complements msp by using top-2 structure)."
+ },
+ "notes": [
+  "Thresholds fit on ID CALIBRATION only (432 images). No OOD data, no holdout data touched.",
+  "OOD-side validation is DEFERRED to red team (wave 4) and Team L (holdouts).",
+  "mahalanobis: included (agent-060: min class-conditional Mahalanobis distance (shared cov, Ledoit-Wolf) on 1280-d embeddings, aligned by image_id).",
+  "achieved_empirical_frr = fraction of CALIBRATION scores falling on the reject side of the threshold (inverted_cdf quantile)."
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "agent_id": "agent-054",
+ "objective": "HOLDOUT_B sealed benchmark: v1 vs v2-stack vs v3-stack. Evaluate the deployed v3 production stack (TestClient /predict-skin, tiny_karuna) on all 433 FINAL_HOLDOUT_B images — verdict distribution, top1, macroF1 (strict vs old 6-class labels), coverage, accuracy-on-accepted, per-class recalls — plus contract-aware rescoring with agent-053's framing file, and assemble the v1/v2/v3 comparison table (phase-2 numbers cited, not re-run).",
+ "inputs": [
+  "karuna_phase2/datasets/manifest_seed.json (433 FINAL_HOLDOUT_B images, sealed)",
+  "tiny_karuna/backend main:app /predict-skin (deployed v3 stack: quality gate -> R2 Unsupported-class -> R3 MSP-OOD 0.54959 -> R4 Mahalanobis 81.732 -> T=1.1 -> UNCERTAIN band t_high=0.69)",
+  "tiny_karuna/backend/models/skin_classifier.pt sha256 ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd (verified at eval time)",
+  "karuna_phase3/validation/holdoutB_healthy_framing.json (agent-053; arrived ~4 min into the 60-min poll window)",
+  "karuna_phase2/final_holdout/benchmark_ABC_holdoutB.json (agent-095 phase-2 results: v1, v2-raw, v2-stack — cited)"
+ ],
+ "changes": [
+  "karuna_phase3/validation/_agent054_holdoutB_v3_eval.py (new, eval script)",
+  "karuna_phase3/validation/_agent054_reject_layers.py (new, deterministic re-POST of the 65 OOD-rejected sealed images to capture gate details.reject_layer)",
+  "karuna_phase3/validation/_agent054_assemble_benchmark.py (new, assembly script)",
+  "karuna_phase3/validation/holdoutB_v3_predictions.jsonl (new, 433 per-image responses)",
+  "karuna_phase3/validation/holdoutB_v3_strict_metrics.json (new)",
+  "karuna_phase3/validation/holdoutB_v3_reject_layers.json (new)",
+  "karuna_phase3/validation/holdoutB_v3_benchmark.json (new, full v1/v2/v3 comparison)",
+  "karuna_phase3/agent_results/agent-054.json (this file)"
+ ],
+ "artifacts": [
+  "karuna_phase3/validation/holdoutB_v3_benchmark.json",
+  "karuna_phase3/validation/holdoutB_v3_strict_metrics.json",
+  "karuna_phase3/validation/holdoutB_v3_predictions.jsonl",
+  "karuna_phase3/validation/holdoutB_v3_reject_layers.json"
+ ],
+ "metrics": {
+  "v3_stack_strict": {
+   "n_total": 433,
+   "verdict_distribution": {"VALID_SKIN_CASE": 312, "UNCERTAIN": 19, "rejected": 102, "http_errors": 0},
+   "coverage_valid_skin_case": 0.720554,
+   "uncertain_escalation_rate": 0.04388,
+   "rejection_rate": 0.235566,
+   "rejection_breakdown": {"R2_unsupported_class": 53, "R3_msp_ood": 12, "R4_mahalanobis": 0, "LOW_IMAGE_QUALITY": 37},
+   "top1_accuracy_on_predicted_331": 0.939577,
+   "macro_f1_on_predicted_331": 0.918886,
+   "weighted_f1_on_predicted_331": 0.939294,
+   "accuracy_on_valid_skin_case": 0.961538,
+   "accuracy_on_accepted_valid_plus_uncertain": 0.939577,
+   "system_accuracy_all433_rejected_counted_wrong": 0.718245,
+   "uncertain_band_best_guess_accuracy": 0.578947,
+   "per_class_recall_on_predicted": {"Dermatitis": 0.854839, "Fungal_infections": 0.9, "Healthy": 1.0, "Hypersensitivity": 1.0, "demodicosis": 1.0, "ringworm": 0.933333},
+   "per_class_coverage_valid": {"Dermatitis": 0.863636, "Fungal_infections": 0.62963, "Healthy": 0.072464, "Hypersensitivity": 0.655172, "demodicosis": 0.98, "ringworm": 0.86087}
+  },
+  "v3_stack_contract_aware": {
+   "rule_source": "agent-053 holdoutB_healthy_framing.json (69 Healthy: 11 skin_closeup, 32 full_body, 18 non_skin_framing, 8 ambiguous excluded)",
+   "n_scored_excluding_ambiguous": 425,
+   "contract_correct_unsupported_rejects_non_closeup_healthy": 42,
+   "contract_violation_accepts": 1,
+   "contract_aware_system_score_425": 0.828235,
+   "strict_system_score_same_425": 0.731765,
+   "contract_aware_effective_coverage": 0.832941,
+   "contract_aware_accuracy_on_accepted": 0.936556
+  },
+  "comparison_cited_phase2": {
+   "v1_offline": {"top1": 0.856813, "macro_f1": 0.82083},
+   "v2_raw_offline": {"top1": 0.877598, "macro_f1": 0.846235},
+   "v2_stack": {"top1_on_357": 0.907563, "macro_f1_on_357": 0.886891, "coverage_valid": 0.678984, "acc_on_valid": 0.94898, "acc_on_accepted": 0.907563, "system_score_433": 0.748268}
+  }
+ },
+ "seed": 42,
+ "dataset_version": "FINAL_HOLDOUT_B (sealed)",
+ "model_version": "skin_classifier_v3 EXP-E (deployed)",
+ "evaluation_version": "p3_final_v1",
+ "risks": [
+  "Strict Healthy coverage collapses to 0.072 (5/69 VALID) because R2 rejects non-skin-framed Healthy photos as Unsupported; 42/50 of those rejects are contract-correct (agent-053 framing), but 7 skin_closeup Healthy are still lost to the quality gate (blur) and 1 full_body Healthy was accepted (sole contract violation, KARUNA-DS-004012, predicted Healthy).",
+  "23 non-Healthy ID images are OOD-false-rejected (65 OOD rejects minus 42 on Healthy), concentrated in Fungal_infections (coverage 0.630) and Hypersensitivity (0.655).",
+  "UNCERTAIN band best-guess accuracy dropped to 0.579 (11/19) vs phase-2 0.714 — band still flags a hard slice, but the slice is small (4.4% escalation).",
+  "Metric comparability caveat: v1/v2-raw top1 is on all 433 (no gates) while stack top1 is on the served subset; system scores (rejected=wrong) are the like-for-like all-433 comparison.",
+  "importing tiny_karuna main opens DB connections (Mongo/Postgres DDL, try/except-guarded, same as phase-2 agent-095/096 evals); inference itself is local CPU, seed 42, deterministic — reject-layer re-POST reproduced identical verdicts."
+ ],
+ "conclusion": "On sealed FINAL_HOLDOUT_B the deployed v3 stack strictly dominates the v2 stack on every served-case metric: top1-on-predicted 0.9396 vs 0.9076 (+3.2 pts), macroF1 0.9189 vs 0.8869, accuracy-on-VALID 0.9615 vs 0.9490, accuracy-on-accepted 0.9396 vs 0.9076, coverage-VALID 0.7206 vs 0.6790 (+4.2 pts), escalation 4.4% vs 14.5%. Against raw ungated models the served slice beats v1 (+8.3 pts) and v2-raw (+6.2 pts). Strict all-433 system score dips to 0.7182 (v2-stack 0.7483) because the v3 Unsupported class rejects 42 non-skin-framed Healthy photos; under agent-053's contract-aware rule those rejects are correct system behavior, lifting the system score to 0.8282 and effective coverage to 0.8329 — the best all-433 result of any stack. v3-stack is the strongest configuration on HOLDOUT_B both strictly (served-case) and contract-aware (system-level); deployment validated. FINAL EVALUATION only — no retraining, tuning, or threshold changes were made.",
+ "status": "completed",
+ "timestamp": "2026-08-28T14:57:13Z"
+}

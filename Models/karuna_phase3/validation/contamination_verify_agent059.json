@@ -1,0 +1,179 @@
+{
+ "artifact": "validation/contamination_verify_agent059.json",
+ "built_by": "agent-059 (Wave 6a)",
+ "generated_utc": "2026-08-28T15:03:13Z",
+ "seed": 42,
+ "audit_under_test": "experiments/contamination_audit_p3.json (agent-037)",
+ "audit_overall_status": "PASS",
+ "sealed_counts_recomputed": {
+  "EVAL_NEG": 222,
+  "SAFETY_PANEL": 27,
+  "FINAL_HOLDOUT_A": 33,
+  "VALIDATION": 428,
+  "CALIBRATION": 432,
+  "FINAL_HOLDOUT_B": 433
+ },
+ "sealed_counts_match_audit": true,
+ "sealed_unique_sha256_per_set": {
+  "EVAL_NEG": 222,
+  "SAFETY_PANEL": 27,
+  "FINAL_HOLDOUT_A": 33,
+  "VALIDATION": 428,
+  "CALIBRATION": 431,
+  "FINAL_HOLDOUT_B": 433
+ },
+ "count_note": "Audit counts are ENTRY counts. CALIBRATION has 432 entries but 431 unique sha256 (byte-identical dup pair KARUNA-DS-003456 == KARUNA-DS-003457, sha256 cff94e59a01e506f1d9c7c09d076d26645c2bb1c64b2df317bf2c2e9ec01d0ce). Definitional, not a violation.",
+ "calibration_internal_dup_hashes": {
+  "cff94e59a01e506f1d9c7c09d076d26645c2bb1c64b2df317bf2c2e9ec01d0ce": 2
+ },
+ "phase2_cross_role_exact_dups_observation": {
+  "counts": {
+   "TRAIN&VALIDATION": 13,
+   "TRAIN&CALIBRATION": 8,
+   "TRAIN&FINAL_HOLDOUT_B": 7,
+   "CALIBRATION&VALIDATION": 3,
+   "CALIBRATION&FINAL_HOLDOUT_B": 1,
+   "VALIDATION&FINAL_HOLDOUT_B": 1,
+   "FINAL_HOLDOUT_A&any_manifest_seed_role": 0
+  },
+  "note": "Freeze-inherited phase-2 manifest property (byte-identical images across roles), NOT a phase-3 training-tree contamination: all 5 phase-3 trees show 0 sealed collisions. TRAIN&FINAL_HOLDOUT_B = 7 byte-identical pairs can inflate HOLDOUT_B scores by at most ~7/433; inherited from the frozen phase-2 split, reported for transparency."
+ },
+ "n_unique_sealed_sha256": 1560,
+ "n_unique_matches_audit": true,
+ "safety_panel_missing_files": [],
+ "per_tree_exact_dup": {
+  "exp_a_train": {
+   "n_files": 5152,
+   "n_files_matches_audit": true,
+   "n_sealed_collisions": 0,
+   "collisions": [],
+   "status": "PASS"
+  },
+  "exp_b_train": {
+   "n_files": 4416,
+   "n_files_matches_audit": true,
+   "n_sealed_collisions": 0,
+   "collisions": [],
+   "status": "PASS"
+  },
+  "exp_c_train": {
+   "n_files": 5193,
+   "n_files_matches_audit": true,
+   "n_sealed_collisions": 0,
+   "collisions": [],
+   "status": "PASS"
+  },
+  "exp_d_train": {
+   "n_files": 5373,
+   "n_files_matches_audit": true,
+   "n_sealed_collisions": 0,
+   "collisions": [],
+   "status": "PASS"
+  },
+  "exp_f_train": {
+   "n_files": 5582,
+   "n_files_matches_audit": true,
+   "n_sealed_collisions": 0,
+   "collisions": [],
+   "status": "PASS"
+  }
+ },
+ "five_random_sealed_samples": [
+  {
+   "sealed_sha256": "d78ae3d524253a03ef5fe00979811bba32ef70a369621562cacbfcfbb33d83e9",
+   "present_in_trees": [],
+   "status": "PASS"
+  },
+  {
+   "sealed_sha256": "25907f844401b0f2266180d27bdd9c24b5caf6201ee429849c9a751d77df937e",
+   "present_in_trees": [],
+   "status": "PASS"
+  },
+  {
+   "sealed_sha256": "08f4ffa3da82c8482de6ee176a3775b0242aa0876133c03b38e53827285dc0fc",
+   "present_in_trees": [],
+   "status": "PASS"
+  },
+  {
+   "sealed_sha256": "fa41c06d7b6eea030c53ee2d2e237e5e886fae0a695b9d9f5a63319ab681bb20",
+   "present_in_trees": [],
+   "status": "PASS"
+  },
+  {
+   "sealed_sha256": "5a31d8184a126bddd2556d8c748bc09596ecfd3bbf4107b571e2938dec39222c",
+   "present_in_trees": [],
+   "status": "PASS"
+  }
+ ],
+ "unsupported_composition": {
+  "exp_a_train": {
+   "n_files": 736,
+   "n_external_train_ids": 736,
+   "n_unique_train_ood_ids": 520,
+   "n_healthy_non_skin": 0,
+   "n_eval_id_collisions": 0,
+   "eval_hits": [],
+   "audit_claim": {
+    "n_files": 736,
+    "n_external": 736,
+    "n_unique_ids": 520
+   },
+   "status": "PASS"
+  },
+  "exp_b_train": {
+   "n_files": 0,
+   "status": "PASS",
+   "note": "no Unsupported dir",
+   "matches_audit": true
+  },
+  "exp_c_train": {
+   "n_files": 777,
+   "n_external_train_ids": 520,
+   "n_unique_train_ood_ids": 520,
+   "n_healthy_non_skin": 257,
+   "n_eval_id_collisions": 0,
+   "eval_hits": [],
+   "audit_claim": {
+    "n_files": 777,
+    "n_external": 520,
+    "n_unique_ids": 520
+   },
+   "status": "PASS"
+  },
+  "exp_d_train": {
+   "n_files": 957,
+   "n_external_train_ids": 520,
+   "n_unique_train_ood_ids": 520,
+   "n_healthy_non_skin": 257,
+   "n_eval_id_collisions": 0,
+   "eval_hits": [],
+   "audit_claim": {
+    "n_files": 957,
+    "n_external": 520,
+    "n_unique_ids": 520
+   },
+   "status": "PASS"
+  },
+  "exp_f_train": {
+   "n_files": 1166,
+   "n_external_train_ids": 778,
+   "n_unique_train_ood_ids": 520,
+   "n_healthy_non_skin": 388,
+   "n_eval_id_collisions": 0,
+   "eval_hits": [],
+   "audit_claim": {
+    "n_files": 1166,
+    "n_external": 778,
+    "n_unique_ids": 520
+   },
+   "status": "PASS"
+  }
+ },
+ "synthetic_lineage": {
+  "n_synth": 180,
+  "n_violations": 0,
+  "violations": [],
+  "status": "PASS"
+ },
+ "overall_status": "PASS"
+}

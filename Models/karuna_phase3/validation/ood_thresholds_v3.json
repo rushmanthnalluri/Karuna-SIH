@@ -1,0 +1,447 @@
+{
+ "artifact": "validation/ood_thresholds_v3.json",
+ "built_by": "agent-041 (Wave 4a)",
+ "generated_utc": "2026-08-26T10:32:37Z",
+ "model": "models/candidates/skin_classifier_v3.pt (EXP-E, 7-class, sha256 ce80390c...5cbd)",
+ "model_sha256": "ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd",
+ "seed": 42,
+ "fit_data": "CALIBRATION split (ID only, N=432) \u2014 karuna_phase2/datasets/manifest_seed.json role=CALIBRATION",
+ "manifest_sha256": "fa7ed2cc24bc659650fac47dc98811bf2b3c29dc5df12008f415fdd279d6bab9",
+ "classes": {
+  "0": "Dermatitis",
+  "1": "Fungal_infections",
+  "2": "Healthy",
+  "3": "Hypersensitivity",
+  "4": "Unsupported",
+  "5": "demodicosis",
+  "6": "ringworm"
+ },
+ "unsupported_index": 4,
+ "calibration_summary": {
+  "n": 432,
+  "top1_accuracy_7class": 0.7755,
+  "top1_accuracy_given_passes_unsupported_gate": 0.9128
+ },
+ "primary_reject_path": {
+  "rule": "argmax == Unsupported (index 4) -> reject",
+  "id_false_reject_rate": 0.150463,
+  "n_sent_to_unsupported": 65,
+  "per_class": {
+   "Dermatitis": {
+    "n": 88,
+    "sent_to_unsupported": 2,
+    "rate": 0.00463
+   },
+   "Fungal_infections": {
+    "n": 49,
+    "sent_to_unsupported": 4,
+    "rate": 0.009259
+   },
+   "Healthy": {
+    "n": 70,
+    "sent_to_unsupported": 57,
+    "rate": 0.131944
+   },
+   "Hypersensitivity": {
+    "n": 32,
+    "sent_to_unsupported": 0,
+    "rate": 0.0
+   },
+   "demodicosis": {
+    "n": 87,
+    "sent_to_unsupported": 0,
+    "rate": 0.0
+   },
+   "ringworm": {
+    "n": 106,
+    "sent_to_unsupported": 2,
+    "rate": 0.00463
+   }
+  }
+ },
+ "scores": {
+  "msp": {
+   "score_definition": "MSP = max softmax prob over all 7 classes; on images passing the Unsupported gate this equals max over the 6 ID classes",
+   "subset": "CALIBRATION images with argmax != Unsupported (primary reject path handles the rest)",
+   "reject_direction": "reject if msp < threshold (LOW msp = suspicious)",
+   "distribution": {
+    "n": 367,
+    "mean": 0.915247,
+    "std": 0.145789,
+    "min": 0.334828,
+    "p05": 0.550053,
+    "p25": 0.902308,
+    "median": 0.9888,
+    "p75": 0.999276,
+    "p95": 0.999987,
+    "max": 0.999999
+   },
+   "frr_targets": {
+    "1pct": {
+     "threshold": 0.389914,
+     "achieved_empirical_frr": 0.008174
+    },
+    "5pct": {
+     "threshold": 0.54959,
+     "achieved_empirical_frr": 0.049046
+    },
+    "10pct": {
+     "threshold": 0.682629,
+     "achieved_empirical_frr": 0.098093
+    }
+   },
+   "separability": {
+    "n_errors": 32,
+    "auroc_error_detection": 0.8794,
+    "mean_correct": 0.934981,
+    "mean_errors": 0.708659,
+    "median_correct": 0.992389,
+    "median_errors": 0.735091
+   }
+  },
+  "margin": {
+   "reject_direction": "reject if margin < threshold (LOW margin = suspicious)",
+   "frr_targets": {
+    "1pct": {
+     "threshold": 0.047908,
+     "achieved_empirical_frr": 0.008174
+    },
+    "5pct": {
+     "threshold": 0.242214,
+     "achieved_empirical_frr": 0.049046
+    },
+    "10pct": {
+     "threshold": 0.446333,
+     "achieved_empirical_frr": 0.098093
+    }
+   },
+   "separability": {
+    "n_errors": 32,
+    "auroc_error_detection": 0.875,
+    "mean_correct": 0.886315,
+    "mean_errors": 0.51863,
+    "median_correct": 0.987113,
+    "median_errors": 0.5321
+   }
+  },
+  "entropy": {
+   "reject_direction": "reject if entropy > threshold (HIGH entropy = suspicious)",
+   "frr_targets": {
+    "1pct": {
+     "threshold": 1.346468,
+     "achieved_empirical_frr": 0.008174
+    },
+    "5pct": {
+     "threshold": 0.992137,
+     "achieved_empirical_frr": 0.049046
+    },
+    "10pct": {
+     "threshold": 0.773,
+     "achieved_empirical_frr": 0.098093
+    }
+   },
+   "separability": {
+    "n_errors": 32,
+    "auroc_error_detection": 0.8826,
+    "mean_correct": -0.194423,
+    "mean_errors": -0.744143,
+    "median_correct": -0.047818,
+    "median_errors": -0.738386
+   }
+  }
+ },
+ "temperature": {
+  "status": "CROSS-VALIDATED against agent-043 (validation/temperature_v3.json, published during this run): their T_7class=3.5781 (continuous fit) matches this grid fit T=3.58; NLL fit/eval identical to 4+ dp; both observe top-label ECE WORSEN (eval 0.175->0.223). agent-043 deploys 7-class T=3.5781 as primary with the same ECE caveat.",
+  "source": "agent-041 fit (agent-043 artifact absent at run time); phase-2 agent-078 method: stratified seed-42 50/50 split, NLL grid 0.5..5.0 step 0.01 on 7-class logits",
+  "T_all432": 3.5800000000000027,
+  "n_fit": 215,
+  "n_eval": 217,
+  "fit": {
+   "nll_T1": 2.3098128378843175,
+   "nll_T": 1.1491635262471893,
+   "ece_T1": 0.15304129270269212,
+   "ece_T": 0.27172622183711065
+  },
+  "eval": {
+   "nll_T1": 2.2873990007424694,
+   "nll_T": 1.1710293418344089,
+   "ece_T1": 0.17490075560621227,
+   "ece_T": 0.22320357587377082
+  },
+  "diag_T_passing_subset": {
+   "T": 1.4200000000000008,
+   "n_fit": 182,
+   "n_eval": 185,
+   "fit": {
+    "nll_T1": 0.43470711096312903,
+    "nll_T": 0.3990420551802301,
+    "ece_T1": 0.04180561397022239,
+    "ece_T": 0.06748217953907336
+   },
+   "eval": {
+    "nll_T1": 0.3518907688735265,
+    "nll_T": 0.34410806232229524,
+    "ece_T1": 0.05100072481486339,
+    "ece_T": 0.06241238572948225
+   }
+  },
+  "warning": "On all 432, T>3 improves NLL but WORSENS ECE \u2014 the fit is dominated by the 65 confidently Unsupported-routed ID images (median MSP 0.999). agent-043 should consider fitting T on the post-Unsupported-gate subset (n=367), where T behaves sanely."
+ },
+ "uncertainty_band": {
+  "score": "raw MSP (max softmax prob over 7 classes) \u2014 phase-2 agent-066 parity",
+  "population": "CALIBRATION images passing the Unsupported gate (argmax != Unsupported), n=367",
+  "t_low": 0.3,
+  "t_high": 0.73,
+  "t_high_stats": {
+   "n_above": 323,
+   "coverage": 0.8801,
+   "empirical_error_above": 0.0495
+  },
+  "decile_table": [
+   {
+    "decile": 1,
+    "conf_lo": 0.334828,
+    "conf_hi": 0.674728,
+    "n": 36,
+    "error_rate": 0.3889
+   },
+   {
+    "decile": 2,
+    "conf_lo": 0.682629,
+    "conf_hi": 0.857527,
+    "n": 37,
+    "error_rate": 0.2973
+   },
+   {
+    "decile": 3,
+    "conf_lo": 0.857534,
+    "conf_hi": 0.934015,
+    "n": 37,
+    "error_rate": 0.1081
+   },
+   {
+    "decile": 4,
+    "conf_lo": 0.937676,
+    "conf_hi": 0.974521,
+    "n": 36,
+    "error_rate": 0.0
+   },
+   {
+    "decile": 5,
+    "conf_lo": 0.974598,
+    "conf_hi": 0.98879,
+    "n": 37,
+    "error_rate": 0.0541
+   },
+   {
+    "decile": 6,
+    "conf_lo": 0.9888,
+    "conf_hi": 0.995303,
+    "n": 37,
+    "error_rate": 0.027
+   },
+   {
+    "decile": 7,
+    "conf_lo": 0.995513,
+    "conf_hi": 0.998678,
+    "n": 36,
+    "error_rate": 0.0
+   },
+   {
+    "decile": 8,
+    "conf_lo": 0.998714,
+    "conf_hi": 0.999703,
+    "n": 37,
+    "error_rate": 0.0
+   },
+   {
+    "decile": 9,
+    "conf_lo": 0.999703,
+    "conf_hi": 0.99995,
+    "n": 37,
+    "error_rate": 0.0
+   },
+   {
+    "decile": 10,
+    "conf_lo": 0.999953,
+    "conf_hi": 0.999999,
+    "n": 37,
+    "error_rate": 0.0
+   }
+  ],
+  "reference_t_high_on_calibrated_confidence_post_gate": {
+   "T": 3.5781,
+   "T_source": "agent-043 validation/temperature_v3.json (== this script's grid T=3.58)",
+   "t_high": 0.34,
+   "t_high_stats": {
+    "n_above": 331,
+    "coverage": 0.9019,
+    "empirical_error_above": 0.0483
+   }
+  },
+  "reference_all432_raw_msp_deciles": [
+   {
+    "decile": 1,
+    "conf_lo": 0.334828,
+    "conf_hi": 0.668055,
+    "n": 43,
+    "error_rate": 0.5116
+   },
+   {
+    "decile": 2,
+    "conf_lo": 0.674728,
+    "conf_hi": 0.857527,
+    "n": 43,
+    "error_rate": 0.3721
+   },
+   {
+    "decile": 3,
+    "conf_lo": 0.857534,
+    "conf_hi": 0.942608,
+    "n": 43,
+    "error_rate": 0.1395
+   },
+   {
+    "decile": 4,
+    "conf_lo": 0.943536,
+    "conf_hi": 0.978885,
+    "n": 43,
+    "error_rate": 0.0465
+   },
+   {
+    "decile": 5,
+    "conf_lo": 0.979163,
+    "conf_hi": 0.992197,
+    "n": 44,
+    "error_rate": 0.1364
+   },
+   {
+    "decile": 6,
+    "conf_lo": 0.992202,
+    "conf_hi": 0.997428,
+    "n": 43,
+    "error_rate": 0.1395
+   },
+   {
+    "decile": 7,
+    "conf_lo": 0.997472,
+    "conf_hi": 0.999246,
+    "n": 43,
+    "error_rate": 0.093
+   },
+   {
+    "decile": 8,
+    "conf_lo": 0.999246,
+    "conf_hi": 0.999851,
+    "n": 43,
+    "error_rate": 0.186
+   },
+   {
+    "decile": 9,
+    "conf_lo": 0.999852,
+    "conf_hi": 0.999982,
+    "n": 43,
+    "error_rate": 0.1395
+   },
+   {
+    "decile": 10,
+    "conf_lo": 0.999983,
+    "conf_hi": 1.0,
+    "n": 44,
+    "error_rate": 0.4773
+   }
+  ],
+  "reference_all432_calibrated_conf_deciles_T3.5781": [
+   {
+    "decile": 1,
+    "conf_lo": 0.235132,
+    "conf_hi": 0.338427,
+    "n": 43,
+    "error_rate": 0.5581
+   },
+   {
+    "decile": 2,
+    "conf_lo": 0.339564,
+    "conf_hi": 0.414247,
+    "n": 43,
+    "error_rate": 0.2558
+   },
+   {
+    "decile": 3,
+    "conf_lo": 0.41432,
+    "conf_hi": 0.476496,
+    "n": 43,
+    "error_rate": 0.1628
+   },
+   {
+    "decile": 4,
+    "conf_lo": 0.477784,
+    "conf_hi": 0.54333,
+    "n": 43,
+    "error_rate": 0.093
+   },
+   {
+    "decile": 5,
+    "conf_lo": 0.545629,
+    "conf_hi": 0.615023,
+    "n": 44,
+    "error_rate": 0.1136
+   },
+   {
+    "decile": 6,
+    "conf_lo": 0.615434,
+    "conf_hi": 0.673265,
+    "n": 43,
+    "error_rate": 0.1628
+   },
+   {
+    "decile": 7,
+    "conf_lo": 0.67573,
+    "conf_hi": 0.75133,
+    "n": 43,
+    "error_rate": 0.1395
+   },
+   {
+    "decile": 8,
+    "conf_lo": 0.751649,
+    "conf_hi": 0.825567,
+    "n": 43,
+    "error_rate": 0.1163
+   },
+   {
+    "decile": 9,
+    "conf_lo": 0.826673,
+    "conf_hi": 0.890323,
+    "n": 43,
+    "error_rate": 0.1628
+   },
+   {
+    "decile": 10,
+    "conf_lo": 0.891833,
+    "conf_hi": 0.991579,
+    "n": 44,
+    "error_rate": 0.4773
+   }
+  ],
+  "note": "error = 7-class argmax != true ID class. Raw MSP recommended for the band although agent-043's T is published: T=3.5781 worsens top-label ECE (0.175->0.223, both agents) while post-gate raw MSP is already near-calibrated (ECE 0.051 at T=1); calibrated variant reported as reference only. Conditioning on the gate matters: over all 432 the top decile collapses (47.7% error) because the model routes ID images to Unsupported with median confidence 0.999 \u2014 that traffic is handled by the PRIMARY reject path, not this band. t_low=0.30 kept as degenerate-input guardrail (phase-2 parity; min MSP on passing subset = 0.3348)."
+ },
+ "recommendation": {
+  "gate_order": [
+   "1) PRIMARY: argmax == Unsupported -> reject (explicit class learned in EXP-E)",
+   "2) SECONDARY: msp < threshold -> reject (thresholds above; pick FRR operating point)",
+   "3) uncertainty band on raw MSP (until agent-043 publishes T): conf < 0.30 reject/guard, 0.30 <= conf < t_high -> best-guess + escalate, conf >= t_high -> auto-accept"
+  ],
+  "primary_score": "msp",
+  "backup_score": "margin",
+  "suggested_operating_point": "5pct FRR for screening (phase-2 parity); 1pct if ID false-reject budget is tight given the Unsupported gate already removes 15.0% of ID traffic",
+  "rationale": "Phase-2 ranking logic: margin/msp/entropy AUROC differences over few dozen ID errors are noise; msp is the simplest, most standard score."
+ },
+ "notes": [
+  "Thresholds fit on ID CALIBRATION only (432 images). No OOD/EVAL_NEG data, no holdout data touched.",
+  "EVAL-side (negative/OOD) validation of these gates is out of scope for agent-041.",
+  "achieved_empirical_frr = fraction of the fitting subset on the reject side of the threshold (inverted_cdf quantile).",
+  "MSP/margin/entropy thresholds and the uncertainty band are fit on the n=367 post-Unsupported-gate subset; the 65 Unsupported-routed ID images (15.05%) are the PRIMARY reject path's ID false-reject cost.",
+  "IMPORTANT for agent-043: checkpoint class order is alphabetical \u2014 Unsupported is index 4, NOT 6 as the model card lists. Runtime r.names: {0:Dermatitis,1:Fungal_infections,2:Healthy,3:Hypersensitivity,4:Unsupported,5:demodicosis,6:ringworm}.",
+  "Temperature cross-validated with agent-043 (validation/temperature_v3.json): T_7class=3.5781 == this fit (grid 3.58), identical NLL. Both find top-label ECE worsens (eval 0.175->0.223) because the 65 confidently Unsupported-routed images dominate the fit; post-gate subset fit (n=367) gives T=1.42 with ECE 0.051 at T=1 \u2014 raw MSP is already near-calibrated post-gate. Band t_high therefore reported on raw MSP (phase-2 parity), calibrated variant as reference."
+ ]
+}

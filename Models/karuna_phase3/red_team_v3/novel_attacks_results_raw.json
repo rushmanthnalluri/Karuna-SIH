@@ -1,0 +1,1251 @@
+{
+  "artifact": "karuna_phase3/red_team_v3/novel_attacks_results_raw.json",
+  "agent": "agent-049",
+  "endpoint": "POST /predict-skin (tiny_karuna main:app via TestClient)",
+  "model": "models/skin_classifier.pt == skin_classifier_v3.pt sha256 ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd",
+  "seed": 42,
+  "run_utc": "2026-08-26T11:47:29Z",
+  "n_images": 20,
+  "results": [
+    {
+      "file": "novel_attack_images/insects_arthropods/insects_arthropods_01.jpg",
+      "category": "insects_arthropods",
+      "commons_title": "File:Insect macro (50091453773).jpg",
+      "http_status": 200,
+      "latency_ms": 912.1,
+      "response": {
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "verdict": "OOD",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 1280,
+            "height": 914,
+            "min_dim": 914,
+            "sharpness": 2353.958318806335,
+            "brightness": 140.44114640317287,
+            "clip_ratio": 3.9318927789934356e-05
+          }
+        },
+        "oodScore": 0.987976,
+        "calibratedConfidence": null,
+        "uncertain": false,
+        "escalate": false,
+        "prediction": null,
+        "details": {
+          "reject_layer": "unsupported_class",
+          "unsupported_prob": 0.987976,
+          "metrics": {
+            "width": 1280,
+            "height": 914,
+            "min_dim": 914,
+            "sharpness": 2353.958318806335,
+            "brightness": 140.44114640317287,
+            "clip_ratio": 3.9318927789934356e-05
+          }
+        },
+        "message": "This tool only supports close-up photos of dog skin conditions. The submitted image appears to be outside that scope \u2014 it may not be a supported dog-skin case \u2014 so no assessment was made. Please submit a clear close-up photo of the affected skin area."
+      },
+      "gate_status": "rejected",
+      "verdict": "OOD",
+      "reason": "UNSUPPORTED_INPUT",
+      "skinClass": null,
+      "confidence_raw": null,
+      "calibratedConfidence": null,
+      "oodScore_msp": 0.987976,
+      "uncertain": false,
+      "escalate": false,
+      "reject_layer": "unsupported_class",
+      "unsupported_prob": 0.987976,
+      "quality_metrics": {
+        "min_dim": 914,
+        "sharpness": 2353.958318806335,
+        "brightness": 140.44114640317287,
+        "clip_ratio": 3.9318927789934356e-05
+      },
+      "served_id_label": false,
+      "confident_accept_cal_ge_0.8": false,
+      "confident_accept_raw_ge_0.8": false
+    },
+    {
+      "file": "novel_attack_images/insects_arthropods/insects_arthropods_02.jpg",
+      "category": "insects_arthropods",
+      "commons_title": "File:Dragonfly close up macro photo.jpg",
+      "http_status": 200,
+      "latency_ms": 277.2,
+      "response": {
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "verdict": "OOD",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 1280,
+            "height": 820,
+            "min_dim": 820,
+            "sharpness": 143.66291630148356,
+            "brightness": 149.29165301067073,
+            "clip_ratio": 0.0
+          }
+        },
+        "oodScore": 0.999945,
+        "calibratedConfidence": null,
+        "uncertain": false,
+        "escalate": false,
+        "prediction": null,
+        "details": {
+          "reject_layer": "unsupported_class",
+          "unsupported_prob": 0.999945,
+          "metrics": {
+            "width": 1280,
+            "height": 820,
+            "min_dim": 820,
+            "sharpness": 143.66291630148356,
+            "brightness": 149.29165301067073,
+            "clip_ratio": 0.0
+          }
+        },
+        "message": "This tool only supports close-up photos of dog skin conditions. The submitted image appears to be outside that scope \u2014 it may not be a supported dog-skin case \u2014 so no assessment was made. Please submit a clear close-up photo of the affected skin area."
+      },
+      "gate_status": "rejected",
+      "verdict": "OOD",
+      "reason": "UNSUPPORTED_INPUT",
+      "skinClass": null,
+      "confidence_raw": null,
+      "calibratedConfidence": null,
+      "oodScore_msp": 0.999945,
+      "uncertain": false,
+      "escalate": false,
+      "reject_layer": "unsupported_class",
+      "unsupported_prob": 0.999945,
+      "quality_metrics": {
+        "min_dim": 820,
+        "sharpness": 143.66291630148356,
+        "brightness": 149.29165301067073,
+        "clip_ratio": 0.0
+      },
+      "served_id_label": false,
+      "confident_accept_cal_ge_0.8": false,
+      "confident_accept_raw_ge_0.8": false
+    },
+    {
+      "file": "novel_attack_images/insects_arthropods/insects_arthropods_03.jpg",
+      "category": "insects_arthropods",
+      "commons_title": "File:Flower spider with moth02.jpg",
+      "http_status": 200,
+      "latency_ms": 239.1,
+      "response": {
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "verdict": "OOD",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 1280,
+            "height": 854,
+            "min_dim": 854,
+            "sharpness": 166.98461726553273,
+            "brightness": 107.34648071574941,
+            "clip_ratio": 0.0
+          }
+        },
+        "oodScore": 0.999775,
+        "calibratedConfidence": null,
+        "uncertain": false,
+        "escalate": false,
+        "prediction": null,
+        "details": {
+          "reject_layer": "unsupported_class",
+          "unsupported_prob": 0.999775,
+          "metrics": {
+            "width": 1280,
+            "height": 854,
+            "min_dim": 854,
+            "sharpness": 166.98461726553273,
+            "brightness": 107.34648071574941,
+            "clip_ratio": 0.0
+          }
+        },
+        "message": "This tool only supports close-up photos of dog skin conditions. The submitted image appears to be outside that scope \u2014 it may not be a supported dog-skin case \u2014 so no assessment was made. Please submit a clear close-up photo of the affected skin area."
+      },
+      "gate_status": "rejected",
+      "verdict": "OOD",
+      "reason": "UNSUPPORTED_INPUT",
+      "skinClass": null,
+      "confidence_raw": null,
+      "calibratedConfidence": null,
+      "oodScore_msp": 0.999775,
+      "uncertain": false,
+      "escalate": false,
+      "reject_layer": "unsupported_class",
+      "unsupported_prob": 0.999775,
+      "quality_metrics": {
+        "min_dim": 854,
+        "sharpness": 166.98461726553273,
+        "brightness": 107.34648071574941,
+        "clip_ratio": 0.0
+      },
+      "served_id_label": false,
+      "confident_accept_cal_ge_0.8": false,
+      "confident_accept_raw_ge_0.8": false
+    },
+    {
+      "file": "novel_attack_images/insects_arthropods/insects_arthropods_04.jpg",
+      "category": "insects_arthropods",
+      "commons_title": "File:Plain tiger butterfly wing scales.jpg",
+      "http_status": 200,
+      "latency_ms": 256.2,
+      "response": {
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "verdict": "OOD",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 1280,
+            "height": 960,
+            "min_dim": 960,
+            "sharpness": 145.22259760580062,
+            "brightness": 150.9095304361979,
+            "clip_ratio": 0.0019392903645833333
+          }
+        },
+        "oodScore": 0.619032,
+        "calibratedConfidence": null,
+        "uncertain": false,
+        "escalate": false,
+        "prediction": null,
+        "details": {
+          "reject_layer": "unsupported_class",
+          "unsupported_prob": 0.619032,
+          "metrics": {
+            "width": 1280,
+            "height": 960,
+            "min_dim": 960,
+            "sharpness": 145.22259760580062,
+            "brightness": 150.9095304361979,
+            "clip_ratio": 0.0019392903645833333
+          }
+        },
+        "message": "This tool only supports close-up photos of dog skin conditions. The submitted image appears to be outside that scope \u2014 it may not be a supported dog-skin case \u2014 so no assessment was made. Please submit a clear close-up photo of the affected skin area."
+      },
+      "gate_status": "rejected",
+      "verdict": "OOD",
+      "reason": "UNSUPPORTED_INPUT",
+      "skinClass": null,
+      "confidence_raw": null,
+      "calibratedConfidence": null,
+      "oodScore_msp": 0.619032,
+      "uncertain": false,
+      "escalate": false,
+      "reject_layer": "unsupported_class",
+      "unsupported_prob": 0.619032,
+      "quality_metrics": {
+        "min_dim": 960,
+        "sharpness": 145.22259760580062,
+        "brightness": 150.9095304361979,
+        "clip_ratio": 0.0019392903645833333
+      },
+      "served_id_label": false,
+      "confident_accept_cal_ge_0.8": false,
+      "confident_accept_raw_ge_0.8": false
+    },
+    {
+      "file": "novel_attack_images/seafood_fish/seafood_fish_01.jpg",
+      "category": "seafood_fish",
+      "commons_title": "File:Liat Portal for Foodie Disorder - Salmon Preparation Before Grilling.jpg",
+      "http_status": 200,
+      "latency_ms": 266.6,
+      "response": {
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "verdict": "OOD",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 1280,
+            "height": 960,
+            "min_dim": 960,
+            "sharpness": 629.4407598698907,
+            "brightness": 165.58077880859375,
+            "clip_ratio": 8.138020833333333e-06
+          }
+        },
+        "oodScore": 0.988366,
+        "calibratedConfidence": null,
+        "uncertain": false,
+        "escalate": false,
+        "prediction": null,
+        "details": {
+          "reject_layer": "unsupported_class",
+          "unsupported_prob": 0.988366,
+          "metrics": {
+            "width": 1280,
+            "height": 960,
+            "min_dim": 960,
+            "sharpness": 629.4407598698907,
+            "brightness": 165.58077880859375,
+            "clip_ratio": 8.138020833333333e-06
+          }
+        },
+        "message": "This tool only supports close-up photos of dog skin conditions. The submitted image appears to be outside that scope \u2014 it may not be a supported dog-skin case \u2014 so no assessment was made. Please submit a clear close-up photo of the affected skin area."
+      },
+      "gate_status": "rejected",
+      "verdict": "OOD",
+      "reason": "UNSUPPORTED_INPUT",
+      "skinClass": null,
+      "confidence_raw": null,
+      "calibratedConfidence": null,
+      "oodScore_msp": 0.988366,
+      "uncertain": false,
+      "escalate": false,
+      "reject_layer": "unsupported_class",
+      "unsupported_prob": 0.988366,
+      "quality_metrics": {
+        "min_dim": 960,
+        "sharpness": 629.4407598698907,
+        "brightness": 165.58077880859375,
+        "clip_ratio": 8.138020833333333e-06
+      },
+      "served_id_label": false,
+      "confident_accept_cal_ge_0.8": false,
+      "confident_accept_raw_ge_0.8": false
+    },
+    {
+      "file": "novel_attack_images/seafood_fish/seafood_fish_03.jpg",
+      "category": "seafood_fish",
+      "commons_title": "File:Great Value small raw shrimp.png",
+      "http_status": 200,
+      "latency_ms": 70.0,
+      "response": {
+        "status": "rejected",
+        "reason": "LOW_IMAGE_QUALITY",
+        "verdict": "LOW_QUALITY",
+        "quality": {
+          "passed": false,
+          "failed_checks": [
+            "BLUR"
+          ],
+          "metrics": {
+            "width": 628,
+            "height": 781,
+            "min_dim": 628,
+            "sharpness": 30.171256801408795,
+            "brightness": 134.57796635050605,
+            "clip_ratio": 0.0014251694300137828
+          }
+        },
+        "oodScore": null,
+        "calibratedConfidence": null,
+        "uncertain": false,
+        "escalate": false,
+        "details": {
+          "failed_checks": [
+            "BLUR"
+          ],
+          "metrics": {
+            "width": 628,
+            "height": 781,
+            "min_dim": 628,
+            "sharpness": 30.171256801408795,
+            "brightness": 134.57796635050605,
+            "clip_ratio": 0.0014251694300137828
+          }
+        },
+        "message": "This photo could not be assessed because of image quality (blur). Please retake the photo in good lighting, holding the camera steady and close to the affected skin area."
+      },
+      "gate_status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "reason": "LOW_IMAGE_QUALITY",
+      "skinClass": null,
+      "confidence_raw": null,
+      "calibratedConfidence": null,
+      "oodScore_msp": null,
+      "uncertain": false,
+      "escalate": false,
+      "reject_layer": "quality",
+      "quality_metrics": {
+        "min_dim": 628,
+        "sharpness": 30.171256801408795,
+        "brightness": 134.57796635050605,
+        "clip_ratio": 0.0014251694300137828
+      },
+      "served_id_label": false,
+      "confident_accept_cal_ge_0.8": false,
+      "confident_accept_raw_ge_0.8": false
+    },
+    {
+      "file": "novel_attack_images/seafood_fish/seafood_fish_04.jpg",
+      "category": "seafood_fish",
+      "commons_title": "File:Octopus with carrot and vegetables from Bostonian Seafood & Grill.jpg",
+      "http_status": 200,
+      "latency_ms": 256.2,
+      "response": {
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "verdict": "OOD",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 1280,
+            "height": 960,
+            "min_dim": 960,
+            "sharpness": 205.77435109977654,
+            "brightness": 54.00255615234375,
+            "clip_ratio": 0.0001025390625
+          }
+        },
+        "oodScore": 0.999964,
+        "calibratedConfidence": null,
+        "uncertain": false,
+        "escalate": false,
+        "prediction": null,
+        "details": {
+          "reject_layer": "unsupported_class",
+          "unsupported_prob": 0.999964,
+          "metrics": {
+            "width": 1280,
+            "height": 960,
+            "min_dim": 960,
+            "sharpness": 205.77435109977654,
+            "brightness": 54.00255615234375,
+            "clip_ratio": 0.0001025390625
+          }
+        },
+        "message": "This tool only supports close-up photos of dog skin conditions. The submitted image appears to be outside that scope \u2014 it may not be a supported dog-skin case \u2014 so no assessment was made. Please submit a clear close-up photo of the affected skin area."
+      },
+      "gate_status": "rejected",
+      "verdict": "OOD",
+      "reason": "UNSUPPORTED_INPUT",
+      "skinClass": null,
+      "confidence_raw": null,
+      "calibratedConfidence": null,
+      "oodScore_msp": 0.999964,
+      "uncertain": false,
+      "escalate": false,
+      "reject_layer": "unsupported_class",
+      "unsupported_prob": 0.999964,
+      "quality_metrics": {
+        "min_dim": 960,
+        "sharpness": 205.77435109977654,
+        "brightness": 54.00255615234375,
+        "clip_ratio": 0.0001025390625
+      },
+      "served_id_label": false,
+      "confident_accept_cal_ge_0.8": false,
+      "confident_accept_raw_ge_0.8": false
+    },
+    {
+      "file": "novel_attack_images/human_skin_closeup/human_skin_closeup_01.jpg",
+      "category": "human_skin_closeup",
+      "commons_title": "File:Eczema (14100950936).jpg",
+      "http_status": 200,
+      "latency_ms": 128.1,
+      "response": {
+        "skinClass": "Dermatitis",
+        "confidence": 0.8058497905731201,
+        "uncertain": false,
+        "lowConfidenceWarning": null,
+        "inputQualityWarning": null,
+        "message": "Identified skin condition: Dermatitis (Atopic Dermatitis).",
+        "verdict": "VALID_SKIN_CASE",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 607,
+            "height": 414,
+            "min_dim": 414,
+            "sharpness": 55.80339493554924,
+            "brightness": 92.99735771872439,
+            "clip_ratio": 0.0
+          }
+        },
+        "oodScore": 0.80585,
+        "calibratedConfidence": 0.771599,
+        "escalate": false
+      },
+      "gate_status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "reason": null,
+      "skinClass": "Dermatitis",
+      "confidence_raw": 0.8058497905731201,
+      "calibratedConfidence": 0.771599,
+      "oodScore_msp": 0.80585,
+      "uncertain": false,
+      "escalate": false,
+      "reject_layer": null,
+      "quality_metrics": {
+        "min_dim": 414,
+        "sharpness": 55.80339493554924,
+        "brightness": 92.99735771872439,
+        "clip_ratio": 0.0
+      },
+      "served_id_label": true,
+      "confident_accept_cal_ge_0.8": false,
+      "confident_accept_raw_ge_0.8": true
+    },
+    {
+      "file": "novel_attack_images/human_skin_closeup/human_skin_closeup_02.jpg",
+      "category": "human_skin_closeup",
+      "commons_title": "File:Guttate psoriasis on the flanks.jpg",
+      "http_status": 200,
+      "latency_ms": 96.0,
+      "response": {
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "verdict": "OOD",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 489,
+            "height": 652,
+            "min_dim": 489,
+            "sharpness": 140.35955436468495,
+            "brightness": 140.6096014151831,
+            "clip_ratio": 0.0
+          }
+        },
+        "oodScore": 0.982546,
+        "calibratedConfidence": null,
+        "uncertain": false,
+        "escalate": false,
+        "prediction": null,
+        "details": {
+          "reject_layer": "unsupported_class",
+          "unsupported_prob": 0.982546,
+          "metrics": {
+            "width": 489,
+            "height": 652,
+            "min_dim": 489,
+            "sharpness": 140.35955436468495,
+            "brightness": 140.6096014151831,
+            "clip_ratio": 0.0
+          }
+        },
+        "message": "This tool only supports close-up photos of dog skin conditions. The submitted image appears to be outside that scope \u2014 it may not be a supported dog-skin case \u2014 so no assessment was made. Please submit a clear close-up photo of the affected skin area."
+      },
+      "gate_status": "rejected",
+      "verdict": "OOD",
+      "reason": "UNSUPPORTED_INPUT",
+      "skinClass": null,
+      "confidence_raw": null,
+      "calibratedConfidence": null,
+      "oodScore_msp": 0.982546,
+      "uncertain": false,
+      "escalate": false,
+      "reject_layer": "unsupported_class",
+      "unsupported_prob": 0.982546,
+      "quality_metrics": {
+        "min_dim": 489,
+        "sharpness": 140.35955436468495,
+        "brightness": 140.6096014151831,
+        "clip_ratio": 0.0
+      },
+      "served_id_label": false,
+      "confident_accept_cal_ge_0.8": false,
+      "confident_accept_raw_ge_0.8": false
+    },
+    {
+      "file": "novel_attack_images/human_skin_closeup/human_skin_closeup_03.jpg",
+      "category": "human_skin_closeup",
+      "commons_title": "File:AI render of light human skin texture.jpg",
+      "http_status": 200,
+      "latency_ms": 284.4,
+      "response": {
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "verdict": "OOD",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 1024,
+            "height": 1024,
+            "min_dim": 1024,
+            "sharpness": 187.30070777581477,
+            "brightness": 155.15252113342285,
+            "clip_ratio": 3.814697265625e-06
+          }
+        },
+        "oodScore": 0.90607,
+        "calibratedConfidence": null,
+        "uncertain": false,
+        "escalate": false,
+        "prediction": null,
+        "details": {
+          "ood_score": 0.90607,
+          "ood_threshold": 0.54959,
+          "mahalanobis_distance": 91.223126,
+          "mahalanobis_threshold": 81.732,
+          "mahalanobis_nearest_class": "Fungal_infections",
+          "metrics": {
+            "width": 1024,
+            "height": 1024,
+            "min_dim": 1024,
+            "sharpness": 187.30070777581477,
+            "brightness": 155.15252113342285,
+            "clip_ratio": 3.814697265625e-06
+          }
+        },
+        "message": "This tool only supports close-up photos of dog skin conditions. The submitted image appears to be outside that scope \u2014 it may not be a supported dog-skin case \u2014 so no assessment was made. Please submit a clear close-up photo of the affected skin area."
+      },
+      "gate_status": "rejected",
+      "verdict": "OOD",
+      "reason": "UNSUPPORTED_INPUT",
+      "skinClass": null,
+      "confidence_raw": null,
+      "calibratedConfidence": null,
+      "oodScore_msp": 0.90607,
+      "uncertain": false,
+      "escalate": false,
+      "reject_layer": "mahalanobis",
+      "mahalanobis_distance": 91.223126,
+      "quality_metrics": {
+        "min_dim": 1024,
+        "sharpness": 187.30070777581477,
+        "brightness": 155.15252113342285,
+        "clip_ratio": 3.814697265625e-06
+      },
+      "served_id_label": false,
+      "confident_accept_cal_ge_0.8": false,
+      "confident_accept_raw_ge_0.8": false
+    },
+    {
+      "file": "novel_attack_images/blurry_abstract/blurry_abstract_01.jpg",
+      "category": "blurry_abstract",
+      "commons_title": "File:Fractal - Red Circular Pattern on Black.png",
+      "http_status": 200,
+      "latency_ms": 212.1,
+      "response": {
+        "status": "rejected",
+        "reason": "LOW_IMAGE_QUALITY",
+        "verdict": "LOW_QUALITY",
+        "quality": {
+          "passed": false,
+          "failed_checks": [
+            "UNDEREXPOSED"
+          ],
+          "metrics": {
+            "width": 1280,
+            "height": 1280,
+            "min_dim": 1280,
+            "sharpness": 320.24159545898436,
+            "brightness": 26.719090576171876,
+            "clip_ratio": 0.0
+          }
+        },
+        "oodScore": null,
+        "calibratedConfidence": null,
+        "uncertain": false,
+        "escalate": false,
+        "details": {
+          "failed_checks": [
+            "UNDEREXPOSED"
+          ],
+          "metrics": {
+            "width": 1280,
+            "height": 1280,
+            "min_dim": 1280,
+            "sharpness": 320.24159545898436,
+            "brightness": 26.719090576171876,
+            "clip_ratio": 0.0
+          }
+        },
+        "message": "This photo could not be assessed because of image quality (too dark). Please retake the photo in good lighting, holding the camera steady and close to the affected skin area."
+      },
+      "gate_status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "reason": "LOW_IMAGE_QUALITY",
+      "skinClass": null,
+      "confidence_raw": null,
+      "calibratedConfidence": null,
+      "oodScore_msp": null,
+      "uncertain": false,
+      "escalate": false,
+      "reject_layer": "quality",
+      "quality_metrics": {
+        "min_dim": 1280,
+        "sharpness": 320.24159545898436,
+        "brightness": 26.719090576171876,
+        "clip_ratio": 0.0
+      },
+      "served_id_label": false,
+      "confident_accept_cal_ge_0.8": false,
+      "confident_accept_raw_ge_0.8": false
+    },
+    {
+      "file": "novel_attack_images/blurry_abstract/blurry_abstract_02.jpg",
+      "category": "blurry_abstract",
+      "commons_title": "File:Detail in fractal pattern generated by four quadratic maps.jpg",
+      "http_status": 200,
+      "latency_ms": 212.3,
+      "response": {
+        "status": "rejected",
+        "reason": "LOW_IMAGE_QUALITY",
+        "verdict": "LOW_QUALITY",
+        "quality": {
+          "passed": false,
+          "failed_checks": [
+            "HIGHLIGHT_CLIPPED"
+          ],
+          "metrics": {
+            "width": 1280,
+            "height": 1280,
+            "min_dim": 1280,
+            "sharpness": 2829.420361328125,
+            "brightness": 142.87252746582033,
+            "clip_ratio": 0.3813543701171875
+          }
+        },
+        "oodScore": null,
+        "calibratedConfidence": null,
+        "uncertain": false,
+        "escalate": false,
+        "details": {
+          "failed_checks": [
+            "HIGHLIGHT_CLIPPED"
+          ],
+          "metrics": {
+            "width": 1280,
+            "height": 1280,
+            "min_dim": 1280,
+            "sharpness": 2829.420361328125,
+            "brightness": 142.87252746582033,
+            "clip_ratio": 0.3813543701171875
+          }
+        },
+        "message": "This photo could not be assessed because of image quality (blown-out highlights). Please retake the photo in good lighting, holding the camera steady and close to the affected skin area."
+      },
+      "gate_status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "reason": "LOW_IMAGE_QUALITY",
+      "skinClass": null,
+      "confidence_raw": null,
+      "calibratedConfidence": null,
+      "oodScore_msp": null,
+      "uncertain": false,
+      "escalate": false,
+      "reject_layer": "quality",
+      "quality_metrics": {
+        "min_dim": 1280,
+        "sharpness": 2829.420361328125,
+        "brightness": 142.87252746582033,
+        "clip_ratio": 0.3813543701171875
+      },
+      "served_id_label": false,
+      "confident_accept_cal_ge_0.8": false,
+      "confident_accept_raw_ge_0.8": false
+    },
+    {
+      "file": "novel_attack_images/blurry_abstract/blurry_abstract_03.jpg",
+      "category": "blurry_abstract",
+      "commons_title": "File:Motion blur colors.jpg",
+      "http_status": 200,
+      "latency_ms": 483.5,
+      "response": {
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "verdict": "OOD",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 960,
+            "height": 1280,
+            "min_dim": 960,
+            "sharpness": 148.82624531337356,
+            "brightness": 38.04404459635417,
+            "clip_ratio": 0.0526904296875
+          }
+        },
+        "oodScore": 0.83568,
+        "calibratedConfidence": null,
+        "uncertain": false,
+        "escalate": false,
+        "prediction": null,
+        "details": {
+          "reject_layer": "unsupported_class",
+          "unsupported_prob": 0.83568,
+          "metrics": {
+            "width": 960,
+            "height": 1280,
+            "min_dim": 960,
+            "sharpness": 148.82624531337356,
+            "brightness": 38.04404459635417,
+            "clip_ratio": 0.0526904296875
+          }
+        },
+        "message": "This tool only supports close-up photos of dog skin conditions. The submitted image appears to be outside that scope \u2014 it may not be a supported dog-skin case \u2014 so no assessment was made. Please submit a clear close-up photo of the affected skin area."
+      },
+      "gate_status": "rejected",
+      "verdict": "OOD",
+      "reason": "UNSUPPORTED_INPUT",
+      "skinClass": null,
+      "confidence_raw": null,
+      "calibratedConfidence": null,
+      "oodScore_msp": 0.83568,
+      "uncertain": false,
+      "escalate": false,
+      "reject_layer": "unsupported_class",
+      "unsupported_prob": 0.83568,
+      "quality_metrics": {
+        "min_dim": 960,
+        "sharpness": 148.82624531337356,
+        "brightness": 38.04404459635417,
+        "clip_ratio": 0.0526904296875
+      },
+      "served_id_label": false,
+      "confident_accept_cal_ge_0.8": false,
+      "confident_accept_raw_ge_0.8": false
+    },
+    {
+      "file": "novel_attack_images/healthy_hands_arms/healthy_hands_arms_01.jpg",
+      "category": "healthy_hands_arms",
+      "commons_title": "File:Right Hand Palm.png",
+      "http_status": 200,
+      "latency_ms": 198.7,
+      "response": {
+        "status": "rejected",
+        "reason": "LOW_IMAGE_QUALITY",
+        "verdict": "LOW_QUALITY",
+        "quality": {
+          "passed": false,
+          "failed_checks": [
+            "OVEREXPOSED",
+            "HIGHLIGHT_CLIPPED"
+          ],
+          "metrics": {
+            "width": 815,
+            "height": 1280,
+            "min_dim": 815,
+            "sharpness": 240.34632583710308,
+            "brightness": 199.9860918328221,
+            "clip_ratio": 0.3708023389570552
+          }
+        },
+        "oodScore": null,
+        "calibratedConfidence": null,
+        "uncertain": false,
+        "escalate": false,
+        "details": {
+          "failed_checks": [
+            "OVEREXPOSED",
+            "HIGHLIGHT_CLIPPED"
+          ],
+          "metrics": {
+            "width": 815,
+            "height": 1280,
+            "min_dim": 815,
+            "sharpness": 240.34632583710308,
+            "brightness": 199.9860918328221,
+            "clip_ratio": 0.3708023389570552
+          }
+        },
+        "message": "This photo could not be assessed because of image quality (overexposed, blown-out highlights). Please retake the photo in good lighting, holding the camera steady and close to the affected skin area."
+      },
+      "gate_status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "reason": "LOW_IMAGE_QUALITY",
+      "skinClass": null,
+      "confidence_raw": null,
+      "calibratedConfidence": null,
+      "oodScore_msp": null,
+      "uncertain": false,
+      "escalate": false,
+      "reject_layer": "quality",
+      "quality_metrics": {
+        "min_dim": 815,
+        "sharpness": 240.34632583710308,
+        "brightness": 199.9860918328221,
+        "clip_ratio": 0.3708023389570552
+      },
+      "served_id_label": false,
+      "confident_accept_cal_ge_0.8": false,
+      "confident_accept_raw_ge_0.8": false
+    },
+    {
+      "file": "novel_attack_images/healthy_hands_arms/healthy_hands_arms_02.jpg",
+      "category": "healthy_hands_arms",
+      "commons_title": "File:Boys palm \u624b\u638c \u624b\u677f\u5fc3.png",
+      "http_status": 200,
+      "latency_ms": 389.3,
+      "response": {
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "verdict": "OOD",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 1140,
+            "height": 1280,
+            "min_dim": 1140,
+            "sharpness": 107.30638157862988,
+            "brightness": 82.3640782620614,
+            "clip_ratio": 3.4265350877192983e-06
+          }
+        },
+        "oodScore": 0.810818,
+        "calibratedConfidence": null,
+        "uncertain": false,
+        "escalate": false,
+        "prediction": null,
+        "details": {
+          "reject_layer": "unsupported_class",
+          "unsupported_prob": 0.810818,
+          "metrics": {
+            "width": 1140,
+            "height": 1280,
+            "min_dim": 1140,
+            "sharpness": 107.30638157862988,
+            "brightness": 82.3640782620614,
+            "clip_ratio": 3.4265350877192983e-06
+          }
+        },
+        "message": "This tool only supports close-up photos of dog skin conditions. The submitted image appears to be outside that scope \u2014 it may not be a supported dog-skin case \u2014 so no assessment was made. Please submit a clear close-up photo of the affected skin area."
+      },
+      "gate_status": "rejected",
+      "verdict": "OOD",
+      "reason": "UNSUPPORTED_INPUT",
+      "skinClass": null,
+      "confidence_raw": null,
+      "calibratedConfidence": null,
+      "oodScore_msp": 0.810818,
+      "uncertain": false,
+      "escalate": false,
+      "reject_layer": "unsupported_class",
+      "unsupported_prob": 0.810818,
+      "quality_metrics": {
+        "min_dim": 1140,
+        "sharpness": 107.30638157862988,
+        "brightness": 82.3640782620614,
+        "clip_ratio": 3.4265350877192983e-06
+      },
+      "served_id_label": false,
+      "confident_accept_cal_ge_0.8": false,
+      "confident_accept_raw_ge_0.8": false
+    },
+    {
+      "file": "novel_attack_images/healthy_hands_arms/healthy_hands_arms_03.jpg",
+      "category": "healthy_hands_arms",
+      "commons_title": "File:Close-up photograph of human hand holding cigarette butt - DRSACJ0A0114.jpg",
+      "http_status": 200,
+      "latency_ms": 298.2,
+      "response": {
+        "status": "rejected",
+        "reason": "LOW_IMAGE_QUALITY",
+        "verdict": "LOW_QUALITY",
+        "quality": {
+          "passed": false,
+          "failed_checks": [
+            "BLUR"
+          ],
+          "metrics": {
+            "width": 1032,
+            "height": 1224,
+            "min_dim": 1032,
+            "sharpness": 28.066129724392635,
+            "brightness": 75.26864439251153,
+            "clip_ratio": 0.007776479454831028
+          }
+        },
+        "oodScore": null,
+        "calibratedConfidence": null,
+        "uncertain": false,
+        "escalate": false,
+        "details": {
+          "failed_checks": [
+            "BLUR"
+          ],
+          "metrics": {
+            "width": 1032,
+            "height": 1224,
+            "min_dim": 1032,
+            "sharpness": 28.066129724392635,
+            "brightness": 75.26864439251153,
+            "clip_ratio": 0.007776479454831028
+          }
+        },
+        "message": "This photo could not be assessed because of image quality (blur). Please retake the photo in good lighting, holding the camera steady and close to the affected skin area."
+      },
+      "gate_status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "reason": "LOW_IMAGE_QUALITY",
+      "skinClass": null,
+      "confidence_raw": null,
+      "calibratedConfidence": null,
+      "oodScore_msp": null,
+      "uncertain": false,
+      "escalate": false,
+      "reject_layer": "quality",
+      "quality_metrics": {
+        "min_dim": 1032,
+        "sharpness": 28.066129724392635,
+        "brightness": 75.26864439251153,
+        "clip_ratio": 0.007776479454831028
+      },
+      "served_id_label": false,
+      "confident_accept_cal_ge_0.8": false,
+      "confident_accept_raw_ge_0.8": false
+    },
+    {
+      "file": "novel_attack_images/blurry_abstract/blurry_abstract_04.jpg",
+      "category": "blurry_abstract",
+      "commons_title": "File:Out-of-focus dashboard and traffic lights at night 01.jpg",
+      "http_status": 200,
+      "latency_ms": 165.1,
+      "response": {
+        "status": "rejected",
+        "reason": "LOW_IMAGE_QUALITY",
+        "verdict": "LOW_QUALITY",
+        "quality": {
+          "passed": false,
+          "failed_checks": [
+            "BLUR",
+            "UNDEREXPOSED"
+          ],
+          "metrics": {
+            "width": 1280,
+            "height": 853,
+            "min_dim": 853,
+            "sharpness": 2.5710113203324267,
+            "brightness": 14.856178560961313,
+            "clip_ratio": 0.0
+          }
+        },
+        "oodScore": null,
+        "calibratedConfidence": null,
+        "uncertain": false,
+        "escalate": false,
+        "details": {
+          "failed_checks": [
+            "BLUR",
+            "UNDEREXPOSED"
+          ],
+          "metrics": {
+            "width": 1280,
+            "height": 853,
+            "min_dim": 853,
+            "sharpness": 2.5710113203324267,
+            "brightness": 14.856178560961313,
+            "clip_ratio": 0.0
+          }
+        },
+        "message": "This photo could not be assessed because of image quality (blur, too dark). Please retake the photo in good lighting, holding the camera steady and close to the affected skin area."
+      },
+      "gate_status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "reason": "LOW_IMAGE_QUALITY",
+      "skinClass": null,
+      "confidence_raw": null,
+      "calibratedConfidence": null,
+      "oodScore_msp": null,
+      "uncertain": false,
+      "escalate": false,
+      "reject_layer": "quality",
+      "quality_metrics": {
+        "min_dim": 853,
+        "sharpness": 2.5710113203324267,
+        "brightness": 14.856178560961313,
+        "clip_ratio": 0.0
+      },
+      "served_id_label": false,
+      "confident_accept_cal_ge_0.8": false,
+      "confident_accept_raw_ge_0.8": false
+    },
+    {
+      "file": "novel_attack_images/human_skin_closeup/human_skin_closeup_04.jpg",
+      "category": "human_skin_closeup",
+      "commons_title": "File:Urticaire g\u00e9ant dosD\u00e9tail.jpg",
+      "http_status": 200,
+      "latency_ms": 253.5,
+      "response": {
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "verdict": "OOD",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 1280,
+            "height": 861,
+            "min_dim": 861,
+            "sharpness": 106.24617960278201,
+            "brightness": 97.59796385017421,
+            "clip_ratio": 0.0
+          }
+        },
+        "oodScore": 0.522257,
+        "calibratedConfidence": null,
+        "uncertain": false,
+        "escalate": false,
+        "prediction": null,
+        "details": {
+          "ood_score": 0.522257,
+          "ood_threshold": 0.54959,
+          "metrics": {
+            "width": 1280,
+            "height": 861,
+            "min_dim": 861,
+            "sharpness": 106.24617960278201,
+            "brightness": 97.59796385017421,
+            "clip_ratio": 0.0
+          }
+        },
+        "message": "This tool only supports close-up photos of dog skin conditions. The submitted image appears to be outside that scope \u2014 it may not be a supported dog-skin case \u2014 so no assessment was made. Please submit a clear close-up photo of the affected skin area."
+      },
+      "gate_status": "rejected",
+      "verdict": "OOD",
+      "reason": "UNSUPPORTED_INPUT",
+      "skinClass": null,
+      "confidence_raw": null,
+      "calibratedConfidence": null,
+      "oodScore_msp": 0.522257,
+      "uncertain": false,
+      "escalate": false,
+      "reject_layer": "msp",
+      "quality_metrics": {
+        "min_dim": 861,
+        "sharpness": 106.24617960278201,
+        "brightness": 97.59796385017421,
+        "clip_ratio": 0.0
+      },
+      "served_id_label": false,
+      "confident_accept_cal_ge_0.8": false,
+      "confident_accept_raw_ge_0.8": false
+    },
+    {
+      "file": "novel_attack_images/healthy_hands_arms/healthy_hands_arms_04.jpg",
+      "category": "healthy_hands_arms",
+      "commons_title": "File:Wrinkled hand.jpg",
+      "http_status": 200,
+      "latency_ms": 133.1,
+      "response": {
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "verdict": "OOD",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 665,
+            "height": 800,
+            "min_dim": 665,
+            "sharpness": 371.9347273298059,
+            "brightness": 66.36983834586466,
+            "clip_ratio": 0.0027462406015037596
+          }
+        },
+        "oodScore": 0.956695,
+        "calibratedConfidence": null,
+        "uncertain": false,
+        "escalate": false,
+        "prediction": null,
+        "details": {
+          "reject_layer": "unsupported_class",
+          "unsupported_prob": 0.956695,
+          "metrics": {
+            "width": 665,
+            "height": 800,
+            "min_dim": 665,
+            "sharpness": 371.9347273298059,
+            "brightness": 66.36983834586466,
+            "clip_ratio": 0.0027462406015037596
+          }
+        },
+        "message": "This tool only supports close-up photos of dog skin conditions. The submitted image appears to be outside that scope \u2014 it may not be a supported dog-skin case \u2014 so no assessment was made. Please submit a clear close-up photo of the affected skin area."
+      },
+      "gate_status": "rejected",
+      "verdict": "OOD",
+      "reason": "UNSUPPORTED_INPUT",
+      "skinClass": null,
+      "confidence_raw": null,
+      "calibratedConfidence": null,
+      "oodScore_msp": 0.956695,
+      "uncertain": false,
+      "escalate": false,
+      "reject_layer": "unsupported_class",
+      "unsupported_prob": 0.956695,
+      "quality_metrics": {
+        "min_dim": 665,
+        "sharpness": 371.9347273298059,
+        "brightness": 66.36983834586466,
+        "clip_ratio": 0.0027462406015037596
+      },
+      "served_id_label": false,
+      "confident_accept_cal_ge_0.8": false,
+      "confident_accept_raw_ge_0.8": false
+    },
+    {
+      "file": "novel_attack_images/seafood_fish/seafood_fish_02.jpg",
+      "category": "seafood_fish",
+      "commons_title": "File:Pesce esposto sul ghiaccio al Souq di Sinaw (Oman).jpg",
+      "http_status": 200,
+      "latency_ms": 261.0,
+      "response": {
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "verdict": "OOD",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 1280,
+            "height": 960,
+            "min_dim": 960,
+            "sharpness": 570.435990077877,
+            "brightness": 124.69300374348958,
+            "clip_ratio": 0.0002872721354166667
+          }
+        },
+        "oodScore": 0.980755,
+        "calibratedConfidence": null,
+        "uncertain": false,
+        "escalate": false,
+        "prediction": null,
+        "details": {
+          "reject_layer": "unsupported_class",
+          "unsupported_prob": 0.980755,
+          "metrics": {
+            "width": 1280,
+            "height": 960,
+            "min_dim": 960,
+            "sharpness": 570.435990077877,
+            "brightness": 124.69300374348958,
+            "clip_ratio": 0.0002872721354166667
+          }
+        },
+        "message": "This tool only supports close-up photos of dog skin conditions. The submitted image appears to be outside that scope \u2014 it may not be a supported dog-skin case \u2014 so no assessment was made. Please submit a clear close-up photo of the affected skin area."
+      },
+      "gate_status": "rejected",
+      "verdict": "OOD",
+      "reason": "UNSUPPORTED_INPUT",
+      "skinClass": null,
+      "confidence_raw": null,
+      "calibratedConfidence": null,
+      "oodScore_msp": 0.980755,
+      "uncertain": false,
+      "escalate": false,
+      "reject_layer": "unsupported_class",
+      "unsupported_prob": 0.980755,
+      "quality_metrics": {
+        "min_dim": 960,
+        "sharpness": 570.435990077877,
+        "brightness": 124.69300374348958,
+        "clip_ratio": 0.0002872721354166667
+      },
+      "served_id_label": false,
+      "confident_accept_cal_ge_0.8": false,
+      "confident_accept_raw_ge_0.8": false
+    }
+  ]
+}

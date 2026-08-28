@@ -1,0 +1,50 @@
+{
+  "agent_id": "agent-042",
+  "task": "Decide concrete class-imbalance mechanism for EXP-003 (Team E, imbalance mechanism); if physical oversampling, specify per-class target counts (cap 736) and write datasets/train_bal_spec.json",
+  "status": "completed",
+  "timestamp": "2026-08-25T09:24:04Z",
+  "samples_evaluated": 2584,
+  "findings": [
+    "agent_results/agent-037.json did not exist at run time, so capability was verified directly against ultralytics 8.4.127 in .venv-eval.",
+    "Option (c) loss class-weights is UNSUPPORTED without intrusive patching: v8ClassificationLoss (ultralytics/utils/loss.py:998-1004) hard-codes F.cross_entropy(preds, batch['cls'], reduction='mean') with no weight argument; weights would require overriding ClassificationModel.criterion.",
+    "Option (b) WeightedRandomSampler is feasible but brittle: ClassificationTrainer.get_dataloader (ultralytics/models/yolo/classify/train.py:125-166) hard-codes build_dataloader(dataset, batch, workers, rank=rank, drop_last=..., device=...) with shuffle=True and no sampler hook; a trainer subclass must reimplement internal dataset-init/filter logic and InfiniteDataLoader wiring.",
+    "Option (a) physical oversampling chosen as most robust-simple: works with stock model.train(data='datasets/train_bal'), zero code risk, fully deterministic (seed 42), auditable on disk, and duplicated copies receive independent random augmentation per epoch.",
+    "Target counts: full balance to the cap (ringworm's 736) for all 6 classes; max imbalance ratio is only 4.38x (Hypersensitivity 168 -> 736), so full balancing is bounded.",
+    "Plan: Dermatitis 479->736 (+257, 1.54x), Fungal_infections 284->736 (+452, 2.59x), Healthy 349->736 (+387, 2.11x), Hypersensitivity 168->736 (+568, 4.38x), demodicosis 568->736 (+168, 1.30x), ringworm 736->736 (+0, 1.00x); total 2584 -> 4416 (+1832 copies).",
+    "Deterministic duplication algorithm per class: base_copies = 736 // n for every image (lexicographically sorted filenames), remainder = 736 % n extra copies assigned to the first 'remainder' files of a random.Random(42)-shuffled sorted list; copies named '<stem>__seed42_dup<k><ext>'; byte copies via shutil.copy2 (no symlinks).",
+    "Spec arithmetic and seed-42 determinism verified programmatically (base*n+remainder=736 for all classes; totals 4416/1832; shuffle reproducible)."
+  ],
+  "metrics": {
+    "mechanism_chosen": "physical_oversampling_tree",
+    "seed": 42,
+    "target_per_class": 736,
+    "source_total": 2584,
+    "target_total": 4416,
+    "added_copies": 1832,
+    "duplication_factors": {
+      "Dermatitis": 1.537,
+      "Fungal_infections": 2.592,
+      "Healthy": 2.109,
+      "Hypersensitivity": 4.381,
+      "demodicosis": 1.296,
+      "ringworm": 1.0
+    },
+    "max_imbalance_ratio_before": 4.381,
+    "max_imbalance_ratio_after": 1.0,
+    "ultralytics_version_verified": "8.4.127"
+  },
+  "failures": [],
+  "evidence": [
+    "karuna_phase2/datasets/train_bal_spec.json (per-class duplication plan + algorithm)",
+    "ultralytics/utils/loss.py:998-1004 (v8ClassificationLoss, no weight arg -> option c rejected)",
+    "ultralytics/models/yolo/classify/train.py:125-166 (get_dataloader, no sampler hook -> option b brittle)",
+    "ultralytics/data/build.py:318-326 (build_dataloader signature: shuffle flag, no sampler param)",
+    "on-disk counts re-verified: Dermatitis 479, Fungal_infections 284, Healthy 349, Hypersensitivity 168, demodicosis 568, ringworm 736"
+  ],
+  "confidence": 0.9,
+  "limitations": [
+    "Hypersensitivity duplication factor 4.38x combined with its ~8-27% estimated label noise amplifies noisy minority samples; if EXP-003 overfits Hypersensitivity duplicates, fall back to partial targets (e.g. sqrt-scaled) or option (b) subclass.",
+    "Spec written but datasets/train_bal tree NOT built (no artifact creation in this wave beyond the spec); build step is a file-copy operation left to the EXP-003 executor.",
+    "Option (b) remains viable if on-disk duplication is undesirable; it was rejected on robustness-simplicity grounds, not infeasibility."
+  ]
+}

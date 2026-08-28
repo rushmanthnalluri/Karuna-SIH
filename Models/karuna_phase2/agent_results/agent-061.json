@@ -1,0 +1,46 @@
+{
+ "agent_id": "agent-061",
+ "task": "Team G threshold fitting: per-score rejection thresholds at FRR targets {1%,5%,10%} on ID CALIBRATION (N=432) for msp, margin, entropy, energy, mahalanobis; recommend primary + backup OOD/abstention score.",
+ "status": "completed",
+ "timestamp": "2026-08-25T13:38:02Z",
+ "samples_evaluated": 432,
+ "findings": [
+  "Built ood/calibration_scores.npz MYSELF with the exact TEMPLATE SNIPPET because agent-059 had not produced it at build time (their extract script existed but no npz). Both extractions agree: CALIBRATION top1 acc = 0.8796 (380/432, 52 errors), score distributions match agent-059's calibration_score_stats.json.",
+  "Wrote ood/thresholds.json with per-score, per-FRR-target thresholds + achieved empirical FRR (inverted_cdf quantile; achieved FRR lands just under target: 0.93%/4.86%/9.95%).",
+  "Error-detection separability on ID CALIBRATION (AUROC, score vs 52 misclassifications): margin 0.8531, msp 0.8528, entropy 0.8500, energy 0.8012, mahalanobis 0.4922.",
+  "margin/msp/entropy are a statistical tie (delta < 0.005 over 52 errors). RECOMMEND primary = msp (simplest, single softmax value, standard), backup = margin (near-identical separability, uses top-2 structure).",
+  "mahalanobis distance shows ZERO ID-side error separability (AUROC 0.49, mean distance correct 42.9 vs errors 40.9) — expected, since it measures feature-space OOD-ness, not correctness. Its thresholds are included for completeness but it should be judged by red team on actual OOD data, not ID errors.",
+  "Thresholds were fit on ID CALIBRATION only. No OOD data and no holdout data (final_holdout/, FINAL_HOLDOUT_A/B) were read, fit, or evaluated. OOD-side validation is DEFERRED to red team (wave 4) and Team L (holdouts)."
+ ],
+ "metrics": {
+  "calibration_n": 432,
+  "calibration_top1_acc": 0.8796,
+  "n_errors": 52,
+  "thresholds": {
+   "msp": {"direction": "reject if < thr", "1pct": {"threshold": 0.377273, "frr": 0.009259}, "5pct": {"threshold": 0.531761, "frr": 0.048611}, "10pct": {"threshold": 0.67822, "frr": 0.099537}},
+   "margin": {"direction": "reject if < thr", "1pct": {"threshold": 0.041387, "frr": 0.009259}, "5pct": {"threshold": 0.289716, "frr": 0.048611}, "10pct": {"threshold": 0.447653, "frr": 0.099537}},
+   "entropy": {"direction": "reject if > thr", "1pct": {"threshold": 1.361871, "frr": 0.009259}, "5pct": {"threshold": 1.087085, "frr": 0.048611}, "10pct": {"threshold": 0.867251, "frr": 0.099537}},
+   "energy": {"direction": "reject if > thr", "1pct": {"threshold": -2.05414, "frr": 0.009259}, "5pct": {"threshold": -2.55291, "frr": 0.048611}, "10pct": {"threshold": -2.976852, "frr": 0.099537}},
+   "mahalanobis": {"direction": "reject if > thr", "1pct": {"threshold": 63.450826, "frr": 0.009259}, "5pct": {"threshold": 57.428083, "frr": 0.048611}, "10pct": {"threshold": 54.840824, "frr": 0.099537}}
+  },
+  "error_detection_auroc": {"margin": 0.8531, "msp": 0.8528, "entropy": 0.85, "energy": 0.8012, "mahalanobis": 0.4922},
+  "recommended_primary": "msp",
+  "recommended_backup": "margin"
+ },
+ "failures": [],
+ "evidence": [
+  "ood/thresholds.json",
+  "ood/calibration_scores.npz",
+  "ood/_build_cal_scores_agent061.py",
+  "ood/_fit_thresholds_agent061.py",
+  "ood/mahalanobis_calibration_scores.json (agent-060, aligned by image_id)",
+  "ood/calibration_score_stats.json (agent-059, cross-check: identical acc 0.8796)"
+ ],
+ "confidence": 0.9,
+ "limitations": [
+  "Thresholds are ID-side FRR-calibrated only; OOD rejection power is unvalidated by design (deferred to wave-4 red team and Team L holdouts).",
+  "Achieved empirical FRR (0.93%/4.86%/9.95%) sits slightly below nominal targets due to discrete quantiles on N=432.",
+  "Error-detection AUROC ranking based on only 52 misclassifications; margin/msp/entropy differences are noise.",
+  "calibration_scores.npz was built by agent-061 (template-identical method) because agent-059's artifact was not yet present; agent-059's later identical extraction (same accuracy, matching stats) confirms the values."
+ ]
+}

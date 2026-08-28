@@ -1,0 +1,233 @@
+[
+ {
+  "image_id": "KARUNA-OOS-0001__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0001__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0001",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0002__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0002__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0002",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0003__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0003__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0003",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0004__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0004__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0004",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0006__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0006__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0006",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0007__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0007__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0007",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0008__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0008__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0008",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0009__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0009__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0009",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0011__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0011__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0011",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0012__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0012__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0012",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0013__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0013__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0013",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0014__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0014__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0014",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0015__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0015__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0015",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0016__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0016__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0016",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0017__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0017__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0017",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0018__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0018__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0018",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0019__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0019__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0019",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0020__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0020__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0020",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0021__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0021__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0021",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0022__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0022__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0022",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0023__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0023__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0023",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0024__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0024__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0024",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0025__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0025__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0025",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0026__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0026__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0026",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0027__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0027__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0027",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0028__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0028__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0028",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0029__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0029__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0029",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0030__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0030__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0030",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0031__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0031__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0031",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0032__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0032__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0032",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0033__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0033__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0033",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0034__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0034__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0034",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0035__brightness-down__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-down\\KARUNA-OOS-0035__brightness-down__s1.png",
+  "parent_image_id": "KARUNA-OOS-0035",
+  "transformation": "brightness-down",
+  "severity": 1.0
+ }
+]

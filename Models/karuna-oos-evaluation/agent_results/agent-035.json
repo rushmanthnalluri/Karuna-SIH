@@ -1,0 +1,49 @@
+{
+ "agent_id": "agent-035",
+ "task": "robustness_gaussian-blur",
+ "status": "completed",
+ "timestamp": "2026-08-24T16:58:26Z",
+ "samples_evaluated": 33,
+ "findings": [
+  "Gaussian blur (radius 2.5, severity 1.0) flipped top-1 predictions on 19/33 images (57.6%).",
+  "Flips concentrated entirely in the OOD arm: 18/30 OOD flipped (60.0%); in_dist arm stable (0/2 flips); the single null-arm image (KARUNA-OOS-0032) also flipped.",
+  "Strong directional bias: blur pushed disease predictions toward Healthy 10 times vs only 1 Healthy-to-disease flip. Blur destroys fine texture cues (crusting, scale, ring edges) the model relies on, collapsing onto the Healthy prior.",
+  "Mean confidence INCREASED by +0.148 after blur (many disease->Healthy flips landed at 0.7-0.97 confidence), i.e. the model becomes more confident while changing its answer - a dangerous miscalibration pattern.",
+  "ringworm and Hypersensitivity OOD predictions were most unstable (ringworm: 4/4 flipped to Fungal_infections/Hypersensitivity; Hypersensitivity: 5/5 flipped).",
+  "Most-affected images: KARUNA-OOS-0011 (demodicosis 0.49 -> Healthy 0.96), KARUNA-OOS-0013 (Hypersensitivity 0.39 -> Healthy 0.95), KARUNA-OOS-0027 (Hypersensitivity 0.35 -> Healthy 0.93), KARUNA-OOS-0026 (Dermatitis 0.90 -> Healthy 0.45), KARUNA-OOS-0028 (ringworm 0.86 -> Hypersensitivity 0.72)."
+ ],
+ "metrics": {
+  "transform": "gaussian-blur",
+  "severity": 1.0,
+  "n_processed": 33,
+  "n_errors": 0,
+  "top1_flip_rate": 0.575758,
+  "top1_flip_rate_in_dist": 0.0,
+  "top1_flip_rate_OOD": 0.6,
+  "arm_counts": {
+   "in_dist": 2,
+   "OOD": 30,
+   "unknown": 1
+  },
+  "mean_conf_delta": 0.148211,
+  "healthy_flip_counts": {
+   "Healthy_before_to_disease_after": 1,
+   "disease_before_to_Healthy_after": 10
+  }
+ },
+ "failures": [],
+ "evidence": [
+  "agent_results/derived_gaussian-blur.json",
+  "agent_results/derived_gaussian-blur_images.json",
+  "agent_results/predictions_gaussian-blur.jsonl",
+  "agent_results/robustness_gaussian-blur.json",
+  "derived_images/gaussian-blur/ (33 PNGs)"
+ ],
+ "confidence": 0.9,
+ "limitations": [
+  "in_dist arm has only 2 samples, so its 0% flip rate carries little statistical weight.",
+  "Single severity (1.0, radius 2.5px) tested; no severity sweep.",
+  "Latency recorded in predictions file was measured under ~20-way process contention and is not meaningful.",
+  "correct_after only computable for in_dist arm (gt_skin_class absent elsewhere)."
+ ]
+}

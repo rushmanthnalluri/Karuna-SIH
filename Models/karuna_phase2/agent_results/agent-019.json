@@ -1,0 +1,60 @@
+{
+  "agent_id": "agent-019",
+  "task": "Team B: Visual label-sanity audit of a stratified random sample (seed 42) of 60 VALIDATION+CALIBRATION images (10 per class, drawn from the 860-image pool in datasets/manifest_seed.json); flag questionable labels with full records and estimate the label-noise rate for these model-selection/threshold-fitting splits.",
+  "status": "completed",
+  "timestamp": "2026-08-25T07:20:44Z",
+  "samples_evaluated": 60,
+  "findings": [
+    "Sampling: pool = 860 images (VALIDATION=428 + CALIBRATION=432). Stratified by class, 10 per class x 6 classes = 60, drawn with random.Random(42) over class-sorted image_id lists. Every sampled image was opened and visually inspected via ReadMediaFile. Sample manifest saved at agent_results/_agent019_sample.json.",
+    "5 of 60 images (8.3%) are UNINTERPRETABLE/non-diagnostic (near-solid black, red, or dark-brown frames with no visible dog or skin). Their labels cannot be verified or learned from: KARUNA-DS-003196 (Dermatitis, VALIDATION), KARUNA-DS-003273 (Fungal_infections, VALIDATION), KARUNA-DS-003275 (Fungal_infections, CALIBRATION), KARUNA-DS-003269 (Fungal_infections, VALIDATION), KARUNA-DS-003495 (Hypersensitivity, CALIBRATION). All come from filename stems 'pic456/pic41/pic47/pic28/pic3' - a systematic corrupt-source cluster, not random isolated corruption.",
+    "Fungal_infections is the worst class: 3/10 sampled images uninterpretable (estimated ~30% noise in that class within these splits).",
+    "2 further images have plausible but cross-class-ambiguous labels: KARUNA-DS-003051 (Dermatitis, CALIBRATION) shows a well-demarcated circular alopecic erythematous plaque that is visually classic ringworm; KARUNA-DS-003439 (Hypersensitivity, VALIDATION) shows two round alopecic facial plaques, also ringworm-like. These reflect genuine Dermatitis/Hypersensitivity/ringworm visual overlap rather than obvious mislabeling.",
+    "2 Healthy images are unverifiable extreme fur close-ups with no skin surface visible (KARUNA-DS-003296 '00_jpg', KARUNA-DS-003334 'HEALTHY_057'); no lesion seen, label neither confirmable nor refutable - low diagnostic value for calibration.",
+    "Near-duplicate pair inside VALIDATION: KARUNA-DS-003402 and KARUNA-DS-003403 (Healthy) are two augmentations of the same base photo (dogs_150, a watermarked stock image of a dingo/wild canid). Not a label error, but reduces effective sample diversity; also arguably non-domestic-dog content.",
+    "ringworm (10/10 classic annular lesions) and demodicosis (10/10 consistent crusting/alopecia/lichenification) samples were fully label-consistent. Dermatitis hotspots, Hypersensitivity textbook intradermal-test/urticaria images otherwise consistent.",
+    "Estimated label-noise rate for VALIDATION+CALIBRATION: 5/60 = 8.3% definite (95% Wilson CI 3.6-18.1%); 7/60 = 11.7% including ambiguous-class flags (CI 5.8-22.2%); up to 9/60 = 15% if unverifiable Healthy close-ups are counted. Extrapolated to the 860-image pool: roughly 72 definite (43-155) corrupted/unsupported labels.",
+    "Impact: these splits drive model selection and threshold fitting. The corrupt-image cluster is concentrated in VALIDATION (4 of 5 definite flags) and in Fungal_infections; removing ~70 'picNN'-style corrupt images pool-wide before Wave-2 training/threshold work is recommended. Threshold fitting on CALIBRATION is otherwise largely unaffected (only 1 definite + 1 ambiguous flag there)."
+  ],
+  "metrics": {
+    "pool_size_validation_plus_calibration": 860,
+    "sample_size": 60,
+    "sample_per_class": 10,
+    "sampling_seed": 42,
+    "flags_definite_uninterpretable": 5,
+    "flags_ambiguous_class": 2,
+    "flags_unverifiable_low_value": 2,
+    "near_duplicate_pairs_within_split": 1,
+    "noise_rate_definite": 0.0833,
+    "noise_rate_definite_wilson95": [0.0361, 0.1807],
+    "noise_rate_incl_ambiguous": 0.1167,
+    "noise_rate_incl_ambiguous_wilson95": [0.0577, 0.2218],
+    "noise_rate_upper_incl_unverifiable": 0.15,
+    "per_class_definite_flags": {"Dermatitis": 1, "Fungal_infections": 3, "Healthy": 0, "Hypersensitivity": 1, "demodicosis": 0, "ringworm": 0},
+    "estimated_definite_bad_labels_in_pool": 72,
+    "flagged_records": [
+      {"image_id": "KARUNA-DS-003196", "class": "Dermatitis", "role": "VALIDATION", "file": "valid/Dermatitis/pic456_jpg.rf.5220abbb81252daefe2dd3d27c42d0a0.jpg", "issue": "uninterpretable_image", "detail": "Dark-brown blurry frame, no discernible dog or lesion; label unsupported."},
+      {"image_id": "KARUNA-DS-003273", "class": "Fungal_infections", "role": "VALIDATION", "file": "valid/Fungal_infections/pic41_jpg.rf.1aceb6dbb483a2933a620541315b8de2.jpg", "issue": "uninterpretable_image", "detail": "Near-solid black frame with blue borders; no content visible."},
+      {"image_id": "KARUNA-DS-003275", "class": "Fungal_infections", "role": "CALIBRATION", "file": "valid/Fungal_infections/pic47_jpg.rf.36af3e4e45d3dadfec49d8b2241d6b69.jpg", "issue": "uninterpretable_image", "detail": "Solid red frame; no content visible."},
+      {"image_id": "KARUNA-DS-003269", "class": "Fungal_infections", "role": "VALIDATION", "file": "valid/Fungal_infections/pic28_jpg.rf.c8f59dba80afa429d32cd5b99347cc08.jpg", "issue": "uninterpretable_image", "detail": "Solid dark-red frame; no content visible."},
+      {"image_id": "KARUNA-DS-003495", "class": "Hypersensitivity", "role": "CALIBRATION", "file": "valid/Hypersensitivity/pic3_jpg.rf.691b4bda3c6b666216bd66669357bb9b.jpg", "issue": "uninterpretable_image", "detail": "Near-solid dark-blue/black frame; no content visible."},
+      {"image_id": "KARUNA-DS-003051", "class": "Dermatitis", "role": "CALIBRATION", "file": "valid/Dermatitis/1000010751_x16_jpg.rf.1e5d8cd6b3ee96842eb9c27c84aa1802.jpg", "issue": "ambiguous_class", "detail": "Well-demarcated circular alopecic erythematous plaque - visually classic ringworm; possible mislabel or genuine class overlap."},
+      {"image_id": "KARUNA-DS-003439", "class": "Hypersensitivity", "role": "VALIDATION", "file": "valid/Hypersensitivity/1466_jpg.rf.d6c66f5492a25fc661dc0ad9addc7e08.jpg", "issue": "ambiguous_class", "detail": "Two round alopecic facial plaques, ringworm-like; possible mislabel or genuine class overlap."},
+      {"image_id": "KARUNA-DS-003296", "class": "Healthy", "role": "VALIDATION", "file": "valid/Healthy/00_jpg.rf.989c3aa2f2efb8e45b6994ba3685e646.jpg", "issue": "unverifiable_low_value", "detail": "Extreme fur close-up, no skin surface visible; Healthy label neither confirmable nor refutable."},
+      {"image_id": "KARUNA-DS-003334", "class": "Healthy", "role": "VALIDATION", "file": "valid/Healthy/HEALTHY_057_jpg.rf.da0a23a68808fee7a2fa3a6f11d6d706.jpg", "issue": "unverifiable_low_value", "detail": "Extreme fur close-up, no skin surface visible; low diagnostic value."},
+      {"image_id": "KARUNA-DS-003402+KARUNA-DS-003403", "class": "Healthy", "role": "VALIDATION", "file": "valid/Healthy/dogs_150_jpg.rf.18fb134221add7a4b3c15d379727e809.jpg + valid/Healthy/dogs_150_jpg.rf.4cf82be19afeeb02ac14329920ec24b4.jpg", "issue": "near_duplicate_within_split", "detail": "Two augmentations of the same watermarked stock photo of a dingo; labels fine, but duplicate content and non-domestic-dog subject."}
+    ]
+  },
+  "failures": [],
+  "evidence": [
+    "agent_results/_agent019_sample.json (60 sampled image_ids, seed 42, stratified 10/class)",
+    "datasets/manifest_seed.json (roles: VALIDATION=428, CALIBRATION=432)",
+    "Direct visual inspection of all 60 sampled images under datasets/raw/extracted/valid/<class>/ via ReadMediaFile (read-only)"
+  ],
+  "confidence": 0.8,
+  "limitations": [
+    "Single non-veterinarian visual reviewer; ambiguous-class flags (KARUNA-DS-003051, KARUNA-DS-003439) reflect visual overlap among Dermatitis/Hypersensitivity/ringworm and are not confirmed mislabels.",
+    "Sample of 60 out of 860 (7.0%); Wilson CIs are wide (definite-noise CI 3.6-18.1%), so the pool-wide noise estimate of ~72 images is approximate.",
+    "Augmentation artifacts (rotation, salt-and-pepper noise, watermarks) were treated as dataset characteristics, not label noise.",
+    "Uninterpretable-image detection was by human inspection of the sample; pool-wide counts of 'picNN'-style corrupt frames were not exhaustively enumerated (recommended for Team A/C follow-up)."
+  ]
+}

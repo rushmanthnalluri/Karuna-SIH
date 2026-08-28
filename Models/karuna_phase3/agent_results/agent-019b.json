@@ -1,0 +1,57 @@
+{
+  "agent_id": "agent-019b",
+  "objective": "Top up the scenes OOD-negative corpus at datasets/ood_negatives/scenes/ from 34 images to ~60 by downloading ~25 landscape/building/vehicle/street/cityscape images from Wikimedia Commons, reusing the existing provenance schema (UA header, ~1 req/sec, PIL-verify RGB, skip <20KB, sha256-dedupe, license/artist provenance), without touching sealed holdouts or dog-skin-disease ID-domain content.",
+  "inputs": [
+    "datasets/ood_negatives/scenes/ (34 images: Landscapes 16, Buildings 16, Streets 2, Automobiles 0, Cityscapes 0)",
+    "datasets/ood_negatives/fetch_scenes_agent019.py + fetch_scenes_supplement_agent019.py (recipe reference)",
+    "Wikimedia Commons API (generator=search incategory:/intitle:, namespace 6, imageinfo extmetadata)"
+  ],
+  "changes": [
+    "Authored datasets/ood_negatives/fetch_scenes_topup_agent019b.py (seed 42, append-only provenance, sha256+pHash dedupe vs existing files, patient 429 Retry-After backoff).",
+    "Replaced naive substring skip-filter with a WORD-BOUNDARY regex (title_ok) so short tokens (ad, fig, plan, sign, handbook) catch '...ad.jpg' / 'Handbook of...' without false-hitting 'road'/'adobe'/'Design'; added print/document tokens (article, brochure, journal, catalog, cover, engraving, lithograph, schematic, sign, menu, etc.).",
+    "Downloaded 38 candidate images across 5 runs; net +26 kept after quality control.",
+    "Quality control: visually inspected ALL 26 net additions and rejected 12 that failed the real-scene-photo bar -- vintage print/catalog ad pages with price text, an engineering engraving/diagram, a text-dominant street-sign close-up, a low-res <20KB building, an indoor post-office interior with people, and a handwritten food-menu board with a person (title/content mismatch).",
+    "Appended 26 records to scenes/provenance.jsonl (34 -> 60)."
+  ],
+  "artifacts": [
+    "datasets/ood_negatives/scenes/ (60 images: scene_001..scene_074 with gaps from QC removals)",
+    "datasets/ood_negatives/scenes/provenance.jsonl (60 records)",
+    "datasets/ood_negatives/scenes/fetch_summary_topup_agent019b.json",
+    "datasets/ood_negatives/fetch_scenes_topup_agent019b.py",
+    "agent_results/agent-019b.json"
+  ],
+  "metrics": {
+    "initial_images": 34,
+    "final_images": 60,
+    "net_images_added": 26,
+    "images_downloaded_total": 38,
+    "qc_rejected": 12,
+    "sha256_duplicates_found": 0,
+    "provenance_records": 60,
+    "integrity_failures": 0,
+    "per_category": {
+      "Landscapes": 21,
+      "Buildings": 18,
+      "Cityscapes": 12,
+      "Streets": 7,
+      "Automobiles": 2
+    },
+    "all_rgb_pil_verified": true,
+    "all_files_gte_20KB": true,
+    "all_free_licenses": true
+  },
+  "seed": 42,
+  "dataset_version": "ood_negatives_v1",
+  "model_version": "n/a",
+  "evaluation_version": "n/a",
+  "risks": [
+    "Automobiles under-represented (2): the Commons intitle:automobile/incategory:Automobiles pool is dominated by vintage print/catalog scans; only genuine photos were kept, the rest rejected.",
+    "Shared-IP Wikimedia throttling (HTTP 429, Retry-After up to 600s) forced several runs and patient backoff; total fetch time ~1h.",
+    "Commons titles can mismatch content (e.g. 'Bord avec le couche de Soleil 07' was actually a food-menu board) -- mitigated by 100% visual QC of every net addition.",
+    "scene_073 is an intentionally defocused (bokeh) city-lights photo; kept as a genuine city photo though abstract.",
+    "Id space has gaps (scene_034-040, 042, 044, 045, 047, 051, 052, 066, old 073 removed during QC); ids are not contiguous."
+  ],
+  "conclusion": "Scenes corpus topped up from 34 to 60 images (+26 net), all PIL-verified RGB, >=20KB, free-licensed, sha256-deduped (zero duplicates), with full license/artist/sha256 provenance appended per file. Categories balanced toward the previously thin Streets/Cityscapes and new Automobiles; 12 low-quality print/document/sign/interior/menu images were rejected during 100% visual QC to hold the real-scene-photo bar.",
+  "status": "completed",
+  "timestamp": "2026-08-26T05:27:25Z"
+}

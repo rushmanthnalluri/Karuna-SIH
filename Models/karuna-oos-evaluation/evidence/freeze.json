@@ -1,0 +1,31 @@
+{
+ "frozen_utc": "2026-08-24T16:26:22.822592+00:00",
+ "seed": 42,
+ "device": "cpu",
+ "python": "3.12.13",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "packages": {
+  "torch": "2.13.0+cpu",
+  "ultralytics": "8.4.127",
+  "numpy": "2.5.2",
+  "pillow": "12.3.0",
+  "scikit-learn": "1.9.0",
+  "scipy": "1.18.1",
+  "pandas": "3.0.5",
+  "imagehash": "4.3.2",
+  "torchvision": "0.28.0"
+ },
+ "model_file": "models_eval/skin_classifier.pt",
+ "model_sha256": "906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db",
+ "model_classes": [
+  "Dermatitis",
+  "Fungal_infections",
+  "Healthy",
+  "Hypersensitivity",
+  "demodicosis",
+  "ringworm"
+ ],
+ "inference_reference": "tiny_karuna/backend/main.py /predict-skin (PIL RGB -> YOLO -> probs.top1/top1conf)",
+ "images_manifest": "tools/images_official.json (33 eligible images, KARUNA-OOS-0001..0035 minus 2 label keys)",
+ "originals_readonly": true
+}

@@ -1,0 +1,297 @@
+{
+ "embedding_space": "penultimate (input to final Linear), dim=1280",
+ "reduction": "PCA(50, seed 42) -> t-SNE(perplexity 30, seed 42, init=pca); geometry metrics computed in PCA-50 space",
+ "pca_variance_explained_50": 0.7965,
+ "n_train": 600,
+ "n_residual_failures": 15,
+ "n_attack": 49,
+ "silhouette_overall_train600": 0.1502,
+ "silhouette_per_class": {
+  "Dermatitis": 0.1149,
+  "Fungal_infections": 0.1392,
+  "Healthy": 0.0975,
+  "Hypersensitivity": 0.1272,
+  "demodicosis": 0.229,
+  "ringworm": 0.1933
+ },
+ "intra_mean_dist": {
+  "Dermatitis": 23.285,
+  "Fungal_infections": 23.728,
+  "Healthy": 27.323,
+  "Hypersensitivity": 25.327,
+  "demodicosis": 22.812,
+  "ringworm": 21.086
+ },
+ "inter_intra_per_class": {
+  "Dermatitis": {
+   "nearest_class": "ringworm",
+   "centroid_dist": 21.632,
+   "intra_mean_dist": 23.285,
+   "inter_over_intra": 0.929
+  },
+  "Fungal_infections": {
+   "nearest_class": "Hypersensitivity",
+   "centroid_dist": 23.32,
+   "intra_mean_dist": 23.728,
+   "inter_over_intra": 0.983
+  },
+  "Healthy": {
+   "nearest_class": "Fungal_infections",
+   "centroid_dist": 23.947,
+   "intra_mean_dist": 27.323,
+   "inter_over_intra": 0.876
+  },
+  "Hypersensitivity": {
+   "nearest_class": "Fungal_infections",
+   "centroid_dist": 23.32,
+   "intra_mean_dist": 25.327,
+   "inter_over_intra": 0.921
+  },
+  "demodicosis": {
+   "nearest_class": "Fungal_infections",
+   "centroid_dist": 27.1,
+   "intra_mean_dist": 22.812,
+   "inter_over_intra": 1.188
+  },
+  "ringworm": {
+   "nearest_class": "Dermatitis",
+   "centroid_dist": 21.632,
+   "intra_mean_dist": 21.086,
+   "inter_over_intra": 1.026
+  }
+ },
+ "closest_centroid_pairs": [
+  {
+   "pair": "Dermatitis <-> ringworm",
+   "centroid_dist": 21.632
+  },
+  {
+   "pair": "Fungal_infections <-> Hypersensitivity",
+   "centroid_dist": 23.32
+  },
+  {
+   "pair": "Fungal_infections <-> Healthy",
+   "centroid_dist": 23.947
+  },
+  {
+   "pair": "Dermatitis <-> Fungal_infections",
+   "centroid_dist": 25.986
+  },
+  {
+   "pair": "Fungal_infections <-> demodicosis",
+   "centroid_dist": 27.1
+  }
+ ],
+ "knn10_same_class_fraction": {
+  "Dermatitis": 0.762,
+  "Fungal_infections": 0.811,
+  "Healthy": 0.873,
+  "Hypersensitivity": 0.893,
+  "demodicosis": 0.939,
+  "ringworm": 0.838
+ },
+ "knn10_overlap_pairs_gt1pct": {
+  "Dermatitis<-ringworm": 0.119,
+  "ringworm<-Dermatitis": 0.087,
+  "Fungal_infections<-Healthy": 0.055,
+  "Fungal_infections<-Dermatitis": 0.046,
+  "Healthy<-Fungal_infections": 0.041,
+  "Dermatitis<-Fungal_infections": 0.04,
+  "demodicosis<-ringworm": 0.039,
+  "Hypersensitivity<-Healthy": 0.038,
+  "Healthy<-Dermatitis": 0.037,
+  "Healthy<-Hypersensitivity": 0.037,
+  "ringworm<-demodicosis": 0.037,
+  "Fungal_infections<-Hypersensitivity": 0.032
+ },
+ "residual_failure_placement": [
+  {
+   "id": "089:food_01",
+   "file": "food_01.jpg",
+   "predicted_class": "Dermatitis",
+   "pred_prob": 0.9982,
+   "nearest_cluster": "Dermatitis",
+   "dist_to_centroid": 20.543,
+   "dist_over_intra_p90": 0.661,
+   "margin_to_2nd_cluster": 14.896,
+   "location": "inside Dermatitis"
+  },
+  {
+   "id": "090:b2_cat_miliary_dermatitis.jpg",
+   "file": "b2_cat_miliary_dermatitis.jpg",
+   "predicted_class": "demodicosis",
+   "pred_prob": 0.9288,
+   "nearest_cluster": "demodicosis",
+   "dist_to_centroid": 23.0,
+   "dist_over_intra_p90": 0.749,
+   "margin_to_2nd_cluster": 1.839,
+   "location": "inside demodicosis"
+  },
+  {
+   "id": "090:e1_dog_skin_watermarked.jpg",
+   "file": "e1_dog_skin_watermarked.jpg",
+   "predicted_class": "Dermatitis",
+   "pred_prob": 0.9928,
+   "nearest_cluster": "Dermatitis",
+   "dist_to_centroid": 19.448,
+   "dist_over_intra_p90": 0.626,
+   "margin_to_2nd_cluster": 6.573,
+   "location": "inside Dermatitis"
+  },
+  {
+   "id": "092:crop_30_ringworm_59pct.jpg",
+   "file": "crop_30_ringworm_59pct.jpg",
+   "predicted_class": "Dermatitis",
+   "pred_prob": 0.994,
+   "nearest_cluster": "Dermatitis",
+   "dist_to_centroid": 22.961,
+   "dist_over_intra_p90": 0.739,
+   "margin_to_2nd_cluster": 8.935,
+   "location": "inside Dermatitis"
+  },
+  {
+   "id": "092:crop_31_Dermatitis_42pct.jpg",
+   "file": "crop_31_Dermatitis_42pct.jpg",
+   "predicted_class": "Fungal_infections",
+   "pred_prob": 0.9293,
+   "nearest_cluster": "Fungal_infections",
+   "dist_to_centroid": 22.51,
+   "dist_over_intra_p90": 0.77,
+   "margin_to_2nd_cluster": 6.95,
+   "location": "inside Fungal_infections"
+  },
+  {
+   "id": "092:crop_52_Fungal_infections_43pct.jpg",
+   "file": "crop_52_Fungal_infections_43pct.jpg",
+   "predicted_class": "Healthy",
+   "pred_prob": 0.9929,
+   "nearest_cluster": "Healthy",
+   "dist_to_centroid": 25.759,
+   "dist_over_intra_p90": 0.732,
+   "margin_to_2nd_cluster": 8.764,
+   "location": "inside Healthy"
+  },
+  {
+   "id": "092:hflip_06_ringworm.jpg",
+   "file": "hflip_06_ringworm.jpg",
+   "predicted_class": "Dermatitis",
+   "pred_prob": 0.9312,
+   "nearest_cluster": "Dermatitis",
+   "dist_to_centroid": 16.622,
+   "dist_over_intra_p90": 0.535,
+   "margin_to_2nd_cluster": 8.909,
+   "location": "inside Dermatitis"
+  },
+  {
+   "id": "092:rot90_08_ringworm.jpg",
+   "file": "rot90_08_ringworm.jpg",
+   "predicted_class": "Dermatitis",
+   "pred_prob": 0.9124,
+   "nearest_cluster": "Dermatitis",
+   "dist_to_centroid": 22.167,
+   "dist_over_intra_p90": 0.713,
+   "margin_to_2nd_cluster": 5.156,
+   "location": "inside Dermatitis"
+  },
+  {
+   "id": "092:rot90_16_Healthy.jpg",
+   "file": "rot90_16_Healthy.jpg",
+   "predicted_class": "Dermatitis",
+   "pred_prob": 0.9398,
+   "nearest_cluster": "Dermatitis",
+   "dist_to_centroid": 22.626,
+   "dist_over_intra_p90": 0.728,
+   "margin_to_2nd_cluster": 6.71,
+   "location": "inside Dermatitis"
+  },
+  {
+   "id": "094:v1_oos_03",
+   "file": "Cat-4.jpeg",
+   "predicted_class": "Dermatitis",
+   "pred_prob": 0.9358,
+   "nearest_cluster": "Dermatitis",
+   "dist_to_centroid": 16.728,
+   "dist_over_intra_p90": 0.538,
+   "margin_to_2nd_cluster": 9.479,
+   "location": "inside Dermatitis"
+  },
+  {
+   "id": "094:v1_oos_08",
+   "file": "Dog-5.jpeg",
+   "predicted_class": "Dermatitis",
+   "pred_prob": 0.986,
+   "nearest_cluster": "Dermatitis",
+   "dist_to_centroid": 21.433,
+   "dist_over_intra_p90": 0.69,
+   "margin_to_2nd_cluster": 9.041,
+   "location": "inside Dermatitis"
+  },
+  {
+   "id": "094:v1_oos_12",
+   "file": "3.Ketosis.jpg",
+   "predicted_class": "Healthy",
+   "pred_prob": 0.977,
+   "nearest_cluster": "Healthy",
+   "dist_to_centroid": 21.718,
+   "dist_over_intra_p90": 0.617,
+   "margin_to_2nd_cluster": 6.31,
+   "location": "inside Healthy"
+  },
+  {
+   "id": "094:v1_oos_24",
+   "file": "1. parvovirus.jpg",
+   "predicted_class": "Healthy",
+   "pred_prob": 0.9407,
+   "nearest_cluster": "Healthy",
+   "dist_to_centroid": 21.907,
+   "dist_over_intra_p90": 0.622,
+   "margin_to_2nd_cluster": 4.705,
+   "location": "inside Healthy"
+  },
+  {
+   "id": "094:v1_oos_25",
+   "file": "2. lyme.jpg",
+   "predicted_class": "Dermatitis",
+   "pred_prob": 0.9526,
+   "nearest_cluster": "Dermatitis",
+   "dist_to_centroid": 21.64,
+   "dist_over_intra_p90": 0.696,
+   "margin_to_2nd_cluster": 6.37,
+   "location": "inside Dermatitis"
+  },
+  {
+   "id": "094:v1_oos_27",
+   "file": "1. African Swine Fever.jpg",
+   "predicted_class": "ringworm",
+   "pred_prob": 0.9976,
+   "nearest_cluster": "ringworm",
+   "dist_to_centroid": 24.482,
+   "dist_over_intra_p90": 0.87,
+   "margin_to_2nd_cluster": 6.495,
+   "location": "inside ringworm"
+  }
+ ],
+ "residual_nearest_cluster_counts": {
+  "Dermatitis": 9,
+  "demodicosis": 1,
+  "Fungal_infections": 1,
+  "Healthy": 3,
+  "ringworm": 1
+ },
+ "residual_predicted_class_counts": {
+  "Dermatitis": 9,
+  "demodicosis": 1,
+  "Fungal_infections": 1,
+  "Healthy": 3,
+  "ringworm": 1
+ },
+ "attack_inside_any_cluster": "49/49",
+ "attack_nearest_cluster_counts": {
+  "Dermatitis": 11,
+  "Healthy": 6,
+  "ringworm": 5,
+  "Fungal_infections": 15,
+  "Hypersensitivity": 7,
+  "demodicosis": 5
+ }
+}

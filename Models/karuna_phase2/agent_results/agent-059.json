@@ -1,0 +1,36 @@
+{
+  "agent_id": "agent-059",
+  "task": "Team G (OOD score functions): implement MSP, top1-top2 margin, predictive entropy, and energy (-logsumexp(logits)) for skin_classifier_v2.pt; extract probs/logits/1280-d embeddings and all four scores for all 432 CALIBRATION images (datasets/manifest_seed.json role CALIBRATION) using the exact TEMPLATE SNIPPET; produce ood/calibration_scores.npz and per-score distribution stats.",
+  "status": "completed",
+  "timestamp": "2026-08-25T13:35:30Z",
+  "samples_evaluated": 432,
+  "findings": [
+    "All 432 CALIBRATION images scored with 0 failures; model sha256 verified f1206e0f...77ed8d (matches EXP-007 candidate).",
+    "Calibration-split top1 accuracy of the v2 model: 0.8796 (consistent with VALIDATION 0.8949 top1).",
+    "Sanity check passed: MSP concentrates high for ID data (median 0.989, mean 0.913, p95 0.99998); only the low tail (p1 0.393, p5 0.536) is diffuse, matching the ~12% misclassified/low-confidence mass.",
+    "Margin behaves like MSP (median 0.982); entropy and energy provide complementary tails (entropy p95 1.084 nats; energy p5 -10.29, p95 -2.56).",
+    "Concurrency note: agent-061 built the same prerequisite npz while this agent's extraction was running (permitted by hard rule 3). Both extractions used the identical template/model/split; recomputed stats from agent-061's file match agent-059's extraction exactly (all 24 stat values, accuracy identical). The final npz was merged to a union schema: contract keys (image_ids, y_true, probs, logits, embeddings (432x1280), msp, margin, entropy, energy) plus agent-061's extras (paths, y_pred, correct, class_names, emb alias, seed).",
+    "Score convention: msp/margin/energy HIGH = more ID-like (reject low); entropy HIGH = more OOD-like (reject high)."
+  ],
+  "metrics": {
+    "n_calibration": 432,
+    "calibration_top1_accuracy": 0.8796296296296297,
+    "msp": {"mean": 0.9126879572868347, "std": 0.1488419771194458, "p1": 0.3929782807826996, "p5": 0.53606116771698, "p50": 0.9891208410263062, "p95": 0.999982476234436},
+    "margin": {"mean": 0.8559262752532959, "std": 0.24167999625205994, "p1": 0.04599079117178917, "p5": 0.2912084758281708, "p50": 0.9824297428131104, "p95": 0.9999693036079407},
+    "entropy": {"mean": 0.25661662220954895, "std": 0.36065131425857544, "p1": 7.685375749133527e-05, "p5": 0.00022409499797504395, "p50": 0.0668962299823761, "p95": 1.0837552547454834},
+    "energy": {"mean": -6.029146671295166, "std": 2.4298722743988037, "p1": -11.238754272460938, "p5": -10.28564453125, "p50": -5.728580474853516, "p95": -2.5604732036590576}
+  },
+  "failures": [],
+  "evidence": [
+    "ood/calibration_scores.npz (union schema: image_ids, y_true, probs (432x6), logits (432x6), embeddings (432x1280), msp, margin, entropy, energy + extras paths, y_pred, correct, class_names, emb, classes, seed)",
+    "ood/extract_calibration_scores.py (agent-059 extraction script, exact TEMPLATE SNIPPET)",
+    "ood/calibration_score_stats.json (n, accuracy, per-score stats, failures=[])",
+    "verification: probs rows sum to 1 (atol 1e-4); msp == probs.max; energy == -logsumexp(logits); y_true aligned to manifest classes for all 432 unique image_ids"
+  ],
+  "confidence": 0.97,
+  "limitations": [
+    "Scores are ID-distribution references only; no OOD samples scored here (deferred to agents 060-068).",
+    "Row order of npz arrays is image_id-sorted (from the merged agent-061 build), not manifest order; stats are order-invariant and image_ids are included for re-joining.",
+    "Energy is unbounded and logit-scale dependent; cross-model comparisons of energy need recalibration of reference stats."
+  ]
+}

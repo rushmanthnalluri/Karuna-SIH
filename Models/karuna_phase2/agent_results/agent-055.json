@@ -1,0 +1,52 @@
+{
+ "agent_id": "agent-055",
+ "task": "Team F weak-class tracking: trace Fungal_infections, Hypersensitivity, demodicosis, ringworm recalls across EXP-001..007 (VALIDATION, n=428), identify best lever per class, winner confusion pairs, residual weaknesses",
+ "status": "completed",
+ "timestamp": "2026-08-25T12:11:51Z",
+ "samples_evaluated": 428,
+ "findings": [
+  "Fungal_infections recall trace (n=48): EXP-001 0.5000 (leakage-inflated ref), EXP-002 control 0.2500, EXP-003 balancing 0.5000, EXP-004 augmentation 0.6042 (best single lever, +0.354 vs control), EXP-005 resolution 0.4167, EXP-006 architecture 0.4375, EXP-007 composed 0.6667 (best overall, still weakest class: F1 0.7356).",
+  "Hypersensitivity recall trace (n=31): EXP-001 0.8710, EXP-002 control 0.4194, EXP-003 balancing 0.9032 (best single lever, +0.484 vs control), EXP-004 augmentation 0.8065, EXP-005 resolution 0.3226 (resolution actively HURT this class), EXP-006 architecture 0.6452, EXP-007 composed 0.9677 (best overall).",
+  "demodicosis recall trace (n=87): not weak post-retrain; EXP-002..007 all in 0.9770-1.0000 (EXP-004/005/006 hit 1.0000); winner EXP-007 0.9885. No lever needed; leakage-free control already fixed it.",
+  "ringworm recall trace (n=106): EXP-001 0.9340, EXP-002 control 0.9151, EXP-003 balancing 0.8302 (balancing HURT the majority weak class), EXP-004 augmentation 0.9245, EXP-005 resolution 0.9340, EXP-006 architecture yolov8s-cls 0.9528 (best single lever, +0.038 vs control), EXP-007 composed 0.9245.",
+  "Winner EXP-007 persistent confusion pairs (true->predicted): Fungal_infections->Healthy 6/48, Fungal_infections->ringworm 5/48, Fungal_infections->Hypersensitivity 3/48, Fungal_infections->demodicosis 2/48 (16/48 total missed); ringworm->Dermatitis 6/106 with symmetric Dermatitis->ringworm 7/87 (Dermatitis<->ringworm is the largest cross-class pair, 13 errors); Hypersensitivity->Fungal_infections 1/31 and demodicosis->Fungal_infections 1/87 (both nearly resolved).",
+  "Fungal_infections also absorbs false positives in winner: predicted-Fungal column contains 7 non-Fungal images (Dermatitis 2, Healthy 2, Hypersensitivity 1, demodicosis 1, ringworm 1), precision 0.8205.",
+  "Lever verdicts: Fungal_infections - augmentation helped most (EXP-004), balancing second; Hypersensitivity - balancing dominated (EXP-003), resolution harmful; demodicosis - lever-insensitive, solved by leakage-free retrain alone; ringworm - architecture (yolov8s) best, balancing harmful.",
+  "Residual for Team G/I: (1) Fungal_infections is the clear residual weakness (recall 0.6667, 16/48 errors spread over Healthy/ringworm/Hypersensitivity) - candidate mitigations: targeted hard-negative mining vs Healthy, more real Fungal data, per-class threshold tuning on CALIBRATION; (2) Dermatitis<->ringworm pair (13 errors) needs texture/resolution-focused work; (3) Hypersensitivity n=31 support is small - its 0.9677 recall is high-variance, threshold calibration recommended before holdout claims."
+ ],
+ "metrics": {
+  "fungal_recall_by_exp": {"EXP-001": 0.5, "EXP-002": 0.25, "EXP-003": 0.5, "EXP-004": 0.6042, "EXP-005": 0.4167, "EXP-006": 0.4375, "EXP-007": 0.6667},
+  "hypersensitivity_recall_by_exp": {"EXP-001": 0.871, "EXP-002": 0.4194, "EXP-003": 0.9032, "EXP-004": 0.8065, "EXP-005": 0.3226, "EXP-006": 0.6452, "EXP-007": 0.9677},
+  "demodicosis_recall_by_exp": {"EXP-001": 0.9885, "EXP-002": 0.977, "EXP-003": 0.9885, "EXP-004": 1.0, "EXP-005": 1.0, "EXP-006": 1.0, "EXP-007": 0.9885},
+  "ringworm_recall_by_exp": {"EXP-001": 0.934, "EXP-002": 0.9151, "EXP-003": 0.8302, "EXP-004": 0.9245, "EXP-005": 0.934, "EXP-006": 0.9528, "EXP-007": 0.9245},
+  "winner_exp007_confusion_pairs": {
+   "Fungal_infections->Healthy": "6/48",
+   "Fungal_infections->ringworm": "5/48",
+   "Fungal_infections->Hypersensitivity": "3/48",
+   "Fungal_infections->demodicosis": "2/48",
+   "ringworm->Dermatitis": "6/106",
+   "Dermatitis->ringworm": "7/87",
+   "Hypersensitivity->Fungal_infections": "1/31",
+   "demodicosis->Fungal_infections": "1/87"
+  },
+  "best_lever_per_class": {
+   "Fungal_infections": "augmentation (EXP-004)",
+   "Hypersensitivity": "balancing (EXP-003)",
+   "demodicosis": "none needed (leakage-free retrain sufficient)",
+   "ringworm": "architecture yolov8s-cls (EXP-006)"
+  }
+ },
+ "failures": [],
+ "evidence": [
+  "experiments/EXP-001/record.json through experiments/EXP-007/record.json (per_class recall/precision/f1/support)",
+  "experiments/EXP-007/record.json confusion_matrix (labels order: Dermatitis, Fungal_infections, Healthy, Hypersensitivity, demodicosis, ringworm)",
+  "experiments/experiment_matrix.json (lever definitions: EXP-003 imbalance, EXP-004 augmentation, EXP-005 resolution, EXP-006 architecture, EXP-007 composition)"
+ ],
+ "confidence": 0.9,
+ "limitations": [
+  "VALIDATION only (n=428); no holdout touched per protocol - holdout generalization of these recall traces is unknown.",
+  "Hypersensitivity support n=31 makes single-recall-point comparisons high-variance (1 image = 3.2 recall points).",
+  "EXP-003..006 differ from EXP-002 in one lever each but EXP-007 composes several, so per-lever attribution inside the winner is inferential, not ablated.",
+  "EXP-001 numbers are leakage-inflated and included only as reference, not as evidence of lever effect."
+ ]
+}

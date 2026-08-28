@@ -1,0 +1,50 @@
+{
+  "agent_id": "agent-030",
+  "task": "Team C consolidation: merge agent-021..029 into datasets/balance_report.json (class counts, imbalance metrics, quality/lighting/context, weak-class deep dive, species coverage, balancing strategy, augmentation suitability, domain gap); recompute numeric disagreements from manifest",
+  "status": "completed",
+  "timestamp": "2026-08-25T07:22:44Z",
+  "samples_evaluated": 4315,
+  "findings": [
+    "Team C inputs agent_results/agent-021..029.json were ALL ABSENT at consolidation; performed degraded consolidation by recomputing every number myself from datasets/manifest_seed.json and direct image analysis",
+    "TRAIN class counts: ringworm 791 (26.2%), demodicosis 588, Dermatitis 546, Healthy 492, Fungal_infections 375, Hypersensitivity 230 (7.6%); nominal IR 3.44, normalized entropy 0.965, effective classes 5.635, CV 0.347",
+    "All 4315 images are Roboflow-pre-augmented (640x640, .rf. names, rotation/warp artifacts); unique base images: Hypersensitivity only 90 (2.56 variants/base), Fungal_infections 158 -> effective IR 4.22",
+    "Quality: Hypersensitivity triple-weak (smallest, fewest uniques, 47.4% blurry, darkest 108.4); Fungal_infections 37.1% blurry; demodicosis best quality (7.1% blurry) but most homogeneous lighting/framing",
+    "Weak-class deep dive: demodicosis/ringworm are weak by PERFORMANCE not count (2 largest classes); phase-1 baseline predicted 'Healthy' on both in-dist legacy cases (ringworm conf 0.616, demodicosis conf 0.687); pair is clinically confusable per legacy ground truth",
+    "Species: training is dog-only (14/14 seed-42 visual sample dogs); legacy holdout spans 8 species groups, ~73% non-dog -> balancing cannot fix species gap",
+    "Recommendation: BOTH sqrt-inverse-frequency loss weights (0.798..1.480) primary + capped minority-only oversampling from unique bases (Hypersensitivity x2.0, Fungal_infections x1.5, none for others); TRAIN-split only"
+  ],
+  "metrics": {
+    "train_total": 3022,
+    "train_counts": {"ringworm": 791, "demodicosis": 588, "Dermatitis": 546, "Healthy": 492, "Fungal_infections": 375, "Hypersensitivity": 230},
+    "imbalance_ratio_nominal": 3.4391,
+    "imbalance_ratio_unique_base": 4.2222,
+    "normalized_entropy": 0.965,
+    "effective_number_of_classes": 5.635,
+    "class_count_cv": 0.3468,
+    "train_unique_base_images": {"ringworm": 380, "demodicosis": 317, "Dermatitis": 336, "Healthy": 310, "Fungal_infections": 158, "Hypersensitivity": 90},
+    "pct_blurry_lapvar_lt100": {"Hypersensitivity": 47.4, "Fungal_infections": 37.1, "Healthy": 28.0, "ringworm": 22.4, "Dermatitis": 14.8, "demodicosis": 7.1},
+    "decode_failures": 0,
+    "visual_sample_seed": 42,
+    "visual_sample_n": 14,
+    "team_c_files_found": 0,
+    "team_c_files_expected": 9
+  },
+  "failures": [
+    "agent_results/agent-021.json through agent-029.json did not exist at consolidation time; consolidation is single-agent recomputation, not a merge of nine analyses"
+  ],
+  "evidence": [
+    "datasets/balance_report.json (consolidated artifact, owned)",
+    "datasets/manifest_seed.json (all counts/roles/unique-base stems recomputed)",
+    "OpenCV pass over all 3022 TRAIN images (brightness/contrast/Laplacian variance, 0 decode failures)",
+    "seed-42 stratified visual sample of 14 TRAIN images via ReadMediaFile (context, species, artifact inspection)",
+    "final_holdout/holdout_manifest.json (species dirs, read-only)",
+    "karuna-oos-evaluation/metrics.json (phase-1 in-dist failures, quoted read-only)"
+  ],
+  "confidence": 0.8,
+  "limitations": [
+    "No Team C peer outputs to cross-check; if agent-021..029 later deliver, their values should be diffed against balance_report.json",
+    "unique-base grouping is filename-stem heuristic, not perceptual hashing",
+    "context/species observations from a 14-image sample are directional",
+    "augmentation suitability is heuristic; no training validation performed (Wave-1 rule)"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+ "agent_id": "agent-046",
+ "task": "robustness_occlusion-25",
+ "status": "completed",
+ "timestamp": "2026-08-24T16:49:22Z",
+ "samples_evaluated": 33,
+ "findings": [
+  "occlusion-25 (25% black square, severity 1.0) flipped top-1 on 10/33 images (rate 0.30303); in_dist 0.0, OOD 0.333333.",
+  "Mean confidence delta +0.0370 (after - before).",
+  "Healthy->disease flips: 0; disease->Healthy flips: 3.",
+  "In-dist accuracy 0/2 before -> 0/2 after."
+ ],
+ "metrics": {
+  "transform": "occlusion-25",
+  "severity": 1.0,
+  "n_processed": 33,
+  "n_errors": 0,
+  "top1_flip_rate_overall": 0.30303,
+  "top1_flip_rate_in_dist": 0.0,
+  "top1_flip_rate_OOD": 0.333333,
+  "mean_conf_delta": 0.037021,
+  "healthy_to_disease_flips": 0,
+  "disease_to_healthy_flips": 3,
+  "in_dist_correct_before": 0,
+  "in_dist_correct_after": 0,
+  "n_in_dist": 2,
+  "n_OOD": 30,
+  "largest_conf_drops": [
+   {
+    "image": "KARUNA-OOS-0025",
+    "before": "Healthy",
+    "after": "Healthy",
+    "conf_delta": 0.558641
+   },
+   {
+    "image": "KARUNA-OOS-0003",
+    "before": "Dermatitis",
+    "after": "Dermatitis",
+    "conf_delta": -0.345072
+   },
+   {
+    "image": "KARUNA-OOS-0019",
+    "before": "Healthy",
+    "after": "Healthy",
+    "conf_delta": 0.2441
+   },
+   {
+    "image": "KARUNA-OOS-0001",
+    "before": "Healthy",
+    "after": "Healthy",
+    "conf_delta": -0.227409
+   },
+   {
+    "image": "KARUNA-OOS-0002",
+    "before": "Healthy",
+    "after": "Healthy",
+    "conf_delta": 0.218108
+   }
+  ]
+ },
+ "failures": [],
+ "evidence": [
+  "agent_results/derived_occlusion-25.json",
+  "agent_results/derived_occlusion-25_images.json",
+  "agent_results/predictions_occlusion-25.jsonl",
+  "agent_results/robustness_occlusion-25.json",
+  "derived_images/occlusion-25/ (33 PNGs)"
+ ],
+ "confidence": 0.95,
+ "limitations": [
+  "Single severity (1.0); occluder position deterministic per image_id hash seed, coverage of spatial sensitivity not exhaustive.",
+  "Latency recorded but not reported as meaningful (~20-way process contention).",
+  "correct_after only defined for in_dist arm; OOD arm has no ground-truth class."
+ ]
+}

@@ -1,0 +1,36 @@
+{
+  "agent_id": "agent-041",
+  "task": "Compare yolov8n-cls vs yolov8s-cls vs yolov8m-cls (params/FLOPs/expected gain/CPU inference cost) for the 2584-image, 6-class, fine-grained, 10-20% label-noise TRAIN_CLEAN_v2 task; recommend exactly one architecture for EXP-006 within ultralytics YOLO classify.",
+  "status": "completed",
+  "timestamp": "2026-08-25T09:24:00Z",
+  "samples_evaluated": 0,
+  "findings": [
+    "Measured on this machine (venv .venv-eval, ultralytics 8.4.127, torch 2.13.0+cpu, models built from yolov8{ n,s,m}-cls.yaml, no weights trained/downloaded): yolov8n-cls = 2.72M params / 3.4 GFLOPs; yolov8s-cls = 6.36M / 12.6; yolov8m-cls = 17.05M / 41.9 (all @224x224, from ultralytics model summaries).",
+    "CPU forward-pass latency (single image 224x224, median of 30 after 10 warmup, batch=1): 1 thread: n=131ms, s=362ms, m=846ms; 4 threads: n=115ms, s=137ms, m=314ms. s is ~1.2-2.8x n, m is ~2.7-6.5x n. Host timing is noisy (p90 up to ~0.5-2.4s under contention) but the ordering and ratios are stable.",
+    "Params-per-training-image: n=1052, s=2461, m=6598 for 2584 images. With ImageNet-pretrained init this is fine for n/s; m enters the regime where 10-20% label noise is memorized well before val loss bottoms out.",
+    "Phase-1 failure modes (0/2 in-dist, false reassurance, quality-loss collapse, weak demodicosis/ringworm) are data/robustness problems (leakage-distorted training, no quality degradation augmentation), NOT capacity underfitting. Scaling up alone fixes none of them; it only adds headroom for fine-grained class separation once data is fixed.",
+    "RECOMMENDATION for EXP-006: yolov8s-cls. Rationale: (a) 2.3x params / 3.7x FLOPs over n gives meaningful extra capacity for the known weak fine-grained classes (demodicosis 568, ringworm 736) once Team D augmentation and leakage-repaired data are in place; (b) CPU serving cost stays acceptable (~137ms/img @4 threads, ~362ms worst case @1 thread vs n's ~131ms); (c) 6.36M params against 2584 images is still controllable with pretrained init + label smoothing + class weights + early stopping on VALIDATION; (d) zero serving-stack changes - same ultralytics YOLO() load path as ai_service/tiny_karuna.",
+    "When NOT to scale up: do NOT use yolov8m-cls on this dataset - 17M params with 10-20% label noise and 2584 images will memorize noise (train acc ->1.0 while val plateaus/degrades), and 314-846ms/img CPU is a hard serving regression. Revert to yolov8n-cls if EXP-006 on s shows a widening train/val gap or no VALIDATION gain beyond run-to-run noise over the n baseline; keep n if per-request CPU latency budget is <~200ms or if concurrent-request serving makes s's 1-thread latency the bottleneck. Never scale capacity to compensate for label noise - fix labels/augmentation first.",
+    "All three variants are drop-in compatible with the existing ultralytics YOLO() serving path; only the .pt artifact name changes."
+  ],
+  "metrics": {
+    "yolov8n-cls": {"params_M": 2.719, "gflops_224": 3.4, "cpu_ms_med_1t": 130.6, "cpu_ms_med_4t": 115.2, "params_per_train_image": 1052},
+    "yolov8s-cls": {"params_M": 6.362, "gflops_224": 12.6, "cpu_ms_med_1t": 361.5, "cpu_ms_med_4t": 137.3, "params_per_train_image": 2461},
+    "yolov8m-cls": {"params_M": 17.053, "gflops_224": 41.9, "cpu_ms_med_1t": 845.7, "cpu_ms_med_4t": 313.8, "params_per_train_image": 6598},
+    "recommendation": "yolov8s-cls",
+    "dataset_size": 2584,
+    "label_noise_estimate": "8-27% by class (datasets/label_audit.json)"
+  },
+  "failures": [],
+  "evidence": [
+    "ultralytics model summaries from YOLO('yolov8{n,s,m}-cls.yaml') builds in .venv-eval: n=2,719,288 params/3.4 GFLOPs, s=6,361,736/12.6, m=17,053,336/41.9",
+    "CPU timing script: torch.no_grad forward passes, batch=1, 224x224, 10 warmup + 30 timed reps, medians at torch.set_num_threads(1) and (4)",
+    "Phase-1 failure characterization and TRAIN_CLEAN_v2 counts (Dermatitis 479 / Fungal_infections 284 / Healthy 349 / Hypersensitivity 168 / demodicosis 568 / ringworm 736) from swarm context and datasets/label_audit.json"
+  ],
+  "confidence": 0.75,
+  "limitations": [
+    "Latency measured on one noisy shared Windows CPU host; absolute ms will differ on the serving box - treat ratios (s~1.2-2.8x n, m~2.7-6.5x n) as the robust result.",
+    "Expected-accuracy ranking is inferred from params/data ratio, label-noise literature, and Phase-1 failure modes; no training was run in this wave, so the n-vs-s val delta is an estimate, not a measurement - EXP-006 must confirm on VALIDATION.",
+    "GFLOPs are ultralytics-reported for 224x224; serving preprocessing (resize/normalize) cost is excluded from all latency numbers."
+  ]
+}

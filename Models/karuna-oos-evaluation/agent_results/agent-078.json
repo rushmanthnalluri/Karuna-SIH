@@ -1,0 +1,167 @@
+{
+ "agent_id": "agent-078",
+ "task": "Bias & distribution analysis: resolution groups (small<600px / medium 600-1200px / large>1200px max-dim) vs baseline confidence, Healthy-call rate, and robustness flip rates",
+ "status": "completed",
+ "timestamp": "2026-08-24T17:20:17Z",
+ "samples_evaluated": 33,
+ "findings": [
+  "Resolution groups are heavily unbalanced: small(<600px) n=21, medium(600-1200px) n=11, large(>1200px) n=1 (KARUNA-OOS-0008, 2048px). The large group is a singleton \u2014 no inference possible for it.",
+  "Mean baseline confidence is similar across populated groups: small=0.5706, medium=0.6293 (Mann-Whitney p=0.526, Kruskal-Wallis p=0.513; not significant, and with n=21/11 power is very low).",
+  "Healthy-call (false-reassurance) rate: small=0.3333 (7/21), medium=0.2727 (3/11), large=0/1. Direction: smaller images slightly more often called Healthy, but the difference is small and statistically unsupported.",
+  "Spearman correlations (n=33, descriptive): maxdim~confidence rho=0.230 (p=0.198), maxdim~Healthy-call rho=-0.184 (p=0.306), bytes~confidence rho=0.238 (p=0.182), bytes~Healthy-call rho=-0.159 (p=0.376). No correlation reaches significance; trends are weak.",
+  "Robustness flip rates (all 20 transforms joined per image, 660 total trials): pooled top-1 flip rate small=0.4238 (178/420), medium=0.25 (55/220), large=0.6 (12/20, singleton). Smaller/lower-quality images flip ~1.7x more often under perturbation \u2014 consistent with less stable predictions on low-res inputs, though confounded with source and not testable at this n. Mean confidence deltas under transforms are small and positive in all groups (+0.03 to +0.05).",
+  "Resolution is confounded with provenance: all 21 small images are the web-sourced 'New folder' stock disease photos, while the 2 in-dist and most medium images are Karuna field photos \u2014 so any resolution 'effect' cannot be separated from source/species/photographic-style effects."
+ ],
+ "metrics": {
+  "group_definitions": "max(width,height): small<600px, medium 600-1200px inclusive, large>1200px",
+  "groups": {
+   "small(<600px)": {
+    "n": 21,
+    "maxdim_range_px": [
+     245,
+     554
+    ],
+    "mean_maxdim_px": 447.8,
+    "mean_bytes": 25118.0,
+    "mean_confidence": 0.5706,
+    "sd_confidence": 0.2283,
+    "healthy_call_rate": 0.3333,
+    "healthy_calls": 7,
+    "top1_distribution": {
+     "Dermatitis": 4,
+     "Fungal_infections": 2,
+     "Healthy": 7,
+     "Hypersensitivity": 3,
+     "demodicosis": 1,
+     "ringworm": 4
+    },
+    "robustness_transforms_joined": 20,
+    "pooled_flip_rate": 0.4238,
+    "flip_trials": 420,
+    "mean_per_transform_flip_rate": 0.4238,
+    "mean_conf_delta_under_transforms": 0.0546,
+    "image_ids": [
+     "KARUNA-OOS-0011",
+     "KARUNA-OOS-0013",
+     "KARUNA-OOS-0014",
+     "KARUNA-OOS-0015",
+     "KARUNA-OOS-0016",
+     "KARUNA-OOS-0017",
+     "KARUNA-OOS-0018",
+     "KARUNA-OOS-0019",
+     "KARUNA-OOS-0020",
+     "KARUNA-OOS-0021",
+     "KARUNA-OOS-0022",
+     "KARUNA-OOS-0024",
+     "KARUNA-OOS-0025",
+     "KARUNA-OOS-0026",
+     "KARUNA-OOS-0027",
+     "KARUNA-OOS-0029",
+     "KARUNA-OOS-0030",
+     "KARUNA-OOS-0031",
+     "KARUNA-OOS-0032",
+     "KARUNA-OOS-0033",
+     "KARUNA-OOS-0034"
+    ]
+   },
+   "medium(600-1200px)": {
+    "n": 11,
+    "maxdim_range_px": [
+     600,
+     1200
+    ],
+    "mean_maxdim_px": 773.6,
+    "mean_bytes": 61075.3,
+    "mean_confidence": 0.6293,
+    "sd_confidence": 0.2399,
+    "healthy_call_rate": 0.2727,
+    "healthy_calls": 3,
+    "top1_distribution": {
+     "Dermatitis": 4,
+     "Fungal_infections": 1,
+     "Healthy": 3,
+     "Hypersensitivity": 2,
+     "ringworm": 1
+    },
+    "robustness_transforms_joined": 20,
+    "pooled_flip_rate": 0.25,
+    "flip_trials": 220,
+    "mean_per_transform_flip_rate": 0.25,
+    "mean_conf_delta_under_transforms": 0.0294,
+    "image_ids": [
+     "KARUNA-OOS-0001",
+     "KARUNA-OOS-0002",
+     "KARUNA-OOS-0003",
+     "KARUNA-OOS-0004",
+     "KARUNA-OOS-0006",
+     "KARUNA-OOS-0007",
+     "KARUNA-OOS-0009",
+     "KARUNA-OOS-0012",
+     "KARUNA-OOS-0023",
+     "KARUNA-OOS-0028",
+     "KARUNA-OOS-0035"
+    ]
+   },
+   "large(>1200px)": {
+    "n": 1,
+    "maxdim_range_px": [
+     2048,
+     2048
+    ],
+    "mean_maxdim_px": 2048.0,
+    "mean_bytes": 176500.0,
+    "mean_confidence": 0.4638,
+    "sd_confidence": null,
+    "healthy_call_rate": 0.0,
+    "healthy_calls": 0,
+    "top1_distribution": {
+     "Dermatitis": 1
+    },
+    "robustness_transforms_joined": 20,
+    "pooled_flip_rate": 0.6,
+    "flip_trials": 20,
+    "mean_per_transform_flip_rate": 0.6,
+    "mean_conf_delta_under_transforms": 0.0542,
+    "image_ids": [
+     "KARUNA-OOS-0008"
+    ]
+   }
+  },
+  "correlations_n33": {
+   "maxdim_vs_confidence": {
+    "rho": 0.2301,
+    "p": 0.1977
+   },
+   "maxdim_vs_healthy_call": {
+    "rho": -0.1836,
+    "p": 0.3064
+   },
+   "bytes_vs_confidence": {
+    "rho": 0.238,
+    "p": 0.1823
+   },
+   "bytes_vs_healthy_call": {
+    "rho": -0.1593,
+    "p": 0.376
+   }
+  },
+  "group_confidence_tests": {
+   "kruskal_wallis_p": 0.5127,
+   "mann_whitney_small_vs_medium_p": 0.5255
+  },
+  "unjoined_robustness_entries": []
+ },
+ "failures": [],
+ "evidence": [
+  "predictions.jsonl (canonical baseline, 33 records)",
+  "dataset_manifest_seed.json (bytes, paths; dimensions re-read from oos_images via PIL, read-only)",
+  "agent_results/robustness_*.json (20 transforms; per_image joined on parent_image_id or image_id fallback)"
+ ],
+ "confidence": 0.7,
+ "limitations": [
+  "Groups are tiny (n=21/11/1); large group is a single image \u2014 all results descriptive only, no hypothesis test is adequately powered.",
+  "Resolution is fully confounded with image source (Karuna field photos vs 'New folder' web stock) and species mix; cannot attribute behavior to resolution per se.",
+  "Bytes correlate with pixel dims (r_s moderate) so file-size effects cannot be isolated either.",
+  "All 33 animals are diseased, so Healthy-call rate = false-reassurance rate in every group; no healthy-control comparison possible."
+ ]
+}

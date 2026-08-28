@@ -1,0 +1,2402 @@
+[
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000496_png_jpg.rf.d12dfcf68de12fbd48c07dec661c6089.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\Lick_granuloma_1_jpg.rf.a76331081d380f990dc2d6e600473079.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000466_png_jpg.rf.7cb27e278f32fe371d6edd9190c030f6.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_02671_jpg.rf.7dac9f163523bbeaea5573511a0dd3fa.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\Hot-Spot-on-_Chance_-How-to-treat-a-dog-that-you-can_t-touch_-000613_png_jpg.rf.6d5cf9abd5b6d74236a7eda158ba8893.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_01666_jpg.rf.d1d5725229b8291279b2ed105e39e526.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000355_png_jpg.rf.8d332d1a8cb74f51babbea7b34bffc44.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_01972_jpg.rf.e3ce3562f79ab0246e8621072c06fa73.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\hot-spots-suck_00079_jpg.rf.51cc2293c776258830d58e88f6bb8082.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010781_x16_jpg.rf.2934d80e33bcb679a8c6fbc2d5892960.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\Bacterial_1_png_jpg.rf.9dc1b4bfa1a7833ee16b1fd7cd7cabd8.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\hotspot-64-_jpg.rf.b02da4f697a73279f27f77156e68b809.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_00121_jpg.rf.4aafe42aea8fc100b6338a684728d7b3.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000361_png_jpg.rf.85357590d415ed6776a2f1b8378d8bf0.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010646_x16_jpg.rf.59deac2a7f3080ea8a08a317b5344969.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000011972_x4_jpg.rf.ea4eb71b460fd3021aadda800ab32f12.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000359_png_jpg.rf.c03fc3f32d283d5039af1e5c975bfb35.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\Dog-hot-spot_jpg.rf.853abee384f22906394c59e4717a4f52.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\Atopic-dermatitis_Dog-chronic-lick-sore-on-leg_DermVets_jpg.rf.a9cddec84f1bc33b1eeff2654a61b5b1.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000487_png_jpg.rf.5fd7bb20cd2026a3d0153ae20188162d.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\bac4_png_jpg.rf.c1311659c9e49e85a417c444d504846e.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000358_png_jpg.rf.ec76dc8ed971ea9b177f8632215ccf81.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_01654_jpg.rf.35d7ae2e4faec0b5ebc09f3ed486e523.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\bac2_jpg.rf.8c3362cb474e80fca0eccad9a3377bbd.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010551_x16_jpg.rf.ffeb4af9e9e03c158d9c58a017d81ef6.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010634_x4_jpg.rf.5dbe983319c6df2f9eeff186b817ac4a.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000475_png_jpg.rf.b6875ac3ee87545926f06bd0f36d0dc1.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\hot-spots-suck_00316_jpg.rf.5db961bb1567b62cfa9ecbf556482719.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\56_jpg.rf.f6ff2179cfe4f1a4e514839097603309.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000478_png_jpg.rf.d25035fa9b0357a8021a47c2194e2fc9.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\hotspot-98-_jpg.rf.23c2f05679126e2f8dbb371ca8e494f9.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000011972_x4_jpg.rf.264f82f3679924911eb3893dbf280edf.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010759_x16_jpg.rf.69ec64dd6538c8cae73201cdba200567.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_00136_jpg.rf.743a4f0d621b621605f6cb5c8c5fe122.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_00121_jpg.rf.7966092e577a15b193a748ffe11bd5de.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000482_png_jpg.rf.6bada143aaf5bd1f28871ee3aca8d03f.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000481_png_jpg.rf.ef2ea2377055cc2fbdc2b0da0b220e2e.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010653_x16_jpg.rf.0ee88ffcc489ca17dabb102c2e43b0f7.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000148_png_jpg.rf.c9e92e0bdaf411d561442bad51ce58f5.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000360_png_jpg.rf.1c74b414967b3d649c5a83fb0572d952.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_00139_jpg.rf.b37fa605d7fb2a62189114e790d6fb80.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010778_x16_jpg.rf.df231704afc853384b0c4834f1f4b3c5.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\hotspot-114-_jpg.rf.9cd04d055611f33cfecfdae46a7f9513.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_02314_jpg.rf.aaae4dbc570ebe5a66d01ef53aaab6d0.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_01666_jpg.rf.fc76e9cd2dd93edb9649358481a5125d.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000485_png_jpg.rf.a9b91b2dfa6df2e8605b01230ab5536f.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000011978_x4_jpg.rf.f4ebd889f6d52127373da58614fb4b58.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\296327617_10223333354745759_96123069612573010_n_jpg.rf.fe5dc159782aa200feb2bddbf10e0075.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\hotspot-66-_jpg.rf.cdcb49b6daa055066d9fa2cc36b1133e.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010701_x16_jpg.rf.a8326c084d80b2c572679d6229253c14.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\bacterial_Image_3_jpg.rf.4167546fe8f9b755b79fad259a2b7a98.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010626_x4_jpg.rf.eca2e29354d97eadd10e1156328d5195.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\hotspot-112-_jpg.rf.460b8d7fc89bdba5ee47d9deb6b0046d.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010693_x16_jpg.rf.95b5718e11b4f7ade32eb0054b246cf0.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010502_x16_jpg.rf.1dfce06eb3a86c35583ae4491b5e6046.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000496_png_jpg.rf.f50b35295e66899621f1dc97d0a8912a.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\IMG_4525_jpg.rf.6b1780baa87af7d4c26f6f1abb2caa7c.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_01375_jpg.rf.e70e6e48eee9cd341b116b7815301165.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000501_png_jpg.rf.f7cf9d8dfd5a15f24c2cfbe668ce5c1d.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_00550_jpg.rf.9bce15d8a74f0d8152710476d84f3619.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000149_png_jpg.rf.05875f84cd099c696b0c0d0fbe0ce6b0.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010509_x4_jpg.rf.8b9fb6249dfae3d3538fbc16a9e66ef1.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010516_x16_jpg.rf.1974fd1dd508725ea8e1b7f48757de8f.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000455_png_jpg.rf.2fe96dcf9f6078aa7450f4adafc8e188.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000362_png_jpg.rf.8ba0ff012431daee01aba555490233bc.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000458_png_jpg.rf.d28c91ba82e6e8d5a110ab9a283507a4.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000500_png_jpg.rf.1fd1c3e42036fcdfd4f6e458ee82bb49.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000457_png_jpg.rf.dd389284380bd28905f1223a82908c2a.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\hotspot-80-_jpg.rf.5d46bace24ebd8bc535a700c7ee1263e.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\hotspot-22-_jpg.rf.324890dba54299bf1892928491b84f96.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_02191_jpg.rf.fdda1b8b1d5d83beeb897cfa9297758d.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_02227_jpg.rf.c4aa7f60664a011af0def317a78a296f.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000479_png_jpg.rf.8421e347f56e4f2c7fe7050b368ab2f0.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000457_png_jpg.rf.b06fd0dead0fb6361145a626d7a5174f.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010538_x16_jpg.rf.0f5e9af4d555b743a8173e680dc82c9d.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010511_x16_jpg.rf.2b5f0b4a6f5131d3ace70beb6a030989.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\Owners-usually-don-t-get-a-good-vote-of-just-how-big-hotspots_00445_jpg.rf.fc52b5dca397de7224acc8c06b3d8d38.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\Hot-Spot-on-_Chance_-How-to-treat-a-dog-that-you-can_t-touch_-000619_png_jpg.rf.8740babebb15b1cc8d511c76bcf77119.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000476_png_jpg.rf.931de883bfdc2c6a6b52e24e739d74fc.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000457_png_jpg.rf.7daab28fa14e380e55d72a5adef096d2.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_01456_jpg.rf.1f5eeac6a3763cf5b16b763de667aac6.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\hotspot-116-_jpg.rf.e26c3e105a9cd5d2a71a706df26b3761.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010590_x4_jpg.rf.657ff0ff5a380110e9be56586bd0702a.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010761_x4_jpg.rf.c79bab509986a90e16d77f1cd3cb374c.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\231160892_518946332645147_3656949587182572307_n_jpg.rf.ad20df8c877801873cf751bad814f81e.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010610_x4_jpg.rf.b13238092ace216de0127d01b5d09afd.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\hotspot-107-_jpg.rf.55b65c579021db0cd756094939821014.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000011974_x4_jpg.rf.1614dba6137e9de0e69f59eeace84944.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000011971_x4_jpg.rf.d0fbbeae3610c1f64db0eee364986c10.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\contact_dermatitis_4935_9_600_jpg.rf.371aa99d6a7fcebc024222963b430ce8.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_02314_jpg.rf.09cc6c55a833a3354427505181349f21.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000149_png_jpg.rf.f73d7eb8895573ae2805e8f733a5aff5.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000498_png_jpg.rf.a5bdb152b090b9e5f749b1b1073815c4.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_00004_jpg.rf.82dcbdafd7a619b98b50cd51b031848d.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000356_png_jpg.rf.59cf9ea41fbd608df354c2e090e9e294.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\OIP-5-_x4_jpg.rf.634f2d978a5c6516e3056305bef802f2.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010774_x4_jpg.rf.bf9295609bfbe9d1bf665b2131dd9bee.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\Hot-Spot-on-_Chance_-How-to-treat-a-dog-that-you-can_t-touch_-000618_png_jpg.rf.f33bb3bef2f3361e1dc2f791452861f2.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\hot-spots-suck_00322_jpg.rf.e9679600aec99c09c70f83f3fce141fe.jpg"
+ },
+ {
+  "class": "Dermatitis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\bacterial_Image_1_jpg.rf.875da6911f92d4381c6046b8c02def16.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\fung5_jpg.rf.3de694d8bd0f1f63b40dcfda14118232.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_014_jpg.rf.55df38cbfe6ac8770ea14cd1b7942afd.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\1172_jpg.rf.4fb0160dc352c4e073025e163afdfc80.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_053_jpg.rf.549a5f64f21485af920297e870b0639b.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic2_jpg.rf.6f40f875e9582138f997eabdef20b423.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic23_jpg.rf.5ae3efd77650d25dcf247398bee1a5a8.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\Fungal_2_jpg.rf.8539902104440972b452ad5d4425e7f5.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_056_jpg.rf.4f869f7823d7aed4c40dea71e87773f9.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\1147_jpg.rf.9a4dfe6b7933144ae78b9a0fb059cc6b.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\1380_jpg.rf.194c71c281954a9de4a2dead4d07a13e.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_008_jpg.rf.f5bb03a2cf589d3cb7550fadf2ea5ad2.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic63_jpg.rf.32dfedbff84d18c341640689153b40cb.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic90_jpg.rf.fd90a6abb09b5fcf4290f43c781b600c.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\fungal3_jpg.rf.d685bac4b7bbe3f4f5e719804ba20eaf.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_023_jpg.rf.2317d3050a6dbb8961f9e01cdfb4bdcc.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic53_jpg.rf.497aa36e36ad8a5bb48a87dae7555180.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_029_jpg.rf.55b716b3e458f2f867eb6a594da62bb0.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic74_jpg.rf.2c7be0a3cb3095114ed16fbfcc925c50.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_058_jpg.rf.95b1d65e6ed7cb97639f831c45cd542c.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic89_jpg.rf.5da0edc16940db219e4b7d6e97d75df0.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\1867_jpg.rf.ace5602dabbbfa3834bafa3c869f3c79.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic56_jpg.rf.8103e2041789b859e34f0d8d9e9915b2.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_056_jpg.rf.1c0d00de2d320c8dd69f5c054e419784.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\Fungal1_png_jpg.rf.c6d493975bd34539278a56d8c7a98762.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic63_jpg.rf.ba0bef76d9f54990bc8a0c524fd00964.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\fungal1_jpg.rf.832c6718b04f679d756b8636b62805b2.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic81_jpg.rf.40cf696d773ecbf91c877502e2b31676.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic4_jpg.rf.7a266dbf7e880311d2656bee37dc3d21.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic30_jpg.rf.3e362fb06c5a9a4575faea8618810f60.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_012_jpg.rf.36851ebf84c2b6fbb6ebf41b71b954b8.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\Fungal_Image_4_jpg.rf.93853892327ef8fc5ddca1a4d750a2b5.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\Fungal3_png_jpg.rf.1cee1a4d4163b142709f6690ff65f57b.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic69_jpg.rf.c41f2ec04a9af541bbcd202506eb34b9.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\fungal3_jpg.rf.1a8c630785e1ba3d610b8b90be777e9f.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic82_jpg.rf.6488e19eafe743799c730728159fb2c9.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\1116_jpg.rf.529e17bb506fa655ae26075968ca6799.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\1577_jpg.rf.975fd4901677ca7846c71b3b0ad1967e.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\Fungal_Image_4_jpg.rf.2ac86bb60848535443e68c34606ef3e4.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\1154_jpg.rf.cfc6f0f701f7e268a5d89a468f821f4a.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic58_jpg.rf.2dec397a60abd096ac5efda602a766be.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic58_jpg.rf.c4891d27919ac878b307357f73796850.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\fungal3_jpg.rf.2f4e249af31c0716818b1791e25fe383.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\1024_jpg.rf.ff2f83294d597198a44be81e73366d68.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_011_jpg.rf.ab987a16deee5f036759edf5918d1405.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic87_jpg.rf.b9f9a75c09093740ca4eadd8f013d483.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic80_jpg.rf.1da0c2d285e4a797686078570978e4ac.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\fung4_jpg.rf.38fe323027c4e61b8fea4f22f5d7bfe4.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_024_jpg.rf.08bc64d12a96f961d9549970c744e3a5.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\1867_jpg.rf.ade9ee945023971d76c79a85e4384597.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\fungal1_jpg.rf.3b774ca0d97aa0f3ec271fec7fb359eb.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\1281_jpg.rf.3d2e834dee56da7f9e153c05d43a0cf4.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\1035_jpg.rf.b96af22cbf6953d1fa1789eebd894013.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_017_jpg.rf.b64d1655be1e7bd82fb6230df30b2de8.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_044_jpg.rf.f9492ac3e6e9def35df42f1d6f81d118.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_027_jpg.rf.3bcc206af28a7ef21998eeeb54b0339a.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_026_jpg.rf.a8ebee0f6a9aa6e82b1958e4c9794dac.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_063_jpg.rf.23bda784cd53eca488c1b92eac30f43c.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\1172_jpg.rf.2b18447e85851a92b007aa18aeaf90cd.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\Fungal_2_jpg.rf.c11f410dc33ad26a91519faec49693af.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_011_jpg.rf.eb5a5abebdca9f95df8df3b9aec5dbe7.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic67_jpg.rf.4bdbb0099e3a00bf13b11f649c15e8fa.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_058_jpg.rf.c0e93f64a910a432c7b626ff08339134.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_057_jpg.rf.3f86011bbb4d585e0199c4ba95aa26ae.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_054_jpg.rf.2cbb7b43b083b3f77d28b871848ffe75.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\1670_jpg.rf.27703f0bffe5df4a8aef160dc5232c41.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_039_jpg.rf.0e63d0984489b90c342d282691ae7ff5.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\1328_jpg.rf.2818336a8d26e7bfc6c2e8bc4125f089.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\fung2_jpg.rf.b66db1635a2fa34bcfa63482ccec275e.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\fung4_jpg.rf.c54a139059dbe179b34884c9b2568982.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\fung2_jpg.rf.f70606a87c3cb15a5863c0d3cdea24d5.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\1154_jpg.rf.f71b62aaaba47c76040ba88e55a65ab7.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\fungal2_jpg.rf.540268414dd2fb93051f4d9a48f658ac.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\1116_jpg.rf.7a231ea70cafdbc2c06ab298655676a8.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic62_jpg.rf.bb420cb957244c883019dc5a3331022c.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\fung5_jpg.rf.f118f53aa219eb92fb8eee1e0a8bd21d.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\fung2_jpg.rf.cc3d2411712ad74ad0a650d9b96aafe0.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic69_jpg.rf.100afbf87092910c3e338a801b52ebef.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_027_jpg.rf.26fb470d65bdb9eb2058d2fe956fdaf4.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\1154_jpg.rf.ee5c80d670d8f198ffd52c3862554b39.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_071_jpg.rf.467648a19d7c1dcf3928cedbacfbde09.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\fungal1_jpg.rf.2b9c152b76cba4b6e73d7da175c0bd53.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_003_png_jpg.rf.928fe1d156774767767d6c2df471307a.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\fungal3_jpg.rf.aeeeab639efa3b439e73289f96c25409.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_027_jpg.rf.b89bc9b0b7bc8538b460042b69e3baa9.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\1024_jpg.rf.bcee7b3e818d8c6d8fa2280a8ecbd192.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_040_jpg.rf.51c85cbf268768263df9faed877e5bcd.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic84_jpg.rf.930a0e601b735b4f8c69ad56d1e74c1d.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\Fungal_Image_4_jpg.rf.bca8ee7aa50e461b0a9225f3b5de9fe1.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_069_jpg.rf.e4888f38acc299ab761e58a8954d5fd0.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\Fungal_Image_1_jpg.rf.46b513ee16dc7bd034ffa707cf9d10bf.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\1260_jpg.rf.928db70682ace4d3bfd848ce65ea74a0.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic10_jpg.rf.52119ea6bc7856cf16ce63c51cdfe86b.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\Fungal2_png_jpg.rf.5975f7f6dac45396292580da33a6b856.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_013_jpg.rf.23624924c0b309b8864dcaa42c933722.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic71_jpg.rf.5fbbc549830a1487c3a3b386099b9bd6.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\Fungal_2_jpg.rf.c2a51939c2f4f9b81aa7a587f24eb417.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\FUNGAL-INFECTION_028_jpg.rf.9c45f2c538aade87219a99f083be3734.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\1577_jpg.rf.5258d70874c7c01476ce5fe160ec7089.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\Fungal_2_jpg.rf.9e8d6cdff14a462d777dd78210002432.jpg"
+ },
+ {
+  "class": "Fungal_infections",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Fungal_infections\\pic13_jpg.rf.a7b70c05a3574bafa70a3388394de878.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\Image_25_jpg.rf.fef91304136d861a9ab80fda9daac0dd.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\Image_7_jpg.rf.f0efd9623850b8e83ad5c803282018eb.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\Image_7_jpg.rf.c003aa01129a595db4dca86057dc62e0.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_041_jpg.rf.4e72c7279aec0c0d5db58345a5661866.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_279_jpg.rf.1cabdb74dc75a7a4a1e9c35221d340b8.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_105_jpg.rf.7ce081ef02d3e5f7fe521297c39cdec3.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\pic58_jpg.rf.ef4f69356a8d12dac1157a9e8221e543.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_002_jpg.rf.33755169a2489359a6a8d659f0a7b417.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_052_jpg.rf.87f56da5e1ed51174f57bb67cc7b1b26.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_036_jpg.rf.e47a135707c9f1f16d2b9e29163b4a50.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_276_jpg.rf.2839f26399b254006848783f420a0f66.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_053_jpg.rf.750a008ca0417acfb65e8f2dfdec4672.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_004_jpg.rf.9c588ed9de6fb6a18cac979019da5020.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_141_jpg.rf.16e85255c1ed88d87c8eb232c40d450a.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_044_jpg.rf.d34c21e76f097bb36343613b43e8011b.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_123_jpg.rf.8815ae5072eabe15c2900205af95be69.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_045_jpg.rf.3d509bd2d05e993cbc131196bee7a14f.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_029_jpg.rf.004ae9de03fc6114b127b11c1266fe7d.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\Image_18_jpg.rf.cdf48917b0e5b01426d37ba5f0786c1f.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\Image_24_jpg.rf.cf0654f07c28b79c49d435a36845bd3c.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_105_jpg.rf.ea0cab56c2ff1a84743c481404cd7571.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\Image_30_jpg.rf.89b4bd191fd09e6a85b63d4259ec65e7.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_231_jpg.rf.4bb17c857c2f28e9579861679dfb73ab.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\42_jpg.rf.34859df02959e3dc01736b5e6b4e6256.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_059_jpg.rf.fba1ca30b4230fe03784250c76b12162.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_005_jpg.rf.67b56b0314d46104cdeb4a8a5d0c056a.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\images-5_jpg.rf.29b064ef3aadf2503f6cc58fc72b1ca2.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_007_jpg.rf.7dad0dfd20c18cbc02c76ec66d2b26ad.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_030_jpg.rf.1e9e1dcad80dbd573518b09c925f627c.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_014_jpg.rf.0bf839b93ec4555d8424494bf0fc3209.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\images-40_jpg.rf.4a93fac1b3bfce009cfec0f43a37806e.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\pic4_jpg.rf.dcd1badaf45275bb22373b2d4c78ad3d.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_084_jpg.rf.3aa164747f4942efc63b28d43a102f34.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\images-35_jpg.rf.051b1aad40859ee6ce83dde035cc3722.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_045_jpg.rf.491c04515519b12e39641e96e366be08.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\pic9_jpg.rf.44015a5a309a2c7b010a144dc378e986.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\1-1-_png_jpg.rf.2de5c412768a6dab5343d3d3d903224a.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_008_jpg.rf.a1e7e399c33ba369e61a7ab4ad0c76e0.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\Image_11_jpg.rf.846e4d0eccb36f2b699bc1836cc36859.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_004_jpg.rf.984d6a3108672f4689f1bcbf2a43b709.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_016_jpg.rf.8ec3d8f71774ce9cda349b2771417a8f.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_131_jpg.rf.fdd7e82a531ce01e2e37d13eb6b6f89c.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_131_jpg.rf.50353209a22f515930b1e1cb80cdae18.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_013_jpg.rf.13d0b61bebfac9e08d69327a058887cb.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_051_jpg.rf.89fbc7373aaefed89efbc56da30ad74c.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_162_jpg.rf.1a4da29291216f387b580464cf9b068b.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\images_jpg.rf.a62401bd8ebad0279a0491db1fe5b3cb.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\images-51_jpg.rf.571cc7c3f473de9d910a1341949b142c.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\images-28_jpg.rf.8538206b735d09673db7f474949c9945.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_125_jpg.rf.17692d25f410c040a31a45d0f4c3ef35.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_007_jpg.rf.1991b5e4bc527eadd4d149eb818f1ea5.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_036_jpg.rf.c80e5faf67b6c3b34c7384d2c6e3bfe2.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\011_jpg.rf.b523d540704447fceeb2a3b8d8b626c0.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\066_jpg.rf.c9c2374361df6a285aaaf3209d0e7451.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\Image_9_jpg.rf.1f1a0648c08adc76c6e0e6838cf55535.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\Image_11_jpg.rf.5d7f760bdf0387e03a6f91c0ab6c948b.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_059_jpg.rf.a7be8bcf79d136a87ec4c8203404a0e3.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_002_jpg.rf.d776e87db93e768d05c1aff53f074f97.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_094_jpg.rf.8279ae5620fb8080deb66777390a5f09.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\Image_6_jpg.rf.fd7b148de0f46d6f4169114e520294cb.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_147_jpg.rf.ded7012fa0926dcb251b834188228376.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\629e20fa9b40083a59dcea34_Dog-zoomies_Hero_jpg.rf.20f8b2db91d4cd09875e1741067679b0.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_152_jpg.rf.2f62f16b40ebc90f7ac461faa34050d3.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_084_jpg.rf.8091ecac65c89d1d86d73668a3c5409f.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_030_jpg.rf.23d99775a63c0000d4fd987b7e30a834.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_123_jpg.rf.9fc076b0091cf7ac92268a88a63ed0b1.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_012_jpg.rf.611e0b6cfc2e4d70ae52e656b737319d.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\Image_2_jpg.rf.1550249cb42dafbc8fd37595fa97c790.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\EPC_SkinHealthy_3_canva_jpg.rf.40bac7bb52ae19d78a2acffda029d848.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\pic68_jpg.rf.238c0476bc2399f7c2037f0302c55f65.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_040_jpg.rf.61f4aa1743b98418ac7dfa1af072deeb.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_007_jpg.rf.d34956e3dbd3c5335ffdeeef5c41b8ae.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\pic30_jpg.rf.bf1ad941ce0f4892f4b8fa268284402f.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\Image_8_jpg.rf.cd2328cd9621f521d3b8e17cfd47640c.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_025_jpg.rf.41b3a41f8a26b2c6a4eec6c7d6413ee9.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\images-59_jpg.rf.7e1cfed43148900c4877b04f9de12e9a.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\images-9_jpg.rf.2e37eb970756c69d0d32af38fdda6697.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_162_jpg.rf.80b5a8f9c4b1aa5b866b48c100c67ebd.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_137_jpg.rf.92d10211ed534c0db33f530261ce5641.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\Image_9_jpg.rf.14564051eed6e6ddfbadb02edf8825b8.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_153_jpg.rf.16c8a18e3972660dfb61f58130624eee.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\images-8_jpg.rf.75905cbfef723b25864d2077fa2cffa0.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\022_jpg.rf.0c55131f2912918b171b1b0c3e5bea9e.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_143_jpg.rf.b2679ba40d374df0982a58afd90bd9aa.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_153_jpg.rf.1a32eb15f0fbf983d5fc92d9b82c9218.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_038_jpg.rf.5441ce03e008a355e101b7e2ae980acd.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\Image_24_jpg.rf.b2ef0e89d65b8c425261351b17b9266a.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_053_jpg.rf.01ce0eba677bd08f4451df8d3df24dbc.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_040_jpg.rf.5df7c47868712037cd1b3a8dca8aec87.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_050_jpg.rf.72a7d23b8e98bdfb1029590e7d81856e.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_043_jpg.rf.45095770d192f760f0807861bcbdaceb.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_044_jpg.rf.0bb1fc63615c8cd852acd6371af8a594.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_084_jpg.rf.2fcc85bf9d54b7eeca5190b0e904037f.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_039_jpg.rf.4229ec7f88d6be14f7a89d5b355de7b7.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_009_jpg.rf.9c85fde8a94bd2ece3a77e3f5ae8fda4.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_012_jpg.rf.04945fa7ce358850ef40084bd16cc573.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\HEALTHY_016_jpg.rf.38829eed12493ed53e65a76c148e09cc.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\images-50_jpg.rf.8d49158df0566b856578355bcc4a062d.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\pic7_jpg.rf.328c15ea227bed802d66695c39fa23eb.jpg"
+ },
+ {
+  "class": "Healthy",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Healthy\\dogs_143_jpg.rf.907b31e3e00ca57fcf04d4630b0f3f58.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\Hypersensitivity_image_3_jpg.rf.b7bd1e5770de25cf213ec82810a0fd22.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-029-9781416056638_jpg.rf.55a8e239097205d3a2a58edf342aec15.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-038-9781416056638_jpg.rf.d1f3813f7f317bf407895aabeb5c4a04.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-001-9781416056638_jpg.rf.165a6bc9f74ac14b5df147c0aacd7541.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\1713_jpg.rf.8366e9b79b590ea815e4be3a4d911cf4.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\1720_jpg.rf.9f19c48fd818b9ec113567a153e2922c.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\pic4_jpg.rf.22d7bbde04c8e8a112aa3d24c98a75d7.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-002-9781416056638_jpg.rf.3eca4143630b22700269e490054e5ade.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\1861_jpg.rf.2a0148f4568b14f62fd4ca273e1f96fc.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\15_jpg.rf.d513e68daf4c89f13d0c86d52db188e0.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-029-9781416056638_jpg.rf.d0022c2f996452d3bbcd9e93f36fe924.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\Hypersensitivity5_png_jpg.rf.bd26fb8ec90f215d5dc601f6d6d6cf83.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-021-9781416056638_jpg.rf.6d228d219f84b653ca2548c0a3e27d87.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-003-9781416056638_jpg.rf.005cd900d3344a860b2f8425d20e99d9.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\hps11_jpg.rf.7bcbafb0d863ab42c0358d0ecbb0d787.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\1337_jpg.rf.61df1779e5321cc175e49ce0f1978327.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\Hypersensitivity4_png_jpg.rf.baeb8b1f458ded5127156e6719d47325.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\27_jpg.rf.8b300ccd1beed7d15dee25614591b295.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\1011_jpg.rf.da509d1dc16bbee6e11b8457ace553ac.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\Hypersensitivity2_png_jpg.rf.514b88b60e2ec098c4dd5886a64786bd.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-040-9781416056638_jpg.rf.cc1d6bf27e6c7e7d5ce3cfed6e491c50.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-028-9781416056638_jpg.rf.dee6ed381a9e22dff1dbaccefa9f7aa2.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\Hypersensitivity2_png_jpg.rf.dc1fc1dc3507684ad08bdf087f920dfe.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\1713_jpg.rf.8fed6bb415ac3312d8f1ef7972d36a05.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-008-9781416056638_jpg.rf.34d38d11263ba0fc682fda65447034a4.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\20_jpg.rf.11b2c00268a427e0d67cd6c7909d914a.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\1621_jpg.rf.32556dba38c727843a988e74658af5f7.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-025-9781416056638_jpg.rf.b7e8807d2a01e391b421438d7b93f261.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\1621_jpg.rf.b6b1b3f8810411f84ae4fbaac963f472.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\1850_jpg.rf.621a80a57f91e113de362d5f518e4082.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-009-9781416056638_jpg.rf.27ca68b86ffccf2c1eac0121823711c0.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-043-9781416056638_jpg.rf.a5d026997af40842340d3586067fdeaa.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\1392_jpg.rf.afea5081e7a54b9f0f1141fdfb114e37.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-023-9781416056638_jpg.rf.037506973e14b3e9bcd2029674f2cf03.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\Hypersensitivity4_png_jpg.rf.9e016a48ea4afc44bf6d6c730f95cbe6.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\27_jpg.rf.7116754247db0c6b7f3eb80c59ee2245.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\1337_jpg.rf.8c653e23ffa15dcd7d3e5e8d35b1920c.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\Hypersensitivity_image_1_jpg.rf.fa0f2cd0fd52b5da1716aa3213d9195d.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-025-9781416056638_jpg.rf.e16c8e47673de4ca98e84716df071dc6.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-004-9781416056638_jpg.rf.b64d9f89916cafacaef4b3bf5373e3e3.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-030-9781416056638_jpg.rf.49177975797083e32729f36e3095b577.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\26_jpg.rf.88d4f52172c72d7217fb1633bf3ebd4f.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\1011_jpg.rf.67454b7588ec5d9b9cb5371632486ac5.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\1392_jpg.rf.cf218caaaac13dcf6ba29b9802fdfcd1.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\Hypersensitivity_2_jpg.rf.37a299e06c3117edb57737c766040624.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\1850_jpg.rf.c535cec1cec2b05a621e6a6fbde8e408.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-010-9781416056638_jpg.rf.6c358df8fd49701164856b7743cf27b2.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\23_jpg.rf.da01d0354ae986ac47d3d37cad97e123.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-005-9781416056638_jpg.rf.9864ad42e52e1f05670ffdcb6a3f5cde.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-016-9781416056638_jpg.rf.50f7dc651eb15913cc920e2f2c83e824.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-024-9781416056638_jpg.rf.3dbfbd23e11c445f587e0a1708bd872a.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-037-9781416056638_jpg.rf.06b85510d0776451f4b20fb91bd921b3.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-009-9781416056638_jpg.rf.b2c9fff3dcf75a255fc2e13061c9d510.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-011-9781416056638_jpg.rf.1c3c018e4e7f07076f5087f0d6831c9e.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\1337_jpg.rf.a60528daef489a1f5f15e45ad975eaea.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\1209_jpg.rf.d62348eede57e54a5508a6c49651e556.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\pic1_jpg.rf.5b365b08d5a6fb19a4abcd16e23b9167.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\hs5_jpg.rf.d2165356003e541836a1a1bee956d892.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\15_jpg.rf.6e0816a68566fdbe9e79e507c103b81d.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-036-9781416056638_jpg.rf.90173da4396b95c1471c90bfb60f4d31.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\Hypersensitivity5_png_jpg.rf.bb15e93c1c3fb6f775e37977eb636ea3.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-004-9781416056638_jpg.rf.6d1fb9f45f27f08dd2fcdfb771e6bd49.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-018-9781416056638_jpg.rf.50b85c25067acec0b68761951316711b.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\Hypersensitivity5_png_jpg.rf.11ddffef3bf2769fae73a2134afc1ac2.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\6_jpg.rf.140c6d903d5324236a2c9269c9bbfd02.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\Hypersensitivity5_png_jpg.rf.fe8200ce82184ae043ef3bfb7d1ba13a.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\1861_jpg.rf.2e39222faa55c35a88fed4899ccfefec.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-035-9781416056638_jpg.rf.62ee59ea50be6364b40df96a84d24364.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\Hypersensitivity_image_1_jpg.rf.f5f2ad40c45e57a59b2ebd214baf94d2.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\Hypersensitivity4_png_jpg.rf.39c6024140bb593c62f2b7ee6613bb45.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-046-9781416056638_jpg.rf.72b774c14004066a1e81aaf3f5467f90.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-041-9781416056638_jpg.rf.923dc05b3995d7336dd1d6525400e2a0.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-013-9781416056638_jpg.rf.24e1d1ac7240f9c25a84ccbbe96b594c.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\1011_jpg.rf.7b6b902e150274cb945a3d524380aa5a.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-012-9781416056638_jpg.rf.352c8b628b04185157e30396bd695cf0.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-001-9781416056638_jpg.rf.dce0cdc032193b719e38c2a0bd4c450e.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\Hypersensitivity_image_1_jpg.rf.b3380ad4b67d293fe22f66789778c686.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\hs2_jpg.rf.349061971ac4b49022c1b6b71e68f77d.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\pic9_jpg.rf.f44db9a199cecb68ab53d38acc7a3343.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-040-9781416056638_jpg.rf.e9ca27a80250803814b31d3c3b0c7067.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-010-9781416056638_jpg.rf.8ad06a37c9700a3df1f7e40f4c1db7ce.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-003-9781416056638_jpg.rf.a08ad006bad0fb39d844368858c6a536.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\Hypersensitivity_image_4_jpg.rf.0639ac9474cf4fe27bfcd21674fe1b5f.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-044-9781416056638_jpg.rf.e023e71d2268d8d5eba9b95ebae23f35.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\pic0_jpg.rf.7b79d37a71a57274da18ab5eaad44b20.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-013-9781416056638_jpg.rf.cf59ffc9ce1e7b6e682ebd22b3e18f75.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\12_jpg.rf.7803fa484a855ab54f3bba1fbe004659.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\1525_jpg.rf.9bba31ec2e6487b5a0fdff9f6d328d33.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-034-9781416056638_jpg.rf.20ec00866700436fd991eed693823e53.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\1525_jpg.rf.c1510e9aa3886977da633a9bd256eec6.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-042-9781416056638_jpg.rf.6d6d8d8e535a338122bf57b81fe9c4d4.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-010-9781416056638_jpg.rf.458d5b781fd9223c50dc489978258afd.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\27_jpg.rf.84f139a04edcdddbb90411780a8a16d2.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\Hypersensitivity_2_jpg.rf.2bca34754494043e82aac4f207aed3ac.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\1668_jpg.rf.a9ef0b0ff783bde847225c92fe67626b.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\1400_jpg.rf.0976a7cdac2fd4d2de2a2b270fae01f3.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\B9781416056638000070_f007-040-9781416056638_jpg.rf.56d6b927627969b656d87e1492dcd274.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\20_jpg.rf.8014623676a4f47d87852a6e875a2d8f.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\20_jpg.rf.094aebcd30fb6ba99ecbe66a10d0a56b.jpg"
+ },
+ {
+  "class": "Hypersensitivity",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Hypersensitivity\\17_jpg.rf.63ea6253c6aa480938cc87d0854dfc4d.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\scabies_113_png_jpg.rf.cdeecdff6165c2b2433ae255b52f7a8e.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-1-_jpg.rf.eebf0e87892957114c91ca6a3ced8e50.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\scabies_110_png_jpg.rf.b83334914c57fc6c7307942e94ce23de.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-134336_3_jpg.rf.773f284ac6cc82a7b2688e1700aef699.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-155521_3_jpg.rf.4793dd55836f653a500856f846acf718.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\P38_png_jpg.rf.6d9ca451ae1635eba1dbff72a1945bac.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\D110_png_jpg.rf.b9c13943c474e7dde0ebdf0e7a27f361.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-41-_png_jpg.rf.d5304ecba1de36019b34793a78013514.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\IMG_5290_jpeg_jpg.rf.04f516e667b1073c641792ba46cffc7d.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-47-_png_jpg.rf.a2bd1f9075451b8153462aae5da460d7.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-38-_png_jpg.rf.c7095b757bbd6af3a1585dc0078d315a.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\IMG_5180_jpeg_jpg.rf.f46a36bcd8f83d170f3f199a2e9c8c06.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-162741_jpg.rf.3f2455e7118d63f9f1cb17de72e2c73e.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\IMG_5306_jpeg_jpg.rf.f43b8ff29ecdf954c82c1429ca3a0135.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\IMG_5290_jpeg_jpg.rf.f52f6829e6d3f34ed5adb21931c70b23.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-162429_jpg.rf.150c0158954f643c25c145b5fa7deb3d.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\P5_png_jpg.rf.7814becc7582611ef47b49a6be11a6dd.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\IMG_5153_jpeg_jpg.rf.f188ef884eb85bddfa079eaba24d33d5.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\D126_png_jpg.rf.7b302553e6089229d69a4b984c25136b.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-165139_jpg.rf.bb3ff04f9b0a6ff19c980398dbc46137.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-164224_4_jpg.rf.27c29c6eadd796acc3be40e0774ee705.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\IMG_5265_jpeg_jpg.rf.4381a786a12ddc5246096c9222179c62.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\D105_png_jpg.rf.90dacb3603d5ca4f5c4324254c5e5a8d.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\scabies_120_png_jpg.rf.b35e80ef458f303d09db1840edbce97a.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\IMG_5222_jpeg_jpg.rf.384b0b1eda0cc60b7eae62fed9a437f2.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-30-_png_jpg.rf.3901fc394d1ff02f97d6294ef4e40288.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-42-_png_jpg.rf.ffe3904d8ae7afd039f17d9a3c4942cc.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\IMG_5149_jpeg_jpg.rf.149c981401608225afb9d6a508d1d4f2.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-133458_4_jpg.rf.3df94820af573a25bf00210c00e7d3ef.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\IMG_5201_jpeg_jpg.rf.2a6f9d14dc71e4875ecd6ee63bbbc53c.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-162105_jpg.rf.f8d12bfca9d6ff5a44369c3ec86a26a1.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-162741_jpg.rf.b7ce7c6a18b7f604bdfca7286b67dc9c.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-164224_3_jpg.rf.701d968178e09ad8974387a74abca09e.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-161905_jpg.rf.fa14034ddb6e8ddc53e0db087fd4fc6f.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-165649_jpg.rf.fb2a8b2005ab8c774d67f649e7b933ea.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-161952_jpg.rf.f9c67acb550e3111cfec5eea8e9e3127.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-162001_jpg.rf.ac70dff1cbda65fb64b88af8f11e5147.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\D120_png_jpg.rf.77bc1caa951a2d266df48e1ec4838307.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-69-_png_jpg.rf.3b044e6f20489304909f731220a14cd4.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-2-_png_jpg.rf.134c8ef898e542e394afd5571e915a22.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\P30_png_jpg.rf.11a555687a43498c1748809395b13559.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\IMG_5185_jpeg_jpg.rf.b4b41259cde34d50946018fce3c58eb3.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\IMG_5156_jpeg_jpg.rf.72125b7a4794fdc6208cd9b6e80efe9e.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\scabies_121_png_jpg.rf.fdd53a84a0fe6a17c6a045d97258193b.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-49-_png_jpg.rf.6528e9d73dcf901bc50e618a60ac3c3d.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-44-_png_jpg.rf.3b86a0b32e7648e7839154235ce13551.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-164346_1_jpg.rf.2b7d07d157c174bcaf4cda3d99a7378f.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\IMG_5199_jpeg_jpg.rf.1692d1483a88f579c17adb05e072e208.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-57-_png_jpg.rf.feacd4a4bdc8c73d0b9fb070bf2a7859.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-63-_png_jpg.rf.8fa644ed9518b13adc73b78d62cc76e9.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\scabies_115_png_jpg.rf.5a781a28d9fa72cee73e6092adc862b0.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\P26_png_jpg.rf.896383b655f2c2a12f0c6143d4bb7e1a.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\IMG_5176_jpeg_jpg.rf.e69fcb6a918c65697305d7a3b70f7554.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-162700_jpg.rf.f2a0e1750800eb433597a7aaa7440623.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\P30_png_jpg.rf.f21d8089fea059613f6c8c836210a7be.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\scabies_114_png_jpg.rf.d9778e90299ce97795c9170591e7ff9c.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-134508_1_jpg.rf.4d0d798cdc3e026858ac2940179b2840.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-59-_png_jpg.rf.525d4a00b176741beea201d57cc7193e.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-19-_png_jpg.rf.c2d4fcf6a761e919f65ee93f1287e7e0.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-133458_1_jpg.rf.c53abc112bac94f17c43ecd68713436a.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-134429_1_jpg.rf.d47fdbd3be50f68cc466a68f478968a1.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-61-_png_jpg.rf.f566c509106054803557ca6f03942824.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-134130_2_jpg.rf.47291651b6bbdd5b9061221163086636.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-10-_png_jpg.rf.2dc165ea07aef1847abdab2524e97b27.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\IMG_5257_jpeg_jpg.rf.835e4ce4a78be21ffce0c21fa0f7667c.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-4-_png_jpg.rf.6122edc10267d48470a9291b295821ce.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-13-_jpg.rf.30df2b8b786b4bcc24419f077ce9cf85.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-165423_jpg.rf.fb0264359a50611780bda87b225ee961.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\scabies_117_png_jpg.rf.8c3d72330e62b3a065cd28949f5b5c4f.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-55-_png_jpg.rf.21d17d2b87fe6e347cac3c1e113b1031.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-134023_1_jpg.rf.6a97133824d70effe28d0e2af6ae270d.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-59-_png_jpg.rf.e32d889a61720266e431ac39da6db1ef.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-65-_png_jpg.rf.194246c066d472963813aa4885dcf1c0.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\P33_png_jpg.rf.cf58996a508b5ae62d3ae92ca5337cf4.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-15-_png_jpg.rf.60dc283a95333b2e21b234f4f2968cd4.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\IMG_5164_jpeg_jpg.rf.d8d3833d9b29fc82d489c421c315554a.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\P44_jpg.rf.71294bb63d42f6f11b69349730d5bdc7.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-161921_jpg.rf.0734439fc5e416c315beef5c24d3bcce.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-164000_jpg.rf.215ce37947fa25cf9ca7a0da3061dbd3.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\P20_png_jpg.rf.8e8325a9440fda69871e72565680f345.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-162838_jpg.rf.3ebe9ca6711d28a4deb764c04548e08f.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-162741_jpg.rf.8bf087b35c2960e782498016ffb9db98.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\scabies_121_png_jpg.rf.984237c8822c0de1dc122839d287acfe.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-134336_2_jpg.rf.c920529d96825233b75067486b88653f.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\P18_png_jpg.rf.d3618cb5440244f3a8a25d570452fdcb.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-162717_jpg.rf.4c0ddfb34f3025270098fc85238593ef.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-165349_jpg.rf.8b1f38e8ab036fcc7308fd3a1de21af7.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\P18_png_jpg.rf.978c767f22d311dfed02ed80fe41639b.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-49-_png_jpg.rf.d055e684beb513f2af8fc5afe6c29f14.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-13-_png_jpg.rf.bea90431983b7f66b6127e03f8166b1f.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-162850_jpg.rf.2d840334f00f141b367adaf23638b0c5.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\P28_png_jpg.rf.13b097c3454242f981e522b2a1f456bb.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-31-_png_jpg.rf.8735cc86198474386cd5e7354343477c.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\IMG_5200_jpeg_jpg.rf.96e8384e24620f7fbe7730eed2d84bf8.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\D110_png_jpg.rf.9ae598ab3401fcf45e1748eaeeb7bfc9.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-11-_png_jpg.rf.f60e4f582d58a9cb0269c1553d6efd56.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\1-51-_png_jpg.rf.5a0668a196e841047ab3cc325d5f2ed2.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\IMG_5298_jpeg_jpg.rf.1acbc5956320f7105e8380bfa1fc83de.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\P34_png_jpg.rf.56e0dab3fa03c0925f03deb24f2109d0.jpg"
+ },
+ {
+  "class": "demodicosis",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\scabies_123_png_jpg.rf.1b2c3c7f837041d0601b350a4812f8bb.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-105-_jpg.rf.5be53b8bf0754fb414f1308cc95da2a7.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-106-_jpg.rf.cb3cad1c6191bcd39f06fbd1083fcc7f.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\1000010671_x16_jpg.rf.ec8f0acb4d98aeb0417cc9fa56bac6b7.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\438065176_410071371966337_678127791024855360_n_jpg.rf.fa0b6ea4e727ef02736157e61319802b.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-22-_jpg.rf.d5b88aa48f38b2841d0f371187be4cd9.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\436636046_360111827071591_750719804675544335_n_jpg.rf.13f5f5363ca74fbeb4fd803a148a200d.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\WIN_20240514_17_44_56_Pro_jpg.rf.d8ddba17904d97e41bdc967e01a572d7.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\1000010498_x16_jpg.rf.e70f8b2ecd0597aaf3d5e35b8f4db392.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-82-_jpg.rf.827dc9610b8e8cef0845bb6c1c7de10d.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\R30_png_jpg.rf.04b5406f6bb0b3f462fcd74d770dd596.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-86-_jpg.rf.9e214431e86f6726b392e24803e4ad28.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-136-_jpg.rf.dcf257d098942fb8890e1760cdea4561.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\NEWR37-1-_png_jpg.rf.fd6dbb1a17371564259a39bf61b17d01.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\1000010501_x4_jpg.rf.084fc7774bd2579ebbe58a6c0322f932.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\NEWR10_jpeg_jpg.rf.80db9a7e3df0ea86c13f8ecbc2967fdd.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-87-_jpg.rf.160f728bd663d652d84e57ddf4c269dd.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\Day-4-of-ringworm-treatment_00261_jpg.rf.d82387811c722b2139cacd74b92b5ad1.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\751D91EA-5029-4605-908B-7BA9605612AC_jpeg_jpg.rf.6fb7ca5fb1590981522d83cad2c21734.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\WIN_20240514_17_30_07_Pro_jpg.rf.8a6eae3fd6f30a831457995c6e358537.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\R3_png_jpg.rf.abee0be7cf0c0d9f49caf09e05a7f1a9.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\1000010528_x4_jpg.rf.d067f572037a7bc36dfd3724060d01f2.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\NEWR13_jpeg_jpg.rf.bc1bcbce3d70bcd55e5587b2ec15e573.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\R24_png_jpg.rf.583fb5c07acd2ef09f976b3410e70d55.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\R8_png_jpg.rf.f117b5980c7a03b7a619dcdc2eaf997e.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\E518EDB2-AF23-4A0B-A1FB-30CC5C9E52E3_jpeg_jpg.rf.4e8729df22a672954bd4b17788d6369d.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-64-_jpg.rf.a5fae9c0e9edd26030694ee875e083b4.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-117-_jpg.rf.d52ba0f0b08c58c006ed324630007900.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-59-_jpg.rf.e023e8b7b847781c0d4556ee0ff35bb9.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-130-_jpg.rf.58f3ac5b11e2fc917faf84de17430ea1.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-6-_jpg.rf.366cd0abd2e1c240f61d7f0f2fa93f90.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-137-_jpg.rf.e379ba6aa0f501d2eb6e5b066ac78cb5.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\WIN_20240514_17_28_43_Pro_jpg.rf.8a2eb7b90c6637d7fae6a44eed176d51.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\NEWR25_png_jpg.rf.07bd311811cdc8305c418f87de1e83bf.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\R9_png_jpg.rf.6066d351a96d89907170bc38e867861c.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\NEWR20_png_jpg.rf.51dbb6241c888756dc43998f32b62abe.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-59-_jpg.rf.716466709091a10f482b6a98a4af1bdf.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-67-_jpg.rf.8a814681bc29ff2c0e52c7d9da4aabea.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\R60_png_jpg.rf.9ab54d69ba3a56d963878c1e10abd1bf.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\1000010671_x16_jpg.rf.773f6aa06e4a770eb01272085842e380.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-85-_jpg.rf.a629a7b330764efc9bc02f8b4afbafd8.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\R57_png_jpg.rf.85042a9eac696ca279168d1fd384486b.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\WIN_20240514_17_41_35_Pro_jpg.rf.9acc5a6c259ab08cfc219ddcac895421.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-70-_jpg.rf.d6dc7ae94b1020567811a348c5525052.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\WIN_20240514_17_38_33_Pro_jpg.rf.2e4523244981d0e982c2f79b4980b287.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\WIN_20240514_17_33_49_Pro_jpg.rf.48a7da0d89ad29e17f168e4b8c361f49.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\WIN_20240514_17_34_20_Pro_jpg.rf.b1d0300ea20d2e777b80f46fda83b1c2.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\R58_png_jpg.rf.e9b604ca352c16bd17b076bb7bb587be.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\1000010642_x16_jpg.rf.18af7a426918fa1b3636fa934b2c18f9.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\R31_png_jpg.rf.e87d82aea54fe283e597b3c9530d758f.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\WIN_20240514_17_26_36_Pro_jpg.rf.1add27c85c16302407187866632a9fde.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\WIN_20240514_17_38_10_Pro_jpg.rf.15f7b00f9a89a4ae97740eb6a7870786.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-147-_jpg.rf.36a6ae04b24025db0b5d44c6ff93d41e.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-151-_jpg.rf.78b1728b72542ee259009f95474cda78.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-17-_jpg.rf.70da4ff94db76f5b8c3abb812981efc2.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\436725347_1267272264230513_1308802681305425637_n_jpg.rf.968d0280475dc40869765dd99c266a9e.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\436859036_407429032244109_5180510937797219633_n_jpg.rf.77815baf55abc28d47d8876af3a00100.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\WIN_20240514_17_38_07_Pro_jpg.rf.fe8713cd1d4e3400fdcb40e6c9ae8a5b.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\6D4F94F0-A463-4F97-9E69-32C7C4493054_jpeg_jpg.rf.7642a53724795c6adc922fadc13ad745.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\R9_png_jpg.rf.4ae25bdf374bb3c4710f976164f74738.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\NEWR37-1-_png_jpg.rf.00e7d8a62219e05edc3fd3ce43bb75f3.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-44-_jpg.rf.8dfa8ce01ba8df4d3ef18010d8dfe4e2.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\NEWR50_png_jpg.rf.f36171757839d3512166c0343d00bd77.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\WIN_20240514_17_26_49_Pro_jpg.rf.c131a52d78b62fecb90e5361f59dcb12.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\436639986_413245831496612_2113964065260756871_n_jpg.rf.c334a25f1bb4e38ee1e042d98b658213.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\WIN_20240514_17_26_46_Pro_jpg.rf.e33077b9697af2ba56e93f1cd4a9b989.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\436770000_474575525363319_4064234022423729288_n_jpg.rf.cb0746107f61b9989d186ec5d70f4858.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\436683782_1098077884800614_1582428900067857663_n_jpg.rf.f3c9f55439dcf9dec9fcf8a43592d81b.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-94-_jpg.rf.c95980933327c4e6fb2f2b88e20fc556.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\R41_png_jpg.rf.76ee3b362717c051754cf52a14a9fe8c.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\436799686_1645755056226653_3055609830143657343_n_jpg.rf.e7b6dd28a8ee97de076dde867e47e807.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\436799686_1645755056226653_3055609830143657343_n_jpg.rf.eb6593f2057bc1cd680df8b6b7187d7e.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\NEWR6_jpeg_jpg.rf.1091ee59eb7fcbad91e5e676bf58f4f0.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\hotspot-16-_jpg.rf.005d9984ea495ca3cfffc258716f8eeb.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-99-_jpg.rf.f882ff1c42793286a092fa7dc9149096.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\436685073_799772981646313_4606726835859676318_n_jpg.rf.a9ad6ccd163f412b8bfd506772a7d428.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\NEWR6_jpeg_jpg.rf.f7f7f24fa29b3981ce82567eddc01289.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\WIN_20240514_17_26_58_Pro_jpg.rf.6d9fc259e5e8c3baec5797d88df71877.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\Day-1-of-ringworm-treatment_00081_jpg.rf.8725b3d7dd0036582a778f19007816a6.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\278372566_1115287789314455_1249966033354804477_n_jpg.rf.7b5675d4578636b04486563d882537d3.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-144-_jpg.rf.e21bb77965fc3b7ce8bb43368b533127.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\WIN_20240514_17_27_21_Pro_jpg.rf.2d9896f280ed84990449f26b923adff1.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\NEWR46_png_jpg.rf.be6b2ec614a90a40851108325132f7cf.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\1000010651_x16_jpg.rf.b1b9e0723b4b007ba95cb2d71e8b67ea.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\NEWR20_png_jpg.rf.99bf4a8f0b7bf13a0ee9e9fc4d3c4ebd.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\R26_png_jpg.rf.8ebb2bd897b656962882cb8f2689734c.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\5A4BF21E-2505-406C-9A43-30E236CE08FE_jpeg_jpg.rf.ef61eef92c5ee30711b81d960d3f21f6.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\Day-28-of-ringworm-treatment_00151_jpg.rf.f8ad4d0d78691ac1fe9ce92241394066.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\436768270_412696705044184_4681296294994857344_n_jpg.rf.6a0870f8e569f584f237cf778158522f.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\R41_png_jpg.rf.8b4750e8b4c0a85abe33106df0ac2978.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\1000010503_x16_jpg.rf.b6266edf75db7d4a700e346e473ca6a9.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\WIN_20240514_17_31_24_Pro_jpg.rf.f742c4c99bc0a7a902ed3c53f56273e3.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-60-_jpg.rf.c88275a7eb47a7bb01679789b546379e.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\R8_png_jpg.rf.6f9e0e1d209e049698303d25f00f0a7f.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\1000010719_x16_jpg.rf.58e2c60ac35f45c420e2912052c73872.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\R2_png_jpg.rf.98ee069e5424e0b89d30dc52f2eceda0.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\R52_png_jpg.rf.9ad85d21c64154fb213927b295c20329.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\436640003_939449091294830_7683376979877978508_n_jpg.rf.a6fe34df0acfc366bac60bde93b6871d.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-126-_jpg.rf.a6870ebd10c080fa0338772774d52470.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\WIN_20240514_17_36_20_Pro_jpg.rf.aff678f8be27db6f37981f1a6d1cd9c4.jpg"
+ },
+ {
+  "class": "ringworm",
+  "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-104-_jpg.rf.e4081ea846ca0227f60455332750015b.jpg"
+ }
+]

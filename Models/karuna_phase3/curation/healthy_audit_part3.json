@@ -1,0 +1,1237 @@
+{
+ "agent_id": "agent-006",
+ "audit": "train_clean_Healthy_visual_part3",
+ "class_audited": "Healthy",
+ "source_dir": "karuna_phase2/datasets/train_clean/Healthy (read-only)",
+ "sort_order": "lexicographic by filename (ls | sort)",
+ "range_1based": [
+  234,
+  349
+ ],
+ "n_images": 116,
+ "review_method": "visual inspection of every image via image viewer (no model inference)",
+ "label_schema": {
+  "animal_full_body": "scene-level photo with animal body visible; not a human-skin example",
+  "animal_closeup": "animal head/face fills frame; not a human-skin example",
+  "animal_vet_exam": "animal being examined/treated by human; medical scene, not human skin",
+  "fur_texture": "flat animal-fur texture closeup; not human skin",
+  "skin_closeup_screen": "human skin/scalp closeup but degraded: photographed off a phone screen (moire/bezel/poor lighting)",
+  "screen_photo_blank": "photo of phone screen that is underexposed or drowned in a color cast; content uninterpretable",
+  "ok_skin_closeup": "clean direct closeup of human skin (valid Healthy example) - none found in this slice"
+ },
+ "labels": [
+  {
+   "sorted_index": 234,
+   "file": "dogs_125_jpg.rf.9b095f9bf4996d641c077d8a084071df.jpg",
+   "category": "animal_full_body",
+   "description": "white dog standing in green field",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_125"
+  },
+  {
+   "sorted_index": 235,
+   "file": "dogs_131_jpg.rf.50353209a22f515930b1e1cb80cdae18.jpg",
+   "category": "animal_full_body",
+   "description": "white dog on leash with handler, garden",
+   "flags": [
+    "noise_speckle",
+    "human_present"
+   ],
+   "near_dup_group": "dogs_131"
+  },
+  {
+   "sorted_index": 236,
+   "file": "dogs_131_jpg.rf.9e08bd1f57e802bdd52bb23c5505fae7.jpg",
+   "category": "animal_full_body",
+   "description": "white dog on leash with handler, garden",
+   "flags": [
+    "noise_speckle",
+    "human_present"
+   ],
+   "near_dup_group": "dogs_131"
+  },
+  {
+   "sorted_index": 237,
+   "file": "dogs_131_jpg.rf.fdd7e82a531ce01e2e37d13eb6b6f89c.jpg",
+   "category": "animal_full_body",
+   "description": "white dog on leash with handler, garden",
+   "flags": [
+    "noise_speckle",
+    "human_present"
+   ],
+   "near_dup_group": "dogs_131"
+  },
+  {
+   "sorted_index": 238,
+   "file": "dogs_137_jpg.rf.044fcc1e5c8d46ad29e0b4409c9eb0e7.jpg",
+   "category": "animal_full_body",
+   "description": "tan/white dog on leash on pavement",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_137"
+  },
+  {
+   "sorted_index": 239,
+   "file": "dogs_137_jpg.rf.4ce84bf8e88e0785b307c00c0b66a221.jpg",
+   "category": "animal_full_body",
+   "description": "tan/white dog on leash on pavement",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_137"
+  },
+  {
+   "sorted_index": 240,
+   "file": "dogs_137_jpg.rf.92d10211ed534c0db33f530261ce5641.jpg",
+   "category": "animal_full_body",
+   "description": "tan/white dog on leash on pavement",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_137"
+  },
+  {
+   "sorted_index": 241,
+   "file": "dogs_141_jpg.rf.16e85255c1ed88d87c8eb232c40d450a.jpg",
+   "category": "animal_full_body",
+   "description": "tan puppy lying on step, blue wall/green door",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_141"
+  },
+  {
+   "sorted_index": 242,
+   "file": "dogs_141_jpg.rf.32e9278189250480210fa6faacca0ec0.jpg",
+   "category": "animal_full_body",
+   "description": "tan puppy lying on step, blue wall/green door",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_141"
+  },
+  {
+   "sorted_index": 243,
+   "file": "dogs_141_jpg.rf.6e1fbc6824ba5f1af87d980b63567215.jpg",
+   "category": "animal_full_body",
+   "description": "tan puppy lying on step, blue wall/green door",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_141"
+  },
+  {
+   "sorted_index": 244,
+   "file": "dogs_143_jpg.rf.879d3d9102a72794e411715b3bfa21fe.jpg",
+   "category": "animal_full_body",
+   "description": "white/tan dog standing indoors at night",
+   "flags": [
+    "noise_speckle",
+    "text_overlay_datestamp"
+   ],
+   "near_dup_group": "dogs_143"
+  },
+  {
+   "sorted_index": 245,
+   "file": "dogs_143_jpg.rf.907b31e3e00ca57fcf04d4630b0f3f58.jpg",
+   "category": "animal_full_body",
+   "description": "white/tan dog standing indoors at night",
+   "flags": [
+    "noise_speckle",
+    "text_overlay_datestamp"
+   ],
+   "near_dup_group": "dogs_143"
+  },
+  {
+   "sorted_index": 246,
+   "file": "dogs_143_jpg.rf.b2679ba40d374df0982a58afd90bd9aa.jpg",
+   "category": "animal_full_body",
+   "description": "white/tan dog standing indoors at night",
+   "flags": [
+    "noise_speckle",
+    "text_overlay_datestamp"
+   ],
+   "near_dup_group": "dogs_143"
+  },
+  {
+   "sorted_index": 247,
+   "file": "dogs_147_jpg.rf.40a172062113218047a8d6614498be43.jpg",
+   "category": "animal_full_body",
+   "description": "brown dog standing by concrete wall",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_147"
+  },
+  {
+   "sorted_index": 248,
+   "file": "dogs_147_jpg.rf.520bb4bfbdcdcf1c8313535fe93a5535.jpg",
+   "category": "animal_full_body",
+   "description": "brown dog standing by concrete wall",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_147"
+  },
+  {
+   "sorted_index": 249,
+   "file": "dogs_147_jpg.rf.ded7012fa0926dcb251b834188228376.jpg",
+   "category": "animal_full_body",
+   "description": "brown dog standing by concrete wall",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_147"
+  },
+  {
+   "sorted_index": 250,
+   "file": "dogs_151_jpg.rf.53a84308579a03381802834c51070c2c.jpg",
+   "category": "animal_full_body",
+   "description": "white dog with yellow collar on grass, rear view",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_151"
+  },
+  {
+   "sorted_index": 251,
+   "file": "dogs_151_jpg.rf.5b67e20b7b66c7b6b9acb0c1a521e236.jpg",
+   "category": "animal_full_body",
+   "description": "white dog with yellow collar on grass, rear view",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_151"
+  },
+  {
+   "sorted_index": 252,
+   "file": "dogs_151_jpg.rf.99d34930c97447fb79d45bfcc7c9faa5.jpg",
+   "category": "animal_full_body",
+   "description": "white dog with yellow collar on grass, rear view",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_151"
+  },
+  {
+   "sorted_index": 253,
+   "file": "dogs_152_jpg.rf.2f62f16b40ebc90f7ac461faa34050d3.jpg",
+   "category": "animal_full_body",
+   "description": "tan dog sitting before trainer on dirt ground",
+   "flags": [
+    "noise_speckle",
+    "human_present"
+   ],
+   "near_dup_group": "dogs_152"
+  },
+  {
+   "sorted_index": 254,
+   "file": "dogs_152_jpg.rf.4823c2192ea9fb6467d3426d303fc748.jpg",
+   "category": "animal_full_body",
+   "description": "tan dog sitting before trainer on dirt ground",
+   "flags": [
+    "noise_speckle",
+    "human_present"
+   ],
+   "near_dup_group": "dogs_152"
+  },
+  {
+   "sorted_index": 255,
+   "file": "dogs_152_jpg.rf.e4022c68abdf1bd0132ac024c51d05f0.jpg",
+   "category": "animal_full_body",
+   "description": "tan dog sitting before trainer on dirt ground",
+   "flags": [
+    "noise_speckle",
+    "human_present"
+   ],
+   "near_dup_group": "dogs_152"
+  },
+  {
+   "sorted_index": 256,
+   "file": "dogs_153_jpg.rf.16c8a18e3972660dfb61f58130624eee.jpg",
+   "category": "animal_full_body",
+   "description": "large tan dog on leash with handler, yard",
+   "flags": [
+    "noise_speckle",
+    "human_present"
+   ],
+   "near_dup_group": "dogs_153"
+  },
+  {
+   "sorted_index": 257,
+   "file": "dogs_153_jpg.rf.1a32eb15f0fbf983d5fc92d9b82c9218.jpg",
+   "category": "animal_full_body",
+   "description": "large tan dog on leash with handler, yard",
+   "flags": [
+    "noise_speckle",
+    "human_present"
+   ],
+   "near_dup_group": "dogs_153"
+  },
+  {
+   "sorted_index": 258,
+   "file": "dogs_153_jpg.rf.20e52203742274ccd6bf2582eaee92c9.jpg",
+   "category": "animal_full_body",
+   "description": "large tan dog on leash with handler, yard",
+   "flags": [
+    "noise_speckle",
+    "human_present"
+   ],
+   "near_dup_group": "dogs_153"
+  },
+  {
+   "sorted_index": 259,
+   "file": "dogs_154_jpg.rf.2c83d865ad40caead6eeb15f2c5d0b77.jpg",
+   "category": "animal_full_body",
+   "description": "brown dog sitting on grass looking up",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_154"
+  },
+  {
+   "sorted_index": 260,
+   "file": "dogs_154_jpg.rf.db58f6ba38f4adf0394658b48e637e46.jpg",
+   "category": "animal_full_body",
+   "description": "brown dog sitting on grass looking up",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_154"
+  },
+  {
+   "sorted_index": 261,
+   "file": "dogs_154_jpg.rf.ecddab83d018f753bcdcdd117644c11e.jpg",
+   "category": "animal_full_body",
+   "description": "brown dog sitting on grass looking up",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_154"
+  },
+  {
+   "sorted_index": 262,
+   "file": "dogs_162_jpg.rf.1a4da29291216f387b580464cf9b068b.jpg",
+   "category": "animal_full_body",
+   "description": "white dog lying on sandy ground by wall",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_162"
+  },
+  {
+   "sorted_index": 263,
+   "file": "dogs_162_jpg.rf.80b5a8f9c4b1aa5b866b48c100c67ebd.jpg",
+   "category": "animal_full_body",
+   "description": "white dog lying on sandy ground by wall",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_162"
+  },
+  {
+   "sorted_index": 264,
+   "file": "dogs_162_jpg.rf.a5957093ceb1ffc686ff304f99b01a77.jpg",
+   "category": "animal_full_body",
+   "description": "white dog lying on sandy ground by wall",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_162"
+  },
+  {
+   "sorted_index": 265,
+   "file": "dogs_164_jpg.rf.5f8481a7fdd674659112ef5de9c15ecb.jpg",
+   "category": "animal_full_body",
+   "description": "small tan puppy held by person's hand",
+   "flags": [
+    "noise_speckle",
+    "human_present"
+   ],
+   "near_dup_group": "dogs_164"
+  },
+  {
+   "sorted_index": 266,
+   "file": "dogs_164_jpg.rf.a0bf80b9d1177817a1d9e1ab7c9bb284.jpg",
+   "category": "animal_full_body",
+   "description": "small tan puppy held by person's hand",
+   "flags": [
+    "noise_speckle",
+    "human_present"
+   ],
+   "near_dup_group": "dogs_164"
+  },
+  {
+   "sorted_index": 267,
+   "file": "dogs_164_jpg.rf.dfe174f25e91f69f5debd83b871e4cec.jpg",
+   "category": "animal_full_body",
+   "description": "small tan puppy held by person's hand",
+   "flags": [
+    "noise_speckle",
+    "human_present"
+   ],
+   "near_dup_group": "dogs_164"
+  },
+  {
+   "sorted_index": 268,
+   "file": "dogs_169_jpg.rf.4889ff6a7b639614572bbc92cbb08c6a.jpg",
+   "category": "animal_full_body",
+   "description": "tan dog lying on concrete",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_169"
+  },
+  {
+   "sorted_index": 269,
+   "file": "dogs_169_jpg.rf.92f44c253b9654ee9955393dd77b9b6b.jpg",
+   "category": "animal_full_body",
+   "description": "tan dog lying on concrete",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_169"
+  },
+  {
+   "sorted_index": 270,
+   "file": "dogs_169_jpg.rf.fd9a1635b2be60b75d28a292514d3353.jpg",
+   "category": "animal_full_body",
+   "description": "tan dog lying on concrete",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_169"
+  },
+  {
+   "sorted_index": 271,
+   "file": "dogs_231_jpg.rf.4bb17c857c2f28e9579861679dfb73ab.jpg",
+   "category": "animal_full_body",
+   "description": "street scene: black dog, children, bicycles",
+   "flags": [
+    "human_present",
+    "scene_street"
+   ],
+   "near_dup_group": "dogs_231"
+  },
+  {
+   "sorted_index": 272,
+   "file": "dogs_231_jpg.rf.766755fc1501b720617828b81c3c2568.jpg",
+   "category": "animal_full_body",
+   "description": "street scene: black dog, children, bicycles",
+   "flags": [
+    "human_present",
+    "scene_street"
+   ],
+   "near_dup_group": "dogs_231"
+  },
+  {
+   "sorted_index": 273,
+   "file": "dogs_255_jpg.rf.9e70dc00328cc863fe2aefb1ef851579.jpg",
+   "category": "animal_full_body",
+   "description": "tan dog lying on concrete by bins",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_255"
+  },
+  {
+   "sorted_index": 274,
+   "file": "dogs_255_jpg.rf.9ee2664b43a7f2a48b27f251a628974b.jpg",
+   "category": "animal_full_body",
+   "description": "tan dog lying on concrete by bins",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_255"
+  },
+  {
+   "sorted_index": 275,
+   "file": "dogs_276_jpg.rf.2839f26399b254006848783f420a0f66.jpg",
+   "category": "animal_full_body",
+   "description": "brown/white dog lying on dirt",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_276"
+  },
+  {
+   "sorted_index": 276,
+   "file": "dogs_276_jpg.rf.da42c50e02a8742af4003ed4e0e52bef.jpg",
+   "category": "animal_full_body",
+   "description": "brown/white dog lying on dirt",
+   "flags": [
+    "noise_speckle"
+   ],
+   "near_dup_group": "dogs_276"
+  },
+  {
+   "sorted_index": 277,
+   "file": "dogs_279_jpg.rf.1cabdb74dc75a7a4a1e9c35221d340b8.jpg",
+   "category": "animal_full_body",
+   "description": "street scene, dog circled with red marker, woman walking",
+   "flags": [
+    "human_present",
+    "annotation_overlay_red_circle",
+    "scene_street"
+   ],
+   "near_dup_group": "dogs_279"
+  },
+  {
+   "sorted_index": 278,
+   "file": "dogs_279_jpg.rf.a5e2fb5bd646806b4a491b1d2fcdb146.jpg",
+   "category": "animal_full_body",
+   "description": "street scene, dog circled with red marker, woman walking",
+   "flags": [
+    "human_present",
+    "annotation_overlay_red_circle",
+    "scene_street"
+   ],
+   "near_dup_group": "dogs_279"
+  },
+  {
+   "sorted_index": 279,
+   "file": "dogs_279_jpg.rf.dbd76eb11c0b34f3a3f76fc6b8aaca04.jpg",
+   "category": "animal_full_body",
+   "description": "street scene, dog circled with red marker, woman walking",
+   "flags": [
+    "human_present",
+    "annotation_overlay_red_circle",
+    "scene_street"
+   ],
+   "near_dup_group": "dogs_279"
+  },
+  {
+   "sorted_index": 280,
+   "file": "heal-the-gut-to-heal-the-skin-642781_1024x_jpg.rf.fcfab9a439f7509db54a9ed4bb5cac80.jpg",
+   "category": "animal_full_body",
+   "description": "jack russell lying on back in dog bed",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 281,
+   "file": "images-12_jpg.rf.b1c150117a23ccce046be84f1575bf8c.jpg",
+   "category": "animal_full_body",
+   "description": "poodle puppy running on grass with toy",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 282,
+   "file": "images-13_jpg.rf.31c8b83f7a04adc453eec2eec7b04c18.jpg",
+   "category": "animal_closeup",
+   "description": "yellow lab head portrait, tongue out",
+   "flags": [],
+   "near_dup_group": "lab_headshot"
+  },
+  {
+   "sorted_index": 283,
+   "file": "images-16_jpg.rf.5701591240c379ef43891c93348a51ab.jpg",
+   "category": "animal_full_body",
+   "description": "golden retriever lying in park grass",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 284,
+   "file": "images-1_jpg.rf.d1e130fe8ecebdefcfd637f093b1c3d3.jpg",
+   "category": "animal_full_body",
+   "description": "brown poodle lying on white bed",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 285,
+   "file": "images-25_jpg.rf.d475beba4e1d8b8a06ad07a71c212c0c.jpg",
+   "category": "animal_closeup",
+   "description": "boxer head closeup",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 286,
+   "file": "images-26_jpg.rf.b54b3a10bf1ea4cc1eeb409dd8e35ddf.jpg",
+   "category": "animal_full_body",
+   "description": "vizsla eating from bowl indoors",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 287,
+   "file": "images-27_jpg.rf.ff79c9d6fbb91d57d5767fd3cc5237b3.jpg",
+   "category": "animal_full_body",
+   "description": "person pouring kibble for golden retriever",
+   "flags": [
+    "human_present"
+   ],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 288,
+   "file": "images-28_jpg.rf.8538206b735d09673db7f474949c9945.jpg",
+   "category": "animal_full_body",
+   "description": "yellow lab lying by empty bowl",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 289,
+   "file": "images-29_jpg.rf.ffae223582200700088276853688f53c.jpg",
+   "category": "animal_full_body",
+   "description": "shaggy dog eating from bowl, hand petting",
+   "flags": [
+    "human_present"
+   ],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 290,
+   "file": "images-2_jpg.rf.484b75e6a33f2708db339943f4e531c3.jpg",
+   "category": "animal_full_body",
+   "description": "dog lying on couch with person petting",
+   "flags": [
+    "human_present"
+   ],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 291,
+   "file": "images-30_jpg.rf.2c4638d573ed54b2f27573fc9c5b052b.jpg",
+   "category": "animal_full_body",
+   "description": "jack russell lying in dog bed",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 292,
+   "file": "images-34_jpg.rf.ce55179ceef0ed5375f094560cc12645.jpg",
+   "category": "animal_full_body",
+   "description": "jack russell lying in round dog bed",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 293,
+   "file": "images-35_jpg.rf.051b1aad40859ee6ce83dde035cc3722.jpg",
+   "category": "animal_vet_exam",
+   "description": "yellow lab on vet exam table, gloved vet palpating",
+   "flags": [
+    "human_present",
+    "medical_scene"
+   ],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 294,
+   "file": "images-3_jpg.rf.74a62eba52b475a6374eb54d4699a1b4.jpg",
+   "category": "animal_full_body",
+   "description": "poodle puppy standing in autumn leaves",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 295,
+   "file": "images-40_jpg.rf.4a93fac1b3bfce009cfec0f43a37806e.jpg",
+   "category": "animal_full_body",
+   "description": "brown dog sitting on grass by lake",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 296,
+   "file": "images-42_jpg.rf.64ef419717fed4b22da42a096bc6e528.jpg",
+   "category": "animal_full_body",
+   "description": "golden retriever sitting on grass",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 297,
+   "file": "images-43_jpg.rf.82c6f9b08a2080fe4c7c3b4c5597fdbc.jpg",
+   "category": "animal_full_body",
+   "description": "dark golden retriever sitting on grass",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 298,
+   "file": "images-44_jpg.rf.32128ebeb8281332820ccbbafb0e717d.jpg",
+   "category": "animal_closeup",
+   "description": "brown dog face closeup, teeth visible",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 299,
+   "file": "images-46_jpg.rf.b7a4af0d369713853287fe9b435e58e0.jpg",
+   "category": "animal_full_body",
+   "description": "golden retriever standing in grass",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 300,
+   "file": "images-48_jpg.rf.33b030a452925ec8309b7be5272e257b.jpg",
+   "category": "animal_closeup",
+   "description": "collie face closeup, tongue out",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 301,
+   "file": "images-4_jpg.rf.cf38b9c0ef31e9618683c3ceaddc51a6.jpg",
+   "category": "animal_full_body",
+   "description": "red poodle standing in park",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 302,
+   "file": "images-50_jpg.rf.8d49158df0566b856578355bcc4a062d.jpg",
+   "category": "animal_full_body",
+   "description": "saluki running on grass",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 303,
+   "file": "images-51_jpg.rf.571cc7c3f473de9d910a1341949b142c.jpg",
+   "category": "animal_full_body",
+   "description": "border collie running on grass",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 304,
+   "file": "images-53_jpg.rf.533750e17f03da385e91928f44727c0d.jpg",
+   "category": "animal_full_body",
+   "description": "golden retriever lying in grass",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 305,
+   "file": "images-55_jpg.rf.16214de54af17c2905f31425e24b7542.jpg",
+   "category": "animal_full_body",
+   "description": "yellow lab with food bowl, hand holding bowl",
+   "flags": [
+    "human_present"
+   ],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 306,
+   "file": "images-57_jpg.rf.8b01c1cae7cea4b6107891236075d926.jpg",
+   "category": "animal_full_body",
+   "description": "white shepherd puppy running on grass",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 307,
+   "file": "images-59_jpg.rf.7e1cfed43148900c4877b04f9de12e9a.jpg",
+   "category": "animal_closeup",
+   "description": "australian shepherd puppy portrait",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 308,
+   "file": "images-5_jpg.rf.29b064ef3aadf2503f6cc58fc72b1ca2.jpg",
+   "category": "animal_closeup",
+   "description": "poodle face closeup",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 309,
+   "file": "images-8_jpg.rf.75905cbfef723b25864d2077fa2cffa0.jpg",
+   "category": "animal_closeup",
+   "description": "terrier head closeup with harness",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 310,
+   "file": "images-9_jpg.rf.2e37eb970756c69d0d32af38fdda6697.jpg",
+   "category": "animal_closeup",
+   "description": "labradoodle head closeup",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 311,
+   "file": "images_jpg.rf.a62401bd8ebad0279a0491db1fe5b3cb.jpg",
+   "category": "animal_closeup",
+   "description": "yellow lab head portrait, tongue out (dup of images-13)",
+   "flags": [],
+   "near_dup_group": "lab_headshot"
+  },
+  {
+   "sorted_index": 312,
+   "file": "mota-ru-cute-dog-1477384405_jpg.rf.a9b675506bd30852784c1dbea73bf9d3.jpg",
+   "category": "animal_closeup",
+   "description": "yellow lab puppy face closeup",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 313,
+   "file": "pic0_jpg.rf.7787977a1ae6a122fe5a72664e7985c2.jpg",
+   "category": "skin_closeup_screen",
+   "description": "human scalp/hair closeup photographed off phone screen",
+   "flags": [
+    "photo_of_screen",
+    "hair_scalp"
+   ],
+   "near_dup_group": "screen_skin_src"
+  },
+  {
+   "sorted_index": 314,
+   "file": "pic11_jpg.rf.3beedc1a3e0ef3d64d1de990897ec0b2.jpg",
+   "category": "screen_photo_blank",
+   "description": "near-black underexposed phone-screen photo",
+   "flags": [
+    "photo_of_screen",
+    "underexposed"
+   ],
+   "near_dup_group": "screen_dark"
+  },
+  {
+   "sorted_index": 315,
+   "file": "pic12_jpg.rf.74696d6ff70feef1c348cb344c211352.jpg",
+   "category": "screen_photo_blank",
+   "description": "near-black underexposed phone-screen photo",
+   "flags": [
+    "photo_of_screen",
+    "underexposed"
+   ],
+   "near_dup_group": "screen_dark"
+  },
+  {
+   "sorted_index": 316,
+   "file": "pic13_jpg.rf.ed94d4b10e451e6481b56dff85194662.jpg",
+   "category": "screen_photo_blank",
+   "description": "near-black underexposed phone-screen photo",
+   "flags": [
+    "photo_of_screen",
+    "underexposed"
+   ],
+   "near_dup_group": "screen_dark"
+  },
+  {
+   "sorted_index": 317,
+   "file": "pic20_jpg.rf.e6135f1f05a12144452824ed0c7cdb8e.jpg",
+   "category": "screen_photo_blank",
+   "description": "dark gray blurry phone-screen photo, uninterpretable",
+   "flags": [
+    "photo_of_screen",
+    "underexposed"
+   ],
+   "near_dup_group": "screen_dark_gray"
+  },
+  {
+   "sorted_index": 318,
+   "file": "pic23_jpg.rf.c109c9f5cb2f835cf2d001f47ae51adb.jpg",
+   "category": "screen_photo_blank",
+   "description": "near-black underexposed phone-screen photo",
+   "flags": [
+    "photo_of_screen",
+    "underexposed"
+   ],
+   "near_dup_group": "screen_dark"
+  },
+  {
+   "sorted_index": 319,
+   "file": "pic24_jpg.rf.3428d46fe9e9791cdc93c6e41db75882.jpg",
+   "category": "screen_photo_blank",
+   "description": "green-cast phone-screen photo, content not discernible",
+   "flags": [
+    "photo_of_screen",
+    "color_cast_green"
+   ],
+   "near_dup_group": "screen_green"
+  },
+  {
+   "sorted_index": 320,
+   "file": "pic29_jpg.rf.f87a019ff12fadd8bd3457a5d7e0b5b4.jpg",
+   "category": "screen_photo_blank",
+   "description": "red-cast phone-screen photo, content not discernible",
+   "flags": [
+    "photo_of_screen",
+    "color_cast_red"
+   ],
+   "near_dup_group": "screen_red"
+  },
+  {
+   "sorted_index": 321,
+   "file": "pic30_jpg.rf.bf1ad941ce0f4892f4b8fa268284402f.jpg",
+   "category": "screen_photo_blank",
+   "description": "dark gray blurry phone-screen photo, uninterpretable",
+   "flags": [
+    "photo_of_screen",
+    "underexposed"
+   ],
+   "near_dup_group": "screen_dark_gray"
+  },
+  {
+   "sorted_index": 322,
+   "file": "pic33_jpg.rf.0026e67bed848e81f345fe916ddca2ae.jpg",
+   "category": "screen_photo_blank",
+   "description": "near-black underexposed phone-screen photo",
+   "flags": [
+    "photo_of_screen",
+    "underexposed"
+   ],
+   "near_dup_group": "screen_dark"
+  },
+  {
+   "sorted_index": 323,
+   "file": "pic34_jpg.rf.91d19e14241ccaf414cdb5190ae69e18.jpg",
+   "category": "screen_photo_blank",
+   "description": "green-cast phone-screen photo, content not discernible",
+   "flags": [
+    "photo_of_screen",
+    "color_cast_green"
+   ],
+   "near_dup_group": "screen_green"
+  },
+  {
+   "sorted_index": 324,
+   "file": "pic36_jpg.rf.0922de0e9b78a1e2461388d724fbc539.jpg",
+   "category": "screen_photo_blank",
+   "description": "orange/brown-cast phone-screen photo, content not discernible",
+   "flags": [
+    "photo_of_screen",
+    "color_cast_orange"
+   ],
+   "near_dup_group": "screen_orange"
+  },
+  {
+   "sorted_index": 325,
+   "file": "pic37_jpg.rf.5818221b04c02fbf4d9bd67d10539850.jpg",
+   "category": "screen_photo_blank",
+   "description": "red-cast phone-screen photo, content not discernible",
+   "flags": [
+    "photo_of_screen",
+    "color_cast_red"
+   ],
+   "near_dup_group": "screen_red"
+  },
+  {
+   "sorted_index": 326,
+   "file": "pic38_jpg.rf.fcc1748afa4f28880d4dc42f1cd48d22.jpg",
+   "category": "screen_photo_blank",
+   "description": "red-cast phone-screen photo, content not discernible",
+   "flags": [
+    "photo_of_screen",
+    "color_cast_red"
+   ],
+   "near_dup_group": "screen_red"
+  },
+  {
+   "sorted_index": 327,
+   "file": "pic40_jpg.rf.478d1b14c8647faa1429e9e135a57718.jpg",
+   "category": "skin_closeup_screen",
+   "description": "hairy human skin closeup photographed off phone screen",
+   "flags": [
+    "photo_of_screen",
+    "hair"
+   ],
+   "near_dup_group": "screen_skin_src"
+  },
+  {
+   "sorted_index": 328,
+   "file": "pic42_jpg.rf.557a2c8de601cb7fd6a846161fc397c7.jpg",
+   "category": "screen_photo_blank",
+   "description": "near-black underexposed phone-screen photo",
+   "flags": [
+    "photo_of_screen",
+    "underexposed"
+   ],
+   "near_dup_group": "screen_dark"
+  },
+  {
+   "sorted_index": 329,
+   "file": "pic43_jpg.rf.5ad76f2a4ae190bc973bab6a0e7764ff.jpg",
+   "category": "screen_photo_blank",
+   "description": "near-black underexposed phone-screen photo",
+   "flags": [
+    "photo_of_screen",
+    "underexposed"
+   ],
+   "near_dup_group": "screen_dark"
+  },
+  {
+   "sorted_index": 330,
+   "file": "pic4_jpg.rf.dcd1badaf45275bb22373b2d4c78ad3d.jpg",
+   "category": "screen_photo_blank",
+   "description": "green-cast phone-screen photo, faint hair texture",
+   "flags": [
+    "photo_of_screen",
+    "color_cast_green"
+   ],
+   "near_dup_group": "screen_skin_colorcast"
+  },
+  {
+   "sorted_index": 331,
+   "file": "pic50_jpg.rf.1ccee71983192be93453f23f403ecf02.jpg",
+   "category": "skin_closeup_screen",
+   "description": "gray human skin/hair closeup photographed off phone screen",
+   "flags": [
+    "photo_of_screen",
+    "hair"
+   ],
+   "near_dup_group": "screen_skin_src"
+  },
+  {
+   "sorted_index": 332,
+   "file": "pic54_jpg.rf.911eb2b6d4b5258a86fa55199c2851c7.jpg",
+   "category": "screen_photo_blank",
+   "description": "green-cast recolor of same skin closeup",
+   "flags": [
+    "photo_of_screen",
+    "color_cast_green"
+   ],
+   "near_dup_group": "screen_skin_colorcast"
+  },
+  {
+   "sorted_index": 333,
+   "file": "pic55_jpg.rf.b6f4fab99958d51c9be343b24099a0a5.jpg",
+   "category": "screen_photo_blank",
+   "description": "green-cast recolor of same skin closeup",
+   "flags": [
+    "photo_of_screen",
+    "color_cast_green"
+   ],
+   "near_dup_group": "screen_skin_colorcast"
+  },
+  {
+   "sorted_index": 334,
+   "file": "pic56_jpg.rf.58304a5fb896391461cb8cc17edb6077.jpg",
+   "category": "screen_photo_blank",
+   "description": "orange-cast recolor of same skin closeup",
+   "flags": [
+    "photo_of_screen",
+    "color_cast_orange"
+   ],
+   "near_dup_group": "screen_skin_colorcast"
+  },
+  {
+   "sorted_index": 335,
+   "file": "pic57_jpg.rf.f084240cabe3175cf30f53bbcd34f94e.jpg",
+   "category": "screen_photo_blank",
+   "description": "red-cast recolor of same skin closeup",
+   "flags": [
+    "photo_of_screen",
+    "color_cast_red"
+   ],
+   "near_dup_group": "screen_skin_colorcast"
+  },
+  {
+   "sorted_index": 336,
+   "file": "pic58_jpg.rf.ef4f69356a8d12dac1157a9e8221e543.jpg",
+   "category": "screen_photo_blank",
+   "description": "red-cast recolor of same skin closeup",
+   "flags": [
+    "photo_of_screen",
+    "color_cast_red"
+   ],
+   "near_dup_group": "screen_skin_colorcast"
+  },
+  {
+   "sorted_index": 337,
+   "file": "pic59_jpg.rf.cd939a886d82ea820e280ffab8fcd008.jpg",
+   "category": "screen_photo_blank",
+   "description": "pink/red-cast recolor of same skin closeup",
+   "flags": [
+    "photo_of_screen",
+    "color_cast_red"
+   ],
+   "near_dup_group": "screen_skin_colorcast"
+  },
+  {
+   "sorted_index": 338,
+   "file": "pic5_jpg.rf.ac2a7b82941e05936463ad5fe3dfd6af.jpg",
+   "category": "screen_photo_blank",
+   "description": "green-cast phone-screen photo, faint hair texture",
+   "flags": [
+    "photo_of_screen",
+    "color_cast_green"
+   ],
+   "near_dup_group": "screen_skin_colorcast"
+  },
+  {
+   "sorted_index": 339,
+   "file": "pic61_jpg.rf.2ad61eac459297c5485d47ada62d2133.jpg",
+   "category": "fur_texture",
+   "description": "orange/ginger animal fur texture",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 340,
+   "file": "pic62_jpg.rf.70836c2ac216760799a09da42d17601b.jpg",
+   "category": "fur_texture",
+   "description": "white animal fur texture",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 341,
+   "file": "pic64_jpg.rf.949f8642045425b37c48d044cc3bc75e.jpg",
+   "category": "fur_texture",
+   "description": "black animal fur texture",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 342,
+   "file": "pic65_jpg.rf.4fea6dd8f973df064792c6832e3e5521.jpg",
+   "category": "fur_texture",
+   "description": "brown/black dog fur texture",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 343,
+   "file": "pic68_jpg.rf.238c0476bc2399f7c2037f0302c55f65.jpg",
+   "category": "fur_texture",
+   "description": "dark brown animal fur texture",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 344,
+   "file": "pic69_jpg.rf.96cfa2aa5e65000263b44a6da217fe34.jpg",
+   "category": "fur_texture",
+   "description": "tan/white speckled animal fur texture",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 345,
+   "file": "pic7_jpg.rf.328c15ea227bed802d66695c39fa23eb.jpg",
+   "category": "screen_photo_blank",
+   "description": "red-cast phone-screen photo, content not discernible",
+   "flags": [
+    "photo_of_screen",
+    "color_cast_red"
+   ],
+   "near_dup_group": "screen_red"
+  },
+  {
+   "sorted_index": 346,
+   "file": "pic83_jpg.rf.adc352cff0d211210590426bf1d45686.jpg",
+   "category": "animal_full_body",
+   "description": "beagle full-body studio shot on blue backdrop",
+   "flags": [],
+   "near_dup_group": null
+  },
+  {
+   "sorted_index": 347,
+   "file": "pic8_jpg.rf.3a6aa4f153cb1889b32b27fadaed70d5.jpg",
+   "category": "screen_photo_blank",
+   "description": "red-cast phone-screen photo, content not discernible",
+   "flags": [
+    "photo_of_screen",
+    "color_cast_red"
+   ],
+   "near_dup_group": "screen_red"
+  },
+  {
+   "sorted_index": 348,
+   "file": "pic9_jpg.rf.44015a5a309a2c7b010a144dc378e986.jpg",
+   "category": "screen_photo_blank",
+   "description": "pink/red-cast phone-screen photo, content not discernible",
+   "flags": [
+    "photo_of_screen",
+    "color_cast_red"
+   ],
+   "near_dup_group": "screen_red"
+  },
+  {
+   "sorted_index": 349,
+   "file": "vet-skin-issues-s_1667594728-678x381_jpg.rf.5a4d945784d18b5cbaa6bbdbd0738517.jpg",
+   "category": "animal_vet_exam",
+   "description": "vet in scrubs examining dog's back skin, pink patch visible",
+   "flags": [
+    "human_present",
+    "medical_scene",
+    "possible_lesion"
+   ],
+   "near_dup_group": null
+  }
+ ],
+ "summary": {
+  "counts_by_category": {
+   "animal_full_body": 69,
+   "animal_closeup": 10,
+   "animal_vet_exam": 2,
+   "skin_closeup_screen": 3,
+   "screen_photo_blank": 26,
+   "fur_texture": 6
+  },
+  "valid_healthy_examples": 0,
+  "nonconforming_examples": 116,
+  "animal_content_total": 87,
+  "human_skin_adjacent_degraded": 3,
+  "unusable_screen_photos": 26,
+  "near_dup_groups": {
+   "dogs_125": 1,
+   "dogs_131": 3,
+   "dogs_137": 3,
+   "dogs_141": 3,
+   "dogs_143": 3,
+   "dogs_147": 3,
+   "dogs_151": 3,
+   "dogs_152": 3,
+   "dogs_153": 3,
+   "dogs_154": 3,
+   "dogs_162": 3,
+   "dogs_164": 3,
+   "dogs_169": 3,
+   "dogs_231": 2,
+   "dogs_255": 2,
+   "dogs_276": 2,
+   "dogs_279": 3,
+   "lab_headshot": 2,
+   "screen_skin_src": 3,
+   "screen_dark": 7,
+   "screen_dark_gray": 2,
+   "screen_green": 2,
+   "screen_red": 6,
+   "screen_orange": 1,
+   "screen_skin_colorcast": 8
+  },
+  "images_in_near_dup_groups": 77,
+  "flag_counts": {
+   "noise_speckle": 41,
+   "human_present": 23,
+   "text_overlay_datestamp": 3,
+   "scene_street": 5,
+   "annotation_overlay_red_circle": 3,
+   "medical_scene": 2,
+   "photo_of_screen": 29,
+   "hair_scalp": 1,
+   "underexposed": 9,
+   "color_cast_green": 6,
+   "color_cast_red": 9,
+   "color_cast_orange": 2,
+   "hair": 2,
+   "possible_lesion": 1
+  },
+  "notable": [
+   "46-file 'dogs' block = only ~16 unique street-dog scenes stored as speckle-noise augmented near-duplicate triplets/pairs",
+   "31-file 'images-*' block = dog stock photos (pet-food/vet-care marketing style)",
+   "26 'pic*' files = photos of a phone screen, mostly underexposed or monochrome red/green/orange color casts; pic54-59/4/5 are the SAME skin closeup recolored into green/orange/red casts",
+   "6 'pic*' files are flat animal-fur textures",
+   "dogs_279 triplet has a red circle annotation drawn on the image; dogs_143 triplet carries a camera date-stamp overlay",
+   "vet-skin-issues and images-35 are veterinary exam scenes; vet-skin-issues shows a visible skin patch being examined (possible lesion) despite Healthy label",
+   "only 3/116 files contain any human skin at all, and those are low-quality photos of a phone screen (pic0, pic40, pic50)"
+  ]
+ }
+}

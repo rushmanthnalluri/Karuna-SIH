@@ -1,0 +1,42 @@
+{
+  "agent_id": "agent-032",
+  "task": "Define safe HSV augmentation ranges (hsv_h, hsv_s, hsv_v) for ultralytics classify training, grounded in per-class HSV statistics of TRAIN_CLEAN_v2, protecting erythema (redness) as a diagnostic feature while allowing realistic field-photo brightness/saturation variation.",
+  "status": "completed",
+  "timestamp": "2026-08-25T09:25:30Z",
+  "samples_evaluated": 900,
+  "findings": [
+    "RECOMMENDED POLICY for ultralytics classify: hsv_h=0.01, hsv_s=0.25, hsv_v=0.4 (plus auto_augment=None so ColorJitter is not bypassed by RandAugment/AugMix).",
+    "Verified mechanics in installed ultralytics 8.4.127: classify training maps hsv_* directly to torchvision ColorJitter(brightness=hsv_v, contrast=hsv_v, saturation=hsv_s, hue=hsv_h); hue=h means an ADDITIVE shift uniform in +/-h*360 degrees with wraparound (not the multiplicative LUT used by detect).",
+    "Erythema is discriminative in TRAIN_CLEAN_v2: mean fraction of strongly-red pixels (OpenCV H<=10 or H>=170, S>=60, V>=40) is 0.144 Dermatitis / 0.174 Fungal_infections / 0.151 ringworm vs 0.111 Healthy / 0.065 Hypersensitivity / 0.056 demodicosis. Whole-image sat-weighted mean hue (36.5-51.0 OpenCV units, orange-brown) barely separates classes, so the signal is LOCAL redness, not global hue.",
+    "Hue stress test (worst-case shift applied to 100 imgs/class): at the ultralytics default hsv_h=0.015 (+/-5.4 deg), a maximally jittered Healthy image reaches red_frac 0.157, exceeding an oppositely jittered Dermatitis (0.097) - hue jitter both fabricates erythema on Healthy and erases it on lesion classes; at h=0.02-0.05 class ordering by redness fully inverts (Healthy red_frac up to 0.29).",
+    "At hsv_h=0.01 (+/-3.6 deg max, ~+/-1.8 deg typical since the draw is uniform) class ordering by red_frac is preserved at BOTH worst-case tails (Dermatitis 0.112/0.162 vs Healthy 0.067/0.136), so 0.01 is the largest safe value; 0.005 if a more conservative margin is wanted.",
+    "Saturation stress: sf=0.7/1.3 (s=0.3) keeps ordering but ringworm's red_frac at the extreme low tail (0.078) dips below Healthy (0.091); at s=0.25 (sf 0.75-1.25) ordering is preserved at both tails. Default s=0.4 washes erythema out badly (ringworm 0.051 vs Healthy 0.079 at sf=0.6). Recommend hsv_s=0.25.",
+    "Value stress: brightness/contrast jitter at v=0.4 (factor 0.6-1.4) leaves red_frac nearly unchanged (Dermatitis 0.129-0.149) and preserves all ordering, while directly training robustness to the exposure/quality variation that caused Phase-1 collapse. Note ultralytics couples contrast=hsv_v with brightness, which is acceptable here.",
+    "Per-class image stats (150 imgs/class, 224px): mean_sat 57-79/255 with large per-image spread (std 23-56) and mean_val 118-151 (std 22-43) - the dataset already spans wide illumination, so moderate S and strong V jitter match realistic within-dataset variation."
+  ],
+  "metrics": {
+    "hsv_h": 0.01,
+    "hsv_s": 0.25,
+    "hsv_v": 0.4,
+    "auto_augment": "None",
+    "hsv_h_max_shift_deg": 3.6,
+    "rejected_defaults": {"hsv_h": 0.015, "hsv_s": 0.4, "hsv_v": 0.4},
+    "red_frac_by_class_100img_sample": {"Dermatitis": 0.1444, "Fungal_infections": 0.1743, "Healthy": 0.1112, "Hypersensitivity": 0.0652, "demodicosis": 0.0563, "ringworm": 0.1505},
+    "mean_hue_satweighted_opencv_0_179": {"Dermatitis": 36.5, "Fungal_infections": 49.7, "Healthy": 37.2, "Hypersensitivity": 51.0, "demodicosis": 39.0, "ringworm": 42.6},
+    "worstcase_red_frac_at_hue_0.01": {"Dermatitis": [0.112, 0.162], "Healthy": [0.067, 0.136], "ringworm": [0.117, 0.168]},
+    "worstcase_red_frac_at_hue_0.015_ordering_inverted": {"Healthy_neg_shift": 0.157, "Dermatitis_pos_shift": 0.097},
+    "worstcase_red_frac_at_sat_0.25": {"ringworm_sf0.75": 0.096, "Healthy_sf0.75": 0.066},
+    "worstcase_red_frac_at_val_0.4": {"Dermatitis": [0.129, 0.149], "Healthy": [0.099, 0.115]}
+  },
+  "failures": [],
+  "evidence": [
+    "HSV stats computed from D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean (150 imgs/class for base stats, 100/class for stress tests; seed 42; cv2 HSV on 224x224 RGB) using .venv-eval python; read-only access.",
+    "Augmentation semantics confirmed by inspecting ultralytics.data.augment.classify_augmentations source (ultralytics 8.4.127): T.ColorJitter(brightness=hsv_v, contrast=hsv_v, saturation=hsv_s, hue=hsv_h)."
+  ],
+  "confidence": 0.85,
+  "limitations": [
+    "Stress tests used worst-case constant shifts on full frames; actual ColorJitter draws uniformly per image and per channel, so real-world impact is milder than the tails reported - limits were still chosen so ordering survives even at the tails.",
+    "Whole-frame red_frac includes background/fur redness, not segmented lesions; a lesion-masked analysis could tighten bounds further but was out of scope for a read-only photometric policy.",
+    "Values are a policy recommendation only; final validation of the augmentation policy belongs to the training/selection wave using VALIDATION split only."
+  ]
+}

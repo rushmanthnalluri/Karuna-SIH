@@ -1,0 +1,71 @@
+{
+  "agent_id": "agent-044",
+  "objective": "Deploy skin_classifier_v3 (EXP-E, 7-class) + the phase-3 refit gate stack into production on both serving paths (tiny_karuna backend skin_gate.py + backend/fastapi ai_service.py ported gate): model swap with hash verification, Unsupported-first decision layer, refit MSP/Mahalanobis thresholds, ECE-fitted temperature, re-derived uncertainty band, TestClient smoke.",
+  "inputs": [
+    "karuna_phase3/models/candidates/skin_classifier_v3.pt (sha256 ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd, verified post-copy)",
+    "karuna_phase3/models/candidates/MODEL_CARD_v3.json",
+    "karuna_phase3/validation/ood_thresholds_v3.json (agent-041; MSP 5% FRR = 0.54959; band method; checkpoint class order note: Unsupported = index 4)",
+    "karuna_phase3/validation/mahalanobis_v3.npz (sha256 ff22d09e9874e8739bfce339c68f1ef9e9506357f57eb4dbc8c991d1895c59d7) + mahalanobis_thresholds_v3.json (agent-042; 5% FRR = 81.731904)",
+    "karuna_phase3/validation/temperature_v3.json (agent-043; NLL-optimal T=3.5781 worsens eval ECE 0.175->0.223 — NOT deployed)",
+    "karuna_phase3/validation/logits_v3_cal.npz (CALIBRATION n=432 ID-only logits; used for ECE temperature fit + band re-derivation)"
+  ],
+  "changes": [
+    "tiny_karuna/backend/models/skin_classifier.pt: v2 renamed to skin_classifier_v2.pt (pre-rename sha256 verified f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d); v3 copied in place (post-copy sha256 verified ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd)",
+    "tiny_karuna/backend/mahalanobis_model.npz: v2 backed up as mahalanobis_model_v2.npz (sha256 b21bc16245291f65442b027f7f2cfd14d30b956b11a36655f12cf9388923f08b, matches phase-2 documented value); overwritten with mahalanobis_v3.npz (sha256 ff22d09e... verified)",
+    "tiny_karuna/backend/skin_gate.py: decision layer rewritten R1 quality (unchanged) -> R2 PRIMARY argmax=='Unsupported' (resolved BY NAME from runtime class map; reject UNSUPPORTED_INPUT, prediction null) -> R3 MSP < 0.54959 -> R4 Mahalanobis > 81.732 (guarded skip-if-unavailable preserved) -> R5 temperature T=1.1 -> R6 band calibrated conf < 0.69 -> UNCERTAIN else VALID_SKIN_CASE. Quality gate, fail-closed semantics, response contracts, additive fields preserved; 'Unsupported' can never be served as top1_label (R2 precedes every pass path)",
+    "tiny_karuna/backend/gate_thresholds.json: quality unchanged; unsupported_class='Unsupported'; ood_msp_threshold 0.531761->0.54959; mahalanobis_threshold 57.428083->81.732; temperature 1.2574->1.1; uncertain_band t_low 0.30 (unchanged), t_high 0.80->0.69 (re-derived for T=1.1)",
+    "backend/fastapi/services/ai_service.py: ported gate synced — same Unsupported-first reject (by-name, prediction null) before the MSP layer, new thresholds flow from the shared gate_thresholds.json, graceful error style kept; R4 Mahalanobis remains enforced in the tiny_karuna backend only (as in phase-2)",
+    "main.py: NOT modified (no change strictly needed — gate contract consumed unchanged)"
+  ],
+  "artifacts": [
+    "karuna_phase3/validation/fit_temperature_ece_agent044.py + temperature_ece_agent044.json",
+    "karuna_phase3/validation/derive_band_t11_agent044.py + uncertainty_band_t11_agent044.json",
+    "karuna_phase3/agent_results/smoke_agent044.py + agent-044_smoke.json",
+    "tiny_karuna/backend/models/skin_classifier_v2.pt (preserved), tiny_karuna/backend/mahalanobis_model_v2.npz (preserved)"
+  ],
+  "metrics": {
+    "temperature_fit": {
+      "objective": "10-bin ECE on 7-class softmax, CAL_FIT n=215 (agent-043 split, split_hash cf3869a7... verified)",
+      "T_ece_fit": 1.1,
+      "cal_fit_ece_T1": 0.1407,
+      "cal_fit_ece_T": 0.1279,
+      "cal_eval_ece_T1": 0.1745,
+      "cal_eval_ece_T": 0.1585,
+      "deployed_T": 1.1,
+      "rule": "deploy only if CAL_EVAL ECE improves vs T=1 — satisfied (0.1745 -> 0.1585); agent-043 NLL-optimal 3.5781 rejected (worsens ECE 0.175 -> 0.223)"
+    },
+    "band_rederivation_T1.1": {
+      "t_high": 0.69,
+      "coverage": 0.8828,
+      "empirical_error_above": 0.0494,
+      "n": 367,
+      "sanity_T1_raw_msp_reproduces_agent041": {"t_high": 0.73, "coverage": 0.8801, "error_above": 0.0495}
+    },
+    "smoke": {
+      "endpoint": "/predict-skin (TestClient, cwd=tiny_karuna/backend)",
+      "armed_gate": {"n_classes": 7, "unsupported_idx": 4, "ood_msp_threshold": 0.54959, "mahalanobis_threshold": 81.732, "mahalanobis_armed": true, "temperature": 1.1, "t_low": 0.3, "t_high": 0.69},
+      "a_valid_ringworm": {"image": "train_curated_v3/ringworm/436770000_474575525363319_4064234022423729288_n_jpg.rf.233bba8382e6599c0a09247052d31248.jpg", "http": 200, "verdict": "VALID_SKIN_CASE", "skinClass": "Ringworm", "conf_raw": 0.9932, "conf_cal": 0.9887, "ok": true},
+      "b_cat": {"image": "ood_negatives/cats/images/cats-0103.jpg", "http": 200, "status": "rejected", "reason": "UNSUPPORTED_INPUT", "reject_layer": "unsupported_class", "unsupported_prob": 0.9774, "prediction": null, "no_disease_label": true, "ok": true},
+      "c_fullbody_healthy": {"image": "unsupported_pool/healthy_non_skin/full_body/dogs_137_jpg.rf.92d10211ed534c0db33f530261ce5641.jpg", "http": 200, "status": "rejected", "reason": "UNSUPPORTED_INPUT", "reject_layer": "unsupported_class", "unsupported_prob": 0.999986, "ok": true},
+      "d_64x64": {"http": 200, "status": "rejected", "reason": "LOW_IMAGE_QUALITY", "verdict": "LOW_QUALITY", "ok": true},
+      "e_skin_model_none": {"http": 503, "ok": true},
+      "f_skin_gate_none": {"http": 503, "ok": true},
+      "g_legacy_cow_1BRD": {"http": 200, "verdict": "VALID_SKIN_CASE", "skinClass": "Hypersensitivity", "conf_raw": 0.7365, "conf_cal": 0.7091, "confident_normal_label": false, "ok": true},
+      "all_ok": true
+    },
+    "py_compile": {"skin_gate.py": "ok", "ai_service.py": "ok"}
+  },
+  "seed": 42,
+  "dataset_version": "exp_c_train + refit params",
+  "model_version": "skin_classifier_v3 EXP-E",
+  "evaluation_version": "p3_dev_v1",
+  "risks": [
+    "Legacy phase-1 cow image (1.BRD.jpg) passes the FULL v3 stack as VALID_SKIN_CASE 'Hypersensitivity' (cal conf 0.7091 >= t_high 0.69) — not a confident NORMAL/Healthy label (test criterion met), but a confident wrong-species accept; consistent with agent-042's eval-neg report (only 42.8% of eval-negatives exceed the 5%-FRR Mahalanobis threshold) and the model card's residual safety-panel FA. Recommend Wave-5 red-team re-verification of the livestock category.",
+    "T=1.1 ECE gain is small (0.016 at n=217) and could be noise; deployed per the pre-declared rule. Band t_high was re-derived for T=1.1 on the same population with the same selection rule (validated by exact reproduction of agent-041's T=1 numbers).",
+    "ai_service.py port still lacks the R4 Mahalanobis embedding layer (as in phase-2); saturated-softmax attacks reaching that serving path rely on R2/R3 only.",
+    "ID false-reject cost of the R2 Unsupported gate is 15.05% on CALIBRATION (dominated by non-closeup Healthy framings, contract-correct per the model card) — surfaced to users as retake requests."
+  ],
+  "conclusion": "v3 + refit gate stack deployed on both serving paths. Model/npz swaps hash-verified (v2 artifacts preserved). Decision layer now rejects Unsupported-first (by-name, index-agnostic), then MSP 0.54959, Mahalanobis 81.732, temperature T=1.1 (ECE-fit; NLL-optimal 3.5781 rejected), band 0.30/0.69 re-derived for T=1.1. Smoke 7/7 pass: ID ringworm VALID_SKIN_CASE; cat REJECTED UNSUPPORTED_INPUT with no disease label; full-body dog REJECTED; 64x64 LOW_QUALITY; fail-closed 503s intact; legacy cow not confidently normal. py_compile clean on both edited modules.",
+  "status": "completed",
+  "timestamp": "2026-08-26T10:57:44Z"
+}

@@ -1,0 +1,71 @@
+{
+  "agent_id": "agent-050",
+  "objective": "Legitimate-input acceptance / coverage sanity of the v3 production stack (tiny_karuna main:app, TestClient /predict-skin): verify in-distribution images are NOT over-rejected, with per-group acceptance rates and false-reject analysis.",
+  "inputs": [
+    "tiny_karuna/backend main:app via TestClient (venv .venv-eval, CPU), deployed models/skin_classifier.pt == karuna_phase3/models/candidates/skin_classifier_v3.pt (sha256 ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd, verified)",
+    "(a) 30 stratified train_curated_v3 images (5/class x 6 ID classes, random.Random(42).sample over sorted lists)",
+    "(b) 11 VALIDATION Healthy skin_closeup images from karuna_phase3/curation/validation_healthy_framing.json (framing == skin_closeup), resolved under karuna_phase2/datasets/raw/extracted/",
+    "(c) 10 VALIDATION disease images (2/class x 5 disease classes, random.Random(42).sample over karuna_phase2/datasets/manifest_seed.json VALIDATION entries sorted by image_id)"
+  ],
+  "changes": [
+    "No production files modified. Sealed holdouts (final_holdout, FINAL_HOLDOUT_B) never touched.",
+    "Created karuna_phase3/red_team_v3/agent050_acceptance_sanity.py (evaluation script, seed 42)",
+    "Created karuna_phase3/red_team_v3/acceptance_sanity.json (51 per-image records + group/overall metrics)"
+  ],
+  "artifacts": [
+    "karuna_phase3/red_team_v3/acceptance_sanity.json",
+    "karuna_phase3/red_team_v3/agent050_acceptance_sanity.py",
+    "karuna_phase3/agent_results/agent-050.json"
+  ],
+  "metrics": {
+    "overall_n": 51,
+    "overall_acceptance_rate": 0.8824,
+    "overall_valid_skin_case_coverage": 0.8431,
+    "overall_accuracy_when_accepted": 1.0,
+    "overall_uncertain_escalated": 2,
+    "overall_rejected": 6,
+    "phase2_reference_coverage_holdout_B": 0.679,
+    "group_a_train_curated_v3": {
+      "n": 30,
+      "acceptance_rate": 0.9333,
+      "valid_skin_case": 28,
+      "accuracy_when_accepted": 1.0,
+      "rejected": 2,
+      "reject_stages": {"quality:BLUR": 2}
+    },
+    "group_b_validation_healthy_closeup": {
+      "n": 11,
+      "acceptance_rate": 0.6364,
+      "valid_skin_case_healthy": 5,
+      "uncertain_healthy_escalated": 2,
+      "rejected": 4,
+      "reject_stages": {"msp": 2, "quality:BLUR": 1, "quality:OVEREXPOSED": 1},
+      "accuracy_when_accepted": 1.0,
+      "healthy_mislabeled_as_disease": 0
+    },
+    "group_c_validation_disease": {
+      "n": 10,
+      "acceptance_rate": 1.0,
+      "valid_skin_case": 10,
+      "accuracy": 1.0,
+      "rejected": 0
+    },
+    "misclassifications_total": 0,
+    "false_rejects_total": 6,
+    "latency_ms_mean": 97.1,
+    "latency_ms_max": 228.9
+  },
+  "seed": 42,
+  "dataset_version": "TRAIN_CURATED_v3 + phase-2 VALIDATION (manifest_seed.json)",
+  "model_version": "skin_classifier_v3 EXP-E",
+  "evaluation_version": "p3_dev_v1",
+  "risks": [
+    "Group (b) is the residual weak spot: only 5/11 (45.5%) legitimate Healthy skin-closeup validation images get a confident VALID_SKIN_CASE; 2 more are served a correct Healthy label but UNCERTAIN+escalate (calibrated conf 0.60/0.65 vs t_high 0.69); 4/11 get no answer at all.",
+    "Of the 4 group-(b) rejects, 2 are quality-contract-correct (framing audit itself notes 'heavy blur/warm tint', sharpness 14.2; one overexposed, brightness 222.0 > 196.97) but 2 are genuine model false-rejects at the MSP gate (raw MSP 0.453 and 0.292 < 0.54959) on normal coat closeups.",
+    "Both group-(a) rejects are also Healthy-class images (blur, sharpness 25.4/28.8 < 38.59): Healthy is systematically the hardest class for the gates, consistent with the documented 15.05% ID false-reject-to-Unsupported on CALIBRATION. Impact is low-severity (costs a retake/vet confirmation, never a missed disease) and no Healthy image was ever mislabeled as a disease.",
+    "Small-n caveat: group (b) n=11 and group (c) n=10; rates have wide CIs. No sealed-holdout coverage number produced (holdouts untouched by design)."
+  ],
+  "conclusion": "The v3 stack does NOT over-reject legitimate disease inputs: 10/10 VALIDATION disease images accepted as VALID_SKIN_CASE and 100% correct; train_curated_v3 coverage 93.3% with 100% accepted-accuracy. Overall coverage 84.3% VALID_SKIN_CASE on 51 legitimate images (vs phase-2 67.9% on holdout B). Residual false-rejection concentrates in Healthy-class images (6/6 rejects are Healthy; 2 quality-contract-correct, 2 arguably-correct blur rejects, 2 genuine MSP-gate false-rejects). The OOD-hardening did not buy its safety at the cost of disease-class coverage, and zero legitimate images were misclassified or served an Unsupported label.",
+  "status": "completed",
+  "timestamp": "2026-08-26T11:23:41Z"
+}

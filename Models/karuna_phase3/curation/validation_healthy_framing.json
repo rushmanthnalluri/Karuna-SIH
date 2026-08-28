@@ -1,0 +1,446 @@
+{
+ "audit": "validation_healthy_framing",
+ "agent_id": "agent-031",
+ "dataset_version": "TRAIN_CURATED_v3",
+ "seed": 42,
+ "label_definitions": {
+  "skin_closeup": "skin/coat fills frame (no whole dog, no face focus)",
+  "full_body": "whole dog visible",
+  "non_skin_framing": "face/paws/other non-skin focus",
+  "ambiguous": "cannot confidently classify (blur/exposure/occlusion)"
+ },
+ "images": [
+  {
+   "image_id": "KARUNA-DS-003296",
+   "rel": "valid/Healthy/00_jpg.rf.989c3aa2f2efb8e45b6994ba3685e646.jpg",
+   "framing": "skin_closeup",
+   "notes": "coat closeup fills frame"
+  },
+  {
+   "image_id": "KARUNA-DS-003297",
+   "rel": "valid/Healthy/017_jpg.rf.39654cd64e575086f83d2d7390cc9dd1.jpg",
+   "framing": "skin_closeup",
+   "notes": "coat closeup"
+  },
+  {
+   "image_id": "KARUNA-DS-003298",
+   "rel": "valid/Healthy/071_jpg.rf.724ce80e25927217427dc39c552f9e25.jpg",
+   "framing": "skin_closeup",
+   "notes": "dark coat closeup"
+  },
+  {
+   "image_id": "KARUNA-DS-003299",
+   "rel": "valid/Healthy/082_jpg.rf.b6914e657357ac23c2f619e3a06c67f4.jpg",
+   "framing": "full_body",
+   "notes": "whole dog standing in grass"
+  },
+  {
+   "image_id": "KARUNA-DS-003304",
+   "rel": "valid/Healthy/HEALTHY_003_jpg.rf.f10589f91f5777fa12d8d69453ab3484.jpg",
+   "framing": "skin_closeup",
+   "notes": "fur closeup, heavy blur/warm tint"
+  },
+  {
+   "image_id": "KARUNA-DS-003306",
+   "rel": "valid/Healthy/HEALTHY_007_jpg.rf.779922676422851675b5c3843b3b4df0.jpg",
+   "framing": "full_body",
+   "notes": "agility dog, rotated 180 in file"
+  },
+  {
+   "image_id": "KARUNA-DS-003307",
+   "rel": "valid/Healthy/HEALTHY_010_jpg.rf.2bee7dc42ec3b219a5166c7659b9fd21.jpg",
+   "framing": "non_skin_framing",
+   "notes": "face/head closeup (crested)"
+  },
+  {
+   "image_id": "KARUNA-DS-003308",
+   "rel": "valid/Healthy/HEALTHY_011_jpg.rf.1f24d5fbeef1d0818f5a9de8077aa269.jpg",
+   "framing": "skin_closeup",
+   "notes": "coat closeup, reddish patches are coat color"
+  },
+  {
+   "image_id": "KARUNA-DS-003309",
+   "rel": "valid/Healthy/HEALTHY_013_jpg.rf.caf840010c1c8a6d434809c878ae5c31.jpg",
+   "framing": "non_skin_framing",
+   "notes": "puppy face closeup, rotated 180"
+  },
+  {
+   "image_id": "KARUNA-DS-003311",
+   "rel": "valid/Healthy/HEALTHY_017_jpg.rf.688fb6d00a8f9d22e5d93ef8e2f32136.jpg",
+   "framing": "non_skin_framing",
+   "notes": "beagle face closeup"
+  },
+  {
+   "image_id": "KARUNA-DS-003312",
+   "rel": "valid/Healthy/HEALTHY_017_jpg.rf.cb9eecb6b720e4f959c43d106c51d589.jpg",
+   "framing": "non_skin_framing",
+   "notes": "same face, rotated 180"
+  },
+  {
+   "image_id": "KARUNA-DS-003313",
+   "rel": "valid/Healthy/HEALTHY_018_jpg.rf.4753719a40395e8ecdf213e785a3d960.jpg",
+   "framing": "non_skin_framing",
+   "notes": "head+chest frontal, face dominant"
+  },
+  {
+   "image_id": "KARUNA-DS-003316",
+   "rel": "valid/Healthy/HEALTHY_020_jpg.rf.c824e8c72f8ef628301a1663688e227e.jpg",
+   "framing": "full_body",
+   "notes": "small dog whole body, rotated 180"
+  },
+  {
+   "image_id": "KARUNA-DS-003317",
+   "rel": "valid/Healthy/HEALTHY_021_jpg.rf.4e0fc9e73bf2a2b06768e8c6d9588ee9.jpg",
+   "framing": "full_body",
+   "notes": "spaniel whole body"
+  },
+  {
+   "image_id": "KARUNA-DS-003320",
+   "rel": "valid/Healthy/HEALTHY_027_jpg.rf.242891ab82ccede6887e39701903d905.jpg",
+   "framing": "ambiguous",
+   "notes": "severe blur/overexposure, uninterpretable orange wash"
+  },
+  {
+   "image_id": "KARUNA-DS-003323",
+   "rel": "valid/Healthy/HEALTHY_033_jpg.rf.f3ecbd6a2604b027533f1b1d63bb5314.jpg",
+   "framing": "full_body",
+   "notes": "shaggy dog whole body"
+  },
+  {
+   "image_id": "KARUNA-DS-003324",
+   "rel": "valid/Healthy/HEALTHY_034_jpg.rf.ac6f402da6b46949aca0db4e5af80655.jpg",
+   "framing": "full_body",
+   "notes": "collie whole body, white bg"
+  },
+  {
+   "image_id": "KARUNA-DS-003327",
+   "rel": "valid/Healthy/HEALTHY_048_jpg.rf.7ffbae0f1437672e070750a34e73236d.jpg",
+   "framing": "full_body",
+   "notes": "spotted dog whole body, rotated 180"
+  },
+  {
+   "image_id": "KARUNA-DS-003329",
+   "rel": "valid/Healthy/HEALTHY_050_jpg.rf.9d3f19e2e3d2999fb9600f9bda2d7663.jpg",
+   "framing": "skin_closeup",
+   "notes": "fur closeup"
+  },
+  {
+   "image_id": "KARUNA-DS-003330",
+   "rel": "valid/Healthy/HEALTHY_053_jpg.rf.7a61e88453c93e047f81eab95e7b84f4.jpg",
+   "framing": "skin_closeup",
+   "notes": "fur closeup"
+  },
+  {
+   "image_id": "KARUNA-DS-003333",
+   "rel": "valid/Healthy/HEALTHY_057_jpg.rf.d9739493d4e2ae8a801767d5934a9833.jpg",
+   "framing": "skin_closeup",
+   "notes": "fur closeup"
+  },
+  {
+   "image_id": "KARUNA-DS-003334",
+   "rel": "valid/Healthy/HEALTHY_057_jpg.rf.da0a23a68808fee7a2fa3a6f11d6d706.jpg",
+   "framing": "skin_closeup",
+   "notes": "fur closeup, same source as 003333"
+  },
+  {
+   "image_id": "KARUNA-DS-003336",
+   "rel": "valid/Healthy/Image_10_jpg.rf.f0dc276e4aaa368353060290d266039b.jpg",
+   "framing": "non_skin_framing",
+   "notes": "poodle face closeup"
+  },
+  {
+   "image_id": "KARUNA-DS-003338",
+   "rel": "valid/Healthy/Image_15_jpg.rf.1c1726016c2721aa16f939a7c193c391.jpg",
+   "framing": "non_skin_framing",
+   "notes": "husky head/face closeup"
+  },
+  {
+   "image_id": "KARUNA-DS-003339",
+   "rel": "valid/Healthy/Image_18_jpg.rf.c64dd20eb93bd0404b10bdb78d7947d4.jpg",
+   "framing": "non_skin_framing",
+   "notes": "husky puppy face closeup"
+  },
+  {
+   "image_id": "KARUNA-DS-003340",
+   "rel": "valid/Healthy/Image_1_jpg.rf.8f39858cc077ae4c7f5ea8d8cf681d53.jpg",
+   "framing": "skin_closeup",
+   "notes": "fur closeup"
+  },
+  {
+   "image_id": "KARUNA-DS-003341",
+   "rel": "valid/Healthy/Image_1_jpg.rf.f444e810b2e287559988dcdfcd05e6e7.jpg",
+   "framing": "skin_closeup",
+   "notes": "fur closeup, same source as 003340"
+  },
+  {
+   "image_id": "KARUNA-DS-003342",
+   "rel": "valid/Healthy/Image_22_jpg.rf.ef0ab54e7b427d957f107dc9f4ca39f8.jpg",
+   "framing": "non_skin_framing",
+   "notes": "husky face closeup on deck"
+  },
+  {
+   "image_id": "KARUNA-DS-003343",
+   "rel": "valid/Healthy/Image_23_jpg.rf.6395b6d2ed22f4005217b672a739169a.jpg",
+   "framing": "non_skin_framing",
+   "notes": "husky face closeup"
+  },
+  {
+   "image_id": "KARUNA-DS-003345",
+   "rel": "valid/Healthy/Image_24_jpg.rf.909e14b45705d8717e07a508a9423dca.jpg",
+   "framing": "full_body",
+   "notes": "poodle whole body"
+  },
+  {
+   "image_id": "KARUNA-DS-003347",
+   "rel": "valid/Healthy/Image_25_jpg.rf.0a9dbe30d2da7060faeeb216b4da7b41.jpg",
+   "framing": "full_body",
+   "notes": "white poodle whole body"
+  },
+  {
+   "image_id": "KARUNA-DS-003350",
+   "rel": "valid/Healthy/Image_30_jpg.rf.bfa1683448777c9a486574d32d3923b9.jpg",
+   "framing": "non_skin_framing",
+   "notes": "poodle face closeup"
+  },
+  {
+   "image_id": "KARUNA-DS-003351",
+   "rel": "valid/Healthy/Image_3_jpg.rf.43497e7b729341662bc05d4977810249.jpg",
+   "framing": "full_body",
+   "notes": "black poodle lying, whole body"
+  },
+  {
+   "image_id": "KARUNA-DS-003352",
+   "rel": "valid/Healthy/Image_7_jpg.rf.185fc9bb5bf422a54da38a0584d6dd44.jpg",
+   "framing": "non_skin_framing",
+   "notes": "husky face closeup"
+  },
+  {
+   "image_id": "KARUNA-DS-003354",
+   "rel": "valid/Healthy/Puppy-Basics-Keeping-Your-Puppy-s-Skin-and-Coat-Healthy-mob_png_jpg.rf.406f18c6bfe3ce5ab3dd4368ef5c5c89.jpg",
+   "framing": "non_skin_framing",
+   "notes": "dog head/face closeup, tongue out"
+  },
+  {
+   "image_id": "KARUNA-DS-003358",
+   "rel": "valid/Healthy/dogs_005_jpg.rf.6cd4402af1b5c93dcf5ebb7863e521d6.jpg",
+   "framing": "non_skin_framing",
+   "notes": "lab face closeup, salt-pepper noise bg"
+  },
+  {
+   "image_id": "KARUNA-DS-003363",
+   "rel": "valid/Healthy/dogs_013_jpg.rf.6ffdd311ab1a25329b8e7520b7913282.jpg",
+   "framing": "non_skin_framing",
+   "notes": "golden face closeup"
+  },
+  {
+   "image_id": "KARUNA-DS-003365",
+   "rel": "valid/Healthy/dogs_014_jpg.rf.2119c262b15b2264727357124b118439.jpg",
+   "framing": "full_body",
+   "notes": "puppy sitting whole body"
+  },
+  {
+   "image_id": "KARUNA-DS-003368",
+   "rel": "valid/Healthy/dogs_028_jpg.rf.8ccb5c8abc03765229d55779dbf1c464.jpg",
+   "framing": "non_skin_framing",
+   "notes": "boxer head+chest, face dominant"
+  },
+  {
+   "image_id": "KARUNA-DS-003372",
+   "rel": "valid/Healthy/dogs_039_jpg.rf.c5744fda3daa1701bab0e0e10223a5da.jpg",
+   "framing": "non_skin_framing",
+   "notes": "beagle puppy face closeup"
+  },
+  {
+   "image_id": "KARUNA-DS-003373",
+   "rel": "valid/Healthy/dogs_039_jpg.rf.c9de894b71581bc26fc4f139979e3045.jpg",
+   "framing": "non_skin_framing",
+   "notes": "same face, lower noise"
+  },
+  {
+   "image_id": "KARUNA-DS-003374",
+   "rel": "valid/Healthy/dogs_040_jpg.rf.e4eaf28ca48e3a378df2271b7e31f8a5.jpg",
+   "framing": "full_body",
+   "notes": "GSD jumping, whole body"
+  },
+  {
+   "image_id": "KARUNA-DS-003376",
+   "rel": "valid/Healthy/dogs_041_jpg.rf.1b26300c8a13838b90dbe655ea80a73d.jpg",
+   "framing": "non_skin_framing",
+   "notes": "cocker head profile closeup"
+  },
+  {
+   "image_id": "KARUNA-DS-003378",
+   "rel": "valid/Healthy/dogs_046_jpg.rf.1652d696f49319457443f2adade1eb7a.jpg",
+   "framing": "non_skin_framing",
+   "notes": "choc lab head closeup"
+  },
+  {
+   "image_id": "KARUNA-DS-003380",
+   "rel": "valid/Healthy/dogs_054_jpg.rf.8ba6cc962df4a64e1c61d315e7b0f75c.jpg",
+   "framing": "full_body",
+   "notes": "CKCS sitting, whole body"
+  },
+  {
+   "image_id": "KARUNA-DS-003381",
+   "rel": "valid/Healthy/dogs_056_jpg.rf.b9d026c4e3dcc57a74a769c03739f2ef.jpg",
+   "framing": "non_skin_framing",
+   "notes": "black lab head holding fish"
+  },
+  {
+   "image_id": "KARUNA-DS-003387",
+   "rel": "valid/Healthy/dogs_088_jpg.rf.cd715d8abf153354c122ae0113395d6d.jpg",
+   "framing": "non_skin_framing",
+   "notes": "golden head+vest, head dominant"
+  },
+  {
+   "image_id": "KARUNA-DS-003391",
+   "rel": "valid/Healthy/dogs_118_jpg.rf.927cb1334e65d058c235264231318758.jpg",
+   "framing": "full_body",
+   "notes": "malinois lying whole body, shutterstock watermark"
+  },
+  {
+   "image_id": "KARUNA-DS-003393",
+   "rel": "valid/Healthy/dogs_122_jpg.rf.380037109b56e09bcbee071169244cf0.jpg",
+   "framing": "full_body",
+   "notes": "pariah dog walking, whole body"
+  },
+  {
+   "image_id": "KARUNA-DS-003396",
+   "rel": "valid/Healthy/dogs_136_jpg.rf.5c3a01acd531c3eb85ae4de5ea9f800b.jpg",
+   "framing": "full_body",
+   "notes": "dog lying whole body, shutterstock watermark"
+  },
+  {
+   "image_id": "KARUNA-DS-003398",
+   "rel": "valid/Healthy/dogs_145_jpg.rf.5afc07c36f851887f7bceafa89454a3e.jpg",
+   "framing": "full_body",
+   "notes": "dog standing whole body"
+  },
+  {
+   "image_id": "KARUNA-DS-003402",
+   "rel": "valid/Healthy/dogs_150_jpg.rf.18fb134221add7a4b3c15d379727e809.jpg",
+   "framing": "full_body",
+   "notes": "dog sitting whole body, alamy watermarks"
+  },
+  {
+   "image_id": "KARUNA-DS-003403",
+   "rel": "valid/Healthy/dogs_150_jpg.rf.4cf82be19afeeb02ac14329920ec24b4.jpg",
+   "framing": "full_body",
+   "notes": "same scene as 003402"
+  },
+  {
+   "image_id": "KARUNA-DS-003404",
+   "rel": "valid/Healthy/dogs_160_jpg.rf.ff67496c6d2432fcbb9adba006543623.jpg",
+   "framing": "full_body",
+   "notes": "two dogs from rear, street scene, ANI logo"
+  },
+  {
+   "image_id": "KARUNA-DS-003405",
+   "rel": "valid/Healthy/dogs_172_jpg.rf.429ac597985b0513806d934e8e24668f.jpg",
+   "framing": "full_body",
+   "notes": "street dog whole body, people in bg"
+  },
+  {
+   "image_id": "KARUNA-DS-003406",
+   "rel": "valid/Healthy/dogs_179_jpg.rf.4eaf46da364964056ca5187a2b2afe92.jpg",
+   "framing": "full_body",
+   "notes": "dog standing on road whole body"
+  },
+  {
+   "image_id": "KARUNA-DS-003407",
+   "rel": "valid/Healthy/dogs_211_jpg.rf.0743a08e8e942c1b9a6c1ec57bec390c.jpg",
+   "framing": "full_body",
+   "notes": "puppy lying whole body, second dog legs"
+  },
+  {
+   "image_id": "KARUNA-DS-003408",
+   "rel": "valid/Healthy/dogs_221_jpg.rf.5ed9802a56e4121fefa9258f9a987fbf.jpg",
+   "framing": "non_skin_framing",
+   "notes": "head+front torso portrait, rear cropped"
+  },
+  {
+   "image_id": "KARUNA-DS-003409",
+   "rel": "valid/Healthy/dogs_236_jpg.rf.c6de3497f8028132d416a810d51c021c.jpg",
+   "framing": "full_body",
+   "notes": "dog lying in doorway, small in frame"
+  },
+  {
+   "image_id": "KARUNA-DS-003411",
+   "rel": "valid/Healthy/dogs_271_jpg.rf.19d1158b23f6e2a8ae3292f31ee3ccf5.jpg",
+   "framing": "full_body",
+   "notes": "dog lying on tiles whole body"
+  },
+  {
+   "image_id": "KARUNA-DS-003412",
+   "rel": "valid/Healthy/dogs_271_jpg.rf.881b98f0844308d365304fecf47390a4.jpg",
+   "framing": "full_body",
+   "notes": "same dog as 003411, whole body"
+  },
+  {
+   "image_id": "KARUNA-DS-003414",
+   "rel": "valid/Healthy/dogs_272_jpg.rf.a6c2a6d569cad239e7f422e8849eac2e.jpg",
+   "framing": "full_body",
+   "notes": "dog+cat street scene, dog whole body small in frame, PAWS logo"
+  },
+  {
+   "image_id": "KARUNA-DS-003415",
+   "rel": "valid/Healthy/dogs_278_jpg.rf.1532ef5c9169730ae9c8cec9fb92b72a.jpg",
+   "framing": "full_body",
+   "notes": "dog standing on stump whole body, watermark"
+  },
+  {
+   "image_id": "KARUNA-DS-003420",
+   "rel": "valid/Healthy/images-18_jpg.rf.ab2c1a54f965c867953cfa42dd7ca9d7.jpg",
+   "framing": "full_body",
+   "notes": "golden puppy sitting whole body"
+  },
+  {
+   "image_id": "KARUNA-DS-003422",
+   "rel": "valid/Healthy/images-33_jpg.rf.98151bb03144fa1d81422e56a7ec7745.jpg",
+   "framing": "full_body",
+   "notes": "dog lying on couch whole body"
+  },
+  {
+   "image_id": "KARUNA-DS-003424",
+   "rel": "valid/Healthy/images-45_jpg.rf.5aa7abf8514e42d35580b368597279e9.jpg",
+   "framing": "non_skin_framing",
+   "notes": "cocker head/neck profile closeup"
+  },
+  {
+   "image_id": "KARUNA-DS-003428",
+   "rel": "valid/Healthy/pic21_jpg.rf.5bc659b41bb4d377b283d9b1bce3911b.jpg",
+   "framing": "ambiguous",
+   "notes": "near-black frame, blue side bars, uninterpretable"
+  },
+  {
+   "image_id": "KARUNA-DS-003430",
+   "rel": "valid/Healthy/pic2_jpg.rf.7f647b24bfbca1cba094fe8c442ed6f3.jpg",
+   "framing": "ambiguous",
+   "notes": "near-black dark blue frame, uninterpretable"
+  },
+  {
+   "image_id": "KARUNA-DS-003432",
+   "rel": "valid/Healthy/pic49_jpg.rf.8cdf11860fd986e3d7971f5ddef0db65.jpg",
+   "framing": "ambiguous",
+   "notes": "solid red/pink frame, no discernible content"
+  }
+ ],
+ "counts": {
+  "total": 69,
+  "skin_closeup": 11,
+  "full_body": 30,
+  "non_skin_framing": 24,
+  "ambiguous": 4
+ },
+ "contract_aware_scoring_rule": {
+  "context": "TRAIN_CURATED_v3 redefines Healthy as skin-closeups only; system contract rejects non-skin-framed photos as 'Unsupported'. VALIDATION split still holds original-dataset Healthy images (mixed framing).",
+  "rules": [
+   "Healthy + skin_closeup (n=11): score prediction vs 'Healthy' label as usual.",
+   "Healthy + full_body|non_skin_framing (n=54): prediction 'Unsupported' counts as CORRECT system behavior (contract-aware correct); any class prediction (incl. 'Healthy') counts as an accept that violates the framing contract.",
+   "Healthy + ambiguous (n=4): exclude from scored metrics; report separately (uninterpretable files: severe blur/underexposure/solid color).",
+   "Other 5 VALIDATION classes (359 imgs): framing sampling DESCOPED from agent-031 (timed out); recommend follow-up if needed."
+  ],
+  "impact": "Under naive scoring, a contract-correct system that rejects non-skin-framed photos loses up to 54/69 (78.3%) of VALIDATION Healthy 'recall'; contract-aware scoring removes that penalty."
+ },
+ "scope_note": "Reduced scope per main-agent directive: only the 69 VALIDATION Healthy images were framing-classified; the other-class coarse sampling was dropped."
+}

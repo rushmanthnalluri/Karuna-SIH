@@ -1,0 +1,259 @@
+{
+  "agent_id": "agent-028",
+  "task": "Team C: per-class augmentation-suitability analysis - compute sharpness/brightness/color stats per class (TRAIN split) and 10 seed-42 visual samples per class; produce allow/deny augmentation table for Team D",
+  "status": "completed",
+  "timestamp": "2026-08-25T07:19:08Z",
+  "samples_evaluated": 3082,
+  "findings": [
+    "Stats computed on all 3022 TRAIN images (per-class Laplacian-variance sharpness, brightness, contrast, HSV saturation, red-hue fraction, redness, dark/overexposed fractions); 60 images (10/class, seed 42) visually inspected via contact sheets.",
+    "Dermatitis is erythema-driven (redness mean 23.6, highest) - hue shift/grayscale/channel shuffle must be DENIED; mild blur/brightness safe.",
+    "ringworm has the highest red-hue fraction (0.42) with diagnostic annular red-border rings - rotation is the safest augmentation (rotation-invariant lesion); hue shift, grayscale, strong elastic warp and strong blur DENIED.",
+    "Hypersensitivity is the darkest (brightness 108.4, dark_frac 0.22) AND blurriest (sharpness median 107.5) class - brightness-DOWN and any blur DENIED; brightness-up only.",
+    "Fungal_infections is texture-dependent (crust/scale, median sharpness 132.8, overexp 0.10) - any blur DENIED; moderate color jitter tolerable (includes Wood's-lamp green fluorescence variants).",
+    "demodicosis is the most color-tolerant disease class (lowest saturation 57.6, sharp 222.4) - color jitter safe; strong blur denied (comedone speckle texture is the cue).",
+    "Healthy is the most augmentation-tolerant overall (sharpest, 254.2); main risk is synthesizing disease-like artifacts - cross-class mixup/cutmix denied.",
+    "Dataset artifacts seen in samples: text-overlay infographic images inside Dermatitis ('most common cause for itching is fleas and manges', one rotated 180\u00b0), a near-solid-red frame and speckle-noise artifacts in Healthy, a green fluorescent Wood's-lamp image and a grid-tattoo image in Fungal_infections. Augmentation will not fix these; flagged for label-quality team.",
+    "Vertical flip is label-preserving for lesion close-ups but unrealistic for whole-body shots (Healthy, Hypersensitivity, some demodicosis) - marked caution everywhere."
+  ],
+  "metrics": {
+    "split": "TRAIN only (3022 images; valid/test untouched; holdouts not accessed)",
+    "sampling_seed": 42,
+    "visual_samples_per_class": 10,
+    "class_stats": {
+      "Dermatitis": {
+        "n_train": 546,
+        "sharpness_laplacian_var_median": 212.3,
+        "brightness_mean": 118.99,
+        "contrast_std_mean": 54.88,
+        "saturation_mean": 74.09,
+        "red_hue_fraction_mean": 0.33,
+        "redness_R_minus_GB_mean": 23.62,
+        "dark_pixel_frac_mean": 0.13,
+        "overexposed_frac_mean": 0.03
+      },
+      "Fungal_infections": {
+        "n_train": 375,
+        "sharpness_laplacian_var_median": 132.85,
+        "brightness_mean": 129.82,
+        "contrast_std_mean": 53.15,
+        "saturation_mean": 74.67,
+        "red_hue_fraction_mean": 0.39,
+        "redness_R_minus_GB_mean": 22.86,
+        "dark_pixel_frac_mean": 0.14,
+        "overexposed_frac_mean": 0.1
+      },
+      "Healthy": {
+        "n_train": 492,
+        "sharpness_laplacian_var_median": 254.24,
+        "brightness_mean": 128.99,
+        "contrast_std_mean": 51.63,
+        "saturation_mean": 83.18,
+        "red_hue_fraction_mean": 0.25,
+        "redness_R_minus_GB_mean": 20.66,
+        "dark_pixel_frac_mean": 0.12,
+        "overexposed_frac_mean": 0.1
+      },
+      "Hypersensitivity": {
+        "n_train": 230,
+        "sharpness_laplacian_var_median": 107.49,
+        "brightness_mean": 108.36,
+        "contrast_std_mean": 57.23,
+        "saturation_mean": 64.17,
+        "red_hue_fraction_mean": 0.38,
+        "redness_R_minus_GB_mean": 11.6,
+        "dark_pixel_frac_mean": 0.22,
+        "overexposed_frac_mean": 0.04
+      },
+      "demodicosis": {
+        "n_train": 588,
+        "sharpness_laplacian_var_median": 222.36,
+        "brightness_mean": 129.59,
+        "contrast_std_mean": 50.61,
+        "saturation_mean": 57.65,
+        "red_hue_fraction_mean": 0.29,
+        "redness_R_minus_GB_mean": 17.71,
+        "dark_pixel_frac_mean": 0.08,
+        "overexposed_frac_mean": 0.02
+      },
+      "ringworm": {
+        "n_train": 791,
+        "sharpness_laplacian_var_median": 159.3,
+        "brightness_mean": 123.08,
+        "contrast_std_mean": 56.18,
+        "saturation_mean": 57.38,
+        "red_hue_fraction_mean": 0.42,
+        "redness_R_minus_GB_mean": 20.7,
+        "dark_pixel_frac_mean": 0.15,
+        "overexposed_frac_mean": 0.03
+      }
+    },
+    "augmentation_policy": {
+      "Dermatitis": {
+        "primary_cues": "erythema (red/pink inflamed patches), papules, focal alopecia; highest redness mean (23.6)",
+        "allow": [
+          "hflip",
+          "rotate_<=20deg",
+          "brightness_\u00b115%",
+          "contrast_\u00b115%",
+          "gaussian_blur_mild(sigma<=0.6)",
+          "noise_injection_light",
+          "cutout_small(<=10% area)"
+        ],
+        "caution": [
+          "vflip (label-preserving but unrealistic on whole-body shots)",
+          "rotate_90 (ok for close-ups only)",
+          "saturation_\u00b115% (keep small; red cue)",
+          "cutout_large (lesion may be occluded)"
+        ],
+        "deny": [
+          "hue_shift",
+          "channel_shuffle",
+          "grayscale",
+          "heavy_color_jitter",
+          "blur_strong(sigma>1)",
+          "mixup/cutmix with Healthy"
+        ],
+        "rationale": "Diagnosis is driven by redness; any hue rotation, desaturation or grayscale destroys the erythema cue and creates label-misleading samples. Lesion areas are large and color-based, so mild blur and photometric jitter are safe."
+      },
+      "Fungal_infections": {
+        "primary_cues": "crust/scale texture, patchy alopecia, yellow-brown crusts; some Wood's-lamp green fluorescence; lowest sharpness after Hypersensitivity (median 132.8), overexp fraction high (0.10)",
+        "allow": [
+          "hflip",
+          "rotate_<=20deg",
+          "brightness_\u00b115%",
+          "contrast_\u00b120%",
+          "hue_\u00b110 (small)",
+          "saturation_\u00b120%",
+          "cutout_small(<=10%)"
+        ],
+        "caution": [
+          "vflip",
+          "elastic_warp_mild",
+          "noise_injection_light (speckle noise already present)"
+        ],
+        "deny": [
+          "gaussian_blur_any (destroys scale/crust texture on already-soft images)",
+          "heavy_color_jitter (green fluorescence and erythema are real cue variants)",
+          "grayscale",
+          "mixup/cutmix cross-class"
+        ],
+        "rationale": "Class is texture-dependent: blur directly attacks the discriminating signal. Color is more variable (incl. fluorescent green), so moderate color jitter is tolerable but heavy shifts are not."
+      },
+      "Healthy": {
+        "primary_cues": "absence of lesions; often whole-body/context shots; sharpest class (median 254.2); speckle-noise artifacts and one near-solid-red frame observed",
+        "allow": [
+          "hflip",
+          "rotate_<=20deg",
+          "brightness_\u00b120%",
+          "contrast_\u00b120%",
+          "hue_\u00b110",
+          "saturation_\u00b120%",
+          "gaussian_blur_mild",
+          "cutout_small(<=15%)"
+        ],
+        "caution": [
+          "vflip / rotate_90 (label-preserving but unrealistic for whole-body context)",
+          "grayscale (large distribution shift, no benefit)",
+          "noise_injection (speckle artifacts already common; heavy noise can mimic lesion speckle)"
+        ],
+        "deny": [
+          "mixup/cutmix with any disease class (creates ambiguous positive/negative hybrids)",
+          "heavy texture-synthesis augments that could imitate crusts/scale"
+        ],
+        "rationale": "No lesion color or texture cue to protect, so this is the most augmentation-tolerant class; the main risk is synthesizing disease-like artifacts or ambiguous mixes."
+      },
+      "Hypersensitivity": {
+        "primary_cues": "red papules/wheals, periocular and ventral erythema; DARKEST class (mean brightness 108.4, dark_frac 0.22) and BLURRIEST (sharpness median 107.5)",
+        "allow": [
+          "hflip",
+          "rotate_<=15deg",
+          "brightness_up_only(+5..+20%)",
+          "contrast_\u00b110%",
+          "cutout_small(<=8%)"
+        ],
+        "caution": [
+          "vflip",
+          "saturation_\u00b110% (keep red papules intact)",
+          "noise_injection_light"
+        ],
+        "deny": [
+          "darkening/brightness-down (already 22% near-black pixels; pushes lesions below visibility)",
+          "gaussian_blur_any (already softest class)",
+          "hue_shift",
+          "grayscale",
+          "heavy_color_jitter",
+          "mixup/cutmix cross-class"
+        ],
+        "rationale": "Double jeopardy: images are already dark and blurry, and the red-papule cue is color-based. Brightening is safe and possibly beneficial; darkening, blur and hue shift are all label-damaging."
+      },
+      "demodicosis": {
+        "primary_cues": "alopecia pattern, dark comedone speckling, crust; muted color (lowest saturation 57.6), sharp (median 222.4)",
+        "allow": [
+          "hflip",
+          "rotate_<=20deg",
+          "brightness_\u00b115%",
+          "contrast_\u00b120%",
+          "hue_\u00b110",
+          "saturation_\u00b125%",
+          "cutout_small(<=10%)"
+        ],
+        "caution": [
+          "vflip",
+          "grayscale (color carries little signal here, but big distribution shift)",
+          "elastic_warp_mild"
+        ],
+        "deny": [
+          "gaussian_blur_strong(sigma>1) (erases comedone/crust speckle texture)",
+          "mixup/cutmix cross-class"
+        ],
+        "rationale": "Most color-tolerant disease class (low saturation, pigment/texture-driven). Mild blur is tolerable, strong blur is not; the speckle/texture pattern is the cue."
+      },
+      "ringworm": {
+        "primary_cues": "annular lesion with raised RED border + central scale; highest red-hue fraction (0.42); geometry (ring shape) is itself diagnostic",
+        "allow": [
+          "hflip",
+          "rotate_any_angle (radially symmetric lesion)",
+          "brightness_\u00b115%",
+          "contrast_\u00b115%",
+          "noise_injection_light"
+        ],
+        "caution": [
+          "vflip (fine for close-ups)",
+          "cutout_small(<=8%; ring border must survive)",
+          "gaussian_blur_mild(sigma<=0.4 max)"
+        ],
+        "deny": [
+          "hue_shift / heavy_color_jitter (red border cue)",
+          "grayscale",
+          "elastic_warp_strong / heavy geometric distortion (destroys diagnostic annular shape)",
+          "blur_strong (ring-edge scale texture)",
+          "mixup/cutmix cross-class"
+        ],
+        "rationale": "Rotation is the safest augmentation here (ring is rotation-invariant). The two things to protect are the red border color and the ring geometry/sharp edge scale."
+      }
+    },
+    "global_denies_all_classes": [
+      "mixup/cutmix across classes",
+      "channel_shuffle"
+    ],
+    "global_allows_all_classes": [
+      "hflip",
+      "rotate_<=15-20deg",
+      "mild brightness/contrast (except brightness-down for Hypersensitivity)"
+    ]
+  },
+  "failures": [],
+  "evidence": [
+    "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/manifest_seed.json (3022 TRAIN entries)",
+    "Per-class stats over all 3022 TRAIN images: sharpness=Laplacian variance, brightness/contrast=gray mean/std, HSV saturation, red-hue fraction, redness R-(G+B)/2 (OpenCV, computed this run)",
+    "Seed-42 contact sheets, 10 images/class, visually inspected (temp files %TEMP%/agent028_sheets/sheet_<class>.jpg, deleted after use)",
+    "Read-only: datasets/raw/, final_holdout/, models/baseline/ not modified; no holdout labels accessed"
+  ],
+  "confidence": 0.82,
+  "limitations": [
+    "Cue attribution (erythema vs texture per class) is based on 10 samples/class + aggregate stats, not on a model ablation; treat allow/deny as strong guidance, not measured truth.",
+    "Augmentations were judged by label-preservation only; effect on model generalization must be validated by Team D on TRAIN/VALIDATION only (never holdouts).",
+    "Grayscale is denied for disease classes on color-cue grounds; no empirical ablation run in this wave (no training allowed).",
+    "Contact-sheet thumbnails downsampled to 220px; very fine scale texture judgment is approximate."
+  ]
+}

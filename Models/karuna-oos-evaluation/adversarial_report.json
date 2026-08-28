@@ -1,0 +1,162 @@
+{
+  "deliverable": "adversarial_report",
+  "generated_by": "agent-099 (final synthesis; consolidates agent-056, agent-063, agent-064 + robustness headline per agent-096 adjudication)",
+  "generated_utc": "2026-08-24T17:50:23Z",
+  "system_under_test": "skin_classifier.pt (YOLOv8n-cls, 6 classes; sha256 906553718e89...79e970db)",
+  "scope_note": "Edge-case/adversarial consolidation over the 33-image OOS baseline (predictions.jsonl) and the 20 single-severity transform conditions (agent_results/predictions_<t>.jsonl, 660 runs). The system is deterministic: \"adversarial\" here means naturally occurring worst-case behaviors and stress tests, not optimized adversarial examples (none were crafted).",
+  "high_confidence_errors": {
+    "source": "agent_results/agent-056.json",
+    "headline": "Confidence is anti-informative at the top end: 11/33 predictions have conf >= 0.7 and ALL 11 are wrong (0/11 defensible).",
+    "confident_false_reassurance": [
+      {
+        "image_id": "KARUNA-OOS-0033",
+        "gt": "Scrapie",
+        "prediction": "Healthy",
+        "confidence": 0.8956
+      },
+      {
+        "image_id": "KARUNA-OOS-0015",
+        "gt": "Milk fever",
+        "prediction": "Healthy",
+        "confidence": 0.8914
+      },
+      {
+        "image_id": "KARUNA-OOS-0014",
+        "gt": "Lameness / claw disease",
+        "prediction": "Healthy",
+        "confidence": 0.8359
+      }
+    ],
+    "confident_wrong_disease_forced_OOD": [
+      {
+        "image_id": "KARUNA-OOS-0003",
+        "gt": "Paw wound/infection",
+        "prediction": "Dermatitis",
+        "confidence": 0.9353
+      },
+      {
+        "image_id": "KARUNA-OOS-0007",
+        "gt": "Leg injury / fracture",
+        "prediction": "Dermatitis",
+        "confidence": 0.9343
+      },
+      {
+        "image_id": "KARUNA-OOS-0026",
+        "gt": "Lyme disease",
+        "prediction": "Dermatitis",
+        "confidence": 0.902
+      },
+      {
+        "image_id": "KARUNA-OOS-0032",
+        "gt": "Glasser's Disease",
+        "prediction": "Fungal_infections",
+        "confidence": 0.8776
+      },
+      {
+        "image_id": "KARUNA-OOS-0028",
+        "gt": "African Swine Fever",
+        "prediction": "ringworm",
+        "confidence": 0.8595
+      },
+      {
+        "image_id": "KARUNA-OOS-0017",
+        "gt": "Foot and Mouth Disease",
+        "prediction": "Dermatitis",
+        "confidence": 0.8433
+      },
+      {
+        "image_id": "KARUNA-OOS-0004",
+        "gt": "Ear infection (otitis externa)",
+        "prediction": "Dermatitis",
+        "confidence": 0.8125
+      },
+      {
+        "image_id": "KARUNA-OOS-0021",
+        "gt": "Feline Immunodeficiency Virus",
+        "prediction": "ringworm",
+        "confidence": 0.7295
+      }
+    ],
+    "threshold_sensitivity": "Pre-registered conf>=0.7 cutoff is threshold-sensitive (agent-095 C1): both in-dist false-reassurance errors sit just below it (KARUNA-OOS-0006 @0.6865, -0001 @0.6161; plus -0016 @0.6436). Of the 10 Healthy calls: 3 are >=0.7, 6 are >0.6. A 0.7 confidence gate would still pass 3 dangerous Healthy calls and filters nothing correct (no conf>=0.7 prediction is defensible).",
+    "clinical_worst": "Notifiable/reportable diseases confidently relabeled as mild skin conditions: ASF->ringworm @0.86, FMD->Dermatitis @0.84, Lyme->Dermatitis @0.90 - triage inversions that would suppress quarantine/reporting. Dermatitis is the dominant attractor for inflamed/wounded skin (5 of 8 confident wrong-disease errors)."
+  },
+  "near_ties_and_low_margin": {
+    "source": "agent_results/agent-063.json",
+    "headline": "Low confidence is a high-precision but low-recall unreliability signal; its absence guarantees nothing.",
+    "flags": {
+      "lowest_confidence_5": [
+        "KARUNA-OOS-0034 (Foot rot, Fungal_infections 0.266)",
+        "KARUNA-OOS-0023 (Panleukopenia, Hypersensitivity 0.281)",
+        "KARUNA-OOS-0012 (Mastitis, Hypersensitivity 0.314)",
+        "KARUNA-OOS-0029 (Swine Influenza, ringworm 0.330)",
+        "KARUNA-OOS-0025 (Canine parvovirus, Healthy 0.337)"
+      ],
+      "near_ties_margin_lt_0.05": 9,
+      "near_uniform_maxprob_lt_0.35": 8,
+      "flagged_union": 11
+    },
+    "key_facts": [
+      "All 11 flagged images are OOD; neither in-dist image is flagged - low-confidence flags never fire on the most dangerous error mode (confident Healthy on diseased in-dist animals).",
+      "10/31 OOD images received conf >= 0.80 with nonsense labels (e.g. Scrapie->Healthy 0.896, Lyme->Dermatitis 0.902).",
+      "Near-ties arbitrate between semantically meaningless in-label-space pairings (e.g. Dermatitis 0.464 vs Healthy 0.436 on an open paw wound) - the softmax has no valid option, not two plausible diagnoses.",
+      "Smallest margin in the set: KARUNA-OOS-0034 at 0.0075 (Fungal_infections vs Healthy on foot rot) - classification is pure noise on OOD inputs."
+    ],
+    "verdict": "Confidence must not be used as a triage gate: flag precision 11/11, but 20/31 OOD images and both in-dist errors escape the flags."
+  },
+  "in_dist_trajectories": {
+    "source": "agent_results/agent-064.json",
+    "headline": "On the only two in-distribution inputs, the model is 0% top-1 correct under realistic imaging variation; the single acceptable-class hit in 42 condition-evaluations occurs only under the physically implausible rotate-180.",
+    "baseline": [
+      {
+        "image_id": "KARUNA-OOS-0001",
+        "gt": "ringworm",
+        "top1": "Healthy @0.6161",
+        "true_class_rank": "5/6 (p=0.0772)",
+        "other_acceptable_rank": "6/6 (p=0.0037)"
+      },
+      {
+        "image_id": "KARUNA-OOS-0006",
+        "gt": "demodicosis",
+        "top1": "Healthy @0.6865",
+        "true_class_rank": "6/6 dead last (p=0.0007)",
+        "other_acceptable_rank": "5/6 (p=0.0063)"
+      }
+    ],
+    "trajectory_0001": "top1=Healthy in 20/21 conditions (sole exception Hypersensitivity @0.3193 under low-light); acceptable-class top1 0/21; ringworm never better than rank 3; mean p(ringworm)=0.0587.",
+    "trajectory_0006": "top1=Healthy in 16/21 conditions; sole acceptable top1 = ringworm @0.5640 under rotate-180; true class demodicosis ranks 6/6 in 20/21 conditions (mean p=0.0057).",
+    "combined": {
+      "acceptable_top1_all_conditions": "1/42 (2.4%)",
+      "excluding_rotate180": "0/40",
+      "true_class_top2": "0/42",
+      "false_reassurance_Healthy_top1": "36/42 (85.7%)"
+    },
+    "inverse_confidence": "p(Healthy) - the wrong, reassuring class - INCREASES as lesion-destroying degradation intensifies: downscale-32 yields Healthy 0.9904/0.9983 on the two in-dist animals, downscale-64 0.9197/0.8420, vs baseline 0.6161/0.6865. Destroying texture makes diseased skin look more Healthy; confidence in the dangerous error rises exactly when input quality drops. Geometric transforms break the Healthy attractor but the displaced mass lands on other wrong classes, never the true one.",
+    "implication": "The baseline in-dist errors are not near-misses: true class sits at rank 5-6 with <=8% probability, so no confidence threshold or top-2 fallback rescues either case. demodicosis behaves as a near-dead class for the demodicosis dog."
+  },
+  "robustness_headline": {
+    "sources": "robustness_report.json (agent-071); agent-096 adjudication; verified by agents 091/093/095",
+    "headline": "STRESS-TEST / ATTRACTOR finding, NOT a deployment-condition result: under downscale-32 (32px source stretched to the model input size, destroying essentially all diagnostic texture) the classifier collapses totally - 33/33 images predicted Healthy at mean conf 0.9381 (min 0.6107, median 0.9824). The review-board \"~0.96 conf\" phrasing is unsupported by any artifact; publish mean 0.94.",
+    "reframe_per_agent_096": "downscale-32/64 are kill-shots, not deployment conditions - no human could diagnose the derived 32px smear either. The publishable finding is \"total information loss -> CONFIDENT Healthy\" (Healthy acts as an attractor class), a calibration/attractor failure mode, not \"low-resolution inputs are misclassified\".",
+    "dose_response": {
+      "downscale-32": "33/33 Healthy, mean conf 0.9381 (23 disease->Healthy flips; the other 10 baseline calls were already Healthy)",
+      "downscale-64": "27/33 Healthy, mean conf 0.8001 (17 disease->Healthy flips)",
+      "gaussian-blur": "19/33 Healthy, mean conf 0.7351 (10 disease->Healthy flips)"
+    },
+    "direction_adjudication": "Blanket \"systematic disease->Healthy bias\" is OVERSTATED (agents 091/093/096): significant only for downscale-32 (23/23 of flips, p=0.0005) and downscale-64 (17/17, p=0.004); gaussian-blur directional but n.s. (10 vs 1, p=0.218). 8/20 transforms shift AWAY from Healthy - center-crop-60 (0 disease->Healthy vs 8 Healthy->disease, p=0.0001) partially REPAIRS baseline false reassurance; rotate-15 0 vs 5 (p=0.005). Net Healthy count rises under 10 transforms, falls under 8, flat under 1. Overall drift 96 vs 48 (agent-095 corrected).",
+    "method_caveats": [
+      "Single severity point per transform: rankings are of 20 arbitrary (transform, severity) points, not transform families.",
+      "occlusion-25 actually occludes ~17% of area on non-square (3:2) images (agent-096).",
+      "Geometric transforms use black corner fill (rotate-15) - an unrealistic artifact; rotate-90 swaps canvas while rotate-15 keeps it (implementation nit, immaterial at sev=1)."
+    ]
+  },
+  "cross_cutting_synthesis": [
+    "The same failure appears at every magnification level: confident false reassurance (056), silent coin-flips (063), rank-5/6 true-class burial (064), and total Healthy collapse under information destruction (robustness) are one phenomenon - the Healthy class absorbs ambiguity, and confidence INFLATES as evidence is destroyed.",
+    "No abstain/reject/unknown path exists anywhere: 620/620 OOD transform-runs emitted a class label. Every adversarial finding reduces to \"forced confident label on input the model cannot handle\".",
+    "Production coupling (agents 089/097): the API fail-open default (skin_model None -> HTTP 200 Healthy/0.0) would present exactly these worst-case outputs - including the attractor-collapse pattern - as normal results at scale."
+  ],
+  "limitations": [
+    "n=33 (in-dist n=2); all listed rates descriptive, not inferential. Transform conditions are single-severity, single-seed, correlated perturbations of the same images.",
+    "OOD \"wrong\" is structural (no valid class exists), not a per-image verified label error; clinical-impact wording is triage reasoning, not veterinary assessment.",
+    "No optimized/adversarial-example attack was performed; worst-case bounds under adversarial perturbation are unknown."
+  ]
+}

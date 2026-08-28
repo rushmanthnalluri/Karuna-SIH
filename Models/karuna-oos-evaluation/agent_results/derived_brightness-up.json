@@ -1,0 +1,239 @@
+{
+ "transform": "brightness-up",
+ "severity": 1.0,
+ "count": 33,
+ "failures": [],
+ "items": [
+  {
+   "image_id": "KARUNA-OOS-0001__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0001__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0001",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0002__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0002__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0002",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0003__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0003__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0003",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0004__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0004__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0004",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0006__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0006__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0006",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0007__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0007__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0007",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0008__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0008__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0008",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0009__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0009__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0009",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0011__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0011__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0011",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0012__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0012__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0012",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0013__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0013__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0013",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0014__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0014__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0014",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0015__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0015__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0015",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0016__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0016__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0016",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0017__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0017__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0017",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0018__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0018__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0018",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0019__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0019__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0019",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0020__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0020__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0020",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0021__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0021__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0021",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0022__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0022__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0022",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0023__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0023__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0023",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0024__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0024__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0024",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0025__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0025__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0025",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0026__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0026__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0026",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0027__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0027__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0027",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0028__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0028__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0028",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0029__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0029__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0029",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0030__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0030__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0030",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0031__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0031__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0031",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0032__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0032__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0032",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0033__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0033__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0033",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0034__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0034__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0034",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0035__brightness-up__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\brightness-up\\KARUNA-OOS-0035__brightness-up__s1.png",
+   "parent_image_id": "KARUNA-OOS-0035",
+   "transformation": "brightness-up",
+   "severity": 1.0
+  }
+ ]
+}

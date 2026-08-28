@@ -1,0 +1,44 @@
+{
+ "agent_id": "agent-031",
+ "task": "robustness_brightness-down",
+ "status": "completed",
+ "timestamp": "2026-08-24T16:57:06Z",
+ "samples_evaluated": 33,
+ "findings": [
+  "brightness-down at severity 1.0 (PIL ImageEnhance.Brightness x0.55) flipped top-1 on 8/33 images (24.2%); all 8 flips occurred in the OOD arm (8/30 = 26.7%), while both in_dist images kept their (already incorrect) Healthy prediction.",
+  "Mean top-1 confidence changed by only -0.0198 overall, but with wide per-image spread: largest drop -0.376 on KARUNA-OOS-0032 (Fungal_infections 0.878->0.501, label kept).",
+  "Healthy<->disease boundary moved in both directions: 2 Healthy->disease flips (KARUNA-OOS-0019 Healthy->Dermatitis, KARUNA-OOS-0025 Healthy->Dermatitis with conf jump 0.337->0.610) and 1 disease->Healthy flip (KARUNA-OOS-0008 Dermatitis->Healthy).",
+  "All 8 flipped images had low baseline confidence (0.266-0.508); high-confidence predictions (>=0.6) never flipped, indicating brightness-down mainly reshuffles already-uncertain OOD cases.",
+  "In-dist arm accuracy stayed 0.0 (n=2): both ringworm/demodicosis ground-truth images remained misclassified as Healthy before and after."
+ ],
+ "metrics": {
+  "transform": "brightness-down",
+  "severity": 1.0,
+  "n_processed": 33,
+  "n_errors": 0,
+  "top1_flip_rate_overall": 0.2424,
+  "top1_flip_rate_in_dist": 0.0,
+  "top1_flip_rate_OOD": 0.2667,
+  "mean_conf_delta": -0.019784,
+  "healthy_before_to_disease_after": 2,
+  "disease_before_to_healthy_after": 1,
+  "in_dist_accuracy_before": 0.0,
+  "in_dist_accuracy_after": 0.0,
+  "baseline_arm_distribution": {"OOD": 30, "in_dist": 2, "null": 1}
+ },
+ "failures": [],
+ "evidence": [
+  "agent_results/derived_brightness-down.json",
+  "agent_results/derived_brightness-down_images.json",
+  "agent_results/predictions_brightness-down.jsonl",
+  "agent_results/robustness_brightness-down.json",
+  "derived_images/brightness-down/ (33 PNGs)"
+ ],
+ "confidence": 0.95,
+ "limitations": [
+  "Single severity level (1.0) tested; no severity sweep.",
+  "In-dist arm has only 2 images and null-arm has 1, so arm-level flip rates for those groups are not statistically meaningful.",
+  "Latency excluded from analysis per protocol (~20-way process contention).",
+  "Correctness deltas only computable for the 2 in_dist images; OOD images have no skin-class ground truth."
+ ]
+}

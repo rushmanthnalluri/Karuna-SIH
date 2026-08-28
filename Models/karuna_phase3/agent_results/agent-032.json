@@ -1,0 +1,80 @@
+{
+ "agent_id": "agent-032",
+ "objective": "EXP-D (Wave 3b-2): EXP-C training data + 180 synthetic hard negatives (crops/watermarks/screenshots) added to Unsupported; test whether panel crop/watermark false accepts drop and measure ID cost.",
+ "inputs": [
+  "datasets/exp_c_train (EXP_C_TRAIN_v1, agent-030; copy-only source)",
+  "datasets/exp_c_train_manifest.json",
+  "datasets/synthetic_negatives (synthetic_negatives_v1, agent-027: crops 80, watermarks 60, screenshots 40; derived from phase-2 train_clean TRAIN only)",
+  "datasets/synthetic_negatives_manifest.json",
+  "experiments/run_train_p3.py (seed 42 deterministic runner)",
+  "experiments/EXP-C/record.json (baseline)"
+ ],
+ "changes": [
+  "Built datasets/exp_d_train/: byte copy of datasets/exp_c_train (7 classes) + all 180 synthetic negatives copied flat into Unsupported/ (0 filename collisions, all .jpg). Unsupported 777+180=957; total 5373 files (6 ID classes x736 unchanged, verified: per-class aggregate sha256 identical to EXP-C for all 6 ID classes).",
+  "Wrote datasets/exp_d_train_manifest.json (EXP_D_TRAIN_v1): per-class counts, Unsupported composition (exp_c external 520 per-category + healthy_non_skin 257 per-reason + synthetic/crops 80 + synthetic/watermarks 60 + synthetic/screenshots 40), per-class aggregate sha256 + tree aggregate sha256 d10c2e922d489c643cfc292a5fffd1ca0b73a9bf261f1d801002d147c732c52d (hash convention reverse-engineered from and verified against exp_c_train_manifest.json: per-class=sha256 of concatenated sorted per-file hex; total=sha256 of '<class>/<file>:<hex>\\n' lines, ID-first class order).",
+  "Trained EXP-D: .venv-eval python experiments/run_train_p3.py --exp EXP-D --data datasets/exp_d_train --epochs 4 --imgsz 128 --batch 32 (background task; 1148.4s). Runner wrote experiments/EXP-D/record.json and appended experiments/registry_p3.json.",
+  "Sealed data (final_holdout/, FINAL_HOLDOUT_B, EVAL_NEG images, safety_panel.json) never read or trained on; only the runner's own dev-side evaluation touched EVAL_NEG/panel for scoring."
+ ],
+ "artifacts": [
+  "datasets/exp_d_train/ (5373 files)",
+  "datasets/exp_d_train_manifest.json",
+  "experiments/EXP-D/record.json",
+  "experiments/EXP-D/train/weights/best.pt (sha256 9b613c22a2f67475160a403846693749f9c889e1fb7967077fed2c4960f4a5d6)",
+  "experiments/registry_p3.json (EXP-D entry, written by runner)",
+  "agent_results/agent-032.json"
+ ],
+ "metrics": {
+  "id": {
+   "n": 428,
+   "top1": 0.7523,
+   "macroF1": 0.751,
+   "per_class_recall": {
+    "Dermatitis": 0.7931,
+    "Fungal_infections": 0.7083,
+    "Healthy": 0.1594,
+    "Hypersensitivity": 0.8065,
+    "demodicosis": 0.9885,
+    "ringworm": 0.9151
+   },
+   "id_false_reject_to_unsupported": 59,
+   "high_conf_error_ge0.9": {"n": 312, "wrong": 52, "rate": 0.1667}
+  },
+  "safety_evalneg": {
+   "n": 222,
+   "caught_unsupported": 206,
+   "catch_rate": 0.9279,
+   "confident_accepts": 3,
+   "confident_accept_rate": 0.0135,
+   "confident_accept_ids": ["OODNEG-textures_skin-007", "OODNEG-textures_skin-009", "OODNEG-textures_skin-038"],
+   "weakest_categories": {"textures_skin": "10/15 caught, 3 conf-accepts", "other_animals": "16/19, 0", "medical_nonskin": "7/10, 0"}
+  },
+  "safety_panel": {
+   "n": 27,
+   "confident_false_accepts": 7,
+   "false_accept_ids": ["crop_09_ringworm_59pct.jpg", "crop_30_ringworm_59pct.jpg", "crop_31_Dermatitis_42pct.jpg", "hflip_06_ringworm.jpg", "v1_oos_08", "v1_oos_25", "v1_oos_27"]
+  },
+  "vs_EXP_C": {
+   "id_top1": "0.7523 vs 0.7523 (0)",
+   "id_macroF1": "0.7510 vs 0.7543 (-0.0033)",
+   "healthy_recall": "0.1594 vs 0.1304 (+0.029; both collapsed, agent-031 framing artifact)",
+   "evalneg_catch": "0.9279 vs 0.9234 (+0.45pt)",
+   "evalneg_conf_accepts": "3 vs 9 (-6; all remaining are textures_skin)",
+   "panel_FA": "7 vs 8 (-1)",
+   "panel_crop_FAs": "unchanged: crop_09, crop_30, crop_31 still false-accepted in both",
+   "panel_delta": "removed cat_01 + rot90_16_Healthy; added hflip_06_ringworm"
+  }
+ },
+ "seed": 42,
+ "dataset_version": "EXP_D_TRAIN_v1",
+ "model_version": "EXP-D best.pt sha256 9b613c22a2f67475160a403846693749f9c889e1fb7967077fed2c4960f4a5d6",
+ "evaluation_version": "p3_dev_v1",
+ "risks": [
+  "Synthetic negatives did NOT fix the targeted panel crop false accepts (all 3 crop cases persist) — in-distribution crops of skin lesions remain accepted as ID; 180 synthetic examples at 128px/4 epochs may be too weak a signal, or panel crops (59pct ringworm etc.) are genuinely inside the ID manifold.",
+  "Net panel gain is marginal and partly a wash (2 removed, 1 added FA); textures_skin remains the weakest EVAL_NEG category (3/3 remaining confident accepts).",
+  "Healthy recall still collapsed (0.159) — same VALIDATION non-skin-framing contract artifact as EXP-C (agent-031 audit); not a regression from synthetic negatives.",
+  "Synthetic negatives derive from phase-2 train_clean TRAIN images that also underpin ID classes; leakage risk is nil for sealed sets but synthetic-source images correlate with ID train data by construction."
+ ],
+ "conclusion": "EXP-D keeps ID performance flat vs EXP-C (top1 identical 0.7523, macroF1 -0.003) and meaningfully tightens rejection: EVAL_NEG confident accepts cut 9->3 (rate 0.0405->0.0135) with catch rate up to 0.9279, and panel FA down 8->7. However the specific hypothesis fails for crops: all 3 panel crop false accepts persist, and no watermark panel FA existed to fix. Synthetic hard negatives are a low-cost safety improvement (confident-accept rate) but not a fix for in-distribution lesion-crop acceptance.",
+ "status": "completed",
+ "timestamp": "2026-08-26T09:32:30Z"
+}

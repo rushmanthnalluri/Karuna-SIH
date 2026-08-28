@@ -1,0 +1,25 @@
+{
+  "agent_id": "agent-045",
+  "task": "Define mandatory experiment record protocol for Team F and write experiments/RECORD_PROTOCOL.md",
+  "status": "completed",
+  "timestamp": "2026-08-25T09:21:19Z",
+  "samples_evaluated": 0,
+  "findings": [
+    "experiments/registry.json already exists with an empty experiments array; protocol designates record.json as source of truth and registry.json as the index, with a defined per-run summary entry.",
+    "Dataset hash convention adopted from datasets/dataset_hashes.json / train_clean_manifest.json (aggregate sha256 over sorted per-image sha256); TRAIN_CLEAN_v2 hash 7e302be58cbd1fedb4c625397596fba09d53d75520ddabfd55e95d74199e1aa0 cited as the reference example.",
+    "Protocol written at experiments/RECORD_PROTOCOL.md: mandatory record.json schema (experiment_id, dataset_version+hash, model_version, hyperparameters JSON, seed, training_duration_s, epochs_completed, val_top1, val_macroF1, per-class precision/recall/F1/support for all 6 classes, confusion matrix ref, results.csv ref, checkpoint sha256, notes), EXP-NNN directory naming with never-reused IDs, and binding split discipline (VALIDATION only for selection; CALIBRATION reserved for threshold/temperature; holdouts sealed until Team L)."
+  ],
+  "metrics": {},
+  "failures": [],
+  "evidence": [
+    "experiments/RECORD_PROTOCOL.md",
+    "experiments/registry.json",
+    "datasets/dataset_hashes.json",
+    "datasets/train_clean_manifest.json"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Protocol is a specification only; enforcement depends on Team F agents complying when they write record.json files.",
+    "registry.json append step assumes Team F agents can write to experiments/registry.json; concurrent-run ID allocation (EXP-NNN) may need coordination if multiple runs launch simultaneously."
+  ]
+}

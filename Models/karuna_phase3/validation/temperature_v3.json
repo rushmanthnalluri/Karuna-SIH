@@ -1,0 +1,49 @@
+{
+  "seed": 42,
+  "n_calibration": 432,
+  "n_fit": 215,
+  "n_eval": 217,
+  "split_hash": "cf3869a7877d8ef4019a2ef9b3e6e6c71c36afed3d3aaba95b769079f3ff307f",
+  "class_names": [
+    "Dermatitis",
+    "Fungal_infections",
+    "Healthy",
+    "Hypersensitivity",
+    "Unsupported",
+    "demodicosis",
+    "ringworm"
+  ],
+  "T_7class": 3.57809657575621,
+  "nll_fit_7class": {
+    "before": 2.3098127841949463,
+    "after": 1.1491633653640747
+  },
+  "nll_val_7class": {
+    "before": 2.2873990535736084,
+    "after": 1.1710249185562134
+  },
+  "T_6class_variant": 2.2322349344161907,
+  "nll_fit_6class_variant": {
+    "before": 1.0042917728424072,
+    "after": 0.723983883857727
+  },
+  "nll_val_6class_variant": {
+    "before": 1.1700314283370972,
+    "after": 0.82065749168396
+  },
+  "ece_10bin_7class_cal_eval": {
+    "before": 0.17451364777055206,
+    "after": 0.22309277793778803
+  },
+  "acc_cal_eval_7class": 0.7603686635944701,
+  "unsupported_prob_cal_eval": {
+    "before": {
+      "mean": 0.14697864651679993,
+      "max": 1.0
+    },
+    "after": {
+      "mean": 0.16394290328025818,
+      "max": 0.9844373464584351
+    }
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "agent_id": "agent-013",
+  "task": "Independent Baseline Evaluator: run official OOS baseline inference (tools/run_inference.py on 33-image official manifest) and compute summary metrics",
+  "status": "completed",
+  "timestamp": "2026-08-24T16:30:26Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "All 33/33 images inferred successfully; 0 errors.",
+    "Top-1 distribution: {'Healthy': 10, 'Dermatitis': 9, 'demodicosis': 1, 'Hypersensitivity': 5, 'ringworm': 5, 'Fungal_infections': 3}.",
+    "Latency mean=519.2ms, min=221.3ms, max=1095.2ms, p50=499.6ms, p95=835.7ms.",
+    "Mean top-1 confidence = 0.5869.",
+    "Confidence spread is wide: several images have top-1 conf <0.35 (near-uniform posteriors), indicating OOS uncertainty on part of the set."
+  ],
+  "metrics": {
+    "n_ok": 33,
+    "n_error": 0,
+    "top1_class_distribution": {
+      "Healthy": 10,
+      "Dermatitis": 9,
+      "demodicosis": 1,
+      "Hypersensitivity": 5,
+      "ringworm": 5,
+      "Fungal_infections": 3
+    },
+    "latency_ms": {
+      "mean": 519.2,
+      "min": 221.3,
+      "max": 1095.2,
+      "p50": 499.6,
+      "p95": 835.7
+    },
+    "mean_top1_conf": 0.5869,
+    "per_image": {
+      "KARUNA-OOS-0001": [
+        "Healthy",
+        0.616097,
+        1095.2
+      ],
+      "KARUNA-OOS-0002": [
+        "Healthy",
+        0.595961,
+        305.1
+      ],
+      "KARUNA-OOS-0003": [
+        "Dermatitis",
+        0.935261,
+        302.6
+      ],
+      "KARUNA-OOS-0004": [
+        "Dermatitis",
+        0.812502,
+        528.5
+      ],
+      "KARUNA-OOS-0006": [
+        "Healthy",
+        0.686509,
+        329.9
+      ],
+      "KARUNA-OOS-0007": [
+        "Dermatitis",
+        0.934253,
+        672.3
+      ],
+      "KARUNA-OOS-0008": [
+        "Dermatitis",
+        0.463782,
+        907.0
+      ],
+      "KARUNA-OOS-0009": [
+        "Dermatitis",
+        0.507705,
+        336.1
+      ],
+      "KARUNA-OOS-0011": [
+        "demodicosis",
+        0.491794,
+        246.0
+      ],
+      "KARUNA-OOS-0012": [
+        "Hypersensitivity",
+        0.314215,
+        287.6
+      ],
+      "KARUNA-OOS-0013": [
+        "Hypersensitivity",
+        0.389697,
+        221.3
+      ],
+      "KARUNA-OOS-0014": [
+        "Healthy",
+        0.835941,
+        301.9
+      ],
+      "KARUNA-OOS-0015": [
+        "Healthy",
+        0.891359,
+        346.5
+      ],
+      "KARUNA-OOS-0016": [
+        "Healthy",
+        0.643637,
+        666.2
+      ],
+      "KARUNA-OOS-0017": [
+        "Dermatitis",
+        0.843274,
+        716.1
+      ],
+      "KARUNA-OOS-0018": [
+        "Dermatitis",
+        0.337049,
+        607.3
+      ],
+      "KARUNA-OOS-0019": [
+        "Healthy",
+        0.344437,
+        658.4
+      ],
+      "KARUNA-OOS-0020": [
+        "Dermatitis",
+        0.380599,
+        674.4
+      ],
+      "KARUNA-OOS-0021": [
+        "ringworm",
+        0.729451,
+        494.7
+      ],
+      "KARUNA-OOS-0022": [
+        "Healthy",
+        0.560222,
+        510.9
+      ],
+      "KARUNA-OOS-0023": [
+        "Hypersensitivity",
+        0.280962,
+        451.5
+      ],
+      "KARUNA-OOS-0024": [
+        "ringworm",
+        0.470592,
+        499.6
+      ],
+      "KARUNA-OOS-0025": [
+        "Healthy",
+        0.336758,
+        562.6
+      ],
+      "KARUNA-OOS-0026": [
+        "Dermatitis",
+        0.902002,
+        462.4
+      ],
+      "KARUNA-OOS-0027": [
+        "Hypersensitivity",
+        0.34547,
+        457.1
+      ],
+      "KARUNA-OOS-0028": [
+        "ringworm",
+        0.859472,
+        389.8
+      ],
+      "KARUNA-OOS-0029": [
+        "ringworm",
+        0.329945,
+        437.4
+      ],
+      "KARUNA-OOS-0030": [
+        "ringworm",
+        0.614453,
+        467.0
+      ],
+      "KARUNA-OOS-0031": [
+        "Hypersensitivity",
+        0.496056,
+        722.9
+      ],
+      "KARUNA-OOS-0032": [
+        "Fungal_infections",
+        0.877573,
+        644.5
+      ],
+      "KARUNA-OOS-0033": [
+        "Healthy",
+        0.895564,
+        788.2
+      ],
+      "KARUNA-OOS-0034": [
+        "Fungal_infections",
+        0.266047,
+        523.6
+      ],
+      "KARUNA-OOS-0035": [
+        "Fungal_infections",
+        0.379278,
+        520.0
+      ]
+    }
+  },
+  "failures": [],
+  "evidence": [
+    "agent_results/predictions_agent-013.jsonl",
+    "agent_results/stderr_agent-013.log"
+  ],
+  "confidence": 1.0,
+  "limitations": [
+    "Baseline only reports predictions vs no scoring here; accuracy against ground_truth.json is out of scope for this assignment.",
+    "First-image latency includes model warm-up, inflating max/p95.",
+    "Latency measured on this host (CPU) and is machine-dependent."
+  ]
+}

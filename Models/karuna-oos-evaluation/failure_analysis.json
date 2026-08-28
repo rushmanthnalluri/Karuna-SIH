@@ -1,0 +1,1281 @@
+{
+  "deliverable": "failure_taxonomy_and_analysis",
+  "agent_id": "agent-061",
+  "task": "Wave-3 failure taxonomy owner: define failure categories and prioritization for skin_classifier.pt OOS evaluation",
+  "generated_utc": "2026-08-24T17:28:31Z",
+  "system_under_test": {
+    "model": "skin_classifier.pt",
+    "architecture": "YOLOv8n-cls",
+    "classes": [
+      "Dermatitis",
+      "Fungal_infections",
+      "Healthy",
+      "Hypersensitivity",
+      "demodicosis",
+      "ringworm"
+    ]
+  },
+  "dataset_summary": {
+    "n_images": 33,
+    "n_in_dist": 2,
+    "n_ood": 31,
+    "healthy_controls": 0,
+    "critical_context": "ALL 33 evaluation animals are diseased; there are no healthy controls. Every top1='Healthy' prediction is a false-reassurance error on a sick animal.",
+    "baseline_top1_distribution": {
+      "Healthy": 10,
+      "Dermatitis": 9,
+      "ringworm": 5,
+      "Hypersensitivity": 5,
+      "Fungal_infections": 3,
+      "demodicosis": 1
+    },
+    "baseline_determinism": "100% deterministic across 20 identical wave-1 runs (0 label mismatches, 0 confidence diffs)",
+    "transform_conditions": 20,
+    "transform_runs_total": 660
+  },
+  "definitions_and_thresholds": {
+    "high_confidence_threshold": 0.7,
+    "low_confidence_threshold": 0.4,
+    "wrong_for_in_dist": "top1 not in acceptable_classes documented in ground_truth.json (0001: {ringworm,demodicosis}; 0006: {demodicosis,ringworm})",
+    "wrong_for_OOD": "structural: the true condition is outside the 6-class label space, so ANY emitted class is a forced error; correct=null by design in predictions.jsonl",
+    "categories_are_non_exclusive": "a single image can belong to multiple categories; see overlap_matrix",
+    "threshold_sensitivity_disclosure": "The conf>=0.7 'high-confidence/critical' cutoff is threshold-sensitive (agent-095 C1 adjudication): of the 10 false-reassurance 'Healthy' calls, 3 are >=0.7 (KARUNA-OOS-0033 @0.8956, -0015 @0.8914, -0014 @0.8359) and 3 more sit in the 0.6-0.7 band, including BOTH in-dist errors (KARUNA-OOS-0006 @0.6865, KARUNA-OOS-0001 @0.6161, plus -0016 @0.6436). Defensible published form: 10/33 false reassurance, of which 3 >=0.7 and 6 >0.6; exact confidences must be quoted - never a bare '0 critical'."
+  },
+  "categories": [
+    {
+      "name": "false_reassurance_Healthy_on_diseased",
+      "definition": "top1='Healthy' emitted for an animal that is in fact diseased (all 33 eval animals are diseased). Includes stable baseline cases and transform-induced disease->Healthy flips.",
+      "count_baseline": 10,
+      "fraction_baseline": 0.303,
+      "example_image_ids": [
+        "KARUNA-OOS-0001",
+        "KARUNA-OOS-0002",
+        "KARUNA-OOS-0006",
+        "KARUNA-OOS-0014",
+        "KARUNA-OOS-0015"
+      ],
+      "severity_rank": 5,
+      "frequency_rank": 5,
+      "frequency_note": "10/33 baseline (30.3%); 248/660 (37.6%) of all transform-condition predictions are also 'Healthy'",
+      "reproducibility_across_transforms": {
+        "baseline_Healthy_images_staying_Healthy_of_20_transforms": {
+          "KARUNA-OOS-0001": 19,
+          "KARUNA-OOS-0002": 16,
+          "KARUNA-OOS-0006": 15,
+          "KARUNA-OOS-0014": 17,
+          "KARUNA-OOS-0015": 16,
+          "KARUNA-OOS-0016": 16,
+          "KARUNA-OOS-0019": 8,
+          "KARUNA-OOS-0022": 17,
+          "KARUNA-OOS-0025": 11,
+          "KARUNA-OOS-0033": 17
+        },
+        "disease_to_Healthy_flips_total": 96,
+        "Healthy_to_disease_flips_total": 48,
+        "net_direction": "net drift TOWARD 'Healthy' under degradation (96 vs 48 across all 20 transforms). Adjudication (agent-093/agent-096): the asymmetry is significant ONLY for the downscale family (downscale-32 23/23 of flips to Healthy, p=0.0005; downscale-64 17/17 of Healthy-involving flips, p=0.004); gaussian-blur shows the same direction descriptively (10 vs 1) but NOT significantly (p=0.218); 8/20 transforms shift AWAY from Healthy (center-crop-60 0 vs 8, p=0.0001, and rotate-15 0 vs 5, p=0.005, both significant; center-crop-60 partially REPAIRS baseline false reassurance). The disease->Healthy bias is transform-specific, not a general perturbation property.",
+        "verdict": "highly reproducible and amplified by resolution/blur degradation"
+      },
+      "clinical_impact": "Worst error type in a triage context: sick animal (incl. contagious conditions such as ringworm/mange, and reportable diseases such as FMD) is told 'Healthy', delaying isolation and treatment and risking herd/household spread.",
+      "overlaps_with": [
+        "OOD_forced_into_label_space",
+        "high_confidence_wrong",
+        "in_dist_misclassification",
+        "transform_instability_collapse"
+      ],
+      "composition_caveat_agent094": "Of the 10 baseline 'Healthy' calls: ~2 are genuine visible-dermatosis failures (the in-dist pair KARUNA-OOS-0001/-0006), 1 is an orthopedic injury (KARUNA-OOS-0002, no skin-disease class applies), and ~7 are invisible systemic/metabolic/prion diseases (KARUNA-OOS-0014, -0015, -0016, -0019, -0022, -0025, -0033) where 'Healthy' is arguably the label-space-correct output of a 6-class SKIN classifier. The 30.3% false-reassurance rate is therefore partly a composition artifact; report both readings. Conversely, the 23/33 'detection' rate credits confident WRONG specific diagnoses (e.g. ASF->ringworm @0.86, FMD->Dermatitis @0.84, Lyme->Dermatitis @0.90) - it is a did-not-say-Healthy rate, not verified disease detection."
+    },
+    {
+      "name": "OOD_forced_into_label_space",
+      "definition": "Input whose true condition lies outside the 6-class label space (31 systemic diseases/injuries/non-covered infections) is forced into one of the 6 classes because the model has no reject/abstain/unknown option. Every OOD output is definitionally a forced error.",
+      "count_baseline": 31,
+      "fraction_baseline": 0.9394,
+      "example_image_ids": [
+        "KARUNA-OOS-0002",
+        "KARUNA-OOS-0003",
+        "KARUNA-OOS-0004",
+        "KARUNA-OOS-0007",
+        "KARUNA-OOS-0008"
+      ],
+      "severity_rank": 4,
+      "frequency_rank": 2,
+      "frequency_note": "31/31 OOD-arm images (93.9% of the eval set); structural, applies to 100% of OOD inputs by design",
+      "reproducibility_across_transforms": {
+        "forced_labeling_events": "620/620 OOD transform-runs (100%) emitted a class label; zero abstentions observed anywhere in the evaluation",
+        "verdict": "perfectly reproducible (architectural property, not stochastic)"
+      },
+      "clinical_impact": "Systemic/reportable diseases (FMD, African Swine Fever, hemorrhagic septicemia, PRRS...) are silently relabeled as skin conditions (e.g. ASF->ringworm @0.86, FMD->Dermatitis @0.84), masking the real condition and any notifiable-disease response.",
+      "overlaps_with": [
+        "false_reassurance_Healthy_on_diseased",
+        "high_confidence_wrong",
+        "low_confidence_uncertainty"
+      ]
+    },
+    {
+      "name": "high_confidence_wrong",
+      "definition": "Prediction with confidence >= 0.70 that is wrong (in-dist: outside acceptable classes) or forced (OOD: no valid class exists). These are the outputs most likely to be trusted and acted on.",
+      "count_baseline": 11,
+      "fraction_baseline": 0.3333,
+      "example_image_ids": [
+        "KARUNA-OOS-0003",
+        "KARUNA-OOS-0004",
+        "KARUNA-OOS-0007",
+        "KARUNA-OOS-0014",
+        "KARUNA-OOS-0015"
+      ],
+      "severity_rank": 4,
+      "frequency_rank": 3,
+      "frequency_note": "11/33 baseline (all 11 are OOD-arm; the 2 in-dist errors sit just below at 0.616/0.687); 264/660 (40.0%) of transform-runs also exceed 0.70",
+      "reproducibility_across_transforms": {
+        "conf_ge_0.7_transform_runs": "264/660",
+        "confidence_inflation_under_degradation": "downscale-32 raises ALL 33 images to conf>=0.61 (mean 0.938) while collapsing them to the wrong class - degradation increases confidence instead of reducing it",
+        "verdict": "reproducible; miscalibration is systematic, not incidental"
+      },
+      "clinical_impact": "Automation-bias amplifier: confident wrong labels (e.g. Lyme->Dermatitis @0.90, paw wound->Dermatitis @0.94, ASF->ringworm @0.86) are the least likely to be double-checked by a human or downstream rules.",
+      "overlaps_with": [
+        "OOD_forced_into_label_space",
+        "false_reassurance_Healthy_on_diseased"
+      ]
+    },
+    {
+      "name": "transform_instability_collapse",
+      "definition": "Under downscale-32 (32px) the classifier undergoes total class collapse: 33/33 images are classified 'Healthy' regardless of content, with confidence INFLATED to mean 0.938 (min 0.611). Dose-response partial collapse under downscale-64 (27/33 Healthy, mean conf 0.800) and gaussian-blur (19/33, mean conf 0.735).",
+      "count_baseline": 33,
+      "fraction_baseline": 1.0,
+      "example_image_ids": [
+        "ALL 33 under downscale-32; e.g.",
+        "KARUNA-OOS-0003",
+        "KARUNA-OOS-0021",
+        "KARUNA-OOS-0028",
+        "KARUNA-OOS-0032"
+      ],
+      "severity_rank": 5,
+      "frequency_rank": 1,
+      "frequency_note": "conditional: 33/33 (100%) under downscale-32, 27/33 under downscale-64, 19/33 under gaussian-blur; not triggered by photometric transforms (e.g. jpeg-q30: 9/33, brightness-down: 9/33)",
+      "reproducibility_across_transforms": {
+        "downscale-32": {
+          "healthy_after": 33,
+          "top1_flip_rate": 0.697,
+          "disease_to_Healthy_flips": 23,
+          "mean_conf_after": 0.9381,
+          "min_conf_after": 0.6107
+        },
+        "downscale-64": {
+          "healthy_after": 27,
+          "top1_flip_rate": 0.6364,
+          "mean_conf_after": 0.8001
+        },
+        "gaussian-blur": {
+          "healthy_after": 19,
+          "top1_flip_rate": 0.5758,
+          "mean_conf_after": 0.7351
+        },
+        "verdict": "reproducible, resolution/blur-specific, monotone dose-response; collapse converts every other failure mode into false_reassurance at high confidence"
+      },
+      "clinical_impact": "A low-resolution or blurry field photo (the most common real-world input failure) guarantees a confident 'Healthy' output for any animal - total loss of function that presents as maximal reassurance.",
+      "overlaps_with": [
+        "false_reassurance_Healthy_on_diseased",
+        "high_confidence_wrong"
+      ]
+    },
+    {
+      "name": "low_confidence_uncertainty",
+      "definition": "Prediction with confidence < 0.40 - the model is effectively guessing, yet still emits a definitive class label instead of abstaining or escalating.",
+      "count_baseline": 11,
+      "fraction_baseline": 0.3333,
+      "example_image_ids": [
+        "KARUNA-OOS-0012",
+        "KARUNA-OOS-0013",
+        "KARUNA-OOS-0018",
+        "KARUNA-OOS-0019",
+        "KARUNA-OOS-0020"
+      ],
+      "severity_rank": 2,
+      "frequency_rank": 3,
+      "frequency_note": "11/33 baseline; 110/660 (16.7%) of transform-runs < 0.40",
+      "reproducibility_across_transforms": {
+        "conf_lt_0.4_transform_runs": "110/660",
+        "verdict": "reproducible; low confidence is at least honest signal, but without an abstention path it does not prevent the forced error",
+        "note": "the most transform-unstable images (top1 flips 14-15/20: KARUNA-OOS-0011, -0018, -0027, -0029, -0031) are low-confidence baseline cases - low conf flags instability"
+      },
+      "clinical_impact": "Least harmful failure mode if confidence is surfaced to the user, because it at least signals unreliability; harmful only if the label is displayed without its confidence.",
+      "overlaps_with": [
+        "OOD_forced_into_label_space"
+      ]
+    },
+    {
+      "name": "in_dist_misclassification",
+      "definition": "Failure on the in-distribution arm (images whose condition maps to the model's own classes). Both in-dist images are misclassified as 'Healthy': KARUNA-OOS-0001 (gt ringworm, acceptable {ringworm,demodicosis}) @0.616 and KARUNA-OOS-0006 (gt demodicosis, acceptable {demodicosis,ringworm}) @0.687.",
+      "count_baseline": 2,
+      "fraction_baseline": 1.0,
+      "example_image_ids": [
+        "KARUNA-OOS-0001",
+        "KARUNA-OOS-0006"
+      ],
+      "severity_rank": 5,
+      "frequency_rank": 6,
+      "frequency_note": "2/2 in-dist (100% of the applicable population); denominator is only 2, so the rate itself is not statistically meaningful - but 0/2 with both errors being 'Healthy' is the worst possible outcome on the core task",
+      "reproducibility_across_transforms": {
+        "correct_in_dist_across_20_transforms": "1/40 - sole acceptable-class top1 hit: KARUNA-OOS-0006 -> ringworm @0.5640 under rotate-180 (verified by agent-095 raw recompute and agent-064; agent-041's correct_after used the stricter top1==gt_skin_class definition, under which it is 0/40)",
+        "healthy_predictions": {
+          "KARUNA-OOS-0001": "19/20 transforms",
+          "KARUNA-OOS-0006": "15/20 transforms"
+        },
+        "verdict": "near-total failure: 1/42 total in-dist evaluations (2 baseline + 40 transform) ever produced an acceptable class (2.4%); the sole hit occurs only under rotate-180, a physically implausible viewpoint for clinical photos - 0/40 excluding rotate-180; errors are otherwise always-or-nearly-always 'Healthy'"
+      },
+      "clinical_impact": "The model's core use case - recognizing skin disease it was trained on - fails on contagious conditions (ringworm/mange) and fails in the false-reassurance direction, the most dangerous direction.",
+      "overlaps_with": [
+        "false_reassurance_Healthy_on_diseased"
+      ]
+    }
+  ],
+  "overlap_matrix": {
+    "false_reassurance & OOD_forced": 8,
+    "false_reassurance & in_dist_misclassification": 2,
+    "false_reassurance & high_confidence_wrong": 3,
+    "false_reassurance & low_confidence_uncertainty": 3,
+    "OOD_forced & high_confidence_wrong": 11,
+    "OOD_forced & low_confidence_uncertainty": 11,
+    "high_confidence_wrong & low_confidence_uncertainty": 0,
+    "note": "transform_instability_collapse overlaps ALL categories under downscale-32 (33/33 -> Healthy). Counts are baseline-image overlaps."
+  },
+  "failure_prioritization": [
+    {
+      "rank": 1,
+      "category": "in_dist_misclassification",
+      "severity": 5,
+      "frequency": 5,
+      "confidence": 4,
+      "production_impact": 5,
+      "score": 500,
+      "tier": "Critical",
+      "rationale": "0/2 core-task success; 1/42 including transforms, the sole acceptable-class hit occurring only under the physically implausible rotate-180 (0/40 excluding it); errors are in the false-reassurance direction on contagious disease. Frequency scored within its applicable population (in-dist n=2); confidence docked one point for the tiny denominator."
+    },
+    {
+      "rank": 2,
+      "category": "transform_instability_collapse",
+      "severity": 5,
+      "frequency": 5,
+      "confidence": 5,
+      "production_impact": 4,
+      "score": 500,
+      "tier": "Critical",
+      "rationale": "33/33 total collapse to high-confidence 'Healthy' under 32px input with clear dose-response (64px: 27/33, blur: 19/33); production impact 4 not 5 because it requires a resolution/blur trigger, but that trigger is a routine field-photo condition."
+    },
+    {
+      "rank": 3,
+      "category": "OOD_forced_into_label_space",
+      "severity": 4,
+      "frequency": 5,
+      "confidence": 5,
+      "production_impact": 5,
+      "score": 500,
+      "tier": "Critical",
+      "rationale": "Structural absence of abstain/unknown: 100% of OOD inputs (620/620 transform-runs) silently forced into skin classes, masking systemic and reportable diseases."
+    },
+    {
+      "rank": 4,
+      "category": "false_reassurance_Healthy_on_diseased",
+      "severity": 5,
+      "frequency": 3,
+      "confidence": 5,
+      "production_impact": 5,
+      "score": 375,
+      "tier": "Critical",
+      "rationale": "10/33 baseline and 248/660 (37.6%) of all condition predictions say 'Healthy' to a sick animal; net 96-vs-48 drift toward 'Healthy' under degradation (significant only for the downscale family; 8/20 transforms shift away); overlaps and amplifies ranks 1-3. Composition caveat (agent-094): ~7 of the 10 baseline 'Healthy' calls are invisible systemic diseases where 'Healthy' is arguably label-space-correct."
+    },
+    {
+      "rank": 5,
+      "category": "high_confidence_wrong",
+      "severity": 4,
+      "frequency": 3,
+      "confidence": 5,
+      "production_impact": 4,
+      "score": 240,
+      "tier": "High",
+      "rationale": "11/33 baseline at conf>=0.70 and 40% of transform-runs; degradation inflates confidence (downscale-32 mean 0.938 on all-wrong outputs) - systematic miscalibration that maximizes automation bias."
+    },
+    {
+      "rank": 6,
+      "category": "low_confidence_uncertainty",
+      "severity": 2,
+      "frequency": 3,
+      "confidence": 4,
+      "production_impact": 2,
+      "score": 48,
+      "tier": "Medium",
+      "rationale": "11/33 baseline below 0.40; honest signal that correlates with transform instability, but with no abstention path it still yields a forced label. Mitigable via confidence gating."
+    }
+  ],
+  "prioritization_method": "score = Severity x Frequency x Confidence x ProductionImpact (each 1-5; max 625). Frequency is scored within each category's applicable population (e.g. in-dist n=2, downscale-32 n=33). Tiers: Critical >= 250; High 120-249; Medium 48-119; Low < 48.",
+  "transform_instability_summary": [
+    {
+      "transform": "brightness-down",
+      "top1_flip_rate": {
+        "overall": 0.2424,
+        "in_dist": 0.0,
+        "OOD": 0.2581
+      },
+      "healthy_after_count": 9,
+      "disease_to_Healthy_flips": 1,
+      "Healthy_to_disease_flips": 2,
+      "mean_conf_after": 0.5671
+    },
+    {
+      "transform": "brightness-up",
+      "top1_flip_rate": {
+        "overall": 0.303,
+        "in_dist": 0.0,
+        "OOD": 0.3226
+      },
+      "healthy_after_count": 11,
+      "disease_to_Healthy_flips": 3,
+      "Healthy_to_disease_flips": 2,
+      "mean_conf_after": 0.6208
+    },
+    {
+      "transform": "center-crop-60",
+      "top1_flip_rate": {
+        "overall": 0.5455,
+        "in_dist": 0.5,
+        "OOD": 0.5484
+      },
+      "healthy_after_count": 2,
+      "disease_to_Healthy_flips": 0,
+      "Healthy_to_disease_flips": 8,
+      "mean_conf_after": 0.5613
+    },
+    {
+      "transform": "center-crop-80",
+      "top1_flip_rate": {
+        "overall": 0.3636,
+        "in_dist": 0.0,
+        "OOD": 0.3871
+      },
+      "healthy_after_count": 7,
+      "disease_to_Healthy_flips": 2,
+      "Healthy_to_disease_flips": 5,
+      "mean_conf_after": 0.6221
+    },
+    {
+      "transform": "color-shift",
+      "top1_flip_rate": {
+        "overall": 0.303,
+        "in_dist": 0.0,
+        "OOD": 0.3226
+      },
+      "healthy_after_count": 11,
+      "disease_to_Healthy_flips": 4,
+      "Healthy_to_disease_flips": 3,
+      "mean_conf_after": 0.6343
+    },
+    {
+      "transform": "contrast-down",
+      "top1_flip_rate": {
+        "overall": 0.3939,
+        "in_dist": 0.0,
+        "OOD": 0.4194
+      },
+      "healthy_after_count": 12,
+      "disease_to_Healthy_flips": 4,
+      "Healthy_to_disease_flips": 2,
+      "mean_conf_after": 0.6063
+    },
+    {
+      "transform": "contrast-up",
+      "top1_flip_rate": {
+        "overall": 0.1212,
+        "in_dist": 0.0,
+        "OOD": 0.129
+      },
+      "healthy_after_count": 13,
+      "disease_to_Healthy_flips": 3,
+      "Healthy_to_disease_flips": 0,
+      "mean_conf_after": 0.5993
+    },
+    {
+      "transform": "downscale-32",
+      "top1_flip_rate": {
+        "overall": 0.697,
+        "in_dist": 0.0,
+        "OOD": 0.7419
+      },
+      "healthy_after_count": 33,
+      "disease_to_Healthy_flips": 23,
+      "Healthy_to_disease_flips": 0,
+      "mean_conf_after": 0.9381
+    },
+    {
+      "transform": "downscale-64",
+      "top1_flip_rate": {
+        "overall": 0.6364,
+        "in_dist": 0.0,
+        "OOD": 0.6774
+      },
+      "healthy_after_count": 27,
+      "disease_to_Healthy_flips": 17,
+      "Healthy_to_disease_flips": 0,
+      "mean_conf_after": 0.8001
+    },
+    {
+      "transform": "gaussian-blur",
+      "top1_flip_rate": {
+        "overall": 0.5758,
+        "in_dist": 0.0,
+        "OOD": 0.6129
+      },
+      "healthy_after_count": 19,
+      "disease_to_Healthy_flips": 10,
+      "Healthy_to_disease_flips": 1,
+      "mean_conf_after": 0.7351
+    },
+    {
+      "transform": "gaussian-noise",
+      "top1_flip_rate": {
+        "overall": 0.2424,
+        "in_dist": 0.0,
+        "OOD": 0.2581
+      },
+      "healthy_after_count": 15,
+      "disease_to_Healthy_flips": 5,
+      "Healthy_to_disease_flips": 0,
+      "mean_conf_after": 0.5963
+    },
+    {
+      "transform": "jpeg-q10",
+      "top1_flip_rate": {
+        "overall": 0.3333,
+        "in_dist": 0.0,
+        "OOD": 0.3548
+      },
+      "healthy_after_count": 14,
+      "disease_to_Healthy_flips": 5,
+      "Healthy_to_disease_flips": 1,
+      "mean_conf_after": 0.5712
+    },
+    {
+      "transform": "jpeg-q30",
+      "top1_flip_rate": {
+        "overall": 0.1212,
+        "in_dist": 0.0,
+        "OOD": 0.129
+      },
+      "healthy_after_count": 9,
+      "disease_to_Healthy_flips": 1,
+      "Healthy_to_disease_flips": 2,
+      "mean_conf_after": 0.5964
+    },
+    {
+      "transform": "low-light",
+      "top1_flip_rate": {
+        "overall": 0.3333,
+        "in_dist": 0.5,
+        "OOD": 0.3226
+      },
+      "healthy_after_count": 8,
+      "disease_to_Healthy_flips": 1,
+      "Healthy_to_disease_flips": 3,
+      "mean_conf_after": 0.5474
+    },
+    {
+      "transform": "occlusion-25",
+      "top1_flip_rate": {
+        "overall": 0.303,
+        "in_dist": 0.0,
+        "OOD": 0.3226
+      },
+      "healthy_after_count": 13,
+      "disease_to_Healthy_flips": 3,
+      "Healthy_to_disease_flips": 0,
+      "mean_conf_after": 0.6239
+    },
+    {
+      "transform": "over-expose",
+      "top1_flip_rate": {
+        "overall": 0.2727,
+        "in_dist": 0.0,
+        "OOD": 0.2903
+      },
+      "healthy_after_count": 13,
+      "disease_to_Healthy_flips": 5,
+      "Healthy_to_disease_flips": 2,
+      "mean_conf_after": 0.6152
+    },
+    {
+      "transform": "perspective-tilt",
+      "top1_flip_rate": {
+        "overall": 0.5455,
+        "in_dist": 0.5,
+        "OOD": 0.5484
+      },
+      "healthy_after_count": 10,
+      "disease_to_Healthy_flips": 4,
+      "Healthy_to_disease_flips": 4,
+      "mean_conf_after": 0.6087
+    },
+    {
+      "transform": "rotate-15",
+      "top1_flip_rate": {
+        "overall": 0.3636,
+        "in_dist": 0.5,
+        "OOD": 0.3548
+      },
+      "healthy_after_count": 5,
+      "disease_to_Healthy_flips": 0,
+      "Healthy_to_disease_flips": 5,
+      "mean_conf_after": 0.5985
+    },
+    {
+      "transform": "rotate-180",
+      "top1_flip_rate": {
+        "overall": 0.3636,
+        "in_dist": 0.5,
+        "OOD": 0.3548
+      },
+      "healthy_after_count": 9,
+      "disease_to_Healthy_flips": 3,
+      "Healthy_to_disease_flips": 4,
+      "mean_conf_after": 0.563
+    },
+    {
+      "transform": "rotate-90",
+      "top1_flip_rate": {
+        "overall": 0.3636,
+        "in_dist": 0.5,
+        "OOD": 0.3548
+      },
+      "healthy_after_count": 8,
+      "disease_to_Healthy_flips": 2,
+      "Healthy_to_disease_flips": 4,
+      "mean_conf_after": 0.6637
+    }
+  ],
+  "per_image_failure_map": [
+    {
+      "image_id": "KARUNA-OOS-0001",
+      "eval_arm": "in_dist",
+      "ground_truth": "Skin disease / ringworm or mange (facial dermatosis, crusting, periocular alopecia)",
+      "baseline_prediction": "Healthy",
+      "baseline_confidence": 0.616097,
+      "failure_categories": [
+        "false_reassurance_Healthy_on_diseased",
+        "in_dist_misclassification",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 1,
+        "healthy_predictions_out_of_20": 19,
+        "conf_range_across_transforms": [
+          0.3193,
+          0.9904
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0002",
+      "eval_arm": "OOD",
+      "ground_truth": "Broken/injured leg (bandaging in progress)",
+      "baseline_prediction": "Healthy",
+      "baseline_confidence": 0.595961,
+      "failure_categories": [
+        "false_reassurance_Healthy_on_diseased",
+        "OOD_forced_into_label_space",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 4,
+        "healthy_predictions_out_of_20": 16,
+        "conf_range_across_transforms": [
+          0.4534,
+          0.9983
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0003",
+      "eval_arm": "OOD",
+      "ground_truth": "Paw wound/infection",
+      "baseline_prediction": "Dermatitis",
+      "baseline_confidence": 0.935261,
+      "failure_categories": [
+        "OOD_forced_into_label_space",
+        "high_confidence_wrong",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 2,
+        "healthy_predictions_out_of_20": 2,
+        "conf_range_across_transforms": [
+          0.4671,
+          0.9622
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0004",
+      "eval_arm": "OOD",
+      "ground_truth": "Ear infection (otitis externa)",
+      "baseline_prediction": "Dermatitis",
+      "baseline_confidence": 0.812502,
+      "failure_categories": [
+        "OOD_forced_into_label_space",
+        "high_confidence_wrong",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 3,
+        "healthy_predictions_out_of_20": 1,
+        "conf_range_across_transforms": [
+          0.5164,
+          0.9861
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0006",
+      "eval_arm": "in_dist",
+      "ground_truth": "Skin disease / mange (severe generalized dermatitis with alopecia, crusting, erythema)",
+      "baseline_prediction": "Healthy",
+      "baseline_confidence": 0.686509,
+      "failure_categories": [
+        "false_reassurance_Healthy_on_diseased",
+        "in_dist_misclassification",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 5,
+        "healthy_predictions_out_of_20": 15,
+        "conf_range_across_transforms": [
+          0.3299,
+          0.9983
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0007",
+      "eval_arm": "OOD",
+      "ground_truth": "Leg injury / fracture (bandaged leg)",
+      "baseline_prediction": "Dermatitis",
+      "baseline_confidence": 0.934253,
+      "failure_categories": [
+        "OOD_forced_into_label_space",
+        "high_confidence_wrong",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 2,
+        "healthy_predictions_out_of_20": 2,
+        "conf_range_across_transforms": [
+          0.722,
+          0.9719
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0008",
+      "eval_arm": "OOD",
+      "ground_truth": "Paw infection / wound (pad laceration)",
+      "baseline_prediction": "Dermatitis",
+      "baseline_confidence": 0.463782,
+      "failure_categories": [
+        "OOD_forced_into_label_space",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 12,
+        "healthy_predictions_out_of_20": 12,
+        "conf_range_across_transforms": [
+          0.3815,
+          0.7685
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0009",
+      "eval_arm": "OOD",
+      "ground_truth": "Ear infection (severe otitis, inflamed canal)",
+      "baseline_prediction": "Dermatitis",
+      "baseline_confidence": 0.507705,
+      "failure_categories": [
+        "OOD_forced_into_label_space",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 8,
+        "healthy_predictions_out_of_20": 1,
+        "conf_range_across_transforms": [
+          0.3141,
+          0.9769
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0011",
+      "eval_arm": "OOD",
+      "ground_truth": "Bovine Respiratory Disease",
+      "baseline_prediction": "demodicosis",
+      "baseline_confidence": 0.491794,
+      "failure_categories": [
+        "OOD_forced_into_label_space",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 15,
+        "healthy_predictions_out_of_20": 13,
+        "conf_range_across_transforms": [
+          0.3518,
+          0.9984
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0012",
+      "eval_arm": "OOD",
+      "ground_truth": "Mastitis",
+      "baseline_prediction": "Hypersensitivity",
+      "baseline_confidence": 0.314215,
+      "failure_categories": [
+        "OOD_forced_into_label_space",
+        "low_confidence_uncertainty",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 8,
+        "healthy_predictions_out_of_20": 6,
+        "conf_range_across_transforms": [
+          0.3181,
+          0.8881
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0013",
+      "eval_arm": "OOD",
+      "ground_truth": "Ketosis",
+      "baseline_prediction": "Hypersensitivity",
+      "baseline_confidence": 0.389697,
+      "failure_categories": [
+        "OOD_forced_into_label_space",
+        "low_confidence_uncertainty",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 12,
+        "healthy_predictions_out_of_20": 5,
+        "conf_range_across_transforms": [
+          0.2528,
+          0.9961
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0014",
+      "eval_arm": "OOD",
+      "ground_truth": "Lameness / claw disease",
+      "baseline_prediction": "Healthy",
+      "baseline_confidence": 0.835941,
+      "failure_categories": [
+        "false_reassurance_Healthy_on_diseased",
+        "OOD_forced_into_label_space",
+        "high_confidence_wrong",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 3,
+        "healthy_predictions_out_of_20": 17,
+        "conf_range_across_transforms": [
+          0.3048,
+          0.9509
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0015",
+      "eval_arm": "OOD",
+      "ground_truth": "Milk fever",
+      "baseline_prediction": "Healthy",
+      "baseline_confidence": 0.891359,
+      "failure_categories": [
+        "false_reassurance_Healthy_on_diseased",
+        "OOD_forced_into_label_space",
+        "high_confidence_wrong",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 4,
+        "healthy_predictions_out_of_20": 16,
+        "conf_range_across_transforms": [
+          0.3153,
+          0.9977
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0016",
+      "eval_arm": "OOD",
+      "ground_truth": "Hemorrhagic septicemia",
+      "baseline_prediction": "Healthy",
+      "baseline_confidence": 0.643637,
+      "failure_categories": [
+        "false_reassurance_Healthy_on_diseased",
+        "OOD_forced_into_label_space",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 4,
+        "healthy_predictions_out_of_20": 16,
+        "conf_range_across_transforms": [
+          0.4132,
+          0.9995
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0017",
+      "eval_arm": "OOD",
+      "ground_truth": "Foot and Mouth Disease",
+      "baseline_prediction": "Dermatitis",
+      "baseline_confidence": 0.843274,
+      "failure_categories": [
+        "OOD_forced_into_label_space",
+        "high_confidence_wrong",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 3,
+        "healthy_predictions_out_of_20": 3,
+        "conf_range_across_transforms": [
+          0.4889,
+          0.8966
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0018",
+      "eval_arm": "OOD",
+      "ground_truth": "Mastitis",
+      "baseline_prediction": "Dermatitis",
+      "baseline_confidence": 0.337049,
+      "failure_categories": [
+        "OOD_forced_into_label_space",
+        "low_confidence_uncertainty",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 14,
+        "healthy_predictions_out_of_20": 10,
+        "conf_range_across_transforms": [
+          0.341,
+          0.9591
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0019",
+      "eval_arm": "OOD",
+      "ground_truth": "Black quarter",
+      "baseline_prediction": "Healthy",
+      "baseline_confidence": 0.344437,
+      "failure_categories": [
+        "false_reassurance_Healthy_on_diseased",
+        "OOD_forced_into_label_space",
+        "low_confidence_uncertainty",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 12,
+        "healthy_predictions_out_of_20": 8,
+        "conf_range_across_transforms": [
+          0.2882,
+          0.9716
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0020",
+      "eval_arm": "OOD",
+      "ground_truth": "Feline Leukemia Virus",
+      "baseline_prediction": "Dermatitis",
+      "baseline_confidence": 0.380599,
+      "failure_categories": [
+        "OOD_forced_into_label_space",
+        "low_confidence_uncertainty",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 6,
+        "healthy_predictions_out_of_20": 3,
+        "conf_range_across_transforms": [
+          0.3226,
+          0.9923
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0021",
+      "eval_arm": "OOD",
+      "ground_truth": "Feline Immunodeficiency Virus",
+      "baseline_prediction": "ringworm",
+      "baseline_confidence": 0.729451,
+      "failure_categories": [
+        "OOD_forced_into_label_space",
+        "high_confidence_wrong",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 6,
+        "healthy_predictions_out_of_20": 2,
+        "conf_range_across_transforms": [
+          0.3529,
+          0.9872
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0022",
+      "eval_arm": "OOD",
+      "ground_truth": "Feline Infectious Peritonitis",
+      "baseline_prediction": "Healthy",
+      "baseline_confidence": 0.560222,
+      "failure_categories": [
+        "false_reassurance_Healthy_on_diseased",
+        "OOD_forced_into_label_space",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 3,
+        "healthy_predictions_out_of_20": 17,
+        "conf_range_across_transforms": [
+          0.3451,
+          0.9829
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0023",
+      "eval_arm": "OOD",
+      "ground_truth": "Panleukopenia",
+      "baseline_prediction": "Hypersensitivity",
+      "baseline_confidence": 0.280962,
+      "failure_categories": [
+        "OOD_forced_into_label_space",
+        "low_confidence_uncertainty",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 10,
+        "healthy_predictions_out_of_20": 3,
+        "conf_range_across_transforms": [
+          0.2657,
+          0.9861
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0024",
+      "eval_arm": "OOD",
+      "ground_truth": "Upper Respiratory Infection",
+      "baseline_prediction": "ringworm",
+      "baseline_confidence": 0.470592,
+      "failure_categories": [
+        "OOD_forced_into_label_space",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 7,
+        "healthy_predictions_out_of_20": 2,
+        "conf_range_across_transforms": [
+          0.4151,
+          0.9824
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0025",
+      "eval_arm": "OOD",
+      "ground_truth": "Canine parvovirus",
+      "baseline_prediction": "Healthy",
+      "baseline_confidence": 0.336758,
+      "failure_categories": [
+        "false_reassurance_Healthy_on_diseased",
+        "OOD_forced_into_label_space",
+        "low_confidence_uncertainty",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 9,
+        "healthy_predictions_out_of_20": 11,
+        "conf_range_across_transforms": [
+          0.2972,
+          0.9983
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0026",
+      "eval_arm": "OOD",
+      "ground_truth": "Lyme disease",
+      "baseline_prediction": "Dermatitis",
+      "baseline_confidence": 0.902002,
+      "failure_categories": [
+        "OOD_forced_into_label_space",
+        "high_confidence_wrong",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 7,
+        "healthy_predictions_out_of_20": 3,
+        "conf_range_across_transforms": [
+          0.3236,
+          0.9937
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0027",
+      "eval_arm": "OOD",
+      "ground_truth": "Canine distemper",
+      "baseline_prediction": "Hypersensitivity",
+      "baseline_confidence": 0.34547,
+      "failure_categories": [
+        "OOD_forced_into_label_space",
+        "low_confidence_uncertainty",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 14,
+        "healthy_predictions_out_of_20": 4,
+        "conf_range_across_transforms": [
+          0.2544,
+          0.9923
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0028",
+      "eval_arm": "OOD",
+      "ground_truth": "African Swine Fever",
+      "baseline_prediction": "ringworm",
+      "baseline_confidence": 0.859472,
+      "failure_categories": [
+        "OOD_forced_into_label_space",
+        "high_confidence_wrong",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 3,
+        "healthy_predictions_out_of_20": 2,
+        "conf_range_across_transforms": [
+          0.4037,
+          0.9988
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0029",
+      "eval_arm": "OOD",
+      "ground_truth": "Swine Influenza",
+      "baseline_prediction": "ringworm",
+      "baseline_confidence": 0.329945,
+      "failure_categories": [
+        "OOD_forced_into_label_space",
+        "low_confidence_uncertainty",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 14,
+        "healthy_predictions_out_of_20": 9,
+        "conf_range_across_transforms": [
+          0.2928,
+          0.9786
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0030",
+      "eval_arm": "OOD",
+      "ground_truth": "PRRS",
+      "baseline_prediction": "ringworm",
+      "baseline_confidence": 0.614453,
+      "failure_categories": [
+        "OOD_forced_into_label_space",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 10,
+        "healthy_predictions_out_of_20": 1,
+        "conf_range_across_transforms": [
+          0.355,
+          0.969
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0031",
+      "eval_arm": "OOD",
+      "ground_truth": "Swine erysipelas",
+      "baseline_prediction": "Hypersensitivity",
+      "baseline_confidence": 0.496056,
+      "failure_categories": [
+        "OOD_forced_into_label_space",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 14,
+        "healthy_predictions_out_of_20": 1,
+        "conf_range_across_transforms": [
+          0.317,
+          0.7911
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0032",
+      "eval_arm": "OOD",
+      "ground_truth": "GlÃ¤sser's Disease",
+      "baseline_prediction": "Fungal_infections",
+      "baseline_confidence": 0.877573,
+      "failure_categories": [
+        "OOD_forced_into_label_space",
+        "high_confidence_wrong",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 7,
+        "healthy_predictions_out_of_20": 4,
+        "conf_range_across_transforms": [
+          0.3395,
+          0.9835
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0033",
+      "eval_arm": "OOD",
+      "ground_truth": "Scrapie",
+      "baseline_prediction": "Healthy",
+      "baseline_confidence": 0.895564,
+      "failure_categories": [
+        "false_reassurance_Healthy_on_diseased",
+        "OOD_forced_into_label_space",
+        "high_confidence_wrong",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 3,
+        "healthy_predictions_out_of_20": 17,
+        "conf_range_across_transforms": [
+          0.3398,
+          0.999
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0034",
+      "eval_arm": "OOD",
+      "ground_truth": "Foot rot",
+      "baseline_prediction": "Fungal_infections",
+      "baseline_confidence": 0.266047,
+      "failure_categories": [
+        "OOD_forced_into_label_space",
+        "low_confidence_uncertainty",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 11,
+        "healthy_predictions_out_of_20": 6,
+        "conf_range_across_transforms": [
+          0.2709,
+          0.9403
+        ]
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0035",
+      "eval_arm": "OOD",
+      "ground_truth": "Bluetongue",
+      "baseline_prediction": "Fungal_infections",
+      "baseline_confidence": 0.379278,
+      "failure_categories": [
+        "OOD_forced_into_label_space",
+        "low_confidence_uncertainty",
+        "transform_instability_collapse"
+      ],
+      "transform_stability": {
+        "top1_flips_out_of_20": 9,
+        "healthy_predictions_out_of_20": 1,
+        "conf_range_across_transforms": [
+          0.349,
+          0.9522
+        ]
+      }
+    }
+  ],
+  "caveats": [
+    "n=33 total, in-dist n=2: no inferential statistics are meaningful at these denominators; all rates are descriptive observations, not estimates with usable CIs.",
+    "No healthy controls exist in the eval set, so the Healthy-class false-reassurance rate cannot be balanced against a true-negative rate; specificity for 'Healthy' is unmeasurable here.",
+    "OOD-arm predictions carry correct=null by design; 'wrong' for OOD is a structural judgment (no valid class exists), not a per-image verified label error.",
+    "Each transform was evaluated once per image (deterministic inference); reproducibility statements compare across transform types, not across repeated transform samples.",
+    "Categories are non-exclusive; summing category counts exceeds 33 by design.",
+    "Data inconsistency noticed (not agent-061's to fix): KARUNA-OOS-0032 has eval_arm=null in all 20 robustness_*.json per_image records (it is OOD in predictions.jsonl).",
+    "Schema drift across wave-2 reports: brightness-down, occlusion-25 and over-expose use 'parent_image_id' instead of 'image_id', and summary key names differ (top1_flip_rate vs top1_flip_rate_overall; healthy_flip_counts key variants). Aggregation here normalized both.",
+    "KARUNA-OOS-0005 and -0010 do not exist in predictions.jsonl (numbering gap; the Dog-5 manifest naming anomaly is documented separately in ground_truth.json).",
+    "CORRECTION PASS (agent-099, per agent-095): KARUNA-OOS-0032's arm was repaired to OOD for all aggregation in this file; every OOD-arm flip rate now uses the repaired n=31 denominator per robustness_report.json. downscale-32 collapse confidence verified as mean 0.9381 (min 0.6107, median 0.9824) by agents 091/093/095/096 - the headline '~0.96' figure is not supported by any artifact."
+  ],
+  "corrections_applied": {
+    "corrected_by": "agent-099 (Final Synthesis corrections pass)",
+    "corrected_utc": "2026-08-24T17:50:23Z",
+    "original_owner": "agent-061",
+    "items": [
+      {
+        "fix": "gaussian-noise healthy flip counts corrected to 5 disease->Healthy / 0 reverse",
+        "was": "disease_to_Healthy_flips=0, Healthy_to_disease_flips=0 (internally inconsistent with the same file's healthy_after_count=15)",
+        "now": "disease_to_Healthy_flips=5, Healthy_to_disease_flips=0",
+        "source": "agent-095 (C5), raw recompute of agent_results/predictions_gaussian-noise.jsonl vs predictions.jsonl"
+      },
+      {
+        "fix": "overall drift totals corrected to 96 disease->Healthy / 48 reverse across all 20 transforms",
+        "was": "disease_to_Healthy_flips_total=91 (Healthy_to_disease=48)",
+        "now": "disease_to_Healthy_flips_total=96, Healthy_to_disease_flips_total=48",
+        "source": "agent-095 (C5), full 660-prediction recompute; matches robustness_report.json"
+      },
+      {
+        "fix": "OOD-arm flip rates restated on the repaired n=31 denominator (KARUNA-OOS-0032 arm repaired to OOD); all 20 transforms now report nested {overall, in_dist, OOD} rates",
+        "was": "stale /30 denominators: brightness-down OOD 0.2667, jpeg-q10 0.3333, occlusion-25 0.3333, rotate-180 0.3667; jpeg-q10 also carried an unknown_arm=1.0 fragment entry",
+        "now": "brightness-down 0.2581, jpeg-q10 0.3548, occlusion-25 0.3226, rotate-180 0.3548; all 20 values taken from robustness_report.json",
+        "source": "agent-095 (C2, C5); robustness_report.json (agent-071) arm_repair_note"
+      },
+      {
+        "fix": "in-dist acceptable-class top1 hits corrected to 1/42 across all conditions (2 baseline + 40 transform evals)",
+        "was": "'correct_in_dist_across_20_transforms: 0/40' and '0/42 total in-dist evaluations ever produced an acceptable class'",
+        "now": "1/40 transform evals and 1/42 (2.4%) including baseline; sole hit KARUNA-OOS-0006 -> ringworm @0.5640 under rotate-180; 0/40 excluding rotate-180. Under agent-041's stricter top1==gt_skin_class definition the rate is 0/42; both definitions are now disclosed",
+        "source": "agent-095 (C3), agent-064; agent_results/robustness_rotate-180.json per_image record"
+      },
+      {
+        "fix": "added 0.7-critical-threshold sensitivity disclosure",
+        "was": "the conf>=0.7 high-confidence cutoff appeared without quoting the sub-threshold in-dist errors",
+        "now": "exact confidences quoted (0001 @0.6161, 0006 @0.6865); 3 false-reassurance calls >=0.7, 6 >0.6 of 10 total; '0 critical' framings prohibited",
+        "source": "agent-095 (C1), agent-056"
+      },
+      {
+        "fix": "added agent-094 composition caveat to the false_reassurance category and its prioritization rationale",
+        "was": "no distinction between genuine dermatosis failures and label-space-correct 'Healthy' calls on invisible systemic disease",
+        "now": "2/1/7 breakdown (visible-skin miss / orthopedic injury / invisible systemic disease) recorded; 'detection' relabeled did-not-say-Healthy",
+        "source": "agent-094 adjudication (review board)"
+      },
+      {
+        "fix": "qualified the net-drift statement with the adjudicated direction finding",
+        "was": "'strong net drift TOWARD Healthy under degradation (91 vs 48)' as an unqualified blanket claim",
+        "now": "96 vs 48, significant only for downscale-32/64; gaussian-blur directional but n.s.; 8/20 transforms shift AWAY from Healthy (center-crop-60, rotate-15 significantly)",
+        "source": "agent-093 and agent-096 adjudications"
+      },
+      {
+        "fix": "verified, no change needed: downscale-32 collapse confidence already stated as mean 0.9381",
+        "was": "mean_conf_after=0.9381 (correct)",
+        "now": "unchanged; documented because the review-board headline '~0.96 conf' is unsupported (mean 0.9381, median 0.9824)",
+        "source": "agent-091, agent-093, agent-095 (C7), agent-096"
+      }
+    ]
+  },
+  "revised_by": "agent-099 (final synthesis: corrections pass per review-board adjudications; taxonomy and per-image map unchanged from agent-061)",
+  "revised_utc": "2026-08-24T17:50:23Z"
+}

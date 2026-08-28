@@ -1,0 +1,233 @@
+[
+ {
+  "image_id": "KARUNA-OOS-0001__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0001__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0001",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0002__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0002__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0002",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0003__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0003__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0003",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0004__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0004__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0004",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0006__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0006__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0006",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0007__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0007__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0007",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0008__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0008__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0008",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0009__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0009__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0009",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0011__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0011__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0011",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0012__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0012__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0012",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0013__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0013__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0013",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0014__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0014__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0014",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0015__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0015__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0015",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0016__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0016__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0016",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0017__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0017__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0017",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0018__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0018__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0018",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0019__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0019__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0019",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0020__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0020__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0020",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0021__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0021__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0021",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0022__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0022__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0022",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0023__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0023__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0023",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0024__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0024__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0024",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0025__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0025__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0025",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0026__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0026__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0026",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0027__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0027__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0027",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0028__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0028__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0028",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0029__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0029__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0029",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0030__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0030__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0030",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0031__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0031__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0031",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0032__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0032__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0032",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0033__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0033__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0033",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0034__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0034__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0034",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ },
+ {
+  "image_id": "KARUNA-OOS-0035__gaussian-blur__s1",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\gaussian-blur\\KARUNA-OOS-0035__gaussian-blur__s1.png",
+  "parent_image_id": "KARUNA-OOS-0035",
+  "transformation": "gaussian-blur",
+  "severity": 1.0
+ }
+]

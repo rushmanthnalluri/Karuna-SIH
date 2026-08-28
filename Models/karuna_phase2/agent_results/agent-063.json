@@ -1,0 +1,47 @@
+{
+ "agent_id": "agent-063",
+ "task": "Team G: OOD gate reference implementation — ood/ood_gate.py wrapping models/candidates/skin_classifier_v2.pt with a score-threshold abstention gate (predict(image: PIL.Image) -> {verdict, score_type, score, threshold, top1_label, top1_conf, probs})",
+ "status": "completed",
+ "timestamp": "2026-08-25T13:39:52Z",
+ "samples_evaluated": 452,
+ "findings": [
+  "Implemented ood/ood_gate.py: standalone OODGate class (stdlib + torch/numpy/PIL/ultralytics only, no project framework deps), seed 42, CPU-only, eval mode, no_grad; extraction via TEMPLATE SNIPPET (forward hook on final nn.Linear -> probs (6,), logits (6,), emb (1280,)).",
+  "Primary score = MSP (max softmax probability), taken live from ood/thresholds.json recommendation.primary written by agent-061 (backup: margin). agent-061 ranked by error-detection AUROC on CALIBRATION misclassifications: margin 0.8531, msp 0.8528, entropy 0.8500, energy 0.8012, mahalanobis 0.4922 — top-3 a statistical tie over 52 errors, so agent-061 named simplest/standard MSP as primary. Gate honors recommendation.primary automatically and supports all of msp/margin/entropy/energy with agent-061's reject directions.",
+  "Gate loads ood/thresholds.json (agent-061's schema: scores.<name>.frr_targets.<1pct|5pct|10pct>.threshold + reject_direction); default FRR target 5pct -> msp threshold 0.531761 (empirical FRR 0.0486 on CALIBRATION).",
+  "Fallback path implemented and exercised: while agent-061 was still running, the gate derived 5%-FRR thresholds itself from the 432-image CALIBRATION split per agent-061's stated method (TEMPLATE SNIPPET + FRR quantile); its no-clobber guard correctly left agent-061's thresholds.json untouched when it appeared mid-run (derived msp 5th percentile 0.536061 vs agent-061's 0.531761, difference = quantile interpolation convention). Documented MSP fallback remains for any future absence of the file.",
+  "__main__ self-test: 20 deterministically chosen CALIBRATION images (linspace indices over image_id-sorted manifest) -> ACCEPT=19, REJECT=1 (5.0% reject rate, matching the 5%-FRR target). Sole reject: pic26_jpg... (Healthy, msp 0.4803 < 0.531761).",
+  "predict() output contract verified programmatically: exactly the 7 required keys; probs returned as {class_name: prob} dict.",
+  "Scope: this is the OOD leg only; its {verdict, score, ...} output is the ood_scores input to agent-062's ood/gate_logic_spec.json decision layer (quality -> OOD -> calibrated confidence)."
+ ],
+ "metrics": {
+  "primary_score": "msp",
+  "primary_score_source": "ood/thresholds.json recommendation.primary (agent-061)",
+  "threshold_5pct_msp": 0.531761,
+  "threshold_5pct_margin": 0.289716,
+  "threshold_5pct_entropy": 1.087085,
+  "threshold_5pct_energy": -2.55291,
+  "empirical_frr_5pct_calibration": 0.048611,
+  "fallback_derived_threshold_msp_5pct": 0.536061,
+  "selftest_images": 20,
+  "selftest_accept": 19,
+  "selftest_reject": 1,
+  "selftest_reject_rate": 0.05,
+  "calibration_split_n": 432,
+  "model": "models/candidates/skin_classifier_v2.pt (EXP-007, val top1 0.8949 / macroF1 0.8799)",
+  "determinism": "seed 42, CPU-only"
+ },
+ "failures": [],
+ "evidence": [
+  "ood/ood_gate.py",
+  "ood/thresholds.json (agent-061; loaded at runtime, not modified)",
+  "self-test stdout: primary_score=msp threshold=0.531761 source=ood/thresholds.json; 20 CALIBRATION images -> ACCEPT=19 REJECT=1",
+  "contract check: keys ok: True (verdict, score_type, score, threshold, top1_label, top1_conf, probs)"
+ ],
+ "confidence": 0.9,
+ "limitations": [
+  "Thresholds are ID-only (CALIBRATION); no true-OOD validation performed — OOD-side detection power deferred to red team (wave 4) and Team L holdouts per agent-061's notes.",
+  "MSP is a baseline OOD score; on a statistical tie agent-061 preferred it for simplicity, but margin/entropy are one constructor arg away (score_type=...) if red-team results favor them.",
+  "Self-test uses calibration (in-distribution) images only, so REJECT=1 measures FRR, not OOD recall.",
+  "Gate loads the YOLO checkpoint per OODGate() instantiation (~seconds); callers should reuse one instance."
+ ]
+}

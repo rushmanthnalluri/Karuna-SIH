@@ -1,0 +1,45 @@
+{
+ "agent_id": "agent-097",
+ "task": "Team L independent final evaluation: calibration of frozen skin_classifier_v2 on FINAL_HOLDOUT_B (433 sealed dataset test images). Raw vs temperature-scaled (T=1.2574) 10-bin reliability, ECE/MCE, multiclass Brier, NLL, high-confidence error rates.",
+ "status": "completed",
+ "timestamp": "2026-08-25T15:46:43Z",
+ "samples_evaluated": 433,
+ "findings": [
+  "Top-1 accuracy on FINAL_HOLDOUT_B = 0.8776 (380/433), slightly below EXP-007 VALIDATION top1 0.8949; per-class: Fungal_infections weakest (0.667), Hypersensitivity 0.724, demodicosis 0.990.",
+  "The v2 model is well calibrated on HOLDOUT_B even before scaling: raw ECE 0.0484; frozen temperature T=1.2574 improves it to ECE 0.0394 and reduces NLL 0.3539 -> 0.3419 and Brier 0.17408 -> 0.17386. Temperature was NOT refit (frozen protocol).",
+  "MCE is high for both raw (0.3643) and calibrated (0.3634), driven by the 0.3-0.4 confidence bin: n=7, accuracy 0.0 (all 7 wrong at mean conf 0.363). Small-n bin, and in production these fall far below the 0.80 UNCERTAIN band so they would be escalated, not auto-accepted.",
+  "High-confidence errors (calibrated conf): >=0.9: 293 images (67.7% of holdout), 10 wrong -> 3.41% error; >=0.8: 330 images (76.2%), 15 wrong -> 4.55% error. Top bin (0.9-1.0) mean conf 0.9818 vs accuracy 0.9659: mild residual overconfidence even after scaling.",
+  "Phase-1 legacy comparison: legacy ECE 0.367 was a BINARY-reframe protocol on 33 legacy images; this multiclass top-label ECE (0.0394 calibrated, 433 images) is a different protocol, so the gap is contextual, not a like-for-like improvement claim. Under its own protocol the v2 model is far better calibrated than the phase-1 legacy report suggested for the old stack."
+ ],
+ "metrics": {
+  "top1_accuracy": 0.8775981524249422,
+  "ece_raw_T1": 0.048401283268014524,
+  "ece_calibrated_T1.2574": 0.03942997261503275,
+  "mce_raw_T1": 0.36431679129600525,
+  "mce_calibrated_T1.2574": 0.3633699119091034,
+  "nll_raw_T1": 0.3539230525493622,
+  "nll_calibrated_T1.2574": 0.34187495708465576,
+  "brier_multiclass_raw_T1": 0.17407628893852234,
+  "brier_multiclass_calibrated_T1.2574": 0.17386406660079956,
+  "highconf_ge0.9_n": 293,
+  "highconf_ge0.9_error_rate": 0.034129692832764506,
+  "highconf_ge0.8_n": 330,
+  "highconf_ge0.8_error_rate": 0.045454545454545456,
+  "per_class_accuracy": {"Dermatitis": 0.8333, "Fungal_infections": 0.6667, "Healthy": 0.9565, "Hypersensitivity": 0.7241, "demodicosis": 0.99, "ringworm": 0.8957},
+  "phase1_legacy_ece_binary_reframe_context": 0.367
+ },
+ "failures": [],
+ "evidence": [
+  "final_holdout/calibration_holdoutB.json (EVALUATION ARTIFACT: full 10-bin reliability tables raw + calibrated, all metrics)",
+  "final_holdout/reliability_holdoutB.png (EVALUATION ARTIFACT: reliability diagram, raw vs T=1.2574)",
+  "final_holdout/_agent097_holdoutB_calibration.py (reproduction script: TEMPLATE SNIPPET logit hook on models/candidates/skin_classifier_v2.pt, sha256 f1206e0f...77ed8d verified, seed 42, CPU)",
+  "calibration/temperature.json (frozen T=1.2573781426917823 source; not refit)"
+ ],
+ "confidence": 0.95,
+ "limitations": [
+  "MCE rests on a 7-sample bin (0.3-0.4); unstable by construction.",
+  "HOLDOUT_B is same-distribution dataset test imagery; calibration does not transfer to OOD/legacy (HOLDOUT_A) inputs - gates handle those.",
+  "10-bin ECE is binning-sensitive; numbers reported under the frozen (lo,hi] convention only.",
+  "Phase-1 ECE 0.367 not protocol-comparable (binary reframe vs multiclass top-label)."
+ ]
+}

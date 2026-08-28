@@ -1,0 +1,75 @@
+{
+  "agent_id": "agent-083",
+  "task": "Team J regression: TestClient checks on /predict-triage, /predict-pain, /predict-diagnosis, /predict-symptom-nlp — (a) valid payloads -> 200 real outputs, (b) model=None -> 503 fail-closed (one at a time, restored after), (c) malformed payloads -> sanitized error, no traceback leak, no fabricated default labels (old 'routine'/'mild'/'Gastroenteritis'/'Unknown' conf=0.5 pattern asserted GONE).",
+  "status": "completed",
+  "timestamp": "2026-08-25T14:22:49Z",
+  "samples_evaluated": 27,
+  "findings": [
+    "(a) All four endpoints return HTTP 200 with genuine model outputs on valid payloads: /predict-triage -> URGENT conf 0.6590 (cost 2500); /predict-pain -> SEVERE conf 0.72 (critical analgesia advice); /predict-diagnosis -> Parvovirus conf 0.1669 (Parvovirus therapeutics block, recommendation string); /predict-symptom-nlp -> Digestive issues conf 0.9203. Real, varied confidences — none match the old fabricated 0.5 signature.",
+    "(b) Fail-closed verified per endpoint: setting main.triage_model / pain_model / diagnosis_model / symptom_nlp_model = None (one at a time) yields HTTP 503 with sanitized detail ('<X> model is unavailable.'), no traceback, no fabricated default label. Models restored after each check; post-restore valid-payload re-test returned 200 on all four (restore_verified).",
+    "(c) Malformed payloads: non-object JSON body, JSON string body, and missing body all -> HTTP 422 with standard FastAPI validation detail (field loc/msg), no traceback, no fabricated default. Unparseable numeric fields (pain weight='not_a_number', gcps1=[1,2]; diagnosis age='old', vomiting=[1]) -> HTTP 500 with bare 'Internal Server Error' body — sanitized (no traceback, no internal paths), no fabricated default.",
+    "Old fail-open fabricated-default pattern (200 + 'ROUTINE'/'MILD'/'Gastroenteritis'/'Unknown' at conf 0.5) is confirmed GONE from all four endpoints in both model-down and malformed-input scenarios.",
+    "Observation (pre-existing, NOT a phase-2 regression — no code changed per Team J rules): numeric coercion errors (float()/int() at main.py:1085-1091 and 1205-1217) are raised before/outside the try block, so bad numeric types produce a generic 500 instead of a structured 400/422. Sanitized, but a cleaner client error would be preferable.",
+    "Observation: string-typed fields are silently str()-coerced (triage species=123 -> '123' -> 200 URGENT conf 0.774; nlp text=['vomiting','diarrhea'] -> 200 Digestive issues conf 0.944). Lax validation, but outputs are real model predictions, not fabricated defaults."
+  ],
+  "metrics": {
+    "endpoints_tested": 4,
+    "valid_payload": {
+      "/predict-triage": {"status": 200, "severity": "URGENT", "confidence": 0.6590379596767053, "estimatedCostInr": 2500},
+      "/predict-pain": {"status": 200, "painLevel": "SEVERE", "confidence": 0.72},
+      "/predict-diagnosis": {"status": 200, "disease": "Parvovirus", "confidence": 0.1669053132394733},
+      "/predict-symptom-nlp": {"status": 200, "condition": "Digestive issues", "confidence": 0.9202500000000002}
+    },
+    "fail_closed": {
+      "/predict-triage": {"status": 503, "is_503": true, "no_traceback": true, "no_fabricated_default": true},
+      "/predict-pain": {"status": 503, "is_503": true, "no_traceback": true, "no_fabricated_default": true},
+      "/predict-diagnosis": {"status": 503, "is_503": true, "no_traceback": true, "no_fabricated_default": true},
+      "/predict-symptom-nlp": {"status": 503, "is_503": true, "no_traceback": true, "no_fabricated_default": true}
+    },
+    "restore_verified_status": {
+      "/predict-triage": 200,
+      "/predict-pain": 200,
+      "/predict-diagnosis": 200,
+      "/predict-symptom-nlp": 200
+    },
+    "malformed": {
+      "/predict-triage": [
+        {"case": "json_array", "status": 422, "no_traceback": true, "no_fabricated_default": true},
+        {"case": "json_string", "status": 422, "no_traceback": true, "no_fabricated_default": true},
+        {"case": "no_body", "status": 422, "no_traceback": true, "no_fabricated_default": true},
+        {"case": "wrong_types_coercible", "status": 200, "confidence": 0.7740494425993563, "no_fabricated_default": true}
+      ],
+      "/predict-pain": [
+        {"case": "json_array", "status": 422, "no_traceback": true, "no_fabricated_default": true},
+        {"case": "no_body", "status": 422, "no_traceback": true, "no_fabricated_default": true},
+        {"case": "weight_string", "status": 500, "body": "Internal Server Error", "no_traceback": true, "no_fabricated_default": true},
+        {"case": "gcps_list", "status": 500, "body": "Internal Server Error", "no_traceback": true, "no_fabricated_default": true}
+      ],
+      "/predict-diagnosis": [
+        {"case": "json_array", "status": 422, "no_traceback": true, "no_fabricated_default": true},
+        {"case": "no_body", "status": 422, "no_traceback": true, "no_fabricated_default": true},
+        {"case": "age_string", "status": 500, "body": "Internal Server Error", "no_traceback": true, "no_fabricated_default": true},
+        {"case": "flags_list", "status": 500, "body": "Internal Server Error", "no_traceback": true, "no_fabricated_default": true}
+      ],
+      "/predict-symptom-nlp": [
+        {"case": "json_array", "status": 422, "no_traceback": true, "no_fabricated_default": true},
+        {"case": "no_body", "status": 422, "no_traceback": true, "no_fabricated_default": true},
+        {"case": "text_list_coercible", "status": 200, "confidence": 0.9436190476190478, "no_fabricated_default": true}
+      ]
+    },
+    "fabricated_default_pattern_present": false,
+    "traceback_leaks": 0
+  },
+  "failures": [],
+  "evidence": [
+    "TestClient run via D:/Karuna_Full_Project/Models/.venv-eval/Scripts/python.exe from tiny_karuna/backend; models loaded via production main.load_ml_models() (all 6 models + skin gate armed).",
+    "Endpoints under test: tiny_karuna/backend/main.py:1048 (/predict-triage), 1079 (/predict-pain), 1199 (/predict-diagnosis), 1271 (/predict-symptom-nlp); 503 fail-closed guards at lines 1056, 1093, 1219, 1276.",
+    "Temporary test script _agent083_regression.py was deleted after the run; no production files modified (Team J: no real regression found, so no fix applied)."
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Single representative valid payload per endpoint; not an exhaustive input-space sweep.",
+    "Coercion of string-typed fields is silently permissive (str() on any JSON value) — documented, not treated as a failure since outputs remain genuine model predictions.",
+    "Generic 500 (not 400/422) on unparseable numeric fields is pre-existing behavior, sanitized and leak-free; flagged as a hardening suggestion only, no code change made per Team J minimal-intervention rule."
+  ]
+}

@@ -1,0 +1,58 @@
+{
+ "agent_id": "agent-006",
+ "objective": "Acquire ~40 DOG fungal/ringworm skin-condition images from Wikimedia Commons into datasets/id_boost/fungal_infections/ as a supported-side ID boost for the weakest ID class Fungal_infections (dog skin close-ups only, supported_or_unsupported='supported').",
+ "inputs": [
+  "karuna_phase3/datasets/commons_fetch.py (download recipe, read-only reference)",
+  "Wikimedia Commons API categories: Ringworm in dogs, Dog diseases, Dermatophytosis, Dermatophytosis in animals, Microsporum canis, Dog skin, Canine alopecia, Canine histoplasmosis, Malassezia, Dermatological diseases and disorders of dogs",
+  "Wikimedia Commons full-text searches (srnamespace=6): dog ringworm, canine dermatophytosis, Malassezia dog, ringworm animal, dermatophytosis animal, dermatomycosis dog, fungal skin dog, yeast dermatitis dog, kerion dog, blastomycosis dog, Sporotrichosis dog, hautpilz hund, teigne chien, tinea canis"
+ ],
+ "changes": [
+  "Created datasets/agent006_fetch_fungal.py (explicit-candidate staging downloader, same recipe/politeness as phase-3 commons_fetch.py: Special:FilePath width=640, custom UA, 1 req/s, 3 retries, PIL-verify RGB >=20KB decoded, JSONL provenance)",
+  "Created datasets/agent006_finalize.py (curation promoter: copies accepted staged files to images/, writes provenance JSONL + manifest.json with full tracking records)",
+  "Staged 12 candidates to datasets/id_boost/fungal_infections/_staging/ and visually curated every one of them",
+  "Accepted 5 verified DOG fungal/fungal-like skin close-ups into datasets/id_boost/fungal_infections/images/ (fungal-0001..0005)",
+  "Rejected 7: 4 histoplasmosis dog portraits with no visible skin lesion, 2 microscopy/cytology images (Blastomyces, dog skin cytology), 1 Microsporum-infected-hair microscopy",
+  "Wrote datasets/id_boost/fungal_infections/fungal_infections_provenance.jsonl and manifest.json (seed 42, UTC timestamps, sha256+phash+license+artist+source per file)"
+ ],
+ "artifacts": [
+  "datasets/id_boost/fungal_infections/images/fungal-0001.jpg",
+  "datasets/id_boost/fungal_infections/images/fungal-0002.jpg",
+  "datasets/id_boost/fungal_infections/images/fungal-0003.jpg",
+  "datasets/id_boost/fungal_infections/images/fungal-0004.jpg",
+  "datasets/id_boost/fungal_infections/images/fungal-0005.jpg",
+  "datasets/id_boost/fungal_infections/fungal_infections_provenance.jsonl",
+  "datasets/id_boost/fungal_infections/manifest.json",
+  "datasets/id_boost/fungal_infections/_staging/ (12 candidates + _staging_provenance.jsonl, kept for audit)",
+  "datasets/agent006_fetch_fungal.py",
+  "datasets/agent006_finalize.py",
+  "agent_results/agent-006.json"
+ ],
+ "metrics": {
+  "target_count": 40,
+  "candidates_staged": 12,
+  "accepted": 5,
+  "rejected": 7,
+  "accepted_by_condition": {"malassezia_dermatitis": 4, "pythiosis": 1},
+  "assigned_category_hit_counts": {"Ringworm in dogs": 0, "Dog diseases": 0, "Dermatophytosis": 38, "Dog skin": 1},
+  "categories_enumerated": 10,
+  "searches_run": 14,
+  "licenses": {"CC BY-SA 3.0": 3, "CC BY 2.0": 2},
+  "all_dog_skin_closeups": true,
+  "non_dog_padding": 0
+ },
+ "seed": 42,
+ "dataset_version": "p4_corpus_v1",
+ "model_version": "n/a",
+ "evaluation_version": "n/a",
+ "risks": [
+  "YIELD FAR BELOW TARGET: only 5/40 acquired. The assigned categories are empty shells or non-dog ('Ringworm in dogs' and 'Dog diseases' have 0 members; 'Dog skin' holds a museum cap; 'Dermatophytosis' is human tinea + microscopy). The entire Commons supply of verifiable dog fungal skin close-ups appears to be ~5 images. Per instructions, no non-dog padding was added; the shortfall is reported honestly.",
+  "fungal-0005 is cutaneous pythiosis: Pythium insidiosum is an oomycete, not a true fungus, though clinically grouped with cutaneous mycoses and visually consistent with the Fungal_infections class (ulcerative granulomatous lesion). Flagged in manifest curation_note.",
+  "fungal-0003/0004 are titled 'Allergie und Malassezien' (allergy + Malassezia co-diagnosis); lesion morphology is mixed allergic/yeast. Label provenance is the Commons title/categories.",
+  "fungal-0001 has borderline medium framing (head + hand visible) though the diseased neck skin is prominent; accepted given extreme scarcity, noted in manifest.",
+  "4 of 5 accepted images are Malassezia (yeast), 0 are dermatophyte ringworm photos of dogs -- Commons has none; class coverage skews to yeast dermatitis.",
+  "Only exact-phash dedup within batch; cross-corpus near-dup screening vs phase-3 train/sealed corpora must run in the contamination step before training."
+ ],
+ "conclusion": "Commons yield of dog fungal/ringworm skin close-ups is genuinely thin: 12 candidates staged from 10 categories + 14 searches, 5 accepted after visual curation (4 Malassezia dermatitis, 1 pythiosis), all verified dog skin close-ups with full license/artist/sha256/phash provenance, supported_or_unsupported='supported'. Target of ~40 is not achievable from Wikimedia Commons without padding with non-dog or non-fungal content, which was explicitly avoided. Recommend covering the remaining ~35 from other licensed sources (e.g. vet-school open datasets, author-permitted clinical atlases) or roboflow-style augmentation of these 5 in a later wave.",
+ "status": "partial",
+ "timestamp": "2026-08-28T15:59:46Z"
+}

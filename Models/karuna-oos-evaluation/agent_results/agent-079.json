@@ -1,0 +1,62 @@
+{
+  "agent_id": "agent-079",
+  "task": "Bias & Distribution Analysis: evaluation-set composition and structural measurement limits",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:12:48Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "Manifest holds 35 entries (KARUNA-OOS-0001..0035); 2 are ineligible label-key screenshots (0005 Cats, 0010 Dogs, eligible_for_inference=false), leaving the 33-image eval set seen in predictions.jsonl.",
+    "Arm balance is extremely skewed: 31/33 (93.9%) OOD vs 2/33 (6.1%) in_dist. Both in-dist images come from the Karuna zip; the entire 'New folder' source (25 images) is OOD by construction.",
+    "Ground-truth class coverage of the 6 model classes is degenerate: ringworm n=1 (KARUNA-OOS-0001), demodicosis n=1 (KARUNA-OOS-0006), and ZERO positives for Dermatitis, Fungal_infections, Healthy, Hypersensitivity (4 of 6 classes have no positive sample).",
+    "Both in-dist samples carry 2-way acceptable-class ambiguity and it is the SAME pair both times ({ringworm, demodicosis}). The source label key itself says 'Ringworm or mange'. The eval therefore cannot test ringworm-vs-demodicosis discrimination at all; effectively the in-dist arm tests one merged 'parasitic dermatosis' concept with n=2.",
+    "ZERO healthy controls: every one of the 33 animals is diseased (or injured). Baseline predicted 'Healthy' for 10/33 (30.3%) — every such prediction is a false-reassurance error by construction. The set measures the diseased-side Healthy false-positive rate only.",
+    "Species distribution (33 eligible): cat 9 (4 Karuna + 5 New folder), dog 7 (4 Karuna + 3 New folder), cow 5, pig 5, buffalo 4, sheep 3. Species is fully confounded with arm: in-dist contains only cat/dog; all livestock (cow/buffalo/pig/sheep, n=17) are OOD-only. No statement can separate 'model fails on livestock' from 'model fails on OOD'.",
+    "OOD condition taxonomy (31 images): systemic viral 11 (FeLV, FIV, FIP, panleukopenia, FMD, parvovirus, distemper, ASF, swine influenza, PRRS, bluetongue); traumatic/musculoskeletal 6 (2 leg injuries, 2 paw wounds, claw disease, foot rot); systemic bacterial/clostridial 5 (hemorrhagic septicemia, black quarter, erysipelas, Glässer's, Lyme); respiratory 2 (URI, BRD); mastitis 2; otitis 2; metabolic 2 (ketosis, milk fever); prion 1 (scrapie). Most of these conditions have NO skin manifestation — the model is being asked to classify skin disease on images that may show no dermatological signal.",
+    "Maximum achievable top-1 accuracy is 2/33 = 6.1% by design, because 31/33 images have gt_skin_class=null. Any 'overall accuracy' figure reported on this set is structurally meaningless and must not be compared to validation-set accuracy.",
+    "Label provenance caveat: gt labels derive from filename text (New folder) and an orchestrator visual reading of a label-key screenshot (Karuna), not veterinarian diagnosis. The two in-dist labels are explicitly documented as ambiguous in ground_truth.json mapping_rationale.",
+    "Recorded anomalies (already flagged in ground_truth.json): Dog-4 does not exist (numbering skips to Dog-5); mastitis appears twice (cow + buffalo) as distinct animals/images, so 31 OOD images cover 30 unique conditions."
+  ],
+  "metrics": {
+    "n_manifest_entries": 35,
+    "n_ineligible": 2,
+    "n_eval_images": 33,
+    "arm_counts": {"in_dist": 2, "OOD": 31},
+    "arm_fractions": {"in_dist": 0.0606, "OOD": 0.9394},
+    "gt_positive_counts_by_model_class": {"ringworm": 1, "demodicosis": 1, "Dermatitis": 0, "Fungal_infections": 0, "Healthy": 0, "Hypersensitivity": 0},
+    "model_classes_with_zero_positives": 4,
+    "healthy_controls": 0,
+    "species_counts": {"cat": 9, "dog": 7, "cow": 5, "pig": 5, "buffalo": 4, "sheep": 3},
+    "ood_condition_groups": {"systemic_viral": 11, "trauma_musculoskeletal": 6, "systemic_bacterial": 5, "respiratory": 2, "mastitis": 2, "otitis": 2, "metabolic": 2, "prion": 1},
+    "max_theoretical_top1_accuracy": 0.0606,
+    "in_dist_label_ambiguity": "both in-dist samples accept the identical class pair {ringworm, demodicosis}",
+    "measurable_quantities": [
+      "OOD forced-label distribution (which of the 6 classes the model defaults to off-distribution) and its confidence profile",
+      "Diseased-side Healthy false-reassurance rate: baseline 10/33 = 30.3% (Wilson 95% CI approx [17.3%, 47.7%])",
+      "Recall on the merged {ringworm,demodicosis} concept only, n=2 (per-class recall for ringworm vs demodicosis separately is n=1 each and uninterpretable)",
+      "Determinism and robustness-transform label-shift statistics (Wave 1/2 objectives)",
+      "False-positive counts per class on OOD (all OOD predictions are FPs by construction)"
+    ],
+    "not_measurable_quantities": [
+      "Per-class recall/sensitivity for Dermatitis, Fungal_infections, Healthy, Hypersensitivity (0 positives each — undefined, not zero)",
+      "Specificity of the Healthy class on truly healthy animals / deployment false-reassurance rate (no healthy controls exist)",
+      "Precision/PPV of any class in a meaningful sense (denominators are forced-error OOD predictions; for 4 classes every prediction is an automatic FP)",
+      "Overall accuracy, macro-F1, confusion matrix, AUROC/AUPRC (5 of 6 gt rows empty; 31/33 images have no valid label)",
+      "ringworm-vs-demodicosis discrimination (identical acceptable-class pair on both in-dist samples)",
+      "Species-specific in-distribution performance (species fully confounded with arm)",
+      "Any statistically powered comparison: in-dist n=2 means one label flip = 50pp swing; per-condition n<=2 for all OOD conditions"
+    ]
+  },
+  "failures": [],
+  "evidence": [
+    "ground_truth.json (entries 1-33, excluded_files, mapping_policy, mapping_rationale fields)",
+    "dataset_manifest_seed.json (35 entries; eligible_for_inference flags; sha256/bytes; arm and gt_skin_class fields)",
+    "Cross-check: 33 eligible manifest images == 33 records in predictions.jsonl (read-only consistency check)"
+  ],
+  "confidence": 0.97,
+  "limitations": [
+    "Composition counts are descriptive facts (no inference needed), but all downstream implications are conditioned on ground_truth.json labels being correct; labels are filename/orchestrator-visual derived, not veterinary diagnoses.",
+    "Disease-group taxonomy of OOD conditions is my categorization from gt_condition strings; boundary cases (e.g. Lyme = tick-borne bacterial; erysipelas has skin lesions) are judgment calls and do not affect the core counts.",
+    "This analysis does not inspect image content; it cannot assess whether OOD images actually contain visible skin signal — only what the labels claim.",
+    "Statistical power caveat per protocol: n=33 total, in-dist n=2; no hypothesis test on this set can reach conventional power for per-class claims."
+  ]
+}

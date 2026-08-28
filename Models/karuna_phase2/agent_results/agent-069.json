@@ -1,0 +1,50 @@
+{
+  "agent_id": "agent-069",
+  "task": "Team H (quality metrics implementation): implement quality_gate/quality_metrics.py with resolution_dims, laplacian_sharpness (cv2.Laplacian variance on grayscale), brightness_mean, contrast_std, assess(image)->dict; stdlib+numpy+cv2/PIL only; deterministic, CPU; __main__ demo on 5 TRAIN_CLEAN images; report observed value ranges.",
+  "status": "completed",
+  "timestamp": "2026-08-25T13:39:08Z",
+  "samples_evaluated": 2584,
+  "findings": [
+    "quality_gate/quality_metrics.py implemented with the mandated API: resolution_dims(image), laplacian_sharpness(image), brightness_mean(image), contrast_std(image), assess(image)->dict. assess returns width/height/pixels/min_dim/max_dim/aspect_ratio/laplacian_var/brightness/contrast_std/ok/error; ok=False (metrics None) on undecodable input so the gate can fail safe on corrupt images.",
+    "Inputs accepted: filesystem path (str/Path), PIL.Image (any mode), numpy arrays (H,W,3 RGB/BGR; H,W grayscale; H,W,4 RGBA; uint8 or float [0,255]). Metric conventions match agent-022's TRAIN-split audit (cv2 BGR->gray, Laplacian CV_64F variance, grayscale mean).",
+    "Merge note: agent-070 concurrently wrote a fallback quality_metrics.py (its fit_thresholds.py imports compute_split/distribution_stats). The final module implements the agent-069 contract AND preserves agent-070's fallback API (compute_quality_metrics, iter_split_images, compute_split, distribution_stats) with identical key names, so fit_thresholds.py works unchanged. Cross-API consistency asserted: compute_quality_metrics()['sharpness'] == laplacian_sharpness() on the same file.",
+    "Importing fit_thresholds during verification re-ran its deterministic script and regenerated quality_gate/id_quality_stats.json and quality_gate/thresholds.json with byte-identical metric values (verified: Dermatitis sharpness median 204.94547758092878 before and after); only the embedded timestamp changed.",
+    "All 2584 TRAIN_CLEAN images are pre-resized to 640x640 (min_dim = max_dim = 640 for every image); resolution-based rejection is a no-op on ID data but still guards OOS uploads.",
+    "Determinism verified: repeated assess() calls on the same files return identical dicts; demo sampling uses random.Random(42); CPU only; seed 42."
+  ],
+  "metrics": {
+    "demo_5_images": [
+      {"image": "demodicosis/P2_png_jpg.rf.3aefb3aca335a09af2774dcf5a8b5e40.jpg", "width": 640, "height": 640, "laplacian_var": 119.80, "brightness": 133.79, "contrast_std": 64.53},
+      {"image": "demodicosis/1-7-_jpg.rf.effcce86a63dc7f49cc0fff4774a98dc.jpg", "width": 640, "height": 640, "laplacian_var": 344.51, "brightness": 128.61, "contrast_std": 48.22},
+      {"image": "Fungal_infections/FUNGAL-INFECTION_011_jpg.rf.197c8e6439fed79b43d6ec40b2fb0fad.jpg", "width": 640, "height": 640, "laplacian_var": 719.85, "brightness": 136.60, "contrast_std": 62.21},
+      {"image": "Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_02323_jpg.rf.a0872a7047c8c8bd9e68aec509226b52.jpg", "width": 640, "height": 640, "laplacian_var": 54.01, "brightness": 143.26, "contrast_std": 47.95},
+      {"image": "Dermatitis/I-thought-this-was-an-Ingrown-hair-in-my-dogs-toe-grass-seed-removal-000312_png_jpg.rf.07cfa1f0a0c921d0959b21bfb3fd6360.jpg", "width": 640, "height": 640, "laplacian_var": 21.28, "brightness": 121.94, "contrast_std": 68.09}
+    ],
+    "train_clean_value_ranges_n2584": {
+      "laplacian_var": {"min": 1.2375, "p01": 3.3144, "median": 176.6785, "p99": 2532.1842, "max": 7471.7816},
+      "brightness_mean": {"min": 8.6488, "p01": 30.5569, "median": 126.2740, "p99": 196.9624, "max": 229.9779},
+      "contrast_std": {"min": 3.7562, "p01": 12.1269, "median": 54.4330, "p99": 90.8792, "max": 110.0775},
+      "min_dim": {"min": 640, "p01": 640, "median": 640, "p99": 640, "max": 640},
+      "max_dim": {"min": 640, "p01": 640, "median": 640, "p99": 640, "max": 640}
+    },
+    "verification": {
+      "determinism_check": "PASS (two assess() runs on same files -> identical dicts)",
+      "pil_input_check": "PASS (RGB and L modes)",
+      "numpy_input_check": "PASS",
+      "error_path_check": "PASS (missing file -> ok=False, error string set)",
+      "fit_thresholds_compat_check": "PASS (import fit_thresholds; ran; thresholds regenerated identically)"
+    }
+  },
+  "failures": [],
+  "evidence": [
+    "karuna_phase2/quality_gate/quality_metrics.py",
+    "karuna_phase2/agent_results/agent-069.json",
+    "demo+ranges stdout from: ../.venv-eval/Scripts/python.exe quality_gate/quality_metrics.py (run from P2 root)"
+  ],
+  "confidence": 0.97,
+  "limitations": [
+    "Numpy-array inputs are assumed RGB; a caller passing a cv2 BGR array gets a tiny grayscale-weighting difference (BT.601 R/B swap) in brightness/contrast/laplacian values. Path and PIL inputs (the expected gate inputs) are unaffected.",
+    "TRAIN_CLEAN is uniformly 640x640, so observed ranges characterize only the ID training distribution; thresholds for OOS images must come from CALIBRATION (agent-070's thresholds.json) and OOS data, not from this file.",
+    "laplacian_var distribution is heavy-tailed (max 7472 vs median 177); percentile-based thresholds are more robust than mean/std cutoffs."
+  ]
+}

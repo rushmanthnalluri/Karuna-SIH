@@ -1,0 +1,60 @@
+{
+  "agent_id": "agent-014",
+  "objective": "Acquire ~100 cat OOD-negative images (domestic cats/kittens) from Wikimedia Commons into datasets/ood_negatives/cats/ with full per-file provenance, pre-checked for redundancy.",
+  "inputs": [
+    "Wikimedia Commons categories: Domestic cats, Cats, Kittens, Tabby cats (categorymembers API)",
+    "karuna_phase3/datasets/contamination_check.py (agent-012, v1.0.0)",
+    "karuna_phase2/datasets/manifest_seed.json (reference splits for contamination gate; read-only)"
+  ],
+  "changes": [
+    "Wrote datasets/ood_negatives/cats/commons_fetch_cats.py (agent-013's datasets/commons_fetch.py was not present at run time; own equivalent with the SAME provenance JSONL schema {id, source_url, title, license, artist, download_utc, sha256, bytes, width, height, category}, plus fetch_url field). Implements categorymembers listing, extmetadata license/artist lookup, 1 req/sec politeness, 6 retries honoring 429 Retry-After, PIL-decode + RGB + >=20KB-decoded-pixels validation, within-batch sha256/pHash(<=8) dedupe, seed-42 candidate shuffle.",
+    "Downloaded via API imageinfo thumburl (upload.wikimedia.org CDN) instead of Special:FilePath after commons.wikimedia.org returned repeated HTTP 429 (swarm-wide shared-IP contention); candidates cached to candidates_cache.json to avoid re-hitting the API on reruns.",
+    "Acquired 105 valid RGB JPEGs (images/cats-0001..0105.jpg) with cats_provenance.jsonl (105 records), cats_rejected.jsonl (3 records, all download_failed under 429 storms), cats_manifest.json (batch OODNEG_CATS_v1 with per-image sha256/pHash).",
+    "Ran contamination gate vs phase-2 splits: verdict PASS, 0 collisions of any kind; report at cats_contamination_report.json; phase-2 reference pHash cache saved at phase2_phash_cache.json for reuse by agent-024.",
+    "Spot-checked images visually (cats-0001/0050/0105): genuine domestic cat/kitten photos; no drawings/dogs/skin-disease content. Ambiguous-title files (drawings, statues, dogs, skin disease terms) were excluded by title filter at candidate stage."
+  ],
+  "artifacts": [
+    "karuna_phase3/datasets/ood_negatives/cats/images/cats-0001.jpg ... cats-0105.jpg (105 files)",
+    "karuna_phase3/datasets/ood_negatives/cats/cats_provenance.jsonl",
+    "karuna_phase3/datasets/ood_negatives/cats/cats_manifest.json",
+    "karuna_phase3/datasets/ood_negatives/cats/cats_rejected.jsonl",
+    "karuna_phase3/datasets/ood_negatives/cats/cats_contamination_report.json",
+    "karuna_phase3/datasets/ood_negatives/cats/phase2_phash_cache.json",
+    "karuna_phase3/datasets/ood_negatives/cats/candidates_cache.json",
+    "karuna_phase3/datasets/ood_negatives/cats/commons_fetch_cats.py"
+  ],
+  "metrics": {
+    "n_valid_images": 105,
+    "n_rejected": 3,
+    "reject_reasons": {"download_failed": 3},
+    "candidates_after_filter": 1255,
+    "category_distribution": {"Kittens": 87, "Cats": 16, "Domestic cats": 2, "Tabby cats": 0},
+    "license_distribution": {"CC BY 2.0": 80, "CC BY-SA 4.0": 12, "CC0": 9, "CC BY 4.0": 3, "Public domain": 1},
+    "aggregate_sha256": "5184db34d049a0ad4e6ae87f52cea9f3512725712f5b2c7c441d2b62377f0469",
+    "contamination_gate": {
+      "verdict": "PASS",
+      "exact_vs_reference": 0,
+      "exact_within_corpus": 0,
+      "near_vs_reference": 0,
+      "near_within_corpus": 0,
+      "phash_threshold": 8,
+      "reference_roles": {"TRAIN": 3022, "VALIDATION": 428, "CALIBRATION": 432, "FINAL_HOLDOUT_B": 433},
+      "holdout_pixels_read": false
+    },
+    "provenance_field_check": "105/105 records complete; sha256/bytes/dimensions/mode re-verified on disk",
+    "http_429_events": "frequent (shared-IP contention with concurrent wave-2 agents); all handled via Retry-After"
+  },
+  "seed": 42,
+  "dataset_version": "OODNEG_CATS_v1",
+  "model_version": "n/a (dataset acquisition only; no model trained or evaluated)",
+  "evaluation_version": "contamination_check.py v1.0.0 (agent-012)",
+  "risks": [
+    "Category skew: 87/105 images are from Category:Kittens (largest candidate pool under seed-42 shuffle); still all domestic cats, but age diversity is limited.",
+    "12 images are CC BY-SA 4.0 (share-alike): redistribution of the corpus must carry license/attribution; provenance records per-file license and artist for this purpose.",
+    "Content validated by category selection + title filters + 3-image visual spot check, not by exhaustive per-image review; a small chance of an odd non-cat or ambiguous file remains.",
+    "Shared-IP 429 throttling from concurrent swarm agents caused 3 download failures and slow acquisition; reruns of the script are idempotent via candidates_cache.json."
+  ],
+  "conclusion": "Acquired 105 valid, license-documented cat OOD negatives from Wikimedia Commons (target 90-110 met) with complete provenance and a PASS contamination gate (0 exact/near duplicates vs phase-2 splits and within batch). Batch OODNEG_CATS_v1 is ready for agent-024's corpus-level enforcement and the 70/30 split.",
+  "status": "completed",
+  "timestamp": "2026-08-25T18:12:47Z"
+}

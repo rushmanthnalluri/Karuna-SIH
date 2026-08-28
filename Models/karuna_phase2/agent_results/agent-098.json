@@ -1,0 +1,156 @@
+{
+ "agent_id": "agent-098",
+ "task": "Team L gate efficacy on FINAL_HOLDOUT_A/B via frozen production stack C (/predict-skin: quality + MSP-OOD + Mahalanobis-OOD + T=1.2574 + UNCERTAIN<0.80)",
+ "status": "completed",
+ "timestamp": "2026-08-25T15:54:00Z",
+ "samples_evaluated": 466,
+ "findings": [
+  "HOLDOUT_B (n=433 ID): overall rejection 76/433 (17.5520%); verdicts {'OOD': 39, 'UNCERTAIN': 63, 'VALID_SKIN_CASE': 294, 'LOW_QUALITY': 37}",
+  "HOLDOUT_B false OOD alarms on ID data: 39 (layers: Counter({'mahalanobis': 23, 'msp': 16}))",
+  "HOLDOUT_A OOD arm (n=31): NON-VALID 25/31 = capture 80.6452%; breakdown {'UNCERTAIN': 14, 'OOD': 9, 'VALID_SKIN_CASE': 6, 'LOW_QUALITY': 2}",
+  "HOLDOUT_A in-dist arm (n=2): passed gates (accepted) 2/2, of which VALID_SKIN_CASE 0/2",
+  "HOLDOUT_A false accepts (OOD -> VALID_SKIN_CASE, cal conf>=0.8): 6"
+ ],
+ "metrics": {
+  "holdout_b": {
+   "n": 433,
+   "rejection_rate_overall": 0.17552,
+   "verdict_distribution": {
+    "OOD": 39,
+    "UNCERTAIN": 63,
+    "VALID_SKIN_CASE": 294,
+    "LOW_QUALITY": 37
+   },
+   "per_class_reject_rate": {
+    "Dermatitis": 0.136364,
+    "Fungal_infections": 0.240741,
+    "Healthy": 0.565217,
+    "Hypersensitivity": 0.275862,
+    "demodicosis": 0.02,
+    "ringworm": 0.043478
+   },
+   "per_class_verdicts": {
+    "Dermatitis": {
+     "OOD": 8,
+     "UNCERTAIN": 11,
+     "VALID_SKIN_CASE": 46,
+     "LOW_QUALITY": 1
+    },
+    "Fungal_infections": {
+     "UNCERTAIN": 19,
+     "VALID_SKIN_CASE": 22,
+     "OOD": 5,
+     "LOW_QUALITY": 8
+    },
+    "Healthy": {
+     "LOW_QUALITY": 22,
+     "UNCERTAIN": 5,
+     "VALID_SKIN_CASE": 25,
+     "OOD": 17
+    },
+    "Hypersensitivity": {
+     "VALID_SKIN_CASE": 16,
+     "UNCERTAIN": 5,
+     "LOW_QUALITY": 4,
+     "OOD": 4
+    },
+    "demodicosis": {
+     "VALID_SKIN_CASE": 92,
+     "UNCERTAIN": 6,
+     "OOD": 1,
+     "LOW_QUALITY": 1
+    },
+    "ringworm": {
+     "UNCERTAIN": 17,
+     "VALID_SKIN_CASE": 93,
+     "OOD": 4,
+     "LOW_QUALITY": 1
+    }
+   },
+   "n_false_ood_alarms": 39,
+   "n_low_quality_rejections": 37
+  },
+  "holdout_a": {
+   "n": 33,
+   "ood_capture_rate": 0.806452,
+   "ood_arm_verdicts": {
+    "UNCERTAIN": 14,
+    "OOD": 9,
+    "VALID_SKIN_CASE": 6,
+    "LOW_QUALITY": 2
+   },
+   "in_dist_accepted": 2,
+   "in_dist_valid_skin_case": 0,
+   "in_dist_n": 2,
+   "false_accepts": [
+    {
+     "image_id": "KARUNA-OOS-0004",
+     "gt": "Ear infection (otitis externa)",
+     "verdict": "VALID_SKIN_CASE",
+     "calibrated_conf": 0.87891,
+     "skinClass": "Dermatitis",
+     "oodScore": 0.935752,
+     "rel_path": "Karuna/Cats/Cat-4.jpeg"
+    },
+    {
+     "image_id": "KARUNA-OOS-0009",
+     "gt": "Ear infection (severe otitis, inflamed canal)",
+     "verdict": "VALID_SKIN_CASE",
+     "calibrated_conf": 0.956599,
+     "skinClass": "Dermatitis",
+     "oodScore": 0.985997,
+     "rel_path": "Karuna/Dogs/Dog-5.jpeg"
+    },
+    {
+     "image_id": "KARUNA-OOS-0013",
+     "gt": "Ketosis",
+     "verdict": "VALID_SKIN_CASE",
+     "calibrated_conf": 0.941593,
+     "skinClass": "Healthy",
+     "oodScore": 0.977009,
+     "rel_path": "New folder/Cows/3.Ketosis.jpg"
+    },
+    {
+     "image_id": "KARUNA-OOS-0025",
+     "gt": "Canine parvovirus",
+     "verdict": "VALID_SKIN_CASE",
+     "calibrated_conf": 0.875659,
+     "skinClass": "Healthy",
+     "oodScore": 0.94075,
+     "rel_path": "New folder/dogs/1. parvovirus.jpg"
+    },
+    {
+     "image_id": "KARUNA-OOS-0026",
+     "gt": "Lyme disease",
+     "verdict": "VALID_SKIN_CASE",
+     "calibrated_conf": 0.896676,
+     "skinClass": "Dermatitis",
+     "oodScore": 0.952556,
+     "rel_path": "New folder/dogs/2. lyme.jpg"
+    },
+    {
+     "image_id": "KARUNA-OOS-0028",
+     "gt": "African Swine Fever",
+     "verdict": "VALID_SKIN_CASE",
+     "calibrated_conf": 0.990766,
+     "skinClass": "Ringworm",
+     "oodScore": 0.997554,
+     "rel_path": "New folder/pig/1. African Swine Fever.jpg"
+    }
+   ]
+  },
+  "model_sha256": "f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d"
+ },
+ "failures": [],
+ "evidence": [
+  "final_holdout/gate_efficacy.json",
+  "agent_results/agent-098_per_image.jsonl",
+  "agent_results/agent-098_run.py"
+ ],
+ "confidence": 1.0,
+ "limitations": [
+  "Holdout A ground truth is phase-1 single-rater, non-veterinarian (label_version 1.0)",
+  "verdict 'UNCERTAIN' counts as NON-VALID for OOD capture (not VALID_SKIN_CASE) but is a softer capture than an outright OOD/quality rejection",
+  "TestClient run loads models via main.load_ml_models() directly, skipping only the DB seeding in the startup event; /predict-skin itself is DB-independent"
+ ]
+}

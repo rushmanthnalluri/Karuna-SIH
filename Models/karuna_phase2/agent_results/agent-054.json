@@ -1,0 +1,55 @@
+{
+ "agent_id": "agent-054",
+ "task": "Team F: cross-experiment comparison, best-candidate selection by VALIDATION macroF1, package skin_classifier_v2.pt + MODEL_CARD_v2.json",
+ "status": "completed",
+ "timestamp": "2026-08-25T12:10:35Z",
+ "samples_evaluated": 428,
+ "findings": [
+  "Comparison table built from all 7 record.json files + registry.json (all VALIDATION, n=428, eval_tag=VALIDATION).",
+  "Ranking by val_macroF1: EXP-007 0.8799 > EXP-004 0.8441 > EXP-001 0.8380 (leakage-inflated eval-only reference, not a valid candidate) > EXP-003 0.8066 > EXP-006 0.7923 > EXP-005 0.7410 > EXP-002 0.7149.",
+  "Winner: EXP-007 (train_bal TRAIN_BAL_v1 + policy augs, yolov8n-cls, 4 epochs, imgsz 128) with val_top1=0.8949, val_macroF1=0.8799 — best on both metrics; no tie-break needed.",
+  "EXP-007 also has the best weak-class recalls: Fungal_infections 0.6667 (next best EXP-004 0.6042) and Hypersensitivity 0.9677 (next best EXP-003 0.9032).",
+  "Balanced data + policy augmentation (EXP-004 recipe) is the winning combination: EXP-007 = EXP-004 augs + train_bal + 4 epochs, beating both ablations.",
+  "EXP-006 (yolov8s-cls) underperformed yolov8n (0.7923 vs 0.8441 for EXP-004 same data) — larger backbone did not help at this data scale.",
+  "Copied experiments/EXP-007/train/weights/best.pt -> models/candidates/skin_classifier_v2.pt; sha256 f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d matches source and registry exactly.",
+  "Wrote models/candidates/MODEL_CARD_v2.json with architecture, TRAIN_BAL_v1 + policy augs, full hyperparameters, VALIDATION metrics, intended use, and limitations (label noise, dog-only distribution, dup-straddle caveat).",
+  "Selection used VALIDATION only; final_holdout/ and FINAL_HOLDOUT_A/B were never read or evaluated — holdouts remain sealed for Team L."
+ ],
+ "metrics": {
+  "n_experiments": 7,
+  "n_val": 428,
+  "winner": "EXP-007",
+  "winner_val_top1": 0.8949,
+  "winner_val_macroF1": 0.8799,
+  "winner_recall_Fungal_infections": 0.6667,
+  "winner_recall_Hypersensitivity": 0.9677,
+  "runner_up": "EXP-004",
+  "runner_up_val_macroF1": 0.8441,
+  "comparison_table": {
+   "EXP-001": {"config": "eval_only_original, train_clean, yolov8n", "val_top1": 0.8621, "val_macroF1": 0.838, "recall_Fungal": 0.5, "recall_Hypersensitivity": 0.871, "duration_s": 0.0, "sha256": "906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db"},
+   "EXP-002": {"config": "train, train_clean, yolov8n, 3ep/128px, no augs", "val_top1": 0.7991, "val_macroF1": 0.7149, "recall_Fungal": 0.25, "recall_Hypersensitivity": 0.4194, "duration_s": 736.0, "sha256": "cf929db5bd33a24361a91cd02dcb540fc5544e7ac47dc3327243c19a62b4a128"},
+   "EXP-003": {"config": "train, train_bal, yolov8n, 3ep/128px, no augs", "val_top1": 0.8388, "val_macroF1": 0.8066, "recall_Fungal": 0.5, "recall_Hypersensitivity": 0.9032, "duration_s": 2557.6, "sha256": "4ac083680b6c32fe2ed373a0b94add1972f373258b6caed71629cdc0444fa477"},
+   "EXP-004": {"config": "train, train_clean, yolov8n, 3ep/128px + policy augs", "val_top1": 0.8715, "val_macroF1": 0.8441, "recall_Fungal": 0.6042, "recall_Hypersensitivity": 0.8065, "duration_s": 3616.0, "sha256": "125f3a1589684c466d4dfc74388208887f2b3cf13f2f5214e830c06301a3e05a"},
+   "EXP-005": {"config": "train, train_clean, yolov8n, 3ep/224px, no augs", "val_top1": 0.8107, "val_macroF1": 0.741, "recall_Fungal": 0.4167, "recall_Hypersensitivity": 0.3226, "duration_s": 1083.0, "sha256": "9f8171f9c4fff7c2db7d44d32ad65da586f056e640bfc9e1f931c6d2aa342be7"},
+   "EXP-006": {"config": "train, train_clean, yolov8s, 3ep/128px, no augs", "val_top1": 0.8388, "val_macroF1": 0.7923, "recall_Fungal": 0.4375, "recall_Hypersensitivity": 0.6452, "duration_s": 3849.6, "sha256": "148838d940666ae94ac1a49a883b0b168d6db3ad9539740dd1f9299055dfb856"},
+   "EXP-007": {"config": "train, train_bal, yolov8n, 4ep/128px + policy augs", "val_top1": 0.8949, "val_macroF1": 0.8799, "recall_Fungal": 0.6667, "recall_Hypersensitivity": 0.9677, "duration_s": 1698.6, "sha256": "f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d"}
+  },
+  "candidate_checkpoint": "models/candidates/skin_classifier_v2.pt",
+  "candidate_sha256": "f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d",
+  "copy_hash_matches_source": true
+ },
+ "failures": [],
+ "evidence": [
+  "experiments/EXP-001..EXP-007/record.json",
+  "experiments/registry.json",
+  "models/candidates/skin_classifier_v2.pt (sha256 verified: f1206e0f...77ed8d, identical to EXP-007 best.pt and registry entry)",
+  "models/candidates/MODEL_CARD_v2.json"
+ ],
+ "confidence": 0.95,
+ "limitations": [
+  "Selection is VALIDATION-only (n=428); sealed-holdout generalization unverified and reserved for Team L.",
+  "EXP-001 reference is leakage-inflated (dup-straddle) and excluded from candidacy; VALIDATION metrics of all runs may be mildly optimistic for the same reason.",
+  "Fungal_infections (n=48) and Hypersensitivity (n=31) supports are small, so weak-class recall differences have wide CIs.",
+  "All records share seed=42; no multi-seed variance estimate available."
+ ]
+}

@@ -1,0 +1,48 @@
+{
+  "agent_id": "agent-081",
+  "task": "Team J end-to-end regression of POST /predict-skin (tiny_karuna/backend/main.py) via FastAPI TestClient: 7-case matrix (valid image, txt, missing field, model=None, gate=None, 64x64 tiny, OOD cow) with field-contract, fail-closed, rejection-contract, and error-body sanitization assertions.",
+  "status": "completed",
+  "timestamp": "2026-08-25T14:24:30Z",
+  "samples_evaluated": 7,
+  "findings": [
+    "(a) Valid ringworm image (train_clean/ringworm, random.Random(42) pick index 654/736: ringworm-43-_jpg.rf.d55da05a57c09e8953b294e86bb5c720.jpg) -> HTTP 200; legacy fields {skinClass='Ringworm', confidence=0.9968, message} intact; NEW fields {verdict='VALID_SKIN_CASE', quality=dict, oodScore=0.996784, calibratedConfidence=0.989532, uncertain=false, escalate=false} present and correctly typed. v2 model top-1 = Ringworm (correct class).",
+    "(b) Non-image .txt upload -> HTTP 400 with exact sanitized detail 'Uploaded file is not a valid or supported image.'; no internal repr/path leakage.",
+    "(c) Missing multipart file field -> HTTP 422 standard FastAPI validation body (loc=['body','file'], msg='Field required'); no leakage.",
+    "(d) main.skin_model=None -> HTTP 503 fail-closed 'Skin classification model is unavailable.'; model restored after case.",
+    "(e) main.skin_gate=None -> HTTP 503 fail-closed 'Skin safety gate is unavailable. Image screening is temporarily disabled.'; gate restored after case.",
+    "(f) Synthetic 64x64 JPEG -> HTTP 200 with status='rejected', reason='LOW_IMAGE_QUALITY', verdict='LOW_QUALITY', failed_checks=['LOW_RESOLUTION'] (min_dim 64 < 224); oodScore/calibratedConfidence=null; NO disease label anywhere in body.",
+    "(g) OOD cow image (phase-1 legacy oos_images/New folder/Cows/1.BRD.jpg, 270x270) -> HTTP 200, verdict='UNCERTAIN' (not VALID_SKIN_CASE). NOTE: raw-MSP OOD gate did NOT reject it (oodScore 0.574574 >= threshold 0.5318); the calibrated uncertainty band caught it instead (calibratedConfidence 0.488839 < 0.80, uncertain=true, escalate=true, lowConfidenceWarning fires). Body still carries a best-guess label skinClass='Hypersensitivity' with explicit may-be-wrong vet-confirmation wording - safe-but-worth-noting behavior for threshold owners, not a code regression.",
+    "No internal repr/path/traceback leakage in any error body across all 7 cases (scanned for traceback, site-packages, absolute paths, 'object at 0x', exception names).",
+    "No production code modified - no real regression found (Team J rule respected)."
+  ],
+  "metrics": {
+    "cases_total": 7,
+    "cases_passed": 7,
+    "cases_failed": 0,
+    "a_http": 200, "a_skinClass": "Ringworm", "a_confidence_raw": 0.9968, "a_verdict": "VALID_SKIN_CASE", "a_oodScore": 0.996784, "a_calibratedConfidence": 0.989532, "a_uncertain": false, "a_escalate": false,
+    "b_http": 400, "b_sanitized_exact": true,
+    "c_http": 422,
+    "d_http": 503, "d_fail_closed": true,
+    "e_http": 503, "e_fail_closed": true,
+    "f_http": 200, "f_status": "rejected", "f_reason": "LOW_IMAGE_QUALITY", "f_disease_label_in_body": false,
+    "g_http": 200, "g_verdict": "UNCERTAIN", "g_oodScore": 0.574574, "g_calibratedConfidence": 0.488839, "g_uncertain": true, "g_escalate": true, "g_not_valid_skin_case": true,
+    "error_body_leak_hits_total": 0
+  },
+  "failures": [],
+  "evidence": [
+    "b body: {\"detail\": \"Uploaded file is not a valid or supported image.\"}",
+    "c body: {\"detail\": [{\"type\": \"missing\", \"loc\": [\"body\", \"file\"], \"msg\": \"Field required\", \"input\": null}]}",
+    "d body: {\"detail\": \"Skin classification model is unavailable.\"}",
+    "e body: {\"detail\": \"Skin safety gate is unavailable. Image screening is temporarily disabled.\"}",
+    "f body: {\"status\": \"rejected\", \"reason\": \"LOW_IMAGE_QUALITY\", \"verdict\": \"LOW_QUALITY\", \"quality\": {\"passed\": false, \"failed_checks\": [\"LOW_RESOLUTION\"], \"metrics\": {\"width\": 64, \"height\": 64, \"min_dim\": 64, \"sharpness\": 54389.04, \"brightness\": 127.06}}, \"oodScore\": null, \"calibratedConfidence\": null, \"uncertain\": false, \"escalate\": false, \"message\": \"This photo could not be assessed because of image quality (low resolution). Please retake the photo...\"}",
+    "g body: {\"skinClass\": \"Hypersensitivity\", \"confidence\": 0.5746, \"uncertain\": true, \"lowConfidenceWarning\": \"...best guess is Hypersensitivity, but with low confidence (49%), and this guess may be wrong. Veterinary confirmation is recommended.\", \"message\": \"Identified skin condition: Hypersensitivity (Allergic Pruritus).\", \"verdict\": \"UNCERTAIN\", \"quality\": {\"passed\": true, \"failed_checks\": [], \"metrics\": {\"min_dim\": 270, \"sharpness\": 3171.35, \"brightness\": 93.92}}, \"oodScore\": 0.574574, \"calibratedConfidence\": 0.488839, \"escalate\": true}",
+    "a body: {\"skinClass\": \"Ringworm\", \"confidence\": 0.9968, \"uncertain\": false, \"lowConfidenceWarning\": null, \"inputQualityWarning\": null, \"message\": \"Identified skin condition: Ringworm (Microsporum canis Infestation).\", \"verdict\": \"VALID_SKIN_CASE\", \"quality\": {\"passed\": true, \"failed_checks\": [], \"metrics\": {\"min_dim\": 640, \"sharpness\": 39.56, \"brightness\": 64.52}}, \"oodScore\": 0.996784, \"calibratedConfidence\": 0.989532, \"escalate\": false}",
+    "Test harness: throwaway TestClient script (sys.path -> tiny_karuna/backend, main.load_ml_models() then TestClient(main.app), no lifespan/DB seeding); venv python D:/Karuna_Full_Project/Models/.venv-eval, fastapi 0.141.1 / starlette 1.6.0; all models + gate armed successfully at load."
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Single image per image-bearing case (one ringworm, one tiny synthetic, one cow); coverage is contract-level, not statistical - bulk gate behavior belongs to other agents.",
+    "Case (g) shows the raw-MSP OOD threshold (0.5318) admits this particular livestock image; rejection relied on the UNCERTAIN band. Threshold tuning is owned by calibration/OOD agents, not changed here.",
+    "TestClient exercised without lifespan startup (models armed via main.load_ml_models() directly, identical arming code path); DB-dependent routes out of scope."
+  ]
+}

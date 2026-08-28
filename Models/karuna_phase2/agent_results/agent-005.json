@@ -1,0 +1,365 @@
+{
+ "agent_id": "agent-005",
+ "task": "Integrity scan of all 4315 dataset images: PIL open+verify+load, dims/mode/format/bytes capture, sha256/bytes cross-check vs manifest_seed.json",
+ "status": "completed",
+ "timestamp": "2026-08-25T07:15:01Z",
+ "samples_evaluated": 4315,
+ "findings": [
+  "All 4315/4315 images passed PIL open+verify+load: zero corrupt, zero missing.",
+  "SHA-256 and byte-size cross-check vs datasets/manifest_seed.json: 4315/4315 match, zero mismatches.",
+  "Format distribution: {'JPEG': 4315}; mode distribution: {'RGB': 4315}.",
+  "Dimensions: min 640x640 area-wise smallest is 640x640 (train/Dermatitis/1000010494_x16_jpg.rf.00d359d7b8fbb6e03261a661d509d0fc.jpg); median 640x640; max-side largest 640x640 (train/Dermatitis/1000010494_x16_jpg.rf.00d359d7b8fbb6e03261a661d509d0fc.jpg).",
+  "Exact-dimension frequency top: [('640x640', 4315)] \u2014 dataset is dominated by a single resize dimension, indicating prior Roboflow-style preprocessing.",
+  "Extreme outliers: 0 tiny (min side <100px), 0 huge (max side >4000px)."
+ ],
+ "metrics": {
+  "total_scanned": 4315,
+  "corrupt_count": 0,
+  "missing_count": 0,
+  "sha256_mismatch_count": 0,
+  "bytes_mismatch_count": 0,
+  "format_distribution": {
+   "JPEG": 4315
+  },
+  "mode_distribution": {
+   "RGB": 4315
+  },
+  "width_stats": {
+   "min": 640,
+   "median": 640,
+   "max": 640,
+   "mean": 640
+  },
+  "height_stats": {
+   "min": 640,
+   "median": 640,
+   "max": 640,
+   "mean": 640
+  },
+  "min_side_stats": {
+   "min": 640,
+   "median": 640,
+   "max": 640,
+   "mean": 640
+  },
+  "max_side_stats": {
+   "min": 640,
+   "median": 640,
+   "max": 640,
+   "mean": 640
+  },
+  "area_px_stats": {
+   "min": 409600,
+   "median": 409600,
+   "max": 409600,
+   "mean": 409600
+  },
+  "bytes_stats": {
+   "min": 10498,
+   "median": 51486,
+   "max": 136991,
+   "mean": 53270.0
+  },
+  "unique_dimension_combos": 1,
+  "top_dimension_combos": [
+   {
+    "dims": "640x640",
+    "count": 4315
+   }
+  ],
+  "tiny_outliers_lt100px": {
+   "count": 0,
+   "examples": []
+  },
+  "huge_outliers_gt4000px": {
+   "count": 0,
+   "examples": []
+  },
+  "smallest_5_images": [
+   {
+    "image_id": "KARUNA-DS-000001",
+    "rel": "train/Dermatitis/1000010494_x16_jpg.rf.00d359d7b8fbb6e03261a661d509d0fc.jpg",
+    "class": "Dermatitis",
+    "dims": "640x640"
+   },
+   {
+    "image_id": "KARUNA-DS-000002",
+    "rel": "train/Dermatitis/1000010494_x16_jpg.rf.27270ae6ca262a313b7ee38d0bcd5cbb.jpg",
+    "class": "Dermatitis",
+    "dims": "640x640"
+   },
+   {
+    "image_id": "KARUNA-DS-000003",
+    "rel": "train/Dermatitis/1000010502_x16_jpg.rf.1dfce06eb3a86c35583ae4491b5e6046.jpg",
+    "class": "Dermatitis",
+    "dims": "640x640"
+   },
+   {
+    "image_id": "KARUNA-DS-000004",
+    "rel": "train/Dermatitis/1000010502_x16_jpg.rf.4c2f52605f23ed3a5a1c3c4ea3c3f16a.jpg",
+    "class": "Dermatitis",
+    "dims": "640x640"
+   },
+   {
+    "image_id": "KARUNA-DS-000005",
+    "rel": "train/Dermatitis/1000010509_x4_jpg.rf.8b9fb6249dfae3d3538fbc16a9e66ef1.jpg",
+    "class": "Dermatitis",
+    "dims": "640x640"
+   }
+  ],
+  "largest_5_images": [
+   {
+    "image_id": "KARUNA-DS-000001",
+    "rel": "train/Dermatitis/1000010494_x16_jpg.rf.00d359d7b8fbb6e03261a661d509d0fc.jpg",
+    "class": "Dermatitis",
+    "dims": "640x640"
+   },
+   {
+    "image_id": "KARUNA-DS-000002",
+    "rel": "train/Dermatitis/1000010494_x16_jpg.rf.27270ae6ca262a313b7ee38d0bcd5cbb.jpg",
+    "class": "Dermatitis",
+    "dims": "640x640"
+   },
+   {
+    "image_id": "KARUNA-DS-000003",
+    "rel": "train/Dermatitis/1000010502_x16_jpg.rf.1dfce06eb3a86c35583ae4491b5e6046.jpg",
+    "class": "Dermatitis",
+    "dims": "640x640"
+   },
+   {
+    "image_id": "KARUNA-DS-000004",
+    "rel": "train/Dermatitis/1000010502_x16_jpg.rf.4c2f52605f23ed3a5a1c3c4ea3c3f16a.jpg",
+    "class": "Dermatitis",
+    "dims": "640x640"
+   },
+   {
+    "image_id": "KARUNA-DS-000005",
+    "rel": "train/Dermatitis/1000010509_x4_jpg.rf.8b9fb6249dfae3d3538fbc16a9e66ef1.jpg",
+    "class": "Dermatitis",
+    "dims": "640x640"
+   }
+  ],
+  "per_class": {
+   "Dermatitis": {
+    "count": 787,
+    "width": {
+     "min": 640,
+     "median": 640,
+     "max": 640,
+     "mean": 640
+    },
+    "height": {
+     "min": 640,
+     "median": 640,
+     "max": 640,
+     "mean": 640
+    },
+    "min_side": {
+     "min": 640,
+     "median": 640,
+     "max": 640,
+     "mean": 640
+    },
+    "max_side": {
+     "min": 640,
+     "median": 640,
+     "max": 640,
+     "mean": 640
+    },
+    "formats": {
+     "JPEG": 787
+    },
+    "modes": {
+     "RGB": 787
+    },
+    "tiny_lt100px": 0,
+    "huge_gt4000px": 0
+   },
+   "Fungal_infections": {
+    "count": 526,
+    "width": {
+     "min": 640,
+     "median": 640.0,
+     "max": 640,
+     "mean": 640
+    },
+    "height": {
+     "min": 640,
+     "median": 640.0,
+     "max": 640,
+     "mean": 640
+    },
+    "min_side": {
+     "min": 640,
+     "median": 640.0,
+     "max": 640,
+     "mean": 640
+    },
+    "max_side": {
+     "min": 640,
+     "median": 640.0,
+     "max": 640,
+     "mean": 640
+    },
+    "formats": {
+     "JPEG": 526
+    },
+    "modes": {
+     "RGB": 526
+    },
+    "tiny_lt100px": 0,
+    "huge_gt4000px": 0
+   },
+   "Healthy": {
+    "count": 700,
+    "width": {
+     "min": 640,
+     "median": 640.0,
+     "max": 640,
+     "mean": 640
+    },
+    "height": {
+     "min": 640,
+     "median": 640.0,
+     "max": 640,
+     "mean": 640
+    },
+    "min_side": {
+     "min": 640,
+     "median": 640.0,
+     "max": 640,
+     "mean": 640
+    },
+    "max_side": {
+     "min": 640,
+     "median": 640.0,
+     "max": 640,
+     "mean": 640
+    },
+    "formats": {
+     "JPEG": 700
+    },
+    "modes": {
+     "RGB": 700
+    },
+    "tiny_lt100px": 0,
+    "huge_gt4000px": 0
+   },
+   "Hypersensitivity": {
+    "count": 322,
+    "width": {
+     "min": 640,
+     "median": 640.0,
+     "max": 640,
+     "mean": 640
+    },
+    "height": {
+     "min": 640,
+     "median": 640.0,
+     "max": 640,
+     "mean": 640
+    },
+    "min_side": {
+     "min": 640,
+     "median": 640.0,
+     "max": 640,
+     "mean": 640
+    },
+    "max_side": {
+     "min": 640,
+     "median": 640.0,
+     "max": 640,
+     "mean": 640
+    },
+    "formats": {
+     "JPEG": 322
+    },
+    "modes": {
+     "RGB": 322
+    },
+    "tiny_lt100px": 0,
+    "huge_gt4000px": 0
+   },
+   "demodicosis": {
+    "count": 862,
+    "width": {
+     "min": 640,
+     "median": 640.0,
+     "max": 640,
+     "mean": 640
+    },
+    "height": {
+     "min": 640,
+     "median": 640.0,
+     "max": 640,
+     "mean": 640
+    },
+    "min_side": {
+     "min": 640,
+     "median": 640.0,
+     "max": 640,
+     "mean": 640
+    },
+    "max_side": {
+     "min": 640,
+     "median": 640.0,
+     "max": 640,
+     "mean": 640
+    },
+    "formats": {
+     "JPEG": 862
+    },
+    "modes": {
+     "RGB": 862
+    },
+    "tiny_lt100px": 0,
+    "huge_gt4000px": 0
+   },
+   "ringworm": {
+    "count": 1118,
+    "width": {
+     "min": 640,
+     "median": 640.0,
+     "max": 640,
+     "mean": 640
+    },
+    "height": {
+     "min": 640,
+     "median": 640.0,
+     "max": 640,
+     "mean": 640
+    },
+    "min_side": {
+     "min": 640,
+     "median": 640.0,
+     "max": 640,
+     "mean": 640
+    },
+    "max_side": {
+     "min": 640,
+     "median": 640.0,
+     "max": 640,
+     "mean": 640
+    },
+    "formats": {
+     "JPEG": 1118
+    },
+    "modes": {
+     "RGB": 1118
+    },
+    "tiny_lt100px": 0,
+    "huge_gt4000px": 0
+   }
+  }
+ },
+ "failures": [],
+ "evidence": [
+  "datasets/manifest_seed.json (4315 entries, cross-checked sha256+bytes)",
+  "datasets/raw/extracted/{train,valid,test}/<class>/ (read-only scan, PIL open+verify+load per image)"
+ ],
+ "confidence": 0.99,
+ "limitations": [
+  "PIL verify+load catches structural corruption but not semantic issues (wrong labels, duplicates, blur) \u2014 out of scope for this agent.",
+  "EXIF orientation not normalized; dims are raw stored pixels."
+ ]
+}

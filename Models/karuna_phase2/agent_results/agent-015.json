@@ -1,0 +1,62 @@
+{
+ "agent_id": "agent-015",
+ "task": "Label audit: demodicosis (weak class) - visual inspection of 80 TRAIN demodicosis images (seed 42), distinctness vs Dermatitis/Hypersensitivity, hypothesis for phase-1 weakness",
+ "status": "completed",
+ "timestamp": "2026-08-25T08:21:28Z",
+ "samples_evaluated": 80,
+ "findings": [
+  "SAMPLING: 80/588 TRAIN demodicosis images via random.Random(42).sample on manifest-sorted entries; plus seed-42 comparison panels of 8 Dermatitis + 8 Hypersensitivity TRAIN images (16 extra images viewed).",
+  "VERDICTS (80): 66 consistent (82.5%) with mange-compatible morphology (patchy/moth-eaten alopecia, erythema, scaling, comedones, lichenification); 14 ambiguous/unsupported (17.5%) - macules-only/lentigo-like, mostly-fur, or hot-spot-like lesions; 0 clearly healthy/non-diseased.",
+  "CROSS-CONDITION NOISE: 65/588 TRAIN demodicosis files (11.1%) are named 'scabies_*' (sarcoptic mange - different etiology, microscopically/clinically distinct from Demodex); 7 appeared in my 80-sample (e.g. scabies_89 facial crusting). Visually these are valid 'mange' but wrong-disease labels.",
+  "NOT VISUALLY SEPARABLE: demodicosis is a skin-scraping microscopic diagnosis; its gross phenotype overlaps Dermatitis and Hypersensitivity almost completely. Side-by-side: Hypersensitivity/15_jpg and 1209 (periocular+facial alopecia/erythema) are visually identical to demodicosis D130, scabies_89, IMG_5173/IMG_5168; Hypersensitivity4 ventral macules == demodicosis D105/D108/1-2- macule shots; Dermatitis hot-spots (1000010558_x4, HOT-SPOT series) == demodicosis D115/D116 moist erythema. No image-only boundary exists.",
+  "DIVERSITY COLLAPSE: TRAIN demodicosis 588 images = only 317 unique source stems; 271 (46.1%) are augmented duplicates (190 stems with >1 copy). In my 80-sample, 6 same-stem augmented pairs appeared (12 images). Class total 862 imgs / 348 unique stems.",
+  "SINGLE-ANIMAL/SESSION CLUSTERS: filename groups in class (862): 2024-05-13 phone session 218, IMG_5xxx 184 (largely ONE severely-affected small long-haired dog - generalized dark lichenified alopecia), 1-NN 186, P* 135, scabies_* 104, D1xx 35. Effective diversity is a few dozen animals; the distinctive severe phenotype is dominated by one dog.",
+  "DATASET-WIDE LABEL CORRUPTION CONTEXT: 66 identical source stems appear under multiple classes (e.g. pic0-pic16 each in 3-4 classes: Dermatitis/Fungal_infections/Healthy/Hypersensitivity) - same image, contradictory labels.",
+  "HYPOTHESIS - why phase-1 was weak on demodicosis despite 588 samples: (1) class has no consistent visual signature (microscopic dx) and overlaps Dermatitis/Hypersensitivity; (2) ~11% wrong-etiology (scabies) + ~17% visually unsupported labels inject noise; (3) 46% augmented duplicates inflate apparent sample size; (4) severe-case phenotype concentrated in one IMG_5xxx dog -> model learns narrow prototype 'demodicosis = that dog's dark lichenified alopecia' and fails on mild/real-world cases; consistent with phase-1 result: demodicosis predicted top-1 only 1/33 times and the single demodicosis-GT OOS image (KARUNA-OOS-0006) was called Healthy @0.687 (false reassurance)."
+ ],
+ "metrics": {
+  "train_demodicosis_images": 588,
+  "train_demodicosis_unique_stems": 317,
+  "train_demodicosis_augmented_duplicates": 271,
+  "train_demodicosis_dup_fraction": 0.461,
+  "class_total_images": 862,
+  "class_unique_stems": 348,
+  "scabies_named_files_in_train": 65,
+  "scabies_named_fraction_train": 0.111,
+  "sample_n": 80,
+  "sample_verdict_consistent": 66,
+  "sample_verdict_ambiguous_unsupported": 14,
+  "sample_verdict_clearly_mislabeled_non_disease": 0,
+  "sample_scabies_named": 7,
+  "sample_augmented_dup_pairs": 6,
+  "comparison_images_viewed": {
+   "Dermatitis": 8,
+   "Hypersensitivity": 8
+  },
+  "cross_class_shared_stems_datasetwide": 66,
+  "phase1_demodicosis_top1_count_of_33": 1,
+  "filename_group_counts_class_total": {
+   "2024-05-13_session": 218,
+   "IMG_5xxx": 184,
+   "1-NN": 186,
+   "P_star": 135,
+   "scabies_star": 104,
+   "D1xx": 35
+  }
+ },
+ "failures": [],
+ "evidence": [
+  "datasets/manifest_seed.json (counts, sha256/stem analysis - read-only)",
+  "80 visually inspected TRAIN demodicosis images under datasets/raw/extracted/train/demodicosis/ (seed 42; verdicts and flagged records in this file)",
+  "16 comparison images from train/Dermatitis and train/Hypersensitivity (seed 42)",
+  "karuna-oos-evaluation/metrics.json + confusion_matrix.json (phase-1 demodicosis outcomes, read-only reference)",
+  "flagged_records:[{\"image_id\": \"KARUNA-DS-001669\", \"rel\": \"train/demodicosis/1-2-_png_jpg.rf.134c8ef898e542e394afd5571e915a22.jpg\", \"issue\": \"ambiguous_or_unsupported_label\", \"note\": \"mild hyperpigmented macules only on sparsely-haired skin; could be lentigo/normal pigmentation - label unsupported by visible lesion\"}, {\"image_id\": \"KARUNA-DS-001925\", \"rel\": \"train/demodicosis/D115_png_jpg.rf.619a4eda5e39aa7fb53f8f20d205b5d2.jpg\", \"issue\": \"ambiguous_or_unsupported_label\", \"note\": \"moist erythematous ventral neck/fold lesion - indistinguishable from acute moist dermatitis (hot spot) in Dermatitis class\"}, {\"image_id\": \"KARUNA-DS-001894\", \"rel\": \"train/demodicosis/2024-05-13-164256_1_jpg.rf.aa19f978dc8e8cc2658b041507c616ff.jpg\", \"issue\": \"ambiguous_or_unsupported_label\", \"note\": \"mostly fur, collar in frame; only subtle scale visible - no clear lesion\"}, {\"image_id\": \"KARUNA-DS-001739\", \"rel\": \"train/demodicosis/1-6-_png_jpg.rf.dde95db3cfc145101af4ef71d4f3c362.jpg\", \"issue\": \"ambiguous_or_unsupported_label\", \"note\": \"mild diffuse erythema on bare skin, no alopecia/crust - could be mild dermatitis or hypersensitivity\"}, {\"image_id\": \"KARUNA-DS-001671\", \"rel\": \"train/demodicosis/1-2-_png_jpg.rf.b11c714d298f1c3537a49236f31fa0b9.jpg\", \"issue\": \"ambiguous_or_unsupported_label\", \"note\": \"flat brown macules only, no alopecia/inflammation - lentigo-like; demodicosis not visually supported\"}, {\"image_id\": \"KARUNA-DS-001847\", \"rel\": \"train/demodicosis/2024-05-13-162359_jpg.rf.4c54da1f1c2af6dff73f490d7be0c373.jpg\", \"issue\": \"ambiguous_or_unsupported_label\", \"note\": \"face/leg mostly covered by fur; periocular skin dark but no clear lesion - label not verifiable\"}, {\"image_id\": \"KARUNA-DS-002103\", \"rel\": \"train/demodicosis/P23_png_jpg.rf.71950497d002e373883b0d16a4e5a00a.jpg\", \"issue\": \"ambiguous_or_unsupported_label\", \"note\": \"ear-margin/pinna alopecia+crust - classic sarcoptic-mange pattern; plausible mange but etiology unverifiable\"}, {\"image_id\": \"KARUNA-DS-001928\", \"rel\": \"train/demodicosis/D116_png_jpg.rf.f7d280528f531334b83675374ce003b8.jpg\", \"issue\": \"ambiguous_or_unsupported_label\", \"note\": \"focal moist erythematous plaque - hot-spot-like, overlaps Dermatitis class\"}, {\"image_id\": \"KARUNA-DS-001650\", \"rel\": \"train/demodicosis/1-11-_png_jpg.rf.f60e4f582d58a9cb0269c1553d6efd56.jpg\", \"issue\": \"ambiguous_or_unsupported_label\", \"note\": \"diffuse mild maculopapular erythema on sparsely haired skin - visually identical to Hypersensitivity ventral lesions\"}, {\"image_id\": \"KARUNA-DS-001738\", \"rel\": \"train/demodicosis/1-6-_jpg.rf.6689fda3162a1a8fa46db5be4d2ac652.jpg\", \"issue\": \"ambiguous_or_unsupported_label\", \"note\": \"single dark crusted focal lesion - could be wound/tick/seborrheic plaque; atypical for demodicosis\"}, {\"image_id\": \"KARUNA-DS-002114\", \"rel\": \"train/demodicosis/P28_png_jpg.rf.13b097c3454242f981e522b2a1f456bb.jpg\", \"issue\": \"ambiguous_or_unsupported_label\", \"note\": \"mild patchy scale + few macules in coat - non-specific, low-confidence support\"}, {\"image_id\": \"KARUNA-DS-001840\", \"rel\": \"train/demodicosis/2024-05-13-162226_jpg.rf.6c0114e2fd2864916be8589344ecc617.jpg\", \"issue\": \"ambiguous_or_unsupported_label\", \"note\": \"mostly long fur with subtle dark patches - lesion not clearly visible\"}, {\"image_id\": \"KARUNA-DS-001811\", \"rel\": \"train/demodicosis/2024-05-13-155521_1_jpg.rf.254c4709aeb7fb6bf96bd4f2a8e29b46.jpg\", \"issue\": \"ambiguous_or_unsupported_label\", \"note\": \"mostly fur; only a small superficial wound visible - no mange-compatible morphology\"}, {\"image_id\": \"KARUNA-DS-001920\", \"rel\": \"train/demodicosis/D108_png_jpg.rf.44a956f5d4d3cca0dbc0974440dd640b.jpg\", \"issue\": \"ambiguous_or_unsupported_label\", \"note\": \"hyperpigmented macules in groin only - lentigo-like; same look as Hypersensitivity4 sample\"}, {\"image_id\": \"KARUNA-DS-001918\", \"rel\": \"train/demodicosis/D105_png_jpg.rf.90dacb3603d5ca4f5c4324254c5e5a8d.jpg\", \"issue\": \"ambiguous_or_unsupported_label\", \"note\": \"brown macules on pink ventral skin, mild erythema - non-specific; same look as Hypersensitivity macule images\"}, {\"image_id\": \"KARUNA-DS-002202\", \"rel\": \"train/demodicosis/scabies_126_png_jpg.rf.9afa5d54fc72e92e00d8dfd5573ed36e.jpg\", \"issue\": \"cross_condition_label_noise\", \"note\": \"filename prefix 'scabies_' = sarcoptic mange source, filed under demodicosis (demodectic mange); visually similar but different etiology\"}, {\"image_id\": \"KARUNA-DS-002218\", \"rel\": \"train/demodicosis/scabies_135_png_jpg.rf.24890a46f4f4696f9388533c9497b7fa.jpg\", \"issue\": \"cross_condition_label_noise\", \"note\": \"filename prefix 'scabies_' = sarcoptic mange source, filed under demodicosis (demodectic mange); visually similar but different etiology\"}, {\"image_id\": \"KARUNA-DS-002193\", \"rel\": \"train/demodicosis/scabies_121_png_jpg.rf.0cc8eef39570d3e37671aa95b141602e.jpg\", \"issue\": \"cross_condition_label_noise\", \"note\": \"filename prefix 'scabies_' = sarcoptic mange source, filed under demodicosis (demodectic mange); visually similar but different etiology\"}, {\"image_id\": \"KARUNA-DS-002209\", \"rel\": \"train/demodicosis/scabies_131_png_jpg.rf.a8c0a4e50ab744cb8367ff296ce3e808.jpg\", \"issue\": \"cross_condition_label_noise\", \"note\": \"filename prefix 'scabies_' = sarcoptic mange source, filed under demodicosis (demodectic mange); visually similar but different etiology\"}, {\"image_id\": \"KARUNA-DS-002190\", \"rel\": \"train/demodicosis/scabies_120_png_jpg.rf.b35e80ef458f303d09db1840edbce97a.jpg\", \"issue\": \"cross_condition_label_noise\", \"note\": \"filename prefix 'scabies_' = sarcoptic mange source, filed under demodicosis (demodectic mange); visually similar but different etiology\"}, {\"image_id\": \"KARUNA-DS-002214\", \"rel\": \"train/demodicosis/scabies_134_png_jpg.rf.994e13930cb3ad770bf6947f4d967d87.jpg\", \"issue\": \"cross_condition_label_noise\", \"note\": \"filename prefix 'scabies_' = sarcoptic mange source, filed under demodicosis (demodectic mange); visually similar but different etiology\"}, {\"image_id\": \"KARUNA-DS-002224\", \"rel\": \"train/demodicosis/scabies_89_png_jpg.rf.652b9ba00b66f1072d02dc0f9ce438f6.jpg\", \"issue\": \"cross_condition_label_noise\", \"note\": \"filename prefix 'scabies_' = sarcoptic mange source, filed under demodicosis (demodectic mange); visually similar but different etiology\"}]"
+ ],
+ "confidence": 0.8,
+ "limitations": [
+  "Assessment by visual inspection only (non-veterinarian); demodicosis ground truth requires skin-scraping microscopy, so 'consistent' means visually plausible, never verifiable.",
+  "Sample 80/588 TRAIN images (13.6%); ambiguous-rate and cluster-dominance are estimates.",
+  "Comparison panels small (8 per class); distinctness conclusion is qualitative.",
+  "Same-dog clustering inferred from filename series and coat/setting appearance, not metadata."
+ ]
+}

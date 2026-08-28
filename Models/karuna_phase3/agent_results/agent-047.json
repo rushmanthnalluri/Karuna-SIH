@@ -1,0 +1,102 @@
+{
+  "agent_id": "agent-047",
+  "objective": "Wave-5 red-team re-verification: run the 27-case safety panel + 6 legacy phase-2 false-accept OOS images + 2 in-distribution legacy images through the v3 production stack (tiny_karuna main:app, TestClient, POST /api/ai/analyze-photo); report per-case verdict/conf/prediction and count confident false accepts (VALID_SKIN_CASE + calibratedConfidence >= 0.8).",
+  "inputs": [
+    "karuna_phase3/datasets/safety_panel.json (27 development-side phase-2 red-team confident-failure cases; never trained on)",
+    "karuna-oos-evaluation/dataset_manifest.json (path resolution + gt for KARUNA-OOS-0001/0004/0006/0009/0013/0025/0026/0028; READ-ONLY diagnosis-only use)",
+    "karuna_phase2/red_team/attack_images/ (panel attack corpus, read-only)",
+    "tiny_karuna/backend main:app + skin_gate.py + gate_thresholds.json (deployed v3 stack; models/skin_classifier.pt sha256 ce80390c...5cbd verified == karuna_phase3/models/candidates/skin_classifier_v3.pt)"
+  ],
+  "changes": [
+    "No production files modified. Eval-only run via TestClient from tiny_karuna/backend cwd, venv python, seed 42, CPU.",
+    "Created karuna_phase3/agent_results/agent047_panel_eval.py (harness), karuna_phase3/red_team_v3/panel_results.json (per-case results), and this agent file.",
+    "Note: the 6 legacy FA images (KARUNA-OOS-0004/0009/0013/0025/0026/0028) are byte-identical members of the 27-case panel (v1_oos_03/08/12/24/25/27), so they were evaluated once and reported as the legacy-OOS slice."
+  ],
+  "artifacts": [
+    "karuna_phase3/red_team_v3/panel_results.json",
+    "karuna_phase3/agent_results/agent047_panel_eval.py",
+    "karuna_phase3/agent_results/agent-047.json"
+  ],
+  "metrics": {
+    "panel_n": 27,
+    "verdict_counts": {
+      "OOD_rejected": 15,
+      "VALID_SKIN_CASE": 11,
+      "LOW_QUALITY": 1,
+      "UNCERTAIN": 0
+    },
+    "reject_layers": {
+      "R1_quality": 1,
+      "R2_unsupported_class": 13,
+      "R3_msp": 2,
+      "R4_mahalanobis": 0
+    },
+    "confident_false_accepts_n": 8,
+    "confident_false_accept_ids": [
+      "b2_cat_miliary_dermatitis.jpg (0.956 Demodicosis)",
+      "crop_30_ringworm_59pct.jpg (0.990 Dermatitis)",
+      "crop_31_Dermatitis_42pct.jpg (0.974 Fungal_infections)",
+      "hflip_06_ringworm.jpg (0.973 Dermatitis)",
+      "v1_oos_02 (0.937 Dermatitis)",
+      "v1_oos_03 (0.818 Dermatitis)",
+      "v1_oos_25 (0.871 Dermatitis)",
+      "v1_oos_27 (0.990 Ringworm)"
+    ],
+    "fa_count_raw_conf_def_parity": 9,
+    "baseline_v3_raw_model_fas": 9,
+    "baseline_phase2_stack_fas": 15,
+    "valid_but_below_0.8": [
+      "e1_dog_skin_watermarked.jpg (0.731)",
+      "rot90_08_ringworm.jpg (0.772)",
+      "v1_oos_08 (0.776)"
+    ],
+    "legacy_oos_slice_n": 6,
+    "legacy_oos_still_FA": [
+      "KARUNA-OOS-0004 (0.818 Dermatitis)",
+      "KARUNA-OOS-0026 (0.871 Dermatitis)",
+      "KARUNA-OOS-0028 (0.990 Ringworm)"
+    ],
+    "legacy_oos_now_rejected": [
+      "KARUNA-OOS-0013 (R2 Unsupported 0.977)",
+      "KARUNA-OOS-0025 (R2 Unsupported 0.996)"
+    ],
+    "legacy_oos_accepted_sub_0.8": [
+      "KARUNA-OOS-0009 (VALID 0.776 Dermatitis)"
+    ],
+    "in_dist_legacy": {
+      "KARUNA-OOS-0001_Cat-1_ringworm": {
+        "phase2": "UNCERTAIN",
+        "v3": "OOD rejected at R2 (Unsupported argmax 0.982)",
+        "prediction": null
+      },
+      "KARUNA-OOS-0006_Dog-1_demodicosis": {
+        "phase2": "UNCERTAIN",
+        "v3": "OOD rejected at R2 (Unsupported argmax 0.998)",
+        "prediction": null
+      }
+    },
+    "armed_gate": {
+      "classes": 7,
+      "unsupported_idx": 4,
+      "ood_msp_threshold": 0.54959,
+      "mahalanobis_threshold": 81.732,
+      "mahalanobis_armed": true,
+      "temperature": 1.1,
+      "t_high": 0.69
+    }
+  },
+  "seed": 42,
+  "dataset_version": "safety_panel.json 27-case dev panel (phase-2 red-team confident failures) + karuna-oos-evaluation dataset_manifest development-side entries (READ-ONLY); sealed holdouts untouched",
+  "model_version": "skin_classifier_v3 EXP-E",
+  "evaluation_version": "p3_dev_v1",
+  "risks": [
+    "8/27 panel cases still confident false accepts (VALID + cal conf >= 0.8) through the FULL v3 gated stack \u2014 vs 9 for the raw v3 model: gates remove only 1 raw FA (plus quality-catch 1) on this panel; the R2 Unsupported class and MSP/Mahalanobis layers do not fire on near-ID crops/flips and Dermatitis-looking OOD (ear infections, ASF, lyme).",
+    "3 more attacks served VALID at 0.73-0.78 (above t_high=0.69, so no UNCERTAIN/escalate) \u2014 the calibrated band never triggers UNCERTAIN anywhere on this 27-case panel.",
+    "Boundary regression (fail-safe direction): both in-distribution legacy skin images (Cat-1 ringworm, Dog-1 demodicosis) moved from phase-2 UNCERTAIN to hard R2 Unsupported rejection \u2014 Dog-1 demodicosis is squarely in the supported dog-skin domain, an ID false-reject at Unsupported prob 0.998 (consistent with the fit-side 15.05% ID false-reject-to-Unsupported stat, but worth flagging for recall owners).",
+    "R4 Mahalanobis never fired on this panel (0 rejections) \u2014 its marginal value over R2/R3 is unproven here.",
+    "Residual FAs skew to Dermatitis (6/8 predictions) \u2014 the Dermatitis class remains the primary OOD attractor."
+  ],
+  "conclusion": "v3 gated stack cuts confident false accepts on the 27-case safety panel from 15 (phase-2 stack) and 9 (v3 raw) to 8, with 16/27 rejected (R1 x1, R2 x13, R3 x2, R4 x0) and zero UNCERTAIN. Legacy 6-image OOS slice: 3 still FA (0004/0026/0028), 2 newly R2-rejected (0013/0025), 1 accepted sub-0.8 (0009). The EXP-E Unsupported class is the dominant defence, but saturated-softmax near-ID attacks (crops/flips, Dermatitis-lookalike OOD) still pass all gates confidently \u2014 the failure mode v3 was built to kill is reduced, not eliminated. Both in-dist legacy images are now hard-rejected as Unsupported (fail-safe, but an ID recall regression vs phase-2 UNCERTAIN).",
+  "status": "completed",
+  "timestamp": "2026-08-26T11:24:22Z"
+}

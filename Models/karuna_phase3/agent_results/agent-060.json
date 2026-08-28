@@ -1,0 +1,46 @@
+{
+ "agent_id": "agent-060",
+ "objective": "Wave 6a sealed validation: consolidate the phase-3 experiment matrix (EXP-A..F, EXP-E-s7, EXP-E-s123, phase-2 EXP-007 reference) into validation/experiment_matrix.csv and assess EXP-E seed stability (42/7/123) in validation/seed_stability.md per mission section 21.",
+ "inputs": [
+  "karuna_phase3/experiments/registry_p3.json",
+  "karuna_phase3/experiments/contract_aware_metrics.json",
+  "karuna_phase3/experiments/selection_decision.json",
+  "karuna_phase3/experiments/EXP-*/train/args.yaml",
+  "karuna_phase3/datasets/exp_{a,b,c,d,f}_train_manifest.json",
+  "karuna_phase2/experiments/registry.json (EXP-007)",
+  "karuna_phase2/models/candidates/MODEL_CARD_v2.json",
+  "karuna_phase2/datasets/train_bal_manifest.json"
+ ],
+ "changes": [
+  "Created karuna_phase3/validation/experiment_matrix.csv (9 rows: EXP-A..F, EXP-E-s7, EXP-E-s123, phase-2 EXP-007 reference)",
+  "Created karuna_phase3/validation/seed_stability.md (per-seed table, mean/std/best/worst, stability verdict, worst-seed assessment)"
+ ],
+ "artifacts": [
+  "karuna_phase3/validation/experiment_matrix.csv",
+  "karuna_phase3/validation/seed_stability.md"
+ ],
+ "metrics": {
+  "experiments_recorded": 9,
+  "seed_stability": {
+   "id_top1": {"mean": 0.7679, "std_sample": 0.0175, "best": 0.785, "worst": 0.75, "spread": 0.035, "worst_seed": 123},
+   "id_macroF1": {"mean": 0.7608, "std_sample": 0.0197, "best": 0.7806, "worst": 0.7412, "worst_seed": 123},
+   "evalneg_catch_rate": {"mean": 0.9324, "std_sample": 0.0119, "best": 0.9414, "worst": 0.9189, "spread": 0.0225, "worst_seed": 7},
+   "evalneg_conf_accept_rate": {"mean": 0.0285, "std_sample": 0.0026, "best": 0.027, "worst": 0.0315, "worst_seed": 7},
+   "panel_false_accepts": {"mean": 9.67, "std_sample": 1.15, "best": 9, "worst": 11, "worst_seed": 123}
+  },
+  "deployed_checkpoint_sha256": "ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd"
+ },
+ "seed": 42,
+ "dataset_version": "FINAL_HOLDOUT_A/B (sealed)",
+ "model_version": "skin_classifier_v3 EXP-E (deployed)",
+ "evaluation_version": "p3_final_v1",
+ "risks": [
+  "Contract-aware metrics were only computed for seed-42 arms (plus phase2_v2); EXP-E-s7/s123 rows have n/a for contract_top1/macroF1.",
+  "Phase-2 EXP-007 has no phase-3 evalneg/panel record (6-class, cannot reject); marked n/a.",
+  "Seed-stability numbers come from dev-split records in registry_p3.json (agents 038/039), not from sealed holdouts; holdout evaluation is left to other Wave-6a agents.",
+  "n=3 seeds limits statistical power; std values are indicative, not inferential."
+ ],
+ "conclusion": "Experiment matrix consolidated for all 9 runs. EXP-E config is STABLE across seeds 42/7/123: id_top1 0.750-0.785 (mean 0.7679, std 0.0175), catch 0.9189-0.9414 (mean 0.9324), conf_accept 0.027-0.0315, panel FA 9-11. Worst seed differs by metric (s123 capability/panel, s7 OOD safety) - uncorrelated noise, not systematic fragility. Worst-seed behavior stays within all observed safety floors and does not change the selection outcome; deployed seed-42 checkpoint is not a lucky-seed outlier. No retraining, tuning, or threshold changes made.",
+ "status": "completed",
+ "timestamp": "2026-08-28T14:47:55Z"
+}

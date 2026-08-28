@@ -1,0 +1,52 @@
+{
+  "agent_id": "agent-088",
+  "task": "Production Validation (live API test): boot tiny_karuna backend, POST 4 held eval images to /predict-skin, compare vs offline baseline, run negative tests, shut down",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:23:20Z",
+  "samples_evaluated": 4,
+  "findings": [
+    "Production backend booted on port 8091 after one recorded startup failure (missing bcrypt; fixed by installing backend requirements into eval venv only). /health reported all 6 models loaded including skin_model.",
+    "4/4 live API predictions matched the offline baseline (EVAL/predictions.jsonl) on top-1 label; max |confidence diff| = 2.1e-07 (float-print precision only).",
+    "The production path reproduces the exact offline failure modes: KARUNA-OOS-0001, 0006 (both in-dist, diseased) and 0016 (buffalo, OOD) all return skinClass='Healthy' (false-reassurance errors, conf 0.616/0.687/0.644); KARUNA-OOS-0028 (pig ASF, OOD) returns 'Ringworm' at 0.859 (overconfident wrong-class).",
+    "Only labeling cosmetic difference: API capitalizes/normalizes labels ('Ringworm' vs offline 'ringworm'); semantics unchanged.",
+    "Negative tests: non-image .txt -> HTTP 500 with raw internal error detail (poor hygiene; should be 4xx sanitized); empty request -> HTTP 422 with well-formed FastAPI validation error.",
+    "Startup side effect observed: importing main.py auto-connects to MongoDB Atlas and verifies/creates the 'karuna' Postgres schema on ANY boot - inherent to the production code, not this test; no DB endpoints were called and no records were read/written.",
+    "Uvicorn PID killed after tests; port 8091 confirmed closed. No tiny_karuna files modified."
+  ],
+  "metrics": {
+    "server_startup_attempts": 2,
+    "startup_time_to_healthy_s": 5,
+    "images_posted": 4,
+    "label_matches_vs_offline": 4,
+    "label_match_rate": 1.0,
+    "max_abs_conf_diff": 2.12e-07,
+    "api_results": [
+      {"image_id": "KARUNA-OOS-0001", "file": "Karuna/Cats/Cat-1.jpeg", "http": 200, "latency_s": 1.098, "api_class": "Healthy", "api_conf": 0.6160972118377686, "offline_class": "Healthy", "offline_conf": 0.616097, "match": true},
+      {"image_id": "KARUNA-OOS-0006", "file": "Karuna/Dogs/Dog-1.jpeg", "http": 200, "latency_s": 0.0556, "api_class": "Healthy", "api_conf": 0.6865091323852539, "offline_class": "Healthy", "offline_conf": 0.686509, "match": true},
+      {"image_id": "KARUNA-OOS-0016", "file": "New folder/buffalo/1. Hemorrhagic septicemia.jpg", "http": 200, "latency_s": 0.0399, "api_class": "Healthy", "api_conf": 0.6436370015144348, "offline_class": "Healthy", "offline_conf": 0.643637, "match": true},
+      {"image_id": "KARUNA-OOS-0028", "file": "New folder/pig/1. African Swine Fever.jpg", "http": 200, "latency_s": 0.0579, "api_class": "Ringworm", "api_conf": 0.8594720363616943, "offline_class": "ringworm", "offline_conf": 0.859472, "match": true}
+    ],
+    "negative_tests": [
+      {"case": "non-image .txt as file", "http": 500, "body": "cannot identify image file <_io.BytesIO ...>"},
+      {"case": "empty request (no file field)", "http": 422, "body": "Field required (body.file)"}
+    ],
+    "health_endpoint": {"skin_model_loaded": true, "all_models_loaded": true},
+    "packages_installed": "fastapi, uvicorn[standard], python-multipart, sqlalchemy, pymongo, psycopg2-binary (assignment list, all OK) + bcrypt, passlib[bcrypt], python-jose[cryptography], requests, httpx (required by main.py imports per backend/requirements.txt)",
+    "deliverable": "EVAL/production_validation.json"
+  },
+  "failures": [
+    "First uvicorn boot failed: ModuleNotFoundError: No module named 'bcrypt' (auth_utils.py). Recorded, resolved by installing missing backend requirements, retry succeeded. No packages from the assignment list failed."
+  ],
+  "evidence": [
+    "karuna-oos-evaluation/production_validation.json",
+    "karuna-oos-evaluation/agent_results/agent-088-uvicorn.log",
+    "karuna-oos-evaluation/agent_results/agent-088-notanimage.txt"
+  ],
+  "confidence": 0.97,
+  "limitations": [
+    "n=4 images (2 in-dist, 2 OOD) - sufficient to verify numeric equivalence of the serving path, not to estimate production accuracy; power caveats from the n=33/n=2 evaluation design apply unchanged.",
+    "Only /predict-skin tested end-to-end; other endpoints (auth, cases, diagnosis) intentionally untouched to avoid DB writes.",
+    "Startup triggered the app's built-in DB connection/schema-verify side effect; unavoidable without modifying production code (which was forbidden).",
+    "Latencies include first-request warmup (1.1s for first POST) on CPU; not a benchmark."
+  ]
+}

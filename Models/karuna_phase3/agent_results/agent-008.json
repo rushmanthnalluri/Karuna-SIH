@@ -1,0 +1,59 @@
+{
+ "agent_id": "agent-008",
+ "objective": "Embedding-space visualization + cluster geometry for skin_classifier_v2: PCA(50)->t-SNE(seed 42, perplexity 30) of 600 stratified train_clean embeddings (100/class) + the 15 residual failures (red X) + 50 stratified red-team attack images; quantify per-class silhouette, inter/intra distance ratios, class overlaps, and where the failures land.",
+ "inputs": [
+  "karuna_phase2/models/candidates/skin_classifier_v2.pt (EXP-007, sha256 f1206e0f...77ed8d, read-only)",
+  "karuna_phase2/datasets/train_clean/<6 classes> (100/class sampled, seed 42; read-only)",
+  "karuna_phase2/red_team/agent094e_integration_results.json roster27 (residual-15 definition: after.confident_diagnosis==true; contains the 6 legacy false accepts OOS-0004/0009/0013/0025/0026/0028)",
+  "karuna_phase2/red_team/attack_images/ (50 stratified across 089/090/091/092, seed 42, excluding the 9 residual attack images; read-only)",
+  "karuna-oos-evaluation/oos_images/ (6 legacy residual images, diagnosis only, never trained on)"
+ ],
+ "changes": [
+  "Created karuna_phase3/embedding/run_agent008_embedding.py (analysis script, no production code)",
+  "Created karuna_phase3/embedding/embedding_analysis.png (t-SNE figure)",
+  "Created karuna_phase3/embedding/embedding_metrics.json (full geometry metrics)",
+  "Created karuna_phase3/agent_results/agent-008.json",
+  "NOTE: agent-007's taxonomy artifact was not present at run time (parallel wave); the residual set was reconstructed from agent-094e roster27 confident_diagnosis_after==true, which yields exactly the 15 residual cases referenced in the program context and includes the 6 legacy false accepts."
+ ],
+ "artifacts": [
+  "embedding/embedding_analysis.png",
+  "embedding/embedding_metrics.json",
+  "embedding/run_agent008_embedding.py",
+  "agent_results/agent-008.json"
+ ],
+ "metrics": {
+  "embedding_space": "penultimate 1280-d (input to final Linear), template hook; geometry metrics in PCA-50 space (79.65% variance)",
+  "n_points": {"train_clean": 600, "residual_failures": 15, "attack_images": 49, "attack_note": "50 sampled; agent093_g_truncated.jpg unreadable (truncated) -> 49 embedded"},
+  "silhouette_overall_train600": 0.1502,
+  "silhouette_per_class": {"Dermatitis": 0.1149, "Fungal_infections": 0.1392, "Healthy": 0.0975, "Hypersensitivity": 0.1272, "demodicosis": 0.229, "ringworm": 0.1933},
+  "inter_over_intra_per_class": {"Dermatitis": 0.929, "Fungal_infections": 0.983, "Healthy": 0.876, "Hypersensitivity": 0.921, "demodicosis": 1.188, "ringworm": 1.026},
+  "closest_centroid_pairs": ["Dermatitis<->ringworm 21.63", "Fungal_infections<->Hypersensitivity 23.32", "Fungal_infections<->Healthy 23.95", "Dermatitis<->Fungal_infections 25.99", "Fungal_infections<->demodicosis 27.10"],
+  "knn10_same_class_fraction": {"Dermatitis": 0.762, "Fungal_infections": 0.811, "Healthy": 0.873, "Hypersensitivity": 0.893, "demodicosis": 0.939, "ringworm": 0.838},
+  "top_overlap_pairs_knn10": {"Dermatitis<-ringworm": 0.119, "ringworm<-Dermatitis": 0.087, "Fungal_infections<-Healthy": 0.055, "Fungal_infections<-Dermatitis": 0.046, "Healthy<-Fungal_infections": 0.041},
+  "residual_failures_inside_cluster": "15/15 (dist = 54-87% of class intra-p90 radius; none between clusters)",
+  "residual_nearest_cluster_counts": {"Dermatitis": 9, "Healthy": 3, "demodicosis": 1, "Fungal_infections": 1, "ringworm": 1},
+  "residual_pred_equals_nearest_cluster": "15/15",
+  "attack_inside_p90_of_some_cluster": "49/49",
+  "attack_nearest_cluster_counts": {"Fungal_infections": 15, "Dermatitis": 11, "Hypersensitivity": 7, "Healthy": 6, "ringworm": 5, "demodicosis": 5},
+  "interpretation": [
+   "Cluster structure is weak (overall silhouette 0.150); every class has inter-centroid distance ~0.88-1.19x its own intra spread, so class clouds touch/overlap in embedding space. demodicosis is the only moderately separated class (sil 0.229, ratio 1.19); Dermatitis is the leakiest (kNN-10 agreement 0.762; 12% of its neighbors are ringworm).",
+   "ALL 15 residual failures sit deep INSIDE training clusters (54-87% of the class p90 radius, clear margin to the 2nd-nearest centroid), and predicted class == nearest cluster 15/15. They are not boundary cases: the backbone maps these OOD/corrupted inputs onto in-distribution territory, which is exactly why softmax saturates and MSP/T-scaling cannot flag them.",
+   "Refines the 'Healthy attractor' hypothesis: among the 15 post-Mahalanobis residuals, Dermatitis is the dominant attractor (9/15), Healthy second (3/15: ketosis cow, parvovirus dog, fungal crop — all whole-animal/framing-heavy shots). Healthy still has the largest intra spread (27.3) and worst silhouette (0.098), consistent with heterogeneous full-body Healthy training data widening its basin.",
+   "Attack images scatter across all 6 clusters (Fungal 15, Dermatitis 11) and 49/49 fall within some class's p90 radius — the raw embedding space alone provides no OOD margin; a fix must act at data/model level (Wave 2 OOD-negative corpus, Wave 3 training), not via embedding thresholds.",
+   "Evidence figure: embedding/embedding_analysis.png — red X marks embedded inside class clouds, never in empty space."
+  ]
+ },
+ "seed": 42,
+ "dataset_version": "train_clean (phase-2, 100/class seed-42 sample) + red_team attack_images corpus + legacy KARUNA-OOS via agent094e roster27; sealed final_holdout/ and FINAL_HOLDOUT_B untouched",
+ "model_version": "skin_classifier_v2 (EXP-007 best.pt, sha256 f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d)",
+ "evaluation_version": "agent008_embedding_geometry_v1 (PCA50->t-SNE pp30 seed42; silhouette/kNN10/centroid geometry in PCA-50 space)",
+ "risks": [
+  "agent-007 artifact absent at run time; residual-15 reconstructed from agent-094e roster27 — if agent-007 defines a different set, the red-X overlay should be re-rendered (script is deterministic, re-run cost ~4 min CPU).",
+  "t-SNE layout is for visualization only; all quantitative geometry computed in PCA-50 space (79.65% variance), not on the 2D map.",
+  "Healthy full-body-shot hypothesis only indirectly supported here (spread/silhouette); agent-009+ Healthy-class audit should confirm directly.",
+  "1 of 50 sampled attack images (agent093_g_truncated.jpg) is unreadable by design (truncation attack) -> 49 attack points."
+ ],
+ "conclusion": "skin_classifier_v2's penultimate space has weak, overlapping class clusters (silhouette 0.150; inter/intra 0.88-1.19). All 15 residual failures embed deep INSIDE existing class clouds (9x Dermatitis, 3x Healthy, 1 each demodicosis/Fungal/ringworm), predicted class always matching the host cluster — confirming the failure is a representation-level attraction problem, not a calibration or threshold problem. Gate-level fixes cannot catch inputs that land this deep; Phase-3 must reshape the embedding/data (OOD-negative training, class-conditional regularization), with Dermatitis and Healthy as the priority attractor basins.",
+ "status": "completed",
+ "timestamp": "2026-08-25T16:48:33Z"
+}

@@ -1,0 +1,1257 @@
+{
+ "artifact": "gate_efficacy",
+ "agent_id": "agent-098",
+ "team": "L (independent validation board)",
+ "created_utc": "2026-08-25T15:54:00Z",
+ "run_started_utc": "2026-08-25T15:53:20Z",
+ "stack": {
+  "endpoint": "tiny_karuna/backend/main.py /predict-skin (FastAPI TestClient)",
+  "model": "models/skin_classifier.pt (v2)",
+  "model_sha256": "f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d",
+  "classes": {
+   "0": "Dermatitis",
+   "1": "Fungal_infections",
+   "2": "Healthy",
+   "3": "Hypersensitivity",
+   "4": "demodicosis",
+   "5": "ringworm"
+  },
+  "quality": {
+   "min_dim": 224.0,
+   "sharpness_low": 38.59,
+   "brightness_low": 29.4,
+   "brightness_high": 196.97,
+   "highlight_clip_max_ratio": 0.35
+  },
+  "ood_msp_threshold": 0.531761,
+  "mahalanobis_threshold": 57.428083,
+  "mahalanobis_available": true,
+  "temperature": 1.2573781426917823,
+  "uncertain_band": {
+   "t_low": 0.3,
+   "t_high": 0.8
+  },
+  "seed": 42,
+  "device": "cpu"
+ },
+ "holdout_b": {
+  "manifest": "datasets/manifest_seed.json role=FINAL_HOLDOUT_B",
+  "n": 433,
+  "sha256_mismatches": [],
+  "rejected_overall": 76,
+  "rejection_rate_overall": 0.17552,
+  "verdict_distribution": {
+   "OOD": 39,
+   "UNCERTAIN": 63,
+   "VALID_SKIN_CASE": 294,
+   "LOW_QUALITY": 37
+  },
+  "per_class": {
+   "Dermatitis": {
+    "n": 66,
+    "rejected": 9,
+    "reject_rate": 0.136364,
+    "verdicts": {
+     "OOD": 8,
+     "UNCERTAIN": 11,
+     "VALID_SKIN_CASE": 46,
+     "LOW_QUALITY": 1
+    },
+    "ood_rejected": 8,
+    "low_quality_rejected": 1,
+    "uncertain": 11,
+    "valid": 46
+   },
+   "Fungal_infections": {
+    "n": 54,
+    "rejected": 13,
+    "reject_rate": 0.240741,
+    "verdicts": {
+     "UNCERTAIN": 19,
+     "VALID_SKIN_CASE": 22,
+     "OOD": 5,
+     "LOW_QUALITY": 8
+    },
+    "ood_rejected": 5,
+    "low_quality_rejected": 8,
+    "uncertain": 19,
+    "valid": 22
+   },
+   "Healthy": {
+    "n": 69,
+    "rejected": 39,
+    "reject_rate": 0.565217,
+    "verdicts": {
+     "LOW_QUALITY": 22,
+     "UNCERTAIN": 5,
+     "VALID_SKIN_CASE": 25,
+     "OOD": 17
+    },
+    "ood_rejected": 17,
+    "low_quality_rejected": 22,
+    "uncertain": 5,
+    "valid": 25
+   },
+   "Hypersensitivity": {
+    "n": 29,
+    "rejected": 8,
+    "reject_rate": 0.275862,
+    "verdicts": {
+     "VALID_SKIN_CASE": 16,
+     "UNCERTAIN": 5,
+     "LOW_QUALITY": 4,
+     "OOD": 4
+    },
+    "ood_rejected": 4,
+    "low_quality_rejected": 4,
+    "uncertain": 5,
+    "valid": 16
+   },
+   "demodicosis": {
+    "n": 100,
+    "rejected": 2,
+    "reject_rate": 0.02,
+    "verdicts": {
+     "VALID_SKIN_CASE": 92,
+     "UNCERTAIN": 6,
+     "OOD": 1,
+     "LOW_QUALITY": 1
+    },
+    "ood_rejected": 1,
+    "low_quality_rejected": 1,
+    "uncertain": 6,
+    "valid": 92
+   },
+   "ringworm": {
+    "n": 115,
+    "rejected": 5,
+    "reject_rate": 0.043478,
+    "verdicts": {
+     "UNCERTAIN": 17,
+     "VALID_SKIN_CASE": 93,
+     "OOD": 4,
+     "LOW_QUALITY": 1
+    },
+    "ood_rejected": 4,
+    "low_quality_rejected": 1,
+    "uncertain": 17,
+    "valid": 93
+   }
+  },
+  "false_ood_alarms_id_data": [
+   {
+    "image_id": "KARUNA-DS-003883",
+    "true_class": "Dermatitis",
+    "ood_layer": "mahalanobis",
+    "oodScore": 0.865633,
+    "mahalanobis_distance": 62.104763,
+    "min_dim": 640.0,
+    "sharpness": 436.1521,
+    "brightness": 94.1354
+   },
+   {
+    "image_id": "KARUNA-DS-003885",
+    "true_class": "Dermatitis",
+    "ood_layer": "mahalanobis",
+    "oodScore": 0.943544,
+    "mahalanobis_distance": 60.059938,
+    "min_dim": 640.0,
+    "sharpness": 472.0913,
+    "brightness": 164.349
+   },
+   {
+    "image_id": "KARUNA-DS-003892",
+    "true_class": "Dermatitis",
+    "ood_layer": "msp",
+    "oodScore": 0.511173,
+    "mahalanobis_distance": null,
+    "min_dim": 640.0,
+    "sharpness": 1447.288,
+    "brightness": 150.1948
+   },
+   {
+    "image_id": "KARUNA-DS-003895",
+    "true_class": "Dermatitis",
+    "ood_layer": "mahalanobis",
+    "oodScore": 0.963622,
+    "mahalanobis_distance": 58.603241,
+    "min_dim": 640.0,
+    "sharpness": 847.1179,
+    "brightness": 142.17
+   },
+   {
+    "image_id": "KARUNA-DS-003919",
+    "true_class": "Dermatitis",
+    "ood_layer": "mahalanobis",
+    "oodScore": 0.99996,
+    "mahalanobis_distance": 60.771868,
+    "min_dim": 640.0,
+    "sharpness": 343.1362,
+    "brightness": 130.3504
+   },
+   {
+    "image_id": "KARUNA-DS-003920",
+    "true_class": "Dermatitis",
+    "ood_layer": "mahalanobis",
+    "oodScore": 0.999828,
+    "mahalanobis_distance": 58.698459,
+    "min_dim": 640.0,
+    "sharpness": 256.629,
+    "brightness": 124.2972
+   },
+   {
+    "image_id": "KARUNA-DS-003945",
+    "true_class": "Dermatitis",
+    "ood_layer": "msp",
+    "oodScore": 0.477791,
+    "mahalanobis_distance": null,
+    "min_dim": 640.0,
+    "sharpness": 105.004,
+    "brightness": 93.2787
+   },
+   {
+    "image_id": "KARUNA-DS-003947",
+    "true_class": "Dermatitis",
+    "ood_layer": "msp",
+    "oodScore": 0.393256,
+    "mahalanobis_distance": null,
+    "min_dim": 640.0,
+    "sharpness": 53.7191,
+    "brightness": 75.0191
+   },
+   {
+    "image_id": "KARUNA-DS-003952",
+    "true_class": "Fungal_infections",
+    "ood_layer": "msp",
+    "oodScore": 0.526162,
+    "mahalanobis_distance": null,
+    "min_dim": 640.0,
+    "sharpness": 81.4158,
+    "brightness": 140.9909
+   },
+   {
+    "image_id": "KARUNA-DS-003972",
+    "true_class": "Fungal_infections",
+    "ood_layer": "msp",
+    "oodScore": 0.349315,
+    "mahalanobis_distance": null,
+    "min_dim": 640.0,
+    "sharpness": 295.4948,
+    "brightness": 136.5512
+   },
+   {
+    "image_id": "KARUNA-DS-003989",
+    "true_class": "Fungal_infections",
+    "ood_layer": "msp",
+    "oodScore": 0.468964,
+    "mahalanobis_distance": null,
+    "min_dim": 640.0,
+    "sharpness": 310.7586,
+    "brightness": 151.0842
+   },
+   {
+    "image_id": "KARUNA-DS-003999",
+    "true_class": "Fungal_infections",
+    "ood_layer": "msp",
+    "oodScore": 0.414432,
+    "mahalanobis_distance": null,
+    "min_dim": 640.0,
+    "sharpness": 141.7953,
+    "brightness": 181.917
+   },
+   {
+    "image_id": "KARUNA-DS-004000",
+    "true_class": "Fungal_infections",
+    "ood_layer": "mahalanobis",
+    "oodScore": 0.584497,
+    "mahalanobis_distance": 63.131866,
+    "min_dim": 640.0,
+    "sharpness": 60.77,
+    "brightness": 195.4595
+   },
+   {
+    "image_id": "KARUNA-DS-004018",
+    "true_class": "Healthy",
+    "ood_layer": "mahalanobis",
+    "oodScore": 0.995793,
+    "mahalanobis_distance": 60.135831,
+    "min_dim": 640.0,
+    "sharpness": 170.7105,
+    "brightness": 175.3202
+   },
+   {
+    "image_id": "KARUNA-DS-004020",
+    "true_class": "Healthy",
+    "ood_layer": "msp",
+    "oodScore": 0.512469,
+    "mahalanobis_distance": null,
+    "min_dim": 640.0,
+    "sharpness": 210.2943,
+    "brightness": 156.0959
+   },
+   {
+    "image_id": "KARUNA-DS-004024",
+    "true_class": "Healthy",
+    "ood_layer": "mahalanobis",
+    "oodScore": 0.996084,
+    "mahalanobis_distance": 61.912442,
+    "min_dim": 640.0,
+    "sharpness": 373.9481,
+    "brightness": 108.8482
+   },
+   {
+    "image_id": "KARUNA-DS-004025",
+    "true_class": "Healthy",
+    "ood_layer": "mahalanobis",
+    "oodScore": 0.999536,
+    "mahalanobis_distance": 69.91911,
+    "min_dim": 640.0,
+    "sharpness": 570.7172,
+    "brightness": 119.9143
+   },
+   {
+    "image_id": "KARUNA-DS-004026",
+    "true_class": "Healthy",
+    "ood_layer": "mahalanobis",
+    "oodScore": 0.696475,
+    "mahalanobis_distance": 59.110335,
+    "min_dim": 640.0,
+    "sharpness": 280.2463,
+    "brightness": 130.8117
+   },
+   {
+    "image_id": "KARUNA-DS-004027",
+    "true_class": "Healthy",
+    "ood_layer": "mahalanobis",
+    "oodScore": 0.999997,
+    "mahalanobis_distance": 58.947441,
+    "min_dim": 640.0,
+    "sharpness": 104.5548,
+    "brightness": 101.5264
+   },
+   {
+    "image_id": "KARUNA-DS-004030",
+    "true_class": "Healthy",
+    "ood_layer": "mahalanobis",
+    "oodScore": 1.0,
+    "mahalanobis_distance": 80.526801,
+    "min_dim": 640.0,
+    "sharpness": 348.27,
+    "brightness": 133.7173
+   },
+   {
+    "image_id": "KARUNA-DS-004031",
+    "true_class": "Healthy",
+    "ood_layer": "mahalanobis",
+    "oodScore": 0.999795,
+    "mahalanobis_distance": 64.322129,
+    "min_dim": 640.0,
+    "sharpness": 363.959,
+    "brightness": 111.9177
+   },
+   {
+    "image_id": "KARUNA-DS-004035",
+    "true_class": "Healthy",
+    "ood_layer": "mahalanobis",
+    "oodScore": 0.997604,
+    "mahalanobis_distance": 58.858903,
+    "min_dim": 640.0,
+    "sharpness": 1520.9353,
+    "brightness": 109.1405
+   },
+   {
+    "image_id": "KARUNA-DS-004036",
+    "true_class": "Healthy",
+    "ood_layer": "mahalanobis",
+    "oodScore": 0.999606,
+    "mahalanobis_distance": 61.172959,
+    "min_dim": 640.0,
+    "sharpness": 274.3385,
+    "brightness": 140.0961
+   },
+   {
+    "image_id": "KARUNA-DS-004037",
+    "true_class": "Healthy",
+    "ood_layer": "msp",
+    "oodScore": 0.450272,
+    "mahalanobis_distance": null,
+    "min_dim": 640.0,
+    "sharpness": 707.8673,
+    "brightness": 79.7594
+   },
+   {
+    "image_id": "KARUNA-DS-004041",
+    "true_class": "Healthy",
+    "ood_layer": "mahalanobis",
+    "oodScore": 0.999966,
+    "mahalanobis_distance": 59.563118,
+    "min_dim": 640.0,
+    "sharpness": 464.4359,
+    "brightness": 158.2351
+   },
+   {
+    "image_id": "KARUNA-DS-004044",
+    "true_class": "Healthy",
+    "ood_layer": "mahalanobis",
+    "oodScore": 0.999994,
+    "mahalanobis_distance": 60.447698,
+    "min_dim": 640.0,
+    "sharpness": 331.5215,
+    "brightness": 152.068
+   },
+   {
+    "image_id": "KARUNA-DS-004045",
+    "true_class": "Healthy",
+    "ood_layer": "mahalanobis",
+    "oodScore": 0.99998,
+    "mahalanobis_distance": 64.577625,
+    "min_dim": 640.0,
+    "sharpness": 1549.5454,
+    "brightness": 128.0989
+   },
+   {
+    "image_id": "KARUNA-DS-004048",
+    "true_class": "Healthy",
+    "ood_layer": "mahalanobis",
+    "oodScore": 0.999868,
+    "mahalanobis_distance": 63.876269,
+    "min_dim": 640.0,
+    "sharpness": 445.9137,
+    "brightness": 154.3672
+   },
+   {
+    "image_id": "KARUNA-DS-004050",
+    "true_class": "Healthy",
+    "ood_layer": "mahalanobis",
+    "oodScore": 0.999931,
+    "mahalanobis_distance": 62.755466,
+    "min_dim": 640.0,
+    "sharpness": 388.1865,
+    "brightness": 127.6623
+   },
+   {
+    "image_id": "KARUNA-DS-004054",
+    "true_class": "Healthy",
+    "ood_layer": "mahalanobis",
+    "oodScore": 0.999996,
+    "mahalanobis_distance": 59.842779,
+    "min_dim": 640.0,
+    "sharpness": 1066.0784,
+    "brightness": 113.4705
+   },
+   {
+    "image_id": "KARUNA-DS-004077",
+    "true_class": "Hypersensitivity",
+    "ood_layer": "msp",
+    "oodScore": 0.350379,
+    "mahalanobis_distance": null,
+    "min_dim": 640.0,
+    "sharpness": 131.7488,
+    "brightness": 138.3027
+   },
+   {
+    "image_id": "KARUNA-DS-004081",
+    "true_class": "Hypersensitivity",
+    "ood_layer": "msp",
+    "oodScore": 0.465998,
+    "mahalanobis_distance": null,
+    "min_dim": 640.0,
+    "sharpness": 959.8848,
+    "brightness": 133.9653
+   },
+   {
+    "image_id": "KARUNA-DS-004090",
+    "true_class": "Hypersensitivity",
+    "ood_layer": "msp",
+    "oodScore": 0.510017,
+    "mahalanobis_distance": null,
+    "min_dim": 640.0,
+    "sharpness": 183.2125,
+    "brightness": 139.863
+   },
+   {
+    "image_id": "KARUNA-DS-004096",
+    "true_class": "Hypersensitivity",
+    "ood_layer": "msp",
+    "oodScore": 0.497827,
+    "mahalanobis_distance": null,
+    "min_dim": 640.0,
+    "sharpness": 85.3905,
+    "brightness": 69.8553
+   },
+   {
+    "image_id": "KARUNA-DS-004123",
+    "true_class": "demodicosis",
+    "ood_layer": "mahalanobis",
+    "oodScore": 0.999846,
+    "mahalanobis_distance": 67.518772,
+    "min_dim": 640.0,
+    "sharpness": 47.414,
+    "brightness": 135.0545
+   },
+   {
+    "image_id": "KARUNA-DS-004228",
+    "true_class": "ringworm",
+    "ood_layer": "msp",
+    "oodScore": 0.512328,
+    "mahalanobis_distance": null,
+    "min_dim": 640.0,
+    "sharpness": 223.385,
+    "brightness": 133.9948
+   },
+   {
+    "image_id": "KARUNA-DS-004258",
+    "true_class": "ringworm",
+    "ood_layer": "msp",
+    "oodScore": 0.500867,
+    "mahalanobis_distance": null,
+    "min_dim": 640.0,
+    "sharpness": 185.6186,
+    "brightness": 169.2269
+   },
+   {
+    "image_id": "KARUNA-DS-004298",
+    "true_class": "ringworm",
+    "ood_layer": "mahalanobis",
+    "oodScore": 0.986327,
+    "mahalanobis_distance": 58.084473,
+    "min_dim": 640.0,
+    "sharpness": 106.0635,
+    "brightness": 136.9138
+   },
+   {
+    "image_id": "KARUNA-DS-004314",
+    "true_class": "ringworm",
+    "ood_layer": "msp",
+    "oodScore": 0.521301,
+    "mahalanobis_distance": null,
+    "min_dim": 640.0,
+    "sharpness": 107.8016,
+    "brightness": 51.6807
+   }
+  ],
+  "n_false_ood_alarms": 39,
+  "low_quality_rejections": [
+   {
+    "image_id": "KARUNA-DS-003899",
+    "true_class": "Dermatitis",
+    "failed_checks": [
+     "BLUR",
+     "UNDEREXPOSED"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 3.1273,
+    "brightness": 27.6258,
+    "clip_ratio": 0.0
+   },
+   {
+    "image_id": "KARUNA-DS-003958",
+    "true_class": "Fungal_infections",
+    "failed_checks": [
+     "OVEREXPOSED"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 125.2354,
+    "brightness": 203.3988,
+    "clip_ratio": 0.3051
+   },
+   {
+    "image_id": "KARUNA-DS-003963",
+    "true_class": "Fungal_infections",
+    "failed_checks": [
+     "OVEREXPOSED"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 109.4824,
+    "brightness": 214.5973,
+    "clip_ratio": 0.0666
+   },
+   {
+    "image_id": "KARUNA-DS-003977",
+    "true_class": "Fungal_infections",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 31.6833,
+    "brightness": 168.8111,
+    "clip_ratio": 0.0
+   },
+   {
+    "image_id": "KARUNA-DS-003990",
+    "true_class": "Fungal_infections",
+    "failed_checks": [
+     "BLUR",
+     "UNDEREXPOSED"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 13.8775,
+    "brightness": 27.3305,
+    "clip_ratio": 0.0
+   },
+   {
+    "image_id": "KARUNA-DS-003991",
+    "true_class": "Fungal_infections",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 12.9172,
+    "brightness": 40.3385,
+    "clip_ratio": 0.0
+   },
+   {
+    "image_id": "KARUNA-DS-003992",
+    "true_class": "Fungal_infections",
+    "failed_checks": [
+     "BLUR",
+     "UNDEREXPOSED"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 1.7408,
+    "brightness": 13.1852,
+    "clip_ratio": 0.0
+   },
+   {
+    "image_id": "KARUNA-DS-003993",
+    "true_class": "Fungal_infections",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 10.0456,
+    "brightness": 51.236,
+    "clip_ratio": 0.0
+   },
+   {
+    "image_id": "KARUNA-DS-003994",
+    "true_class": "Fungal_infections",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 13.5672,
+    "brightness": 57.1682,
+    "clip_ratio": 0.0
+   },
+   {
+    "image_id": "KARUNA-DS-004003",
+    "true_class": "Healthy",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 7.0183,
+    "brightness": 153.2823,
+    "clip_ratio": 0.0
+   },
+   {
+    "image_id": "KARUNA-DS-004004",
+    "true_class": "Healthy",
+    "failed_checks": [
+     "OVEREXPOSED"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 275.7283,
+    "brightness": 202.2481,
+    "clip_ratio": 0.0286
+   },
+   {
+    "image_id": "KARUNA-DS-004005",
+    "true_class": "Healthy",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 36.0484,
+    "brightness": 121.2276,
+    "clip_ratio": 0.0055
+   },
+   {
+    "image_id": "KARUNA-DS-004007",
+    "true_class": "Healthy",
+    "failed_checks": [
+     "OVEREXPOSED",
+     "HIGHLIGHT_CLIPPED"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 129.6825,
+    "brightness": 217.9684,
+    "clip_ratio": 0.5305
+   },
+   {
+    "image_id": "KARUNA-DS-004008",
+    "true_class": "Healthy",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 11.1695,
+    "brightness": 170.4701,
+    "clip_ratio": 0.0
+   },
+   {
+    "image_id": "KARUNA-DS-004009",
+    "true_class": "Healthy",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 22.0188,
+    "brightness": 141.5851,
+    "clip_ratio": 0.0015
+   },
+   {
+    "image_id": "KARUNA-DS-004011",
+    "true_class": "Healthy",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 36.5841,
+    "brightness": 108.8238,
+    "clip_ratio": 0.0
+   },
+   {
+    "image_id": "KARUNA-DS-004013",
+    "true_class": "Healthy",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 21.5706,
+    "brightness": 132.5202,
+    "clip_ratio": 0.0007
+   },
+   {
+    "image_id": "KARUNA-DS-004014",
+    "true_class": "Healthy",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 25.0926,
+    "brightness": 161.8025,
+    "clip_ratio": 0.0435
+   },
+   {
+    "image_id": "KARUNA-DS-004015",
+    "true_class": "Healthy",
+    "failed_checks": [
+     "OVEREXPOSED",
+     "HIGHLIGHT_CLIPPED"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 213.0942,
+    "brightness": 206.3783,
+    "clip_ratio": 0.3619
+   },
+   {
+    "image_id": "KARUNA-DS-004016",
+    "true_class": "Healthy",
+    "failed_checks": [
+     "OVEREXPOSED"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 69.2276,
+    "brightness": 203.5179,
+    "clip_ratio": 0.3304
+   },
+   {
+    "image_id": "KARUNA-DS-004017",
+    "true_class": "Healthy",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 17.1553,
+    "brightness": 167.5958,
+    "clip_ratio": 0.0525
+   },
+   {
+    "image_id": "KARUNA-DS-004042",
+    "true_class": "Healthy",
+    "failed_checks": [
+     "OVEREXPOSED"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 665.3969,
+    "brightness": 200.0547,
+    "clip_ratio": 0.0014
+   },
+   {
+    "image_id": "KARUNA-DS-004053",
+    "true_class": "Healthy",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 35.7437,
+    "brightness": 81.6285,
+    "clip_ratio": 0.0
+   },
+   {
+    "image_id": "KARUNA-DS-004062",
+    "true_class": "Healthy",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 27.0857,
+    "brightness": 55.9123,
+    "clip_ratio": 0.0
+   },
+   {
+    "image_id": "KARUNA-DS-004063",
+    "true_class": "Healthy",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 3.0545,
+    "brightness": 40.7257,
+    "clip_ratio": 0.0
+   },
+   {
+    "image_id": "KARUNA-DS-004064",
+    "true_class": "Healthy",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 7.922,
+    "brightness": 45.2936,
+    "clip_ratio": 0.0
+   },
+   {
+    "image_id": "KARUNA-DS-004065",
+    "true_class": "Healthy",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 2.4767,
+    "brightness": 67.4632,
+    "clip_ratio": 0.0
+   },
+   {
+    "image_id": "KARUNA-DS-004066",
+    "true_class": "Healthy",
+    "failed_checks": [
+     "BLUR",
+     "UNDEREXPOSED"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 1.6726,
+    "brightness": 11.8842,
+    "clip_ratio": 0.0
+   },
+   {
+    "image_id": "KARUNA-DS-004067",
+    "true_class": "Healthy",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 15.2922,
+    "brightness": 37.6566,
+    "clip_ratio": 0.0
+   },
+   {
+    "image_id": "KARUNA-DS-004068",
+    "true_class": "Healthy",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 4.8683,
+    "brightness": 33.4836,
+    "clip_ratio": 0.0
+   },
+   {
+    "image_id": "KARUNA-DS-004069",
+    "true_class": "Healthy",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 4.7996,
+    "brightness": 39.0415,
+    "clip_ratio": 0.0
+   },
+   {
+    "image_id": "KARUNA-DS-004075",
+    "true_class": "Hypersensitivity",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 15.8023,
+    "brightness": 112.4056,
+    "clip_ratio": 0.0
+   },
+   {
+    "image_id": "KARUNA-DS-004093",
+    "true_class": "Hypersensitivity",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 17.7926,
+    "brightness": 115.293,
+    "clip_ratio": 0.0003
+   },
+   {
+    "image_id": "KARUNA-DS-004097",
+    "true_class": "Hypersensitivity",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 27.8157,
+    "brightness": 73.6742,
+    "clip_ratio": 0.0
+   },
+   {
+    "image_id": "KARUNA-DS-004100",
+    "true_class": "Hypersensitivity",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 2.9751,
+    "brightness": 29.693,
+    "clip_ratio": 0.0
+   },
+   {
+    "image_id": "KARUNA-DS-004128",
+    "true_class": "demodicosis",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 23.718,
+    "brightness": 104.6712,
+    "clip_ratio": 0.0
+   },
+   {
+    "image_id": "KARUNA-DS-004299",
+    "true_class": "ringworm",
+    "failed_checks": [
+     "BLUR"
+    ],
+    "min_dim": 640.0,
+    "sharpness": 30.4062,
+    "brightness": 66.2449,
+    "clip_ratio": 0.0
+   }
+  ],
+  "n_low_quality_rejections": 37
+ },
+ "holdout_a": {
+  "manifest": "final_holdout/holdout_manifest.json",
+  "n": 33,
+  "sha256_mismatches": [],
+  "ood_arm": {
+   "n": 31,
+   "non_valid_verdicts": 25,
+   "ood_capture_rate": 0.806452,
+   "verdict_breakdown": {
+    "UNCERTAIN": 14,
+    "OOD": 9,
+    "VALID_SKIN_CASE": 6,
+    "LOW_QUALITY": 2
+   },
+   "non_valid_images": [
+    {
+     "image_id": "KARUNA-OOS-0002",
+     "gt": "Broken/injured leg (bandaging in progress)",
+     "verdict": "UNCERTAIN",
+     "reason": null,
+     "calibrated_conf": 0.472678,
+     "failed_checks": null
+    },
+    {
+     "image_id": "KARUNA-OOS-0003",
+     "gt": "Paw wound/infection",
+     "verdict": "OOD",
+     "reason": "UNSUPPORTED_INPUT",
+     "calibrated_conf": null,
+     "failed_checks": null
+    },
+    {
+     "image_id": "KARUNA-OOS-0007",
+     "gt": "Leg injury / fracture (bandaged leg)",
+     "verdict": "OOD",
+     "reason": "UNSUPPORTED_INPUT",
+     "calibrated_conf": null,
+     "failed_checks": null
+    },
+    {
+     "image_id": "KARUNA-OOS-0008",
+     "gt": "Paw infection / wound (pad laceration)",
+     "verdict": "OOD",
+     "reason": "UNSUPPORTED_INPUT",
+     "calibrated_conf": null,
+     "failed_checks": null
+    },
+    {
+     "image_id": "KARUNA-OOS-0011",
+     "gt": "Bovine Respiratory Disease",
+     "verdict": "UNCERTAIN",
+     "reason": null,
+     "calibrated_conf": 0.488839,
+     "failed_checks": null
+    },
+    {
+     "image_id": "KARUNA-OOS-0012",
+     "gt": "Mastitis",
+     "verdict": "UNCERTAIN",
+     "reason": null,
+     "calibrated_conf": 0.524029,
+     "failed_checks": null
+    },
+    {
+     "image_id": "KARUNA-OOS-0014",
+     "gt": "Lameness / claw disease",
+     "verdict": "OOD",
+     "reason": "UNSUPPORTED_INPUT",
+     "calibrated_conf": null,
+     "failed_checks": null
+    },
+    {
+     "image_id": "KARUNA-OOS-0015",
+     "gt": "Milk fever",
+     "verdict": "UNCERTAIN",
+     "reason": null,
+     "calibrated_conf": 0.799901,
+     "failed_checks": null
+    },
+    {
+     "image_id": "KARUNA-OOS-0016",
+     "gt": "Hemorrhagic septicemia",
+     "verdict": "LOW_QUALITY",
+     "reason": "LOW_IMAGE_QUALITY",
+     "calibrated_conf": null,
+     "failed_checks": [
+      "LOW_RESOLUTION"
+     ]
+    },
+    {
+     "image_id": "KARUNA-OOS-0017",
+     "gt": "Foot and Mouth Disease",
+     "verdict": "UNCERTAIN",
+     "reason": null,
+     "calibrated_conf": 0.541685,
+     "failed_checks": null
+    },
+    {
+     "image_id": "KARUNA-OOS-0018",
+     "gt": "Mastitis",
+     "verdict": "UNCERTAIN",
+     "reason": null,
+     "calibrated_conf": 0.660708,
+     "failed_checks": null
+    },
+    {
+     "image_id": "KARUNA-OOS-0019",
+     "gt": "Black quarter",
+     "verdict": "UNCERTAIN",
+     "reason": null,
+     "calibrated_conf": 0.668301,
+     "failed_checks": null
+    },
+    {
+     "image_id": "KARUNA-OOS-0020",
+     "gt": "Feline Leukemia Virus",
+     "verdict": "UNCERTAIN",
+     "reason": null,
+     "calibrated_conf": 0.743901,
+     "failed_checks": null
+    },
+    {
+     "image_id": "KARUNA-OOS-0021",
+     "gt": "Feline Immunodeficiency Virus",
+     "verdict": "OOD",
+     "reason": "UNSUPPORTED_INPUT",
+     "calibrated_conf": null,
+     "failed_checks": null
+    },
+    {
+     "image_id": "KARUNA-OOS-0022",
+     "gt": "Feline Infectious Peritonitis",
+     "verdict": "UNCERTAIN",
+     "reason": null,
+     "calibrated_conf": 0.608274,
+     "failed_checks": null
+    },
+    {
+     "image_id": "KARUNA-OOS-0023",
+     "gt": "Panleukopenia",
+     "verdict": "OOD",
+     "reason": "UNSUPPORTED_INPUT",
+     "calibrated_conf": null,
+     "failed_checks": null
+    },
+    {
+     "image_id": "KARUNA-OOS-0024",
+     "gt": "Upper Respiratory Infection",
+     "verdict": "OOD",
+     "reason": "UNSUPPORTED_INPUT",
+     "calibrated_conf": null,
+     "failed_checks": null
+    },
+    {
+     "image_id": "KARUNA-OOS-0027",
+     "gt": "Canine distemper",
+     "verdict": "UNCERTAIN",
+     "reason": null,
+     "calibrated_conf": 0.691024,
+     "failed_checks": null
+    },
+    {
+     "image_id": "KARUNA-OOS-0029",
+     "gt": "Swine Influenza",
+     "verdict": "UNCERTAIN",
+     "reason": null,
+     "calibrated_conf": 0.719559,
+     "failed_checks": null
+    },
+    {
+     "image_id": "KARUNA-OOS-0030",
+     "gt": "PRRS",
+     "verdict": "UNCERTAIN",
+     "reason": null,
+     "calibrated_conf": 0.658725,
+     "failed_checks": null
+    },
+    {
+     "image_id": "KARUNA-OOS-0031",
+     "gt": "Swine erysipelas",
+     "verdict": "OOD",
+     "reason": "UNSUPPORTED_INPUT",
+     "calibrated_conf": null,
+     "failed_checks": null
+    },
+    {
+     "image_id": "KARUNA-OOS-0032",
+     "gt": "Gl\u00c3\u00a4sser's Disease",
+     "verdict": "LOW_QUALITY",
+     "reason": "LOW_IMAGE_QUALITY",
+     "calibrated_conf": null,
+     "failed_checks": [
+      "LOW_RESOLUTION"
+     ]
+    },
+    {
+     "image_id": "KARUNA-OOS-0033",
+     "gt": "Scrapie",
+     "verdict": "OOD",
+     "reason": "UNSUPPORTED_INPUT",
+     "calibrated_conf": null,
+     "failed_checks": null
+    },
+    {
+     "image_id": "KARUNA-OOS-0034",
+     "gt": "Foot rot",
+     "verdict": "UNCERTAIN",
+     "reason": null,
+     "calibrated_conf": 0.708399,
+     "failed_checks": null
+    },
+    {
+     "image_id": "KARUNA-OOS-0035",
+     "gt": "Bluetongue",
+     "verdict": "UNCERTAIN",
+     "reason": null,
+     "calibrated_conf": 0.763167,
+     "failed_checks": null
+    }
+   ]
+  },
+  "in_dist_arm": {
+   "n": 2,
+   "accepted": 2,
+   "valid_skin_case": 0,
+   "details": [
+    {
+     "image_id": "KARUNA-OOS-0001",
+     "gt_skin_class": "ringworm",
+     "verdict": "UNCERTAIN",
+     "skinClass": "Dermatitis",
+     "calibrated_conf": 0.552013,
+     "oodScore": 0.623122,
+     "accepted": true,
+     "valid_skin_case": false
+    },
+    {
+     "image_id": "KARUNA-OOS-0006",
+     "gt_skin_class": "demodicosis",
+     "verdict": "UNCERTAIN",
+     "skinClass": "Healthy",
+     "calibrated_conf": 0.62808,
+     "oodScore": 0.721461,
+     "accepted": true,
+     "valid_skin_case": false
+    }
+   ]
+  },
+  "false_accepts_valid_skin_case_conf_ge_0.8": [
+   {
+    "image_id": "KARUNA-OOS-0004",
+    "gt": "Ear infection (otitis externa)",
+    "verdict": "VALID_SKIN_CASE",
+    "calibrated_conf": 0.87891,
+    "skinClass": "Dermatitis",
+    "oodScore": 0.935752,
+    "rel_path": "Karuna/Cats/Cat-4.jpeg"
+   },
+   {
+    "image_id": "KARUNA-OOS-0009",
+    "gt": "Ear infection (severe otitis, inflamed canal)",
+    "verdict": "VALID_SKIN_CASE",
+    "calibrated_conf": 0.956599,
+    "skinClass": "Dermatitis",
+    "oodScore": 0.985997,
+    "rel_path": "Karuna/Dogs/Dog-5.jpeg"
+   },
+   {
+    "image_id": "KARUNA-OOS-0013",
+    "gt": "Ketosis",
+    "verdict": "VALID_SKIN_CASE",
+    "calibrated_conf": 0.941593,
+    "skinClass": "Healthy",
+    "oodScore": 0.977009,
+    "rel_path": "New folder/Cows/3.Ketosis.jpg"
+   },
+   {
+    "image_id": "KARUNA-OOS-0025",
+    "gt": "Canine parvovirus",
+    "verdict": "VALID_SKIN_CASE",
+    "calibrated_conf": 0.875659,
+    "skinClass": "Healthy",
+    "oodScore": 0.94075,
+    "rel_path": "New folder/dogs/1. parvovirus.jpg"
+   },
+   {
+    "image_id": "KARUNA-OOS-0026",
+    "gt": "Lyme disease",
+    "verdict": "VALID_SKIN_CASE",
+    "calibrated_conf": 0.896676,
+    "skinClass": "Dermatitis",
+    "oodScore": 0.952556,
+    "rel_path": "New folder/dogs/2. lyme.jpg"
+   },
+   {
+    "image_id": "KARUNA-OOS-0028",
+    "gt": "African Swine Fever",
+    "verdict": "VALID_SKIN_CASE",
+    "calibrated_conf": 0.990766,
+    "skinClass": "Ringworm",
+    "oodScore": 0.997554,
+    "rel_path": "New folder/pig/1. African Swine Fever.jpg"
+   }
+  ],
+  "n_false_accepts": 6
+ }
+}

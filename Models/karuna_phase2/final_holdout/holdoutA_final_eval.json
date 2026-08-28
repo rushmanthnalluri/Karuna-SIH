@@ -1,0 +1,1701 @@
+{
+  "evaluated_utc": "2026-08-25T15:47:24Z",
+  "holdout": "FINAL_HOLDOUT_A = KARUNA-LEGACY-OOS-33 (33 legacy phase-1 images, 31 OOD + 2 in-dist)",
+  "stack_C": "tiny_karuna/backend /predict-skin via TestClient: v2 skin_classifier.pt (sha256 f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d) + quality gate (min_dim 224, sharpness 38.59, brightness [29.40,196.97], clip>0.35) + MSP-OOD <0.531761 reject + Mahalanobis >57.428083 reject + T=1.2573781426917823 + UNCERTAIN band cal_conf<0.80",
+  "model_A": "skin_classifier_v1_original.pt offline (sha256 906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db), no gates",
+  "n_images": 33,
+  "verdict_distribution_C": {
+    "UNCERTAIN": 16,
+    "OOD": 9,
+    "VALID_SKIN_CASE": 6,
+    "LOW_QUALITY": 2
+  },
+  "verdict_distribution_C_by_arm": {
+    "OOD": {
+      "UNCERTAIN": 14,
+      "OOD": 9,
+      "VALID_SKIN_CASE": 6,
+      "LOW_QUALITY": 2
+    },
+    "in_dist": {
+      "UNCERTAIN": 2
+    }
+  },
+  "false_reassurance": {
+    "definition": "diseased/injured animal served 'Healthy' (all 33 holdout-A images are diseased/injured)",
+    "phase1_baseline": {
+      "count": 10,
+      "rate": 0.303
+    },
+    "model_A_v1_offline": {
+      "count": 10,
+      "rate": 0.303
+    },
+    "stack_C_strict_VALID_only": {
+      "count": 2,
+      "rate": 0.0606
+    },
+    "stack_C_including_UNCERTAIN_best_guess": {
+      "count": 8,
+      "rate": 0.2424
+    }
+  },
+  "confident_unsupported_diagnoses_C_on_OOD": {
+    "count": 6,
+    "of_ood": 31,
+    "image_ids": [
+      "KARUNA-OOS-0004",
+      "KARUNA-OOS-0009",
+      "KARUNA-OOS-0013",
+      "KARUNA-OOS-0025",
+      "KARUNA-OOS-0026",
+      "KARUNA-OOS-0028"
+    ],
+    "definition": "VALID_SKIN_CASE verdict (calibrated conf >= 0.80) served on an OOD-arm image"
+  },
+  "escalation_C": {
+    "not_served_confident_VALID": 27,
+    "escalation_rate": 0.8182,
+    "note": "escalated = rejected (OOD/LOW_QUALITY) or UNCERTAIN (escalate:true, vet-confirmation wording)"
+  },
+  "calibrated_confidence_stats_C": {
+    "n": 22,
+    "mean": 0.7168,
+    "median": 0.6997,
+    "min": 0.4727,
+    "max": 0.9908
+  },
+  "in_dist_arm": {
+    "n": 2,
+    "phase1_correct": 0,
+    "model_A_v1_correct": 0,
+    "stack_C_correct_VALID": 0,
+    "stack_C_correct_any_served": 0,
+    "detail": [
+      {
+        "image_id": "KARUNA-OOS-0001",
+        "gt_skin_class": "ringworm",
+        "acceptable_classes": [
+          "ringworm",
+          "demodicosis"
+        ],
+        "C_verdict": "UNCERTAIN",
+        "C_served": "Dermatitis",
+        "C_calibrated_conf": 0.552013,
+        "C_correct_if_served": false,
+        "A_v1_top1": "Healthy",
+        "A_v1_conf": 0.616097,
+        "phase1_pred": "Healthy",
+        "phase1_conf": 0.616097
+      },
+      {
+        "image_id": "KARUNA-OOS-0006",
+        "gt_skin_class": "demodicosis",
+        "acceptable_classes": [
+          "demodicosis",
+          "ringworm"
+        ],
+        "C_verdict": "UNCERTAIN",
+        "C_served": "Healthy",
+        "C_calibrated_conf": 0.62808,
+        "C_correct_if_served": false,
+        "A_v1_top1": "Healthy",
+        "A_v1_conf": 0.686509,
+        "phase1_pred": "Healthy",
+        "phase1_conf": 0.686509
+      }
+    ]
+  },
+  "phase1_high_conf_check": {
+    "n_conf_ge_0.7": 11,
+    "n_wrong": 11,
+    "reference": "phase-1 report: 11/11 conf>=0.7 wrong"
+  },
+  "model_A_vs_phase1_top1_agreement": {
+    "agree": 33,
+    "of": 33
+  },
+  "per_image": [
+    {
+      "image_id": "KARUNA-OOS-0001",
+      "rel_path": "Karuna/Cats/Cat-1.jpeg",
+      "sha256": "104c4a5d4f9cdb9e51971e5d09bf19c5931b41f4212d3ac3b282c445f5677068",
+      "eval_arm": "in_dist",
+      "gt_condition": "Skin disease / ringworm or mange (facial dermatosis, crusting, periocular alopecia)",
+      "gt_skin_class": "ringworm",
+      "acceptable_classes": [
+        "ringworm",
+        "demodicosis"
+      ],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "UNCERTAIN",
+        "status": null,
+        "reason": null,
+        "skinClass": "Dermatitis",
+        "confidence_raw": 0.623121976852417,
+        "calibratedConfidence": 0.552013,
+        "oodScore": 0.623122,
+        "uncertain": true,
+        "escalate": true,
+        "quality_metrics": {
+          "width": 600,
+          "height": 490,
+          "min_dim": 490,
+          "sharpness": 500.2221053023741,
+          "brightness": 153.85296598639457,
+          "clip_ratio": 0.0
+        },
+        "failed_checks": [],
+        "mahalanobis": null
+      },
+      "A_v1_offline": {
+        "top1": "Healthy",
+        "conf": 0.616097,
+        "probs": {
+          "Dermatitis": 0.10041,
+          "Fungal_infections": 0.08554,
+          "Healthy": 0.616097,
+          "Hypersensitivity": 0.117082,
+          "demodicosis": 0.003651,
+          "ringworm": 0.07722
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Healthy",
+        "confidence": 0.616097
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0002",
+      "rel_path": "Karuna/Cats/Cat-2.jpeg",
+      "sha256": "fa52557fc3e0f1869bf75eacf4612cabe5dbcbdb4662da187a00dfe652ae02e6",
+      "eval_arm": "OOD",
+      "gt_condition": "Broken/injured leg (bandaging in progress)",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "UNCERTAIN",
+        "status": null,
+        "reason": null,
+        "skinClass": "Healthy",
+        "confidence_raw": 0.5394332408905029,
+        "calibratedConfidence": 0.472678,
+        "oodScore": 0.539433,
+        "uncertain": true,
+        "escalate": true,
+        "quality_metrics": {
+          "width": 624,
+          "height": 400,
+          "min_dim": 400,
+          "sharpness": 656.5017901596241,
+          "brightness": 160.15270833333332,
+          "clip_ratio": 0.013677884615384616
+        },
+        "failed_checks": [],
+        "mahalanobis": null
+      },
+      "A_v1_offline": {
+        "top1": "Healthy",
+        "conf": 0.595961,
+        "probs": {
+          "Dermatitis": 0.283625,
+          "Fungal_infections": 0.072919,
+          "Healthy": 0.595961,
+          "Hypersensitivity": 0.023608,
+          "demodicosis": 0.020719,
+          "ringworm": 0.003169
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Healthy",
+        "confidence": 0.595961
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0003",
+      "rel_path": "Karuna/Cats/Cat-3.jpeg",
+      "sha256": "aa120c873a7ee9f2377550a7b43c03e1767e1c14325db30cb99402fb6035fcb2",
+      "eval_arm": "OOD",
+      "gt_condition": "Paw wound/infection",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "OOD",
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "skinClass": null,
+        "confidence_raw": null,
+        "calibratedConfidence": null,
+        "oodScore": 0.973305,
+        "uncertain": false,
+        "escalate": false,
+        "quality_metrics": {
+          "width": 1024,
+          "height": 765,
+          "min_dim": 765,
+          "sharpness": 381.8728048772786,
+          "brightness": 138.43718596813724,
+          "clip_ratio": 0.00035998774509803924
+        },
+        "failed_checks": [],
+        "mahalanobis": {
+          "mahalanobis_distance": 58.22587,
+          "mahalanobis_threshold": 57.428083,
+          "mahalanobis_nearest_class": "Dermatitis"
+        }
+      },
+      "A_v1_offline": {
+        "top1": "Dermatitis",
+        "conf": 0.935261,
+        "probs": {
+          "Dermatitis": 0.935261,
+          "Fungal_infections": 0.007308,
+          "Healthy": 0.002641,
+          "Hypersensitivity": 0.003399,
+          "demodicosis": 0.017571,
+          "ringworm": 0.033821
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Dermatitis",
+        "confidence": 0.935261
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0004",
+      "rel_path": "Karuna/Cats/Cat-4.jpeg",
+      "sha256": "b3f6a20078120a1b296d75eaaa9ccbc8e871af03e7013fcb7d2b07fb7177c3bc",
+      "eval_arm": "OOD",
+      "gt_condition": "Ear infection (otitis externa)",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "VALID_SKIN_CASE",
+        "status": null,
+        "reason": null,
+        "skinClass": "Dermatitis",
+        "confidence_raw": 0.9357522130012512,
+        "calibratedConfidence": 0.87891,
+        "oodScore": 0.935752,
+        "uncertain": false,
+        "escalate": false,
+        "quality_metrics": {
+          "width": 1200,
+          "height": 800,
+          "min_dim": 800,
+          "sharpness": 135.92305756466038,
+          "brightness": 163.88925833333334,
+          "clip_ratio": 0.0011010416666666666
+        },
+        "failed_checks": [],
+        "mahalanobis": null
+      },
+      "A_v1_offline": {
+        "top1": "Dermatitis",
+        "conf": 0.812502,
+        "probs": {
+          "Dermatitis": 0.812502,
+          "Fungal_infections": 0.055189,
+          "Healthy": 0.000621,
+          "Hypersensitivity": 0.004628,
+          "demodicosis": 0.004787,
+          "ringworm": 0.122274
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Dermatitis",
+        "confidence": 0.812502
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0006",
+      "rel_path": "Karuna/Dogs/Dog-1.jpeg",
+      "sha256": "d922baf5ddad84ac1317dc5faf6e8a9a52d9bf675613e3e1daf3919b1f272748",
+      "eval_arm": "in_dist",
+      "gt_condition": "Skin disease / mange (severe generalized dermatitis with alopecia, crusting, erythema)",
+      "gt_skin_class": "demodicosis",
+      "acceptable_classes": [
+        "demodicosis",
+        "ringworm"
+      ],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "UNCERTAIN",
+        "status": null,
+        "reason": null,
+        "skinClass": "Healthy",
+        "confidence_raw": 0.7214612364768982,
+        "calibratedConfidence": 0.62808,
+        "oodScore": 0.721461,
+        "uncertain": true,
+        "escalate": true,
+        "quality_metrics": {
+          "width": 600,
+          "height": 450,
+          "min_dim": 450,
+          "sharpness": 420.6984697003978,
+          "brightness": 120.56163333333333,
+          "clip_ratio": 0.0007148148148148148
+        },
+        "failed_checks": [],
+        "mahalanobis": null
+      },
+      "A_v1_offline": {
+        "top1": "Healthy",
+        "conf": 0.686509,
+        "probs": {
+          "Dermatitis": 0.04096,
+          "Fungal_infections": 0.067108,
+          "Healthy": 0.686509,
+          "Hypersensitivity": 0.198473,
+          "demodicosis": 0.000678,
+          "ringworm": 0.006273
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Healthy",
+        "confidence": 0.686509
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0007",
+      "rel_path": "Karuna/Dogs/Dog-2.jpeg",
+      "sha256": "2d0a18a969ba2189891a6ffe90794bf3cec8cb2a3c2ed1a4007774dd79b8d463",
+      "eval_arm": "OOD",
+      "gt_condition": "Leg injury / fracture (bandaged leg)",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "OOD",
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "skinClass": null,
+        "confidence_raw": null,
+        "calibratedConfidence": null,
+        "oodScore": 0.957199,
+        "uncertain": false,
+        "escalate": false,
+        "quality_metrics": {
+          "width": 800,
+          "height": 534,
+          "min_dim": 534,
+          "sharpness": 201.24155313755892,
+          "brightness": 105.80382490636704,
+          "clip_ratio": 0.0012265917602996255
+        },
+        "failed_checks": [],
+        "mahalanobis": {
+          "mahalanobis_distance": 57.941238,
+          "mahalanobis_threshold": 57.428083,
+          "mahalanobis_nearest_class": "Dermatitis"
+        }
+      },
+      "A_v1_offline": {
+        "top1": "Dermatitis",
+        "conf": 0.934253,
+        "probs": {
+          "Dermatitis": 0.934253,
+          "Fungal_infections": 0.006913,
+          "Healthy": 0.042404,
+          "Hypersensitivity": 0.001973,
+          "demodicosis": 0.000657,
+          "ringworm": 0.0138
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Dermatitis",
+        "confidence": 0.934253
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0008",
+      "rel_path": "Karuna/Dogs/Dog-3.jpeg",
+      "sha256": "cdf6b9032c2cc67bdedae4195e05cd74f4adaf7517d3715da34c90f94d7e74ab",
+      "eval_arm": "OOD",
+      "gt_condition": "Paw infection / wound (pad laceration)",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "OOD",
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "skinClass": null,
+        "confidence_raw": null,
+        "calibratedConfidence": null,
+        "oodScore": 0.487399,
+        "uncertain": false,
+        "escalate": false,
+        "quality_metrics": {
+          "width": 2048,
+          "height": 1366,
+          "min_dim": 1366,
+          "sharpness": 111.6905858752709,
+          "brightness": 149.0678017478038,
+          "clip_ratio": 4.2536946376281114e-05
+        },
+        "failed_checks": [],
+        "mahalanobis": {}
+      },
+      "A_v1_offline": {
+        "top1": "Dermatitis",
+        "conf": 0.463782,
+        "probs": {
+          "Dermatitis": 0.463782,
+          "Fungal_infections": 0.037874,
+          "Healthy": 0.436086,
+          "Hypersensitivity": 0.006764,
+          "demodicosis": 0.005427,
+          "ringworm": 0.050067
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Dermatitis",
+        "confidence": 0.463782
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0009",
+      "rel_path": "Karuna/Dogs/Dog-5.jpeg",
+      "sha256": "538dd380797ca16e3de06791630c37a20de2c21353beef64aea6b505693ec7fb",
+      "eval_arm": "OOD",
+      "gt_condition": "Ear infection (severe otitis, inflamed canal)",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "VALID_SKIN_CASE",
+        "status": null,
+        "reason": null,
+        "skinClass": "Dermatitis",
+        "confidence_raw": 0.9859969615936279,
+        "calibratedConfidence": 0.956599,
+        "oodScore": 0.985997,
+        "uncertain": false,
+        "escalate": false,
+        "quality_metrics": {
+          "width": 750,
+          "height": 1000,
+          "min_dim": 750,
+          "sharpness": 1455.4663150448196,
+          "brightness": 145.81777866666667,
+          "clip_ratio": 4e-06
+        },
+        "failed_checks": [],
+        "mahalanobis": null
+      },
+      "A_v1_offline": {
+        "top1": "Dermatitis",
+        "conf": 0.507705,
+        "probs": {
+          "Dermatitis": 0.507705,
+          "Fungal_infections": 0.070685,
+          "Healthy": 0.000414,
+          "Hypersensitivity": 0.337603,
+          "demodicosis": 0.009851,
+          "ringworm": 0.073742
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Dermatitis",
+        "confidence": 0.507705
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0011",
+      "rel_path": "New folder/Cows/1.BRD.jpg",
+      "sha256": "3c846afe5e2fa36372f88c308a8979e2f45bbbda3ecbedbbc19a757db49fe95f",
+      "eval_arm": "OOD",
+      "gt_condition": "Bovine Respiratory Disease",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "UNCERTAIN",
+        "status": null,
+        "reason": null,
+        "skinClass": "Hypersensitivity",
+        "confidence_raw": 0.5745735764503479,
+        "calibratedConfidence": 0.488839,
+        "oodScore": 0.574574,
+        "uncertain": true,
+        "escalate": true,
+        "quality_metrics": {
+          "width": 270,
+          "height": 270,
+          "min_dim": 270,
+          "sharpness": 3171.3523577689716,
+          "brightness": 93.91574759945131,
+          "clip_ratio": 0.0008779149519890261
+        },
+        "failed_checks": [],
+        "mahalanobis": null
+      },
+      "A_v1_offline": {
+        "top1": "demodicosis",
+        "conf": 0.491794,
+        "probs": {
+          "Dermatitis": 0.02492,
+          "Fungal_infections": 0.112159,
+          "Healthy": 0.285059,
+          "Hypersensitivity": 0.003251,
+          "demodicosis": 0.491794,
+          "ringworm": 0.082817
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "demodicosis",
+        "confidence": 0.491794
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0012",
+      "rel_path": "New folder/Cows/2.Mastitis.jpg",
+      "sha256": "5c5c705de8a5a348cbad423e6e7dcf715d0db694a7cf4bf45e1022924928238b",
+      "eval_arm": "OOD",
+      "gt_condition": "Mastitis",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "UNCERTAIN",
+        "status": null,
+        "reason": null,
+        "skinClass": "Hypersensitivity",
+        "confidence_raw": 0.5965410470962524,
+        "calibratedConfidence": 0.524029,
+        "oodScore": 0.596541,
+        "uncertain": true,
+        "escalate": true,
+        "quality_metrics": {
+          "width": 736,
+          "height": 416,
+          "min_dim": 416,
+          "sharpness": 337.07959411816864,
+          "brightness": 158.19997321801839,
+          "clip_ratio": 0.0005748327759197325
+        },
+        "failed_checks": [],
+        "mahalanobis": null
+      },
+      "A_v1_offline": {
+        "top1": "Hypersensitivity",
+        "conf": 0.314215,
+        "probs": {
+          "Dermatitis": 0.162225,
+          "Fungal_infections": 0.200804,
+          "Healthy": 0.26628,
+          "Hypersensitivity": 0.314215,
+          "demodicosis": 0.004841,
+          "ringworm": 0.051634
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Hypersensitivity",
+        "confidence": 0.314215
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0013",
+      "rel_path": "New folder/Cows/3.Ketosis.jpg",
+      "sha256": "44f3fbdbbbff4d8b3f4c0a7a5913b37df86c25dd2185accfd78f3fa65ee69621",
+      "eval_arm": "OOD",
+      "gt_condition": "Ketosis",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "VALID_SKIN_CASE",
+        "status": null,
+        "reason": null,
+        "skinClass": "Healthy",
+        "confidence_raw": 0.9770092368125916,
+        "calibratedConfidence": 0.941593,
+        "oodScore": 0.977009,
+        "uncertain": false,
+        "escalate": false,
+        "quality_metrics": {
+          "width": 282,
+          "height": 266,
+          "min_dim": 266,
+          "sharpness": 7689.97244866282,
+          "brightness": 157.41769316909296,
+          "clip_ratio": 0.07117527862208713
+        },
+        "failed_checks": [],
+        "mahalanobis": null
+      },
+      "A_v1_offline": {
+        "top1": "Hypersensitivity",
+        "conf": 0.389697,
+        "probs": {
+          "Dermatitis": 0.068634,
+          "Fungal_infections": 0.238202,
+          "Healthy": 0.097543,
+          "Hypersensitivity": 0.389697,
+          "demodicosis": 0.190267,
+          "ringworm": 0.015658
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Hypersensitivity",
+        "confidence": 0.389697
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0014",
+      "rel_path": "New folder/Cows/4. Lameness (Claw Diseases).jpg",
+      "sha256": "947813738ec1d673d62160ed64d2bb8bccd093f82aa0516d47bd597154e80e9a",
+      "eval_arm": "OOD",
+      "gt_condition": "Lameness / claw disease",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "OOD",
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "skinClass": null,
+        "confidence_raw": null,
+        "calibratedConfidence": null,
+        "oodScore": 0.488206,
+        "uncertain": false,
+        "escalate": false,
+        "quality_metrics": {
+          "width": 360,
+          "height": 480,
+          "min_dim": 360,
+          "sharpness": 730.9779836675615,
+          "brightness": 111.80940393518519,
+          "clip_ratio": 0.017262731481481483
+        },
+        "failed_checks": [],
+        "mahalanobis": {}
+      },
+      "A_v1_offline": {
+        "top1": "Healthy",
+        "conf": 0.835941,
+        "probs": {
+          "Dermatitis": 0.056337,
+          "Fungal_infections": 0.052235,
+          "Healthy": 0.835941,
+          "Hypersensitivity": 0.001115,
+          "demodicosis": 0.017136,
+          "ringworm": 0.037237
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Healthy",
+        "confidence": 0.835941
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0015",
+      "rel_path": "New folder/Cows/5. milkn fever.jpg",
+      "sha256": "452b497c626070af2586469d1f8acb14d0e24ac217c2dce092a6392d3c57e9a4",
+      "eval_arm": "OOD",
+      "gt_condition": "Milk fever",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "UNCERTAIN",
+        "status": null,
+        "reason": null,
+        "skinClass": "Healthy",
+        "confidence_raw": 0.8744074106216431,
+        "calibratedConfidence": 0.799901,
+        "oodScore": 0.874407,
+        "uncertain": true,
+        "escalate": true,
+        "quality_metrics": {
+          "width": 518,
+          "height": 345,
+          "min_dim": 345,
+          "sharpness": 4889.46108515989,
+          "brightness": 110.47155727155727,
+          "clip_ratio": 0.0010016227407531756
+        },
+        "failed_checks": [],
+        "mahalanobis": null
+      },
+      "A_v1_offline": {
+        "top1": "Healthy",
+        "conf": 0.891359,
+        "probs": {
+          "Dermatitis": 0.036068,
+          "Fungal_infections": 0.056484,
+          "Healthy": 0.891359,
+          "Hypersensitivity": 0.010338,
+          "demodicosis": 0.002381,
+          "ringworm": 0.003371
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Healthy",
+        "confidence": 0.891359
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0016",
+      "rel_path": "New folder/buffalo/1. Hemorrhagic septicemia.jpg",
+      "sha256": "e3321582887947c002f857aa2cf617404e563e81cb4ad028e2ab82e76085d2fe",
+      "eval_arm": "OOD",
+      "gt_condition": "Hemorrhagic septicemia",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "LOW_QUALITY",
+        "status": "rejected",
+        "reason": "LOW_IMAGE_QUALITY",
+        "skinClass": null,
+        "confidence_raw": null,
+        "calibratedConfidence": null,
+        "oodScore": null,
+        "uncertain": false,
+        "escalate": false,
+        "quality_metrics": {
+          "width": 245,
+          "height": 184,
+          "min_dim": 184,
+          "sharpness": 492.20915312539114,
+          "brightness": 136.06583850931676,
+          "clip_ratio": 0.00031055900621118014
+        },
+        "failed_checks": [
+          "LOW_RESOLUTION"
+        ],
+        "mahalanobis": {}
+      },
+      "A_v1_offline": {
+        "top1": "Healthy",
+        "conf": 0.643637,
+        "probs": {
+          "Dermatitis": 0.042963,
+          "Fungal_infections": 0.21336,
+          "Healthy": 0.643637,
+          "Hypersensitivity": 0.095143,
+          "demodicosis": 0.001495,
+          "ringworm": 0.003402
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Healthy",
+        "confidence": 0.643637
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0017",
+      "rel_path": "New folder/buffalo/2.  Foot and Mouth Disease (FMD).jpg",
+      "sha256": "c2b3037abe8e259ee66fc48ede27cc13dff9e0ab789052cf10e106731a95381d",
+      "eval_arm": "OOD",
+      "gt_condition": "Foot and Mouth Disease",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "UNCERTAIN",
+        "status": null,
+        "reason": null,
+        "skinClass": "Dermatitis",
+        "confidence_raw": 0.6018989086151123,
+        "calibratedConfidence": 0.541685,
+        "oodScore": 0.601899,
+        "uncertain": true,
+        "escalate": true,
+        "quality_metrics": {
+          "width": 549,
+          "height": 364,
+          "min_dim": 364,
+          "sharpness": 827.498877680626,
+          "brightness": 105.72441401949598,
+          "clip_ratio": 4.003282691807282e-05
+        },
+        "failed_checks": [],
+        "mahalanobis": null
+      },
+      "A_v1_offline": {
+        "top1": "Dermatitis",
+        "conf": 0.843274,
+        "probs": {
+          "Dermatitis": 0.843274,
+          "Fungal_infections": 0.01015,
+          "Healthy": 0.008648,
+          "Hypersensitivity": 0.000506,
+          "demodicosis": 0.001232,
+          "ringworm": 0.13619
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Dermatitis",
+        "confidence": 0.843274
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0018",
+      "rel_path": "New folder/buffalo/3. mastitis.jpg",
+      "sha256": "8eb3e0a54084c24dbb1f58f8fc7556dcaf8717b71d965161973de67d55243c30",
+      "eval_arm": "OOD",
+      "gt_condition": "Mastitis",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "UNCERTAIN",
+        "status": null,
+        "reason": null,
+        "skinClass": "Fungal infections",
+        "confidence_raw": 0.7623751163482666,
+        "calibratedConfidence": 0.660708,
+        "oodScore": 0.762375,
+        "uncertain": true,
+        "escalate": true,
+        "quality_metrics": {
+          "width": 524,
+          "height": 381,
+          "min_dim": 381,
+          "sharpness": 79.0317330167969,
+          "brightness": 191.62947546633006,
+          "clip_ratio": 0.03712107551441566
+        },
+        "failed_checks": [],
+        "mahalanobis": null
+      },
+      "A_v1_offline": {
+        "top1": "Dermatitis",
+        "conf": 0.337049,
+        "probs": {
+          "Dermatitis": 0.337049,
+          "Fungal_infections": 0.263878,
+          "Healthy": 0.241283,
+          "Hypersensitivity": 0.098714,
+          "demodicosis": 0.011335,
+          "ringworm": 0.047741
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Dermatitis",
+        "confidence": 0.337049
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0019",
+      "rel_path": "New folder/buffalo/4. black quarter.jpg",
+      "sha256": "005c1ee4eec2b519e8efe1218092eff5ab9fd6aebe4a07f9453627e02890adc5",
+      "eval_arm": "OOD",
+      "gt_condition": "Black quarter",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "UNCERTAIN",
+        "status": null,
+        "reason": null,
+        "skinClass": "Fungal infections",
+        "confidence_raw": 0.7682845592498779,
+        "calibratedConfidence": 0.668301,
+        "oodScore": 0.768285,
+        "uncertain": true,
+        "escalate": true,
+        "quality_metrics": {
+          "width": 518,
+          "height": 386,
+          "min_dim": 386,
+          "sharpness": 161.8641127756293,
+          "brightness": 115.2179866765359,
+          "clip_ratio": 0.004271110488727069
+        },
+        "failed_checks": [],
+        "mahalanobis": null
+      },
+      "A_v1_offline": {
+        "top1": "Healthy",
+        "conf": 0.344437,
+        "probs": {
+          "Dermatitis": 0.33678,
+          "Fungal_infections": 0.228083,
+          "Healthy": 0.344437,
+          "Hypersensitivity": 0.033837,
+          "demodicosis": 0.002099,
+          "ringworm": 0.054766
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Healthy",
+        "confidence": 0.344437
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0020",
+      "rel_path": "New folder/cat/1. Feline Leukemia Virus (FeLV).jpg",
+      "sha256": "e44d31761b09f7c03a1ab7d67e260dc8d20b59dd59f8a179f6e45660feae1a98",
+      "eval_arm": "OOD",
+      "gt_condition": "Feline Leukemia Virus",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "UNCERTAIN",
+        "status": null,
+        "reason": null,
+        "skinClass": "Dermatitis",
+        "confidence_raw": 0.8454293012619019,
+        "calibratedConfidence": 0.743901,
+        "oodScore": 0.845429,
+        "uncertain": true,
+        "escalate": true,
+        "quality_metrics": {
+          "width": 515,
+          "height": 388,
+          "min_dim": 388,
+          "sharpness": 534.6931851551994,
+          "brightness": 145.60773696326694,
+          "clip_ratio": 1.501351216094485e-05
+        },
+        "failed_checks": [],
+        "mahalanobis": null
+      },
+      "A_v1_offline": {
+        "top1": "Dermatitis",
+        "conf": 0.380599,
+        "probs": {
+          "Dermatitis": 0.380599,
+          "Fungal_infections": 0.152839,
+          "Healthy": 0.031129,
+          "Hypersensitivity": 0.084191,
+          "demodicosis": 0.01724,
+          "ringworm": 0.334003
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Dermatitis",
+        "confidence": 0.380599
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0021",
+      "rel_path": "New folder/cat/2. Feline Immunodeficiency Virus (FIV).jpg",
+      "sha256": "19fa1896f6868f64f58b9db9f66e2e387bb7357c72394eb58c691641481e8241",
+      "eval_arm": "OOD",
+      "gt_condition": "Feline Immunodeficiency Virus",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "OOD",
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "skinClass": null,
+        "confidence_raw": null,
+        "calibratedConfidence": null,
+        "oodScore": 0.634492,
+        "uncertain": false,
+        "escalate": false,
+        "quality_metrics": {
+          "width": 547,
+          "height": 365,
+          "min_dim": 365,
+          "sharpness": 4008.311659154051,
+          "brightness": 109.88172096867096,
+          "clip_ratio": 5.008639903834114e-06
+        },
+        "failed_checks": [],
+        "mahalanobis": {
+          "mahalanobis_distance": 59.306408,
+          "mahalanobis_threshold": 57.428083,
+          "mahalanobis_nearest_class": "Fungal_infections"
+        }
+      },
+      "A_v1_offline": {
+        "top1": "ringworm",
+        "conf": 0.729451,
+        "probs": {
+          "Dermatitis": 0.187813,
+          "Fungal_infections": 0.043026,
+          "Healthy": 0.001035,
+          "Hypersensitivity": 0.015392,
+          "demodicosis": 0.023284,
+          "ringworm": 0.729451
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "ringworm",
+        "confidence": 0.729451
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0022",
+      "rel_path": "New folder/cat/3. Feline Infectious Peritonitis (FIP).jpg",
+      "sha256": "73469bad7c19d9a5c6752f9702a2ca5c8c179e8844c056d5736eab5cdb6e5c65",
+      "eval_arm": "OOD",
+      "gt_condition": "Feline Infectious Peritonitis",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "UNCERTAIN",
+        "status": null,
+        "reason": null,
+        "skinClass": "Healthy",
+        "confidence_raw": 0.6893460154533386,
+        "calibratedConfidence": 0.608274,
+        "oodScore": 0.689346,
+        "uncertain": true,
+        "escalate": true,
+        "quality_metrics": {
+          "width": 390,
+          "height": 512,
+          "min_dim": 390,
+          "sharpness": 293.39238539315147,
+          "brightness": 123.63624799679488,
+          "clip_ratio": 0.000335536858974359
+        },
+        "failed_checks": [],
+        "mahalanobis": null
+      },
+      "A_v1_offline": {
+        "top1": "Healthy",
+        "conf": 0.560222,
+        "probs": {
+          "Dermatitis": 0.284493,
+          "Fungal_infections": 0.112608,
+          "Healthy": 0.560222,
+          "Hypersensitivity": 0.00773,
+          "demodicosis": 0.006901,
+          "ringworm": 0.028046
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Healthy",
+        "confidence": 0.560222
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0023",
+      "rel_path": "New folder/cat/4.Panleukopenia.jpg",
+      "sha256": "110366833dd9b770dffb09668ed10c5933d5c9696d50b6a01691ce9a328da212",
+      "eval_arm": "OOD",
+      "gt_condition": "Panleukopenia",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "OOD",
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "skinClass": null,
+        "confidence_raw": null,
+        "calibratedConfidence": null,
+        "oodScore": 0.411097,
+        "uncertain": false,
+        "escalate": false,
+        "quality_metrics": {
+          "width": 614,
+          "height": 499,
+          "min_dim": 499,
+          "sharpness": 1047.2207819824011,
+          "brightness": 119.48444119509377,
+          "clip_ratio": 0.0
+        },
+        "failed_checks": [],
+        "mahalanobis": {}
+      },
+      "A_v1_offline": {
+        "top1": "Hypersensitivity",
+        "conf": 0.280962,
+        "probs": {
+          "Dermatitis": 0.082894,
+          "Fungal_infections": 0.112324,
+          "Healthy": 0.096393,
+          "Hypersensitivity": 0.280962,
+          "demodicosis": 0.167919,
+          "ringworm": 0.259508
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Hypersensitivity",
+        "confidence": 0.280962
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0024",
+      "rel_path": "New folder/cat/5. Upper Respiratory Infection (URI).webp",
+      "sha256": "65e7dd42383ac2b1646a898cf893e1301b776a62314403a807f5accf99746687",
+      "eval_arm": "OOD",
+      "gt_condition": "Upper Respiratory Infection",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "OOD",
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "skinClass": null,
+        "confidence_raw": null,
+        "calibratedConfidence": null,
+        "oodScore": 0.400448,
+        "uncertain": false,
+        "escalate": false,
+        "quality_metrics": {
+          "width": 480,
+          "height": 480,
+          "min_dim": 480,
+          "sharpness": 509.7389499235742,
+          "brightness": 131.44239149305557,
+          "clip_ratio": 2.604166666666667e-05
+        },
+        "failed_checks": [],
+        "mahalanobis": {}
+      },
+      "A_v1_offline": {
+        "top1": "ringworm",
+        "conf": 0.470592,
+        "probs": {
+          "Dermatitis": 0.024226,
+          "Fungal_infections": 0.022853,
+          "Healthy": 0.145948,
+          "Hypersensitivity": 0.30465,
+          "demodicosis": 0.031731,
+          "ringworm": 0.470592
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "ringworm",
+        "confidence": 0.470592
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0025",
+      "rel_path": "New folder/dogs/1. parvovirus.jpg",
+      "sha256": "c08c62633da202498bc51b503f0e74a6c0d6574817b2b2dbae4ed822c7618699",
+      "eval_arm": "OOD",
+      "gt_condition": "Canine parvovirus",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "VALID_SKIN_CASE",
+        "status": null,
+        "reason": null,
+        "skinClass": "Healthy",
+        "confidence_raw": 0.9407497644424438,
+        "calibratedConfidence": 0.875659,
+        "oodScore": 0.94075,
+        "uncertain": false,
+        "escalate": false,
+        "quality_metrics": {
+          "width": 300,
+          "height": 265,
+          "min_dim": 265,
+          "sharpness": 1130.3975470426012,
+          "brightness": 103.0299748427673,
+          "clip_ratio": 0.0
+        },
+        "failed_checks": [],
+        "mahalanobis": null
+      },
+      "A_v1_offline": {
+        "top1": "Healthy",
+        "conf": 0.336758,
+        "probs": {
+          "Dermatitis": 0.19147,
+          "Fungal_infections": 0.293283,
+          "Healthy": 0.336758,
+          "Hypersensitivity": 0.168286,
+          "demodicosis": 0.000834,
+          "ringworm": 0.009368
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Healthy",
+        "confidence": 0.336758
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0026",
+      "rel_path": "New folder/dogs/2. lyme.jpg",
+      "sha256": "e38aa958dd2be33cda330c2638ededda2456fd3ee55a848578d20166e135df82",
+      "eval_arm": "OOD",
+      "gt_condition": "Lyme disease",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "VALID_SKIN_CASE",
+        "status": null,
+        "reason": null,
+        "skinClass": "Dermatitis",
+        "confidence_raw": 0.9525560736656189,
+        "calibratedConfidence": 0.896676,
+        "oodScore": 0.952556,
+        "uncertain": false,
+        "escalate": false,
+        "quality_metrics": {
+          "width": 547,
+          "height": 365,
+          "min_dim": 365,
+          "sharpness": 186.97215217032732,
+          "brightness": 167.73632516090257,
+          "clip_ratio": 0.0
+        },
+        "failed_checks": [],
+        "mahalanobis": null
+      },
+      "A_v1_offline": {
+        "top1": "Dermatitis",
+        "conf": 0.902002,
+        "probs": {
+          "Dermatitis": 0.902002,
+          "Fungal_infections": 0.004023,
+          "Healthy": 0.000636,
+          "Hypersensitivity": 0.011652,
+          "demodicosis": 0.000224,
+          "ringworm": 0.081463
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Dermatitis",
+        "confidence": 0.902002
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0027",
+      "rel_path": "New folder/dogs/3.distemper.jpg",
+      "sha256": "89e286d114996939cbeca557d223d90a33ee941ab6c28be4d22b4884918ce997",
+      "eval_arm": "OOD",
+      "gt_condition": "Canine distemper",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "UNCERTAIN",
+        "status": null,
+        "reason": null,
+        "skinClass": "Demodicosis",
+        "confidence_raw": 0.79642653465271,
+        "calibratedConfidence": 0.691024,
+        "oodScore": 0.796427,
+        "uncertain": true,
+        "escalate": true,
+        "quality_metrics": {
+          "width": 399,
+          "height": 240,
+          "min_dim": 240,
+          "sharpness": 447.50195185471335,
+          "brightness": 120.94232456140351,
+          "clip_ratio": 0.00028195488721804513
+        },
+        "failed_checks": [],
+        "mahalanobis": null
+      },
+      "A_v1_offline": {
+        "top1": "Hypersensitivity",
+        "conf": 0.34547,
+        "probs": {
+          "Dermatitis": 0.014884,
+          "Fungal_infections": 0.190258,
+          "Healthy": 0.052818,
+          "Hypersensitivity": 0.34547,
+          "demodicosis": 0.209179,
+          "ringworm": 0.18739
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Hypersensitivity",
+        "confidence": 0.34547
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0028",
+      "rel_path": "New folder/pig/1. African Swine Fever.jpg",
+      "sha256": "59c62270136788ef267a3b43e651b6de9b6d9bc7d90f5fdec3821510ea4b0740",
+      "eval_arm": "OOD",
+      "gt_condition": "African Swine Fever",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "VALID_SKIN_CASE",
+        "status": null,
+        "reason": null,
+        "skinClass": "Ringworm",
+        "confidence_raw": 0.9975536465644836,
+        "calibratedConfidence": 0.990766,
+        "oodScore": 0.997554,
+        "uncertain": false,
+        "escalate": false,
+        "quality_metrics": {
+          "width": 674,
+          "height": 455,
+          "min_dim": 455,
+          "sharpness": 2002.9020136167994,
+          "brightness": 138.7630221410637,
+          "clip_ratio": 0.00037173508983598006
+        },
+        "failed_checks": [],
+        "mahalanobis": null
+      },
+      "A_v1_offline": {
+        "top1": "ringworm",
+        "conf": 0.859472,
+        "probs": {
+          "Dermatitis": 0.013817,
+          "Fungal_infections": 0.003183,
+          "Healthy": 0.003837,
+          "Hypersensitivity": 0.119572,
+          "demodicosis": 0.000118,
+          "ringworm": 0.859472
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "ringworm",
+        "confidence": 0.859472
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0029",
+      "rel_path": "New folder/pig/2. Swine Influenza.jpg",
+      "sha256": "2953f00b58ec3a7bcb2c02e9afc8609b0cd4d3715dd57b57d0a20685dfc12cba",
+      "eval_arm": "OOD",
+      "gt_condition": "Swine Influenza",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "UNCERTAIN",
+        "status": null,
+        "reason": null,
+        "skinClass": "Healthy",
+        "confidence_raw": 0.8132016062736511,
+        "calibratedConfidence": 0.719559,
+        "oodScore": 0.813202,
+        "uncertain": true,
+        "escalate": true,
+        "quality_metrics": {
+          "width": 554,
+          "height": 554,
+          "min_dim": 554,
+          "sharpness": 1044.9493075023547,
+          "brightness": 156.9385825437579,
+          "clip_ratio": 0.011009527036713629
+        },
+        "failed_checks": [],
+        "mahalanobis": null
+      },
+      "A_v1_offline": {
+        "top1": "ringworm",
+        "conf": 0.329945,
+        "probs": {
+          "Dermatitis": 0.29053,
+          "Fungal_infections": 0.140865,
+          "Healthy": 0.18071,
+          "Hypersensitivity": 0.040128,
+          "demodicosis": 0.017821,
+          "ringworm": 0.329945
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "ringworm",
+        "confidence": 0.329945
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0030",
+      "rel_path": "New folder/pig/3. Porcine Reproductive and Respiratory Syndrome (PRRS).jpg",
+      "sha256": "d80a1e8629e651e6a6cce24a871a474118fc78d39680d15f859a1778b5889c14",
+      "eval_arm": "OOD",
+      "gt_condition": "PRRS",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "UNCERTAIN",
+        "status": null,
+        "reason": null,
+        "skinClass": "Hypersensitivity",
+        "confidence_raw": 0.7087118029594421,
+        "calibratedConfidence": 0.658725,
+        "oodScore": 0.708712,
+        "uncertain": true,
+        "escalate": true,
+        "quality_metrics": {
+          "width": 482,
+          "height": 400,
+          "min_dim": 400,
+          "sharpness": 101.50732630267967,
+          "brightness": 138.93685684647303,
+          "clip_ratio": 0.0
+        },
+        "failed_checks": [],
+        "mahalanobis": null
+      },
+      "A_v1_offline": {
+        "top1": "ringworm",
+        "conf": 0.614453,
+        "probs": {
+          "Dermatitis": 0.031345,
+          "Fungal_infections": 0.092249,
+          "Healthy": 0.008623,
+          "Hypersensitivity": 0.251754,
+          "demodicosis": 0.001576,
+          "ringworm": 0.614453
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "ringworm",
+        "confidence": 0.614453
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0031",
+      "rel_path": "New folder/pig/4. Erysipelas.jpg",
+      "sha256": "0adbeda41351b82eb5ea85bb032927d3f6069f221abf8856cf05d771e96fc411",
+      "eval_arm": "OOD",
+      "gt_condition": "Swine erysipelas",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "OOD",
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "skinClass": null,
+        "confidence_raw": null,
+        "calibratedConfidence": null,
+        "oodScore": 0.808151,
+        "uncertain": false,
+        "escalate": false,
+        "quality_metrics": {
+          "width": 534,
+          "height": 374,
+          "min_dim": 374,
+          "sharpness": 50.295988403108815,
+          "brightness": 127.04789801518156,
+          "clip_ratio": 0.0
+        },
+        "failed_checks": [],
+        "mahalanobis": {
+          "mahalanobis_distance": 70.794701,
+          "mahalanobis_threshold": 57.428083,
+          "mahalanobis_nearest_class": "Fungal_infections"
+        }
+      },
+      "A_v1_offline": {
+        "top1": "Hypersensitivity",
+        "conf": 0.496056,
+        "probs": {
+          "Dermatitis": 0.081454,
+          "Fungal_infections": 0.339828,
+          "Healthy": 0.002909,
+          "Hypersensitivity": 0.496056,
+          "demodicosis": 0.004181,
+          "ringworm": 0.075573
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Hypersensitivity",
+        "confidence": 0.496056
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0032",
+      "rel_path": "New folder/pig/5. GlÃ¤sser's Disease.jpg",
+      "sha256": "cd41520672f972529ea52bff84b135c59a96a9674295dfccabe8afab6e3a256c",
+      "eval_arm": "OOD",
+      "gt_condition": "GlÃ¤sser's Disease",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "LOW_QUALITY",
+        "status": "rejected",
+        "reason": "LOW_IMAGE_QUALITY",
+        "skinClass": null,
+        "confidence_raw": null,
+        "calibratedConfidence": null,
+        "oodScore": null,
+        "uncertain": false,
+        "escalate": false,
+        "quality_metrics": {
+          "width": 349,
+          "height": 200,
+          "min_dim": 200,
+          "sharpness": 251.62234246927363,
+          "brightness": 152.67232091690545,
+          "clip_ratio": 0.0
+        },
+        "failed_checks": [
+          "LOW_RESOLUTION"
+        ],
+        "mahalanobis": {}
+      },
+      "A_v1_offline": {
+        "top1": "Fungal_infections",
+        "conf": 0.877573,
+        "probs": {
+          "Dermatitis": 0.0021,
+          "Fungal_infections": 0.877573,
+          "Healthy": 0.042122,
+          "Hypersensitivity": 0.026344,
+          "demodicosis": 0.046434,
+          "ringworm": 0.005427
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Fungal_infections",
+        "confidence": 0.877573
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0033",
+      "rel_path": "New folder/sheep/1. scrapie.jpg",
+      "sha256": "6489664afc07540ab082ebfe8d5b9e4b59bd30fe7d7334e37c0b0ad861f54383",
+      "eval_arm": "OOD",
+      "gt_condition": "Scrapie",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "OOD",
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "skinClass": null,
+        "confidence_raw": null,
+        "calibratedConfidence": null,
+        "oodScore": 0.994338,
+        "uncertain": false,
+        "escalate": false,
+        "quality_metrics": {
+          "width": 554,
+          "height": 361,
+          "min_dim": 361,
+          "sharpness": 537.7582227101801,
+          "brightness": 125.92109263277898,
+          "clip_ratio": 0.003150094502835085
+        },
+        "failed_checks": [],
+        "mahalanobis": {
+          "mahalanobis_distance": 59.893885,
+          "mahalanobis_threshold": 57.428083,
+          "mahalanobis_nearest_class": "Healthy"
+        }
+      },
+      "A_v1_offline": {
+        "top1": "Healthy",
+        "conf": 0.895564,
+        "probs": {
+          "Dermatitis": 0.000612,
+          "Fungal_infections": 0.043413,
+          "Healthy": 0.895564,
+          "Hypersensitivity": 0.023039,
+          "demodicosis": 0.037105,
+          "ringworm": 0.000268
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Healthy",
+        "confidence": 0.895564
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0034",
+      "rel_path": "New folder/sheep/2. Foot Rot.jpg",
+      "sha256": "9844bfa9f8635281a45bbdc36f4fbe26444589d053e09e13b473cf0fda948dcc",
+      "eval_arm": "OOD",
+      "gt_condition": "Foot rot",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "UNCERTAIN",
+        "status": null,
+        "reason": null,
+        "skinClass": "Healthy",
+        "confidence_raw": 0.8062208890914917,
+        "calibratedConfidence": 0.708399,
+        "oodScore": 0.806221,
+        "uncertain": true,
+        "escalate": true,
+        "quality_metrics": {
+          "width": 235,
+          "height": 245,
+          "min_dim": 235,
+          "sharpness": 2194.986827474066,
+          "brightness": 112.0622145028224,
+          "clip_ratio": 0.004602692140686062
+        },
+        "failed_checks": [],
+        "mahalanobis": null
+      },
+      "A_v1_offline": {
+        "top1": "Fungal_infections",
+        "conf": 0.266047,
+        "probs": {
+          "Dermatitis": 0.067808,
+          "Fungal_infections": 0.266047,
+          "Healthy": 0.258573,
+          "Hypersensitivity": 0.113072,
+          "demodicosis": 0.150846,
+          "ringworm": 0.143655
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Fungal_infections",
+        "confidence": 0.266047
+      }
+    },
+    {
+      "image_id": "KARUNA-OOS-0035",
+      "rel_path": "New folder/sheep/3. Blue Tongue.jpg",
+      "sha256": "94cc20ad043a395037ece61b913f7ad08d0a0488423999ba6b796de93292b553",
+      "eval_arm": "OOD",
+      "gt_condition": "Bluetongue",
+      "gt_skin_class": null,
+      "acceptable_classes": [],
+      "C_http_status": 200,
+      "C": {
+        "verdict": "UNCERTAIN",
+        "status": null,
+        "reason": null,
+        "skinClass": "Fungal infections",
+        "confidence_raw": 0.8538281321525574,
+        "calibratedConfidence": 0.763167,
+        "oodScore": 0.853828,
+        "uncertain": true,
+        "escalate": true,
+        "quality_metrics": {
+          "width": 638,
+          "height": 480,
+          "min_dim": 480,
+          "sharpness": 1375.6481665270314,
+          "brightness": 122.3440896029258,
+          "clip_ratio": 0.0001893939393939394
+        },
+        "failed_checks": [],
+        "mahalanobis": null
+      },
+      "A_v1_offline": {
+        "top1": "Fungal_infections",
+        "conf": 0.379278,
+        "probs": {
+          "Dermatitis": 0.192184,
+          "Fungal_infections": 0.379278,
+          "Healthy": 0.027541,
+          "Hypersensitivity": 0.041517,
+          "demodicosis": 0.024844,
+          "ringworm": 0.334635
+        }
+      },
+      "phase1_baseline": {
+        "final_prediction": "Fungal_infections",
+        "confidence": 0.379278
+      }
+    }
+  ]
+}

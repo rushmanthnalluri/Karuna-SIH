@@ -1,0 +1,78 @@
+{
+ "artifact": "validation/mahalanobis_thresholds_v3.json",
+ "built_by": "agent-042 (Karuna Phase-3 Wave 4a)",
+ "model": "models/candidates/skin_classifier_v3.pt (EXP-E, sha256 ce80390c...5cbd)",
+ "model_sha256": "ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd",
+ "seed": 42,
+ "emb_dim": 1280,
+ "score": "min class-conditional Mahalanobis distance over 6 ID classes; reject if score > threshold (HIGH = suspicious)",
+ "fit_data": {
+  "reference_fit": "stratified sample of datasets/train_curated_v3 (seed 42, target 100/class; Healthy capped at 66 available) -> n=566, 6 ID classes fit as-is",
+  "per_class_sampled": {
+   "Dermatitis": 100,
+   "Fungal_infections": 100,
+   "Healthy": 66,
+   "Hypersensitivity": 100,
+   "demodicosis": 100,
+   "ringworm": 100
+  },
+  "threshold_calibration": "CALIBRATION split (ID only, N=432), karuna_phase2/datasets/manifest_seed.json role=CALIBRATION",
+  "ledoit_wolf_shrinkage": 0.098782
+ },
+ "train_min_dist_stats": {
+  "mean": 21.011205,
+  "std": 1.344279,
+  "median": 21.168637,
+  "p25": 20.370897,
+  "p75": 21.934019,
+  "p90": 22.481218,
+  "p95": 22.744647,
+  "p99": 23.314043,
+  "min": 14.405408,
+  "max": 23.766538
+ },
+ "calibration_min_dist_stats": {
+  "mean": 46.641028,
+  "std": 15.520527,
+  "median": 43.353669,
+  "p25": 37.53756,
+  "p75": 50.233715,
+  "p90": 63.42285,
+  "p95": 81.495616,
+  "p99": 107.584918,
+  "min": 19.562772,
+  "max": 123.84516
+ },
+ "frr_targets": {
+  "1pct": {
+   "threshold": 109.798873,
+   "achieved_empirical_frr": 0.009259,
+   "eval_neg_fraction_exceeding": 0.081081
+  },
+  "5pct": {
+   "threshold": 81.731904,
+   "achieved_empirical_frr": 0.048611,
+   "eval_neg_fraction_exceeding": 0.427928
+  },
+  "10pct": {
+   "threshold": 63.439205,
+   "achieved_empirical_frr": 0.099537,
+   "eval_neg_fraction_exceeding": 0.797297
+  }
+ },
+ "eval_neg": {
+  "n": 222,
+  "source": "datasets/ood_corpus_split.json eval ids (EVAL-ONLY; not used for fitting)",
+  "fraction_exceeding_5pct_threshold": 0.427928,
+  "fraction_exceeding_all": {
+   "1pct": 0.081081,
+   "5pct": 0.427928,
+   "10pct": 0.797297
+  }
+ },
+ "notes": [
+  "Thresholds fit on ID CALIBRATION (432) only. Sealed holdouts never read. EVAL_NEG used for eval-side reporting only.",
+  "Deviation from 600-image target: curated Healthy has only 66 images, so n_train=566 (566=5x100+66).",
+  "achieved_empirical_frr = fraction of CALIBRATION scores above threshold (inverted_cdf quantile), phase-2 agent-061 convention."
+ ]
+}

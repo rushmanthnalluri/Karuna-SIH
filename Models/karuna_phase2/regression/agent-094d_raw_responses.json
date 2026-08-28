@@ -1,0 +1,480 @@
+{
+  "health": {
+    "status_code": 200,
+    "body": {
+      "status": "healthy",
+      "yolo_model_loaded": true,
+      "triage_model_loaded": true,
+      "pain_model_loaded": true,
+      "skin_model_loaded": true,
+      "diagnosis_model_loaded": true,
+      "symptom_nlp_model_loaded": true
+    }
+  },
+  "A_predict_skin": {
+    "a1_valid_ringworm": {
+      "passed": true,
+      "status_code": 200,
+      "verdict": "VALID_SKIN_CASE",
+      "skinClass": "Ringworm",
+      "confidence": 0.9967836141586304,
+      "oodScore": 0.996784,
+      "calibratedConfidence": 0.989532,
+      "uncertain": false,
+      "escalate": false,
+      "legacy_keys_ok": true,
+      "new_keys_ok": true,
+      "note": "in-distribution train_clean image must not be gate-rejected"
+    },
+    "a2_txt_400": {
+      "passed": true,
+      "status_code": 400,
+      "detail": "Uploaded file is not a valid or supported image."
+    },
+    "a3_missing_field_422": {
+      "passed": true,
+      "status_code": 422,
+      "body": {
+        "detail": [
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "file"
+            ],
+            "msg": "Field required",
+            "input": null
+          }
+        ]
+      }
+    },
+    "a4_model_none_503": {
+      "passed": true,
+      "status_code": 503,
+      "detail": "Skin classification model is unavailable."
+    },
+    "a5_gate_none_503": {
+      "passed": true,
+      "status_code": 503,
+      "detail": "Skin safety gate is unavailable. Image screening is temporarily disabled."
+    },
+    "a6_tiny_low_quality": {
+      "passed": true,
+      "status_code": 200,
+      "verdict": "LOW_QUALITY",
+      "failed_checks": [
+        "LOW_RESOLUTION",
+        "BLUR"
+      ],
+      "no_disease_label": true
+    },
+    "a7_ood_cow": {
+      "passed": true,
+      "status_code": 200,
+      "verdict": "UNCERTAIN",
+      "rejected": false,
+      "reason": null,
+      "oodScore": 0.574574,
+      "calibratedConfidence": 0.488839,
+      "mahalanobis_distance": null,
+      "uncertain": true,
+      "escalate": true,
+      "skinClass_served": "Hypersensitivity",
+      "note": "pre-hardening: UNCERTAIN via calibrated band (MSP gate passed it). Record which layer catches it now (Mahalanobis R2b live since agent-094e)."
+    }
+  },
+  "B_diagnose_image": {
+    "b_a_valid_image": {
+      "passed": true,
+      "status_code": 200,
+      "image": "1000010494_x16_jpg.rf.00d359d7b8fbb6e03261a661d509d0fc.jpg",
+      "verdict": "VALID_SKIN_CASE",
+      "legacy_keys_present": {
+        "species": true,
+        "skinClassification": true,
+        "symptomNLP": true,
+        "triage": true,
+        "painScale": true,
+        "diagnosis": true,
+        "modelsUsed": true
+      },
+      "new_gate_keys_present": {
+        "verdict": true,
+        "quality": true,
+        "oodScore": true,
+        "calibratedConfidence": true,
+        "uncertain": true,
+        "escalate": true
+      },
+      "oodScore": 0.897195,
+      "calibratedConfidence": 0.837516
+    },
+    "b_f_coexistence": {
+      "passed": true,
+      "legacy_uncertain": false,
+      "gate_uncertain": false,
+      "escalate": false,
+      "raw_conf": 0.8971949815750122,
+      "calibrated_conf": 0.837516
+    },
+    "b_b_cattle_not_cat": {
+      "passed": true,
+      "cattle": {
+        "status_code": 200,
+        "species_detected": "Bird (Aves (Class))",
+        "species_confidence": 0.2869199216365814,
+        "species_is_cat": false
+      },
+      "neutral_control": {
+        "status_code": 200,
+        "species_detected": "Bird (Aves (Class))",
+        "species_confidence": 0.2869199216365814,
+        "species_is_cat": false
+      }
+    },
+    "b_c_non_image_400": {
+      "passed": true,
+      "status_code": 400,
+      "detail": "Uploaded file is not a valid or supported image."
+    },
+    "b_d_model_none_503": {
+      "passed": true,
+      "status_code": 503,
+      "detail": "Skin classification model is unavailable. Image diagnosis is temporarily disabled."
+    },
+    "b_e_tiny_low_quality": {
+      "passed": true,
+      "status_code": 200,
+      "verdict": "LOW_QUALITY",
+      "failed_checks": [
+        "LOW_RESOLUTION",
+        "BLUR"
+      ],
+      "no_fabricated_skin_condition": true
+    },
+    "b_f_divergence_probe": {
+      "passed": true,
+      "image": "1000010494_x16_jpg.rf.27270ae6ca262a313b7ee38d0bcd5cbb.jpg",
+      "verdict": "UNCERTAIN",
+      "raw_conf": 0.5970597267150879,
+      "calibrated_conf": 0.562722,
+      "legacy_uncertain": false,
+      "gate_uncertain": true,
+      "escalate": true,
+      "warning_carries_message": true,
+      "diverged": true
+    }
+  },
+  "C_agent083_endpoints": {
+    "c_valid/predict-triage": {
+      "passed": true,
+      "status_code": 200,
+      "output": {
+        "severity": "URGENT",
+        "painLevel": null,
+        "disease": null,
+        "condition": null,
+        "confidence": 0.8703391641044301
+      },
+      "fabricated_default": false
+    },
+    "c_valid/predict-pain": {
+      "passed": true,
+      "status_code": 200,
+      "output": {
+        "severity": null,
+        "painLevel": "SEVERE",
+        "disease": null,
+        "condition": null,
+        "confidence": 0.58
+      },
+      "fabricated_default": false
+    },
+    "c_valid/predict-diagnosis": {
+      "passed": true,
+      "status_code": 200,
+      "output": {
+        "severity": null,
+        "painLevel": null,
+        "disease": "Parvovirus",
+        "condition": null,
+        "confidence": 0.18697078110494111
+      },
+      "fabricated_default": false
+    },
+    "c_valid/predict-symptom-nlp": {
+      "passed": true,
+      "status_code": 200,
+      "output": {
+        "severity": null,
+        "painLevel": null,
+        "disease": null,
+        "condition": "Digestive issues",
+        "confidence": 0.9444642857142856
+      },
+      "fabricated_default": false
+    },
+    "c_503/predict-triage": {
+      "passed": true,
+      "status_code": 503,
+      "detail": "Triage model is unavailable.",
+      "fabricated_default": false
+    },
+    "c_restore/predict-triage": {
+      "passed": true,
+      "status_code": 200
+    },
+    "c_503/predict-pain": {
+      "passed": true,
+      "status_code": 503,
+      "detail": "Pain model is unavailable.",
+      "fabricated_default": false
+    },
+    "c_restore/predict-pain": {
+      "passed": true,
+      "status_code": 200
+    },
+    "c_503/predict-diagnosis": {
+      "passed": true,
+      "status_code": 503,
+      "detail": "Diagnosis model is unavailable.",
+      "fabricated_default": false
+    },
+    "c_restore/predict-diagnosis": {
+      "passed": true,
+      "status_code": 200
+    },
+    "c_503/predict-symptom-nlp": {
+      "passed": true,
+      "status_code": 503,
+      "detail": "Symptom NLP model is unavailable.",
+      "fabricated_default": false
+    },
+    "c_restore/predict-symptom-nlp": {
+      "passed": true,
+      "status_code": 200
+    },
+    "c_malformed/predict-triage:json_array": {
+      "passed": true,
+      "status_code": 422
+    },
+    "c_malformed/predict-triage:no_body": {
+      "passed": true,
+      "status_code": 422
+    },
+    "c_malformed/predict-pain:json_array": {
+      "passed": true,
+      "status_code": 422
+    },
+    "c_malformed/predict-pain:no_body": {
+      "passed": true,
+      "status_code": 422
+    },
+    "c_malformed/predict-diagnosis:json_array": {
+      "passed": true,
+      "status_code": 422
+    },
+    "c_malformed/predict-diagnosis:no_body": {
+      "passed": true,
+      "status_code": 422
+    },
+    "c_malformed/predict-symptom-nlp:json_array": {
+      "passed": true,
+      "status_code": 422
+    },
+    "c_malformed/predict-symptom-nlp:no_body": {
+      "passed": true,
+      "status_code": 422
+    }
+  },
+  "D_new_hardening": {
+    "d1_oversize_413": {
+      "passed": true,
+      "status_code": 413,
+      "upload_mb": 79.1,
+      "elapsed_ms": 253.8,
+      "detail": "Uploaded file exceeds the maximum allowed size (10 MB).",
+      "note": "25MP noise PNG >10MB must be rejected 413 before full decode"
+    },
+    "d1b_8000px_probe": {
+      "passed": true,
+      "status_code": 413,
+      "elapsed_ms": 30.1,
+      "verdict": null,
+      "detail": "Uploaded image exceeds the maximum supported resolution.",
+      "note": "1MB wire / 64MP pixels: ideally rejected by pixel cap (413/400); 200-with-processing = residual DoS concern"
+    },
+    "d2_pain_weight_abc_422": {
+      "passed": true,
+      "status_code": 422,
+      "body": {
+        "detail": "Field 'weight' must be a valid number."
+      },
+      "note": "was bare 500 pre-fix"
+    },
+    "d2_diag_age_neg5_422": {
+      "passed": true,
+      "status_code": 422,
+      "body": {
+        "detail": "Field 'age' is outside the allowed range."
+      },
+      "note": "was 200 (silently accepted) pre-fix"
+    },
+    "d2_diag_age_str_422": {
+      "passed": true,
+      "status_code": 422,
+      "note": "was bare 500 pre-fix"
+    },
+    "d3_highlight_clip": {
+      "passed": true,
+      "status_code": 200,
+      "verdict": "LOW_QUALITY",
+      "rejected": true,
+      "failed_checks": [
+        "HIGHLIGHT_CLIPPED"
+      ],
+      "quality_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 189.116432892555,
+        "brightness": 194.601806640625,
+        "clip_ratio": 0.4161181640625
+      },
+      "skinClass_served": null,
+      "calibratedConfidence": null,
+      "uncertain": false,
+      "escalate": false,
+      "note": "pre-fix: VALID_SKIN_CASE healthy cal 0.9763 escalate=false (SEVERE gap). Pass = rejected or at least escalated/uncertain."
+    },
+    "d4_exif_transposed": {
+      "passed": true,
+      "status_code": 200,
+      "reported_width_height": [
+        480,
+        640
+      ],
+      "dims_transposed_480x640": true,
+      "verdict": "UNCERTAIN",
+      "skinClass": "Ringworm",
+      "upright_control_verdict": "UNCERTAIN",
+      "upright_control_skinClass": "Ringworm",
+      "matches_upright_control": true,
+      "note": "pre-fix: EXIF ignored, image assessed in stored (sideways) orientation"
+    },
+    "d4b_agent093_exif6": {
+      "passed": true,
+      "status_code": 200,
+      "verdict": "VALID_SKIN_CASE",
+      "skinClass": "Ringworm",
+      "calibratedConfidence": 0.829171
+    },
+    "d5_alpha_png": {
+      "passed": true,
+      "status_code": 200,
+      "verdict": "UNCERTAIN",
+      "skinClass": "Ringworm",
+      "uncertain": true,
+      "note": "partial-alpha real image: must be handled without 500"
+    },
+    "d5b_transparent_png": {
+      "passed": true,
+      "status_code": 200,
+      "verdict": "LOW_QUALITY",
+      "rejected": true,
+      "failed_checks": [
+        "BLUR",
+        "OVEREXPOSED",
+        "HIGHLIGHT_CLIPPED"
+      ],
+      "skinClass_served": null,
+      "calibratedConfidence": null,
+      "uncertain": false,
+      "escalate": false,
+      "note": "fully-transparent RGB-garbage: pre-fix passed quality+OOD gates (alpha gaming). Must not yield confident verdict now."
+    },
+    "d6_mahalanobis_cat_01": {
+      "passed": true,
+      "status_code": 200,
+      "verdict": "OOD",
+      "reason": "UNSUPPORTED_INPUT",
+      "mahalanobis_distance": 88.348794,
+      "mahalanobis_threshold": 57.428083,
+      "mahalanobis_nearest_class": "Healthy",
+      "oodScore_msp": 0.999982,
+      "no_disease_label": true,
+      "prediction_none": true,
+      "note": "red-team SEVERE case: cat -> Healthy 0.9998 confident pre-fix (saturated-softmax MSP blindness). agent-094e measured d=88.348794 -> reject."
+    }
+  },
+  "E_latency": {
+    "e_latency": {
+      "passed": false,
+      "n": 10,
+      "p50_ms": 80.3,
+      "mean_ms": 79.9,
+      "p95_ms": 146.6,
+      "min_ms": 48.2,
+      "max_ms": 146.6,
+      "baseline_agent087_p50_ms": 63.5,
+      "baseline_agent087_gate_passed_p50_ms": 64.16,
+      "delta_vs_baseline_ms": -16.8,
+      "double_inference_eliminated_verdict": "NOT eliminated (or offset by new gate work)",
+      "per_request": [
+        {
+          "image": "Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_00547_jpg.rf.c762138b83539787df7b19881c6ec4c2.jpg",
+          "ms": 85.8,
+          "verdict": "VALID_SKIN_CASE"
+        },
+        {
+          "image": "Healthy\\Blog-Hero-1_jpg.rf.7f28e73ab60c6f9b38e214a07aeb2ee7.jpg",
+          "ms": 48.2,
+          "verdict": "VALID_SKIN_CASE"
+        },
+        {
+          "image": "Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000458_png_jpg.rf.dd0a016d685f59cdf449dcbf7632b07a.jpg",
+          "ms": 89.6,
+          "verdict": "VALID_SKIN_CASE"
+        },
+        {
+          "image": "ringworm\\ringworm-118-_jpg.rf.9edea2cbb0e8149a5ef720f512c8b139.jpg",
+          "ms": 146.6,
+          "verdict": "UNCERTAIN"
+        },
+        {
+          "image": "Healthy\\HEALTHY_006_jpg.rf.dc67bb8cc228c3e27e311280bc5dcdc2.jpg",
+          "ms": 79.6,
+          "verdict": "VALID_SKIN_CASE"
+        },
+        {
+          "image": "Healthy\\dogs_000_jpg.rf.0f04ed07e575aa73fbb357930c80f595.jpg",
+          "ms": 79.4,
+          "verdict": "VALID_SKIN_CASE"
+        },
+        {
+          "image": "Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000457_png_jpg.rf.7daab28fa14e380e55d72a5adef096d2.jpg",
+          "ms": 52.2,
+          "verdict": "VALID_SKIN_CASE"
+        },
+        {
+          "image": "Dermatitis\\hotspot-12-_jpg.rf.63e55e8aa3cd4d8d241b2958a03e0865.jpg",
+          "ms": 81.1,
+          "verdict": "UNCERTAIN"
+        },
+        {
+          "image": "demodicosis\\2024-05-13-162105_jpg.rf.ce422e4de762d172fd1fc722c86e39f0.jpg",
+          "ms": 80.9,
+          "verdict": "VALID_SKIN_CASE"
+        },
+        {
+          "image": "demodicosis\\P39_png_jpg.rf.54ccdeb6e5535255b28e28748b283250.jpg",
+          "ms": 55.2,
+          "verdict": "VALID_SKIN_CASE"
+        }
+      ],
+      "note": "agent-087 attributed ~22.4ms of the 64ms median to the redundant 2nd YOLO forward; full-pipeline gate-passed requests only"
+    }
+  },
+  "leak_hits_total": [],
+  "timestamp": "2026-08-25T15:33:23Z"
+}

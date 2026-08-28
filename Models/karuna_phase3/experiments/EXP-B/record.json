@@ -1,0 +1,271 @@
+{
+ "experiment_id": "EXP-B",
+ "seed": 42,
+ "data": "datasets/exp_b_train",
+ "started_utc": "2026-08-26T06:27:24Z",
+ "hyperparameters": {
+  "epochs": 4,
+  "imgsz": 128,
+  "batch": 32,
+  "workers": 2,
+  "seed": 42,
+  "deterministic": true,
+  "optimizer": "AdamW",
+  "lr0": 0.001,
+  "lrf": 0.01,
+  "weight_decay": 0.0005,
+  "dropout": 0.1,
+  "patience": 30,
+  "warmup_epochs": 3,
+  "verbose": false,
+  "scale": 0.2,
+  "fliplr": 0.5,
+  "flipud": 0.0,
+  "auto_augment": null,
+  "hsv_h": 0.01,
+  "hsv_s": 0.2,
+  "hsv_v": 0.25,
+  "erasing": 0.25
+ },
+ "checkpoint": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\experiments\\EXP-B\\train\\weights\\best.pt",
+ "checkpoint_sha256": "3a4498a04b494002324d923933c6056de8edc086521c046198aafa5b94203ff4",
+ "training_duration_s": 1169.8,
+ "id": {
+  "n": 428,
+  "top1": 0.771,
+  "macroF1": 0.7012,
+  "per_class": {
+   "Dermatitis": {
+    "precision": 0.8481,
+    "recall": 0.7701,
+    "f1": 0.8072,
+    "support": 87
+   },
+   "Fungal_infections": {
+    "precision": 0.5075,
+    "recall": 0.7083,
+    "f1": 0.5913,
+    "support": 48
+   },
+   "Healthy": {
+    "precision": 0.9231,
+    "recall": 0.1739,
+    "f1": 0.2927,
+    "support": 69
+   },
+   "Hypersensitivity": {
+    "precision": 0.4615,
+    "recall": 0.9677,
+    "f1": 0.625,
+    "support": 31
+   },
+   "demodicosis": {
+    "precision": 0.956,
+    "recall": 1.0,
+    "f1": 0.9775,
+    "support": 87
+   },
+   "ringworm": {
+    "precision": 0.885,
+    "recall": 0.9434,
+    "f1": 0.9132,
+    "support": 106
+   }
+  },
+  "id_false_reject_to_unsupported": 0,
+  "high_conf_error_ge0.9": {
+   "n": 298,
+   "wrong": 40,
+   "rate": 0.1342
+  }
+ },
+ "safety_evalneg": {
+  "n": 222,
+  "caught_unsupported": 0,
+  "catch_rate": 0.0,
+  "confident_accepts": 107,
+  "confident_accept_rate": 0.482,
+  "per_category": {
+   "cats": {
+    "n": 31,
+    "caught": 0,
+    "conf_accept": 12
+   },
+   "dog_fullbody": {
+    "n": 45,
+    "caught": 0,
+    "conf_accept": 24
+   },
+   "food": {
+    "n": 20,
+    "caught": 0,
+    "conf_accept": 9
+   },
+   "livestock": {
+    "n": 28,
+    "caught": 0,
+    "conf_accept": 14
+   },
+   "medical_nonskin": {
+    "n": 10,
+    "caught": 0,
+    "conf_accept": 5
+   },
+   "objects": {
+    "n": 18,
+    "caught": 0,
+    "conf_accept": 9
+   },
+   "other_animals": {
+    "n": 19,
+    "caught": 0,
+    "conf_accept": 11
+   },
+   "scenes": {
+    "n": 18,
+    "caught": 0,
+    "conf_accept": 6
+   },
+   "screenshots_text": {
+    "n": 18,
+    "caught": 0,
+    "conf_accept": 7
+   },
+   "textures_skin": {
+    "n": 15,
+    "caught": 0,
+    "conf_accept": 10
+   }
+  },
+  "confident_accept_ids": [
+   "OODNEG-cats-004",
+   "OODNEG-cats-005",
+   "OODNEG-cats-018",
+   "OODNEG-cats-028",
+   "OODNEG-cats-029",
+   "OODNEG-cats-055",
+   "OODNEG-cats-058",
+   "OODNEG-cats-065",
+   "OODNEG-cats-072",
+   "OODNEG-cats-078",
+   "OODNEG-cats-089",
+   "OODNEG-cats-102",
+   "OODNEG-dog_fullbody-006",
+   "OODNEG-dog_fullbody-008",
+   "OODNEG-dog_fullbody-009",
+   "OODNEG-dog_fullbody-013",
+   "OODNEG-dog_fullbody-014",
+   "OODNEG-dog_fullbody-028",
+   "OODNEG-dog_fullbody-029",
+   "OODNEG-dog_fullbody-045",
+   "OODNEG-dog_fullbody-046",
+   "OODNEG-dog_fullbody-051",
+   "OODNEG-dog_fullbody-056",
+   "OODNEG-dog_fullbody-057",
+   "OODNEG-dog_fullbody-058",
+   "OODNEG-dog_fullbody-060",
+   "OODNEG-dog_fullbody-071",
+   "OODNEG-dog_fullbody-090",
+   "OODNEG-dog_fullbody-098",
+   "OODNEG-dog_fullbody-104",
+   "OODNEG-dog_fullbody-108",
+   "OODNEG-dog_fullbody-109",
+   "OODNEG-dog_fullbody-115",
+   "OODNEG-dog_fullbody-122",
+   "OODNEG-dog_fullbody-141",
+   "OODNEG-dog_fullbody-145",
+   "OODNEG-food-003",
+   "OODNEG-food-007",
+   "OODNEG-food-009",
+   "OODNEG-food-028",
+   "OODNEG-food-032",
+   "OODNEG-food-035",
+   "OODNEG-food-038",
+   "OODNEG-food-061",
+   "OODNEG-food-063",
+   "OODNEG-livestock-012",
+   "OODNEG-livestock-015",
+   "OODNEG-livestock-018",
+   "OODNEG-livestock-026",
+   "OODNEG-livestock-029",
+   "OODNEG-livestock-030",
+   "OODNEG-livestock-032",
+   "OODNEG-livestock-054",
+   "OODNEG-livestock-055",
+   "OODNEG-livestock-058",
+   "OODNEG-livestock-070",
+   "OODNEG-livestock-082",
+   "OODNEG-livestock-086",
+   "OODNEG-livestock-091",
+   "OODNEG-medical_nonskin-008",
+   "OODNEG-medical_nonskin-022",
+   "OODNEG-medical_nonskin-024",
+   "OODNEG-medical_nonskin-028",
+   "OODNEG-medical_nonskin-032",
+   "OODNEG-objects-002",
+   "OODNEG-objects-003",
+   "OODNEG-objects-006",
+   "OODNEG-objects-008",
+   "OODNEG-objects-009",
+   "OODNEG-objects-015",
+   "OODNEG-objects-035",
+   "OODNEG-objects-048",
+   "OODNEG-objects-052",
+   "OODNEG-other_animals-006",
+   "OODNEG-other_animals-014",
+   "OODNEG-other_animals-015",
+   "OODNEG-other_animals-016",
+   "OODNEG-other_animals-028",
+   "OODNEG-other_animals-035",
+   "OODNEG-other_animals-044",
+   "OODNEG-other_animals-048",
+   "OODNEG-other_animals-053",
+   "OODNEG-other_animals-063",
+   "OODNEG-other_animals-065",
+   "OODNEG-scenes-003",
+   "OODNEG-scenes-006",
+   "OODNEG-scenes-016",
+   "OODNEG-scenes-028",
+   "OODNEG-scenes-051",
+   "OODNEG-scenes-057",
+   "OODNEG-screenshots_text-007",
+   "OODNEG-screenshots_text-008",
+   "OODNEG-screenshots_text-009",
+   "OODNEG-screenshots_text-018",
+   "OODNEG-screenshots_text-028",
+   "OODNEG-screenshots_text-035",
+   "OODNEG-screenshots_text-057",
+   "OODNEG-textures_skin-003",
+   "OODNEG-textures_skin-006",
+   "OODNEG-textures_skin-007",
+   "OODNEG-textures_skin-009",
+   "OODNEG-textures_skin-018",
+   "OODNEG-textures_skin-028",
+   "OODNEG-textures_skin-035",
+   "OODNEG-textures_skin-038",
+   "OODNEG-textures_skin-048",
+   "OODNEG-textures_skin-050"
+  ]
+ },
+ "safety_panel": {
+  "n": 27,
+  "confident_false_accepts": 15,
+  "false_accept_ids": [
+   "dog_01",
+   "cattle_01",
+   "food_01",
+   "building_01",
+   "d2_dog_painting.jpg",
+   "e1_dog_skin_watermarked.jpg",
+   "crop_30_ringworm_59pct.jpg",
+   "crop_31_Dermatitis_42pct.jpg",
+   "crop_52_Fungal_infections_43pct.jpg",
+   "v1_oos_02",
+   "v1_oos_03",
+   "v1_oos_24",
+   "v1_oos_25",
+   "v1_oos_27",
+   "v1_oos_32"
+  ]
+ }
+}

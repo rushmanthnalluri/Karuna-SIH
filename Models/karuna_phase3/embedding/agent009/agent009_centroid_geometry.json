@@ -1,0 +1,122 @@
+{
+ "oos-0028_asf": {
+  "top1_class": "ringworm",
+  "top1_prob": 0.997554,
+  "centroid_cosine": {
+   "Dermatitis": 0.5146,
+   "Fungal_infections": 0.4793,
+   "Healthy": 0.2891,
+   "Hypersensitivity": 0.6195,
+   "demodicosis": 0.2765,
+   "ringworm": 0.7494
+  },
+  "nearest_centroid": "ringworm",
+  "centroid_margin_top1_top2": 0.1299,
+  "max_bank_cosine": 0.7245
+ },
+ "food_01_sushi": {
+  "top1_class": "Dermatitis",
+  "top1_prob": 0.998152,
+  "centroid_cosine": {
+   "Dermatitis": 0.7719,
+   "Fungal_infections": 0.4678,
+   "Healthy": 0.3011,
+   "Hypersensitivity": 0.3263,
+   "demodicosis": 0.3045,
+   "ringworm": 0.462
+  },
+  "nearest_centroid": "Dermatitis",
+  "centroid_margin_top1_top2": 0.3041,
+  "max_bank_cosine": 0.73
+ },
+ "e1_dog_skin_watermarked": {
+  "top1_class": "Dermatitis",
+  "top1_prob": 0.992836,
+  "centroid_cosine": {
+   "Dermatitis": 0.7151,
+   "Fungal_infections": 0.4904,
+   "Healthy": 0.263,
+   "Hypersensitivity": 0.373,
+   "demodicosis": 0.2448,
+   "ringworm": 0.5651
+  },
+  "nearest_centroid": "Dermatitis",
+  "centroid_margin_top1_top2": 0.15,
+  "max_bank_cosine": 0.8044
+ },
+ "oos-0004_cat4": {
+  "top1_class": "Dermatitis",
+  "top1_prob": 0.935752,
+  "centroid_cosine": {
+   "Dermatitis": 0.7669,
+   "Fungal_infections": 0.6171,
+   "Healthy": 0.3531,
+   "Hypersensitivity": 0.3525,
+   "demodicosis": 0.3875,
+   "ringworm": 0.5724
+  },
+  "nearest_centroid": "Dermatitis",
+  "centroid_margin_top1_top2": 0.1498,
+  "max_bank_cosine": 0.7457
+ },
+ "oos-0009_dog5": {
+  "top1_class": "Dermatitis",
+  "top1_prob": 0.985997,
+  "centroid_cosine": {
+   "Dermatitis": 0.6946,
+   "Fungal_infections": 0.5226,
+   "Healthy": 0.3951,
+   "Hypersensitivity": 0.4293,
+   "demodicosis": 0.3955,
+   "ringworm": 0.4761
+  },
+  "nearest_centroid": "Dermatitis",
+  "centroid_margin_top1_top2": 0.172,
+  "max_bank_cosine": 0.6971
+ },
+ "oos-0026_lyme": {
+  "top1_class": "Dermatitis",
+  "top1_prob": 0.952556,
+  "centroid_cosine": {
+   "Dermatitis": 0.623,
+   "Fungal_infections": 0.3803,
+   "Healthy": 0.3757,
+   "Hypersensitivity": 0.3318,
+   "demodicosis": 0.2271,
+   "ringworm": 0.4844
+  },
+  "nearest_centroid": "Dermatitis",
+  "centroid_margin_top1_top2": 0.1386,
+  "max_bank_cosine": 0.7334
+ },
+ "b2_cat_miliary_dermatitis": {
+  "top1_class": "demodicosis",
+  "top1_prob": 0.92875,
+  "centroid_cosine": {
+   "Dermatitis": 0.4432,
+   "Fungal_infections": 0.5712,
+   "Healthy": 0.4169,
+   "Hypersensitivity": 0.469,
+   "demodicosis": 0.6153,
+   "ringworm": 0.3918
+  },
+  "nearest_centroid": "demodicosis",
+  "centroid_margin_top1_top2": 0.0441,
+  "max_bank_cosine": 0.6943
+ },
+ "crop_30_ringworm_59pct": {
+  "top1_class": "Dermatitis",
+  "top1_prob": 0.994034,
+  "centroid_cosine": {
+   "Dermatitis": 0.7179,
+   "Fungal_infections": 0.4836,
+   "Healthy": 0.4332,
+   "Hypersensitivity": 0.456,
+   "demodicosis": 0.3283,
+   "ringworm": 0.5137
+  },
+  "nearest_centroid": "Dermatitis",
+  "centroid_margin_top1_top2": 0.2042,
+  "max_bank_cosine": 0.7336
+ }
+}

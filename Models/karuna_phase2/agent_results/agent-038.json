@@ -1,0 +1,39 @@
+{
+  "agent_id": "agent-038",
+  "task": "Team D consolidation: merge agent_results/agent-031..037.json into datasets/augmentation_policy.json - final per-family params (global + per-class exceptions), native-vs-offline split, exact EXP-004 ultralytics arg dict, offline pre-aug spec, per-augmentation rationale/severity/probability/real-world-relevance; conservative resolution of disagreements.",
+  "status": "completed",
+  "timestamp": "2026-08-25T09:33:39Z",
+  "samples_evaluated": 7,
+  "findings": [
+    "COMPLETE consolidation: all 7 Team D reports were present by 09:30 UTC (031..037) and merged; artifact written to datasets/augmentation_policy.json (aug_policy_v1).",
+    "MECHANICS GROUND TRUTH (agent-037) reshaped the whole policy: in ultralytics 8.4.127 classify, only imgsz/scale/fliplr/flipud/auto_augment/hsv_*/erasing have effect; degrees/translate/shear/perspective/mosaic/mixup/cutmix are SILENTLY INERT, hsv_* is inert unless auto_augment is null, label_smoothing is removed, and classify has no native class weights/sampler (custom trainer subclass required). 031/036's geometric work was therefore relocated to an optional offline rotation tier instead of native args.",
+    "EXP-004 arm A (primary, exact args): imgsz=224, scale=0.2, fliplr=0.5, flipud=0.0, auto_augment=None, hsv_h=0.01, hsv_s=0.2, hsv_v=0.25, erasing=0.25. Arm B = auto_augment='augmix' (no cross-class mixing; corruption-robustness candidate). Arm C = 'randaugment' exploratory only (tonal ops can invert the erythema class ordering per 032's stress test). Selection on VALIDATION only.",
+    "NATIVE-VS-OFFLINE SPLIT: native covers framing/flip/photometric/occlusion only; blur, gaussian noise, JPEG and downscale-upscale are structurally impossible natively (033 verified) yet are Phase-1 damage ranks 1-3+11 (flip 0.697/0.636/0.576/0.333) - offline pre-aug is REQUIRED, spec adopted from agent-033 (seed 20260825, 20% stratified = 518 imgs, SHA256-per-file determinism, manifest required, output datasets/train_robust_v1, train on union, class_weights.json unaffected).",
+    "CONSERVATIVE AMENDMENTS to 033's spec: per-class corruption menus - Fungal_infections and Hypersensitivity EXCLUDED from blur and downscale (028/035 denials: texture cue + already-blurriest classes); blur sigma caps Dermatitis 0.6 / ringworm 0.4 / demodicosis+Healthy 1.0; Hypersensitivity noise restricted to sigma 3-7; downscale_upscale ADOPTED from 033's optional extension (intermediate scale 0.25-0.5) because resolution loss was the #1 Phase-1 collapse mode.",
+    "10 disagreements logged and resolved toward label preservation: auto_augment None (032) beats randaugment-on (034) in primary arm; scale 0.2 (036) over 0.3 (031); hsv_s 0.2 over 0.25; hsv_v 0.25 over 0.4 (032's 0.4 documented as validated-safe expansion); flipud 0.0 globally; erasing 0.25 over stock 0.4; inert geometric keys not passed natively; ringworm-only any-angle rotation in optional tier-B.",
+    "Per-class exceptions are enforced ONLY in the offline tier (corruption menus/caps) - native classify applies one global policy per run; exceptions double as the spec for any future class-conditional custom-trainer pipeline."
+  ],
+  "metrics": {
+    "reports_merged": 7,
+    "exp004_arm_A": {"imgsz": 224, "scale": 0.2, "fliplr": 0.5, "flipud": 0.0, "auto_augment": null, "hsv_h": 0.01, "hsv_s": 0.2, "hsv_v": 0.25, "erasing": 0.25},
+    "offline_spec": {"output_tree": "datasets/train_robust_v1", "seed": 20260825, "selection_fraction": 0.2, "expected_added_images": 518, "corruptions": ["gaussian_blur", "gaussian_noise", "jpeg", "downscale_upscale"]},
+    "disagreements_resolved": 10,
+    "phase1_anchor_flip_rates": {"downscale-32": 0.697, "downscale-64": 0.636, "gaussian-blur": 0.576, "jpeg-q10": 0.333, "occlusion-25": 0.303}
+  },
+  "failures": [],
+  "evidence": [
+    "datasets/augmentation_policy.json (the named artifact, aug_policy_v1)",
+    "agent_results/agent-031.json, agent-032.json, agent-033.json, agent-034.json, agent-035.json, agent-036.json, agent-037.json (merged inputs)",
+    "agent_results/agent-028.json + agent-022.json (Wave-1 arbitration sources)",
+    "datasets/balance_report.json, datasets/label_audit.json, datasets/class_weights.json",
+    "karuna-oos-evaluation/robustness_report.json (real-world relevance anchor)"
+  ],
+  "confidence": 0.85,
+  "limitations": [
+    "Consolidation is reasoned, not empirically validated: no training runs were permitted in Wave 2a; arm A/B/C comparison on VALIDATION (Wave 2b) is the real test.",
+    "Conservative resolutions trade potential robustness headroom (hsv_v 0.4, scale 0.3, randaugment) for label safety; the expansion paths are documented in the policy.",
+    "Offline spec (train_robust_v1) is ungenerated and unvalidated against a live run; per-class menus reduce blur/downscale exposure for Fungal/Hypersensitivity, so those classes get less corruption-robustness training - an accepted conservative trade-off.",
+    "Per-class exceptions cannot be enforced by native ultralytics classify args; they bind only the offline tier and future custom-trainer work.",
+    "agent-036's grid covered 12 images; rare border-lesion crop failures at scale 0.2 cannot be excluded."
+  ]
+}

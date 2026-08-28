@@ -1,0 +1,46 @@
+{
+  "agent_id": "agent-020",
+  "objective": "Acquire ~50 screenshot/text/document OOD-negative images from Wikimedia Commons (categories Screenshots, Text, Documents, Signs, Posters) with full per-file provenance into datasets/ood_negatives/screenshots_text/.",
+  "inputs": [
+    "Wikimedia Commons API categorymembers + imageinfo extmetadata + Special:FilePath?width=640",
+    "datasets/contamination_check.py (agent-012, v1.0.0)",
+    "karuna_phase2/datasets/manifest_seed.json (reference, read-only; FINAL_HOLDOUT_B pixels never read)"
+  ],
+  "changes": [
+    "Created datasets/ood_negatives/screenshots_text/ with 60 RGB JPEG negatives (12 per bucket: Screenshots, Text, Documents, Signs, Posters)",
+    "Wrote provenance.jsonl (60 records: id, source_url, title, license, artist, download_utc, sha256, bytes, width, height, category)",
+    "Added fetch scripts agent_020_fetch.py and agent_020_fetch_resume.py (incremental/resumable, seed 42, 1 req/s, 3 retries, custom UA, CC/PD license allowlist, ID-domain title ban-list, >=20KB decoded-pixel floor, sha256+pHash within-corpus dedup)",
+    "Wrote contamination_report_agent020.json (gate verdict PASS)"
+  ],
+  "artifacts": [
+    "datasets/ood_negatives/screenshots_text/screenshots_text_0001.jpg ... screenshots_text_0060.jpg",
+    "datasets/ood_negatives/screenshots_text/provenance.jsonl",
+    "datasets/ood_negatives/screenshots_text/agent_020_fetch.py",
+    "datasets/ood_negatives/screenshots_text/agent_020_fetch_resume.py",
+    "datasets/ood_negatives/screenshots_text/contamination_report_agent020.json"
+  ],
+  "metrics": {
+    "images_kept": 60,
+    "per_bucket": {"Screenshots": 12, "Text": 12, "Documents": 12, "Signs": 12, "Posters": 12},
+    "licenses": {"CC BY-SA 4.0": 36, "Public domain": 8, "CC BY 4.0": 5, "CC0": 4, "CC BY-SA 3.0": 4, "CC BY 2.0": 3},
+    "corpus_bytes": 11732378,
+    "all_pil_decodable_rgb": true,
+    "sha256_verified": 60,
+    "contamination_exact_vs_phase2": 0,
+    "contamination_near_vs_phase2": 0,
+    "contamination_within_corpus": 0,
+    "contamination_gate": "PASS"
+  },
+  "seed": 42,
+  "dataset_version": "ood_negatives.screenshots_text.v1",
+  "model_version": "n/a",
+  "evaluation_version": "contamination_check.py v1.0.0",
+  "risks": [
+    "First fetch run timed out before writing JSONL; 51 orphan images were deleted and re-fetched with the crash-safe incremental script",
+    "Ambiguous-category members were skipped only via title ban-list + category scoping; agent-024 remains the enforcing near-duplicate gate",
+    "Commons category membership drifts over time; re-running the script may yield different candidates"
+  ],
+  "conclusion": "Delivered 60/60 licensed screenshot/text/document/sign/poster OOD negatives with complete provenance; all files PIL-verified RGB, sha256-consistent with JSONL, contamination gate vs phase-2 PASS (0 exact, 0 near).",
+  "status": "completed",
+  "timestamp": "2026-08-25T18:01:36Z"
+}

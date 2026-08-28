@@ -1,0 +1,352 @@
+{
+ "FINAL_HOLDOUT_FROZEN": true,
+ "frozen_utc": "2026-08-25T07:08:13.047520+00:00",
+ "holdout_id": "KARUNA-LEGACY-OOS-33",
+ "n_images": 33,
+ "dataset_hash_sha256": "8dbd58c91a567b67bbbf212ff548866736d1f97b2475245c9092c97f1bb6dc89",
+ "label_version": "1.0 (phase-1 ground_truth.json, single-rater, non-veterinarian)",
+ "provenance": "Models/New folder.zip + Models/5_6077903856606387784.zip (phase-1 evaluation set)",
+ "arms": {
+  "OOD": 31,
+  "in_dist": 2
+ },
+ "rules_after_freeze": [
+  "NO TRAINING on these images",
+  "NO THRESHOLD TUNING against their labels",
+  "NO MODEL SELECTION using their results",
+  "NO LABEL EDITING",
+  "NO DELETION of difficult samples"
+ ],
+ "images": [
+  {
+   "image_id": "KARUNA-OOS-0001",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Cats\\Cat-1.jpeg",
+   "rel_path": "Karuna/Cats/Cat-1.jpeg",
+   "sha256": "104c4a5d4f9cdb9e51971e5d09bf19c5931b41f4212d3ac3b282c445f5677068",
+   "bytes": 37032,
+   "eval_arm": "in_dist",
+   "gt_condition": "Skin disease / ringworm or mange (facial dermatosis, crusting, periocular alopecia)",
+   "gt_skin_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-OOS-0002",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Cats\\Cat-2.jpeg",
+   "rel_path": "Karuna/Cats/Cat-2.jpeg",
+   "sha256": "fa52557fc3e0f1869bf75eacf4612cabe5dbcbdb4662da187a00dfe652ae02e6",
+   "bytes": 35441,
+   "eval_arm": "OOD",
+   "gt_condition": "Broken/injured leg (bandaging in progress)",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0003",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Cats\\Cat-3.jpeg",
+   "rel_path": "Karuna/Cats/Cat-3.jpeg",
+   "sha256": "aa120c873a7ee9f2377550a7b43c03e1767e1c14325db30cb99402fb6035fcb2",
+   "bytes": 88769,
+   "eval_arm": "OOD",
+   "gt_condition": "Paw wound/infection",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0004",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Cats\\Cat-4.jpeg",
+   "rel_path": "Karuna/Cats/Cat-4.jpeg",
+   "sha256": "b3f6a20078120a1b296d75eaaa9ccbc8e871af03e7013fcb7d2b07fb7177c3bc",
+   "bytes": 90103,
+   "eval_arm": "OOD",
+   "gt_condition": "Ear infection (otitis externa)",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0006",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Dogs\\Dog-1.jpeg",
+   "rel_path": "Karuna/Dogs/Dog-1.jpeg",
+   "sha256": "d922baf5ddad84ac1317dc5faf6e8a9a52d9bf675613e3e1daf3919b1f272748",
+   "bytes": 43321,
+   "eval_arm": "in_dist",
+   "gt_condition": "Skin disease / mange (severe generalized dermatitis with alopecia, crusting, erythema)",
+   "gt_skin_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-OOS-0007",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Dogs\\Dog-2.jpeg",
+   "rel_path": "Karuna/Dogs/Dog-2.jpeg",
+   "sha256": "2d0a18a969ba2189891a6ffe90794bf3cec8cb2a3c2ed1a4007774dd79b8d463",
+   "bytes": 56485,
+   "eval_arm": "OOD",
+   "gt_condition": "Leg injury / fracture (bandaged leg)",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0008",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Dogs\\Dog-3.jpeg",
+   "rel_path": "Karuna/Dogs/Dog-3.jpeg",
+   "sha256": "cdf6b9032c2cc67bdedae4195e05cd74f4adaf7517d3715da34c90f94d7e74ab",
+   "bytes": 176500,
+   "eval_arm": "OOD",
+   "gt_condition": "Paw infection / wound (pad laceration)",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0009",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Dogs\\Dog-5.jpeg",
+   "rel_path": "Karuna/Dogs/Dog-5.jpeg",
+   "sha256": "538dd380797ca16e3de06791630c37a20de2c21353beef64aea6b505693ec7fb",
+   "bytes": 134759,
+   "eval_arm": "OOD",
+   "gt_condition": "Ear infection (severe otitis, inflamed canal)",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0011",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\Cows\\1.BRD.jpg",
+   "rel_path": "New folder/Cows/1.BRD.jpg",
+   "sha256": "3c846afe5e2fa36372f88c308a8979e2f45bbbda3ecbedbbc19a757db49fe95f",
+   "bytes": 17466,
+   "eval_arm": "OOD",
+   "gt_condition": "Bovine Respiratory Disease",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0012",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\Cows\\2.Mastitis.jpg",
+   "rel_path": "New folder/Cows/2.Mastitis.jpg",
+   "sha256": "5c5c705de8a5a348cbad423e6e7dcf715d0db694a7cf4bf45e1022924928238b",
+   "bytes": 36744,
+   "eval_arm": "OOD",
+   "gt_condition": "Mastitis",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0013",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\Cows\\3.Ketosis.jpg",
+   "rel_path": "New folder/Cows/3.Ketosis.jpg",
+   "sha256": "44f3fbdbbbff4d8b3f4c0a7a5913b37df86c25dd2185accfd78f3fa65ee69621",
+   "bytes": 18100,
+   "eval_arm": "OOD",
+   "gt_condition": "Ketosis",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0014",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\Cows\\4. Lameness (Claw Diseases).jpg",
+   "rel_path": "New folder/Cows/4. Lameness (Claw Diseases).jpg",
+   "sha256": "947813738ec1d673d62160ed64d2bb8bccd093f82aa0516d47bd597154e80e9a",
+   "bytes": 33272,
+   "eval_arm": "OOD",
+   "gt_condition": "Lameness / claw disease",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0015",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\Cows\\5. milkn fever.jpg",
+   "rel_path": "New folder/Cows/5. milkn fever.jpg",
+   "sha256": "452b497c626070af2586469d1f8acb14d0e24ac217c2dce092a6392d3c57e9a4",
+   "bytes": 42777,
+   "eval_arm": "OOD",
+   "gt_condition": "Milk fever",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0016",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\buffalo\\1. Hemorrhagic septicemia.jpg",
+   "rel_path": "New folder/buffalo/1. Hemorrhagic septicemia.jpg",
+   "sha256": "e3321582887947c002f857aa2cf617404e563e81cb4ad028e2ab82e76085d2fe",
+   "bytes": 8325,
+   "eval_arm": "OOD",
+   "gt_condition": "Hemorrhagic septicemia",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0017",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\buffalo\\2.  Foot and Mouth Disease (FMD).jpg",
+   "rel_path": "New folder/buffalo/2.  Foot and Mouth Disease (FMD).jpg",
+   "sha256": "c2b3037abe8e259ee66fc48ede27cc13dff9e0ab789052cf10e106731a95381d",
+   "bytes": 35173,
+   "eval_arm": "OOD",
+   "gt_condition": "Foot and Mouth Disease",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0018",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\buffalo\\3. mastitis.jpg",
+   "rel_path": "New folder/buffalo/3. mastitis.jpg",
+   "sha256": "8eb3e0a54084c24dbb1f58f8fc7556dcaf8717b71d965161973de67d55243c30",
+   "bytes": 19490,
+   "eval_arm": "OOD",
+   "gt_condition": "Mastitis",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0019",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\buffalo\\4. black quarter.jpg",
+   "rel_path": "New folder/buffalo/4. black quarter.jpg",
+   "sha256": "005c1ee4eec2b519e8efe1218092eff5ab9fd6aebe4a07f9453627e02890adc5",
+   "bytes": 29307,
+   "eval_arm": "OOD",
+   "gt_condition": "Black quarter",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0020",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\cat\\1. Feline Leukemia Virus (FeLV).jpg",
+   "rel_path": "New folder/cat/1. Feline Leukemia Virus (FeLV).jpg",
+   "sha256": "e44d31761b09f7c03a1ab7d67e260dc8d20b59dd59f8a179f6e45660feae1a98",
+   "bytes": 28637,
+   "eval_arm": "OOD",
+   "gt_condition": "Feline Leukemia Virus",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0021",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\cat\\2. Feline Immunodeficiency Virus (FIV).jpg",
+   "rel_path": "New folder/cat/2. Feline Immunodeficiency Virus (FIV).jpg",
+   "sha256": "19fa1896f6868f64f58b9db9f66e2e387bb7357c72394eb58c691641481e8241",
+   "bytes": 44615,
+   "eval_arm": "OOD",
+   "gt_condition": "Feline Immunodeficiency Virus",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0022",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\cat\\3. Feline Infectious Peritonitis (FIP).jpg",
+   "rel_path": "New folder/cat/3. Feline Infectious Peritonitis (FIP).jpg",
+   "sha256": "73469bad7c19d9a5c6752f9702a2ca5c8c179e8844c056d5736eab5cdb6e5c65",
+   "bytes": 25109,
+   "eval_arm": "OOD",
+   "gt_condition": "Feline Infectious Peritonitis",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0023",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\cat\\4.Panleukopenia.jpg",
+   "rel_path": "New folder/cat/4.Panleukopenia.jpg",
+   "sha256": "110366833dd9b770dffb09668ed10c5933d5c9696d50b6a01691ce9a328da212",
+   "bytes": 38160,
+   "eval_arm": "OOD",
+   "gt_condition": "Panleukopenia",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0024",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\cat\\5. Upper Respiratory Infection (URI).webp",
+   "rel_path": "New folder/cat/5. Upper Respiratory Infection (URI).webp",
+   "sha256": "65e7dd42383ac2b1646a898cf893e1301b776a62314403a807f5accf99746687",
+   "bytes": 37658,
+   "eval_arm": "OOD",
+   "gt_condition": "Upper Respiratory Infection",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0025",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\dogs\\1. parvovirus.jpg",
+   "rel_path": "New folder/dogs/1. parvovirus.jpg",
+   "sha256": "c08c62633da202498bc51b503f0e74a6c0d6574817b2b2dbae4ed822c7618699",
+   "bytes": 11929,
+   "eval_arm": "OOD",
+   "gt_condition": "Canine parvovirus",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0026",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\dogs\\2. lyme.jpg",
+   "rel_path": "New folder/dogs/2. lyme.jpg",
+   "sha256": "e38aa958dd2be33cda330c2638ededda2456fd3ee55a848578d20166e135df82",
+   "bytes": 20565,
+   "eval_arm": "OOD",
+   "gt_condition": "Lyme disease",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0027",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\dogs\\3.distemper.jpg",
+   "rel_path": "New folder/dogs/3.distemper.jpg",
+   "sha256": "89e286d114996939cbeca557d223d90a33ee941ab6c28be4d22b4884918ce997",
+   "bytes": 12033,
+   "eval_arm": "OOD",
+   "gt_condition": "Canine distemper",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0028",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\pig\\1. African Swine Fever.jpg",
+   "rel_path": "New folder/pig/1. African Swine Fever.jpg",
+   "sha256": "59c62270136788ef267a3b43e651b6de9b6d9bc7d90f5fdec3821510ea4b0740",
+   "bytes": 53468,
+   "eval_arm": "OOD",
+   "gt_condition": "African Swine Fever",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0029",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\pig\\2. Swine Influenza.jpg",
+   "rel_path": "New folder/pig/2. Swine Influenza.jpg",
+   "sha256": "2953f00b58ec3a7bcb2c02e9afc8609b0cd4d3715dd57b57d0a20685dfc12cba",
+   "bytes": 43126,
+   "eval_arm": "OOD",
+   "gt_condition": "Swine Influenza",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0030",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\pig\\3. Porcine Reproductive and Respiratory Syndrome (PRRS).jpg",
+   "rel_path": "New folder/pig/3. Porcine Reproductive and Respiratory Syndrome (PRRS).jpg",
+   "sha256": "d80a1e8629e651e6a6cce24a871a474118fc78d39680d15f859a1778b5889c14",
+   "bytes": 21914,
+   "eval_arm": "OOD",
+   "gt_condition": "PRRS",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0031",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\pig\\4. Erysipelas.jpg",
+   "rel_path": "New folder/pig/4. Erysipelas.jpg",
+   "sha256": "0adbeda41351b82eb5ea85bb032927d3f6069f221abf8856cf05d771e96fc411",
+   "bytes": 18802,
+   "eval_arm": "OOD",
+   "gt_condition": "Swine erysipelas",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0032",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\pig\\5. Gl\u00e4sser's Disease.jpg",
+   "rel_path": "New folder/pig/5. Gl\u00c3\u00a4sser's Disease.jpg",
+   "sha256": "cd41520672f972529ea52bff84b135c59a96a9674295dfccabe8afab6e3a256c",
+   "bytes": 11144,
+   "eval_arm": "OOD",
+   "gt_condition": "Gl\u00c3\u00a4sser's Disease",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0033",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\sheep\\1. scrapie.jpg",
+   "rel_path": "New folder/sheep/1. scrapie.jpg",
+   "sha256": "6489664afc07540ab082ebfe8d5b9e4b59bd30fe7d7334e37c0b0ad861f54383",
+   "bytes": 33876,
+   "eval_arm": "OOD",
+   "gt_condition": "Scrapie",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0034",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\sheep\\2. Foot Rot.jpg",
+   "rel_path": "New folder/sheep/2. Foot Rot.jpg",
+   "sha256": "9844bfa9f8635281a45bbdc36f4fbe26444589d053e09e13b473cf0fda948dcc",
+   "bytes": 14159,
+   "eval_arm": "OOD",
+   "gt_condition": "Foot rot",
+   "gt_skin_class": null
+  },
+  {
+   "image_id": "KARUNA-OOS-0035",
+   "source_path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\sheep\\3. Blue Tongue.jpg",
+   "rel_path": "New folder/sheep/3. Blue Tongue.jpg",
+   "sha256": "94cc20ad043a395037ece61b913f7ad08d0a0488423999ba6b796de93292b553",
+   "bytes": 57546,
+   "eval_arm": "OOD",
+   "gt_condition": "Bluetongue",
+   "gt_skin_class": null
+  }
+ ]
+}

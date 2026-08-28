@@ -1,0 +1,62 @@
+{
+  "agent_id": "agent-072",
+  "task": "Statistical Validation (calibration): 10-bin reliability table, ECE, MCE, Brier, overconfidence index for binary task correct=(top1 != 'Healthy'); owner of calibration_report.json; cross-check of agent-057",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:12:06Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "Binary diseased-detection accuracy = 23/33 = 0.696970; 10/33 (30.3%) false-reassurance 'Healthy' calls.",
+    "ECE = 0.367049, MCE = 0.726496, Brier = 0.306142 (10 uniform bins over [0,1]) — severe miscalibration for a safety-relevant binary task.",
+    "Overconfidence index = -0.110063: aggregate mean confidence (0.586907) is BELOW binary accuracy (0.696970), i.e. mildly underconfident overall — but this aggregate hides the dangerous pattern.",
+    "Calibration is inverted where it matters: the 10 'Healthy' errors carry HIGHER mean confidence (0.640648) than the 23 correct disease-flag calls (0.563541); 8/10 errors exceed 0.5 confidence, max 0.895564 (KARUNA-OOS-0033, Scrapie).",
+    "Low-confidence predictions are far better than claimed (bins 0.2-0.5: empirical correctness 0.78-1.00, n=15); high mid-confidence bins are miscalibrated downward (0.6-0.7 bin accuracy 0.25, n=4; 0.8-0.9 bin accuracy 0.571, n=7).",
+    "Cross-check of agent-057.json: all shared numbers match — ECE 0.367049, mean confs 0.586907/0.640648/0.563541, detection rate 0.696970, all 10 bin counts/mean confs/empirical correctness identical. Only trivial rounding: their MCE 0.726495 vs mine 0.726496 (same value 0.7264955 rounded differently at the 6th decimal). No substantive discrepancy."
+  ],
+  "metrics": {
+    "n_samples": 33,
+    "n_correct_avoided_healthy": 23,
+    "n_false_reassurance_healthy": 10,
+    "binary_accuracy": 0.69697,
+    "mean_confidence": 0.586907,
+    "overconfidence_index_mean_conf_minus_acc": -0.110063,
+    "ECE_10bin": 0.367049,
+    "MCE_10bin": 0.726496,
+    "brier_score": 0.306142,
+    "mean_conf_when_correct": 0.563541,
+    "mean_conf_when_healthy_error": 0.640648,
+    "max_conf_healthy_error": 0.895564,
+    "n_healthy_errors_conf_gt_0.5": 8,
+    "reliability_table_10bin": [
+      {"bin": 1, "range": [0.0, 0.1], "count": 0, "mean_confidence": null, "empirical_correctness": null},
+      {"bin": 2, "range": [0.1, 0.2], "count": 0, "mean_confidence": null, "empirical_correctness": null},
+      {"bin": 3, "range": [0.2, 0.3], "count": 2, "mean_confidence": 0.273504, "empirical_correctness": 1.0},
+      {"bin": 4, "range": [0.3, 0.4], "count": 9, "mean_confidence": 0.350828, "empirical_correctness": 0.777778},
+      {"bin": 5, "range": [0.4, 0.5], "count": 4, "mean_confidence": 0.480556, "empirical_correctness": 1.0},
+      {"bin": 6, "range": [0.5, 0.6], "count": 3, "mean_confidence": 0.554629, "empirical_correctness": 0.333333},
+      {"bin": 7, "range": [0.6, 0.7], "count": 4, "mean_confidence": 0.640174, "empirical_correctness": 0.25},
+      {"bin": 8, "range": [0.7, 0.8], "count": 1, "mean_confidence": 0.729451, "empirical_correctness": 1.0},
+      {"bin": 9, "range": [0.8, 0.9], "count": 7, "mean_confidence": 0.859384, "empirical_correctness": 0.571429},
+      {"bin": 10, "range": [0.9, 1.0], "count": 3, "mean_confidence": 0.923839, "empirical_correctness": 1.0}
+    ],
+    "agent057_crosscheck": {
+      "ece_match": true,
+      "mce_diff": "0.726495 vs 0.726496 (rounding at 6th decimal of identical value)",
+      "mean_confidences_match": true,
+      "reliability_table_match": true,
+      "discrepancy": null
+    }
+  },
+  "failures": [],
+  "evidence": [
+    "karuna-oos-evaluation/predictions.jsonl (canonical baseline, 33 records, read-only)",
+    "karuna-oos-evaluation/calibration_report.json (deliverable written by agent-072)",
+    "karuna-oos-evaluation/agent_results/agent-057.json (read-only cross-check)"
+  ],
+  "confidence": 0.97,
+  "limitations": [
+    "n=33 (in-dist n=2): per-bin counts of 1-9 give very wide binomial CIs; ECE/MCE/Brier are descriptive point estimates, not inferential. One sample moving bins can shift ECE by ~0.02.",
+    "MCE is driven by a 2-sample bin (0.2-0.3) and is inherently unstable.",
+    "Binary correctness only means 'did not say Healthy'; 31/33 cases are OOD with no valid label in the 6-class space, so this measures false-reassurance behavior, not conventional in-distribution calibration.",
+    "Baseline is fully deterministic (20/20 identical runs), so there is no run-variance component in confidence; metrics reflect the single deterministic operating point."
+  ]
+}

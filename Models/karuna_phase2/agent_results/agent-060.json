@@ -1,0 +1,56 @@
+{
+ "agent_id": "agent-060",
+ "task": "Team G: fit class-conditional Mahalanobis OOD model (per-class means + shared covariance, Ledoit-Wolf shrinkage) on 1280-d embeddings of a stratified 600-image TRAIN_CLEAN sample (100/class, seed 42) using skin_classifier_v2.pt; score all 432 CALIBRATION images with min class Mahalanobis distance; analyze distance distribution and misclassification relationship.",
+ "status": "completed",
+ "timestamp": "2026-08-25T13:36:09Z",
+ "samples_evaluated": 1032,
+ "findings": [
+  "Extracted 1280-d penultimate embeddings with skin_classifier_v2.pt (sha256 f1206e0f...77ed8d, verified) for 600 stratified TRAIN_CLEAN images (100/class, seed 42) and all 432 CALIBRATION images.",
+  "Ledoit-Wolf shrinkage on class-centered train embeddings = 0.0871; per-class means (6x1280) and shared precision (1280x1280) saved to ood/mahalanobis_model.npz.",
+  "CALIBRATION min-distance distribution: mean 42.65, std 9.18, median 42.31, p95 57.30, p99 63.26, max 81.51. TRAIN min-distance: mean 21.46, std 1.78, p95 23.48, max 24.44.",
+  "Calibration distances are ~2x train distances (mean 42.65 vs 21.46): expected finite-sample inflation when fitting a 1280-d covariance on only 600 samples; thresholds must be fit on CALIBRATION, not TRAIN, percentiles.",
+  "Misclassified CALIBRATION images (52/432, acc 0.8796) do NOT have higher Mahalanobis distances: mean 40.90 vs 42.89 for correct; point-biserial r = -0.070 (p = 0.144, not significant); one-sided Mann-Whitney p = 0.573; AUROC(distance -> misclassification) = 0.492 (chance).",
+  "Conclusion: min Mahalanobis distance separates OOD-style shift (train vs cal gap) but is useless as an error/misclassification predictor on in-distribution data; use it only for OOD/abstention gating, not confidence estimation."
+ ],
+ "metrics": {
+  "model_sha256": "f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d",
+  "n_train_embeddings": 600,
+  "n_calibration_scored": 432,
+  "ledoit_wolf_shrinkage": 0.0871,
+  "calibration_accuracy": 0.8796,
+  "train_dist_mean": 21.462,
+  "train_dist_std": 1.775,
+  "train_dist_p95": 23.476,
+  "train_dist_max": 24.441,
+  "cal_dist_mean": 42.651,
+  "cal_dist_std": 9.185,
+  "cal_dist_median": 42.314,
+  "cal_dist_p25": 36.569,
+  "cal_dist_p75": 48.618,
+  "cal_dist_p90": 54.838,
+  "cal_dist_p95": 57.295,
+  "cal_dist_p99": 63.257,
+  "cal_dist_min": 13.984,
+  "cal_dist_max": 81.511,
+  "cal_correct_dist_mean": 42.89,
+  "cal_misclassified_dist_mean": 40.904,
+  "n_misclassified": 52,
+  "point_biserial_r": -0.0704,
+  "point_biserial_p": 0.1442,
+  "mannwhitney_p_one_sided_greater": 0.5731,
+  "auroc_dist_predicts_misclassification": 0.4922
+ },
+ "failures": [],
+ "evidence": [
+  "ood/mahalanobis_model.npz",
+  "ood/mahalanobis_calibration_scores.json",
+  "agent_results/agent-060.json"
+ ],
+ "confidence": 0.95,
+ "limitations": [
+  "Covariance fit on 600 samples in 1280-d space (100/class); even with Ledoit-Wolf shrinkage, held-out distances are inflated ~2x vs train, so OOD thresholds must be calibrated on CALIBRATION scores, not train.",
+  "Mahalanobis distance does not predict misclassification on in-distribution calibration data (AUROC 0.492); it is an OOD/shift signal only.",
+  "Train sample (600) not the full 2584 TRAIN_CLEAN; full-data fit could reduce the train/cal distance gap.",
+  "No true OOD image set scored here; discrimination against real OOD inputs is untested by this agent."
+ ]
+}

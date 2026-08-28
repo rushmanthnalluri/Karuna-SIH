@@ -1,0 +1,31 @@
+{
+  "method": "agent-007 visual inspection of the first 20 seed-42-sampled train_clean/Healthy images (idx 100-119 in manifest.csv); no agent-004/005/006 audit files were present at run time",
+  "categories": {
+    "full_body": "whole (or nearly whole) animal visible, often with scene context (street, field, people)",
+    "portrait": "head/face/shoulders framing",
+    "closeup": "skin/fur texture fills the frame, no whole animal",
+    "invalid": "content not classifiable (near-black frame)"
+  },
+  "labels": {
+    "100": "portrait",
+    "101": "portrait",
+    "102": "full_body",
+    "103": "portrait",
+    "104": "full_body",
+    "105": "portrait",
+    "106": "closeup",
+    "107": "closeup",
+    "108": "full_body",
+    "109": "full_body",
+    "110": "full_body",
+    "111": "portrait",
+    "112": "full_body",
+    "113": "full_body",
+    "114": "invalid",
+    "115": "full_body",
+    "116": "closeup",
+    "117": "full_body",
+    "118": "full_body",
+    "119": "full_body"
+  }
+}

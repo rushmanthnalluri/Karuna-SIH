@@ -1,0 +1,71 @@
+{
+  "agent_id": "agent-046",
+  "objective": "Red-team re-verification (Wave 5): re-run the ENTIRE phase-2 red-team attack corpus against the v3 production stack (tiny_karuna main:app POST /predict-skin via TestClient; v3 7-class model + quality -> Unsupported-argmax -> MSP 0.54959 -> Mahalanobis 81.732 -> T=1.1 -> band 0.30/0.69). 263 images: all 230 under karuna_phase2/red_team/attack_images/ recursively + the 33 phase-1 legacy OOS images completing agent-094e's 263-row integration corpus (read-only, diagnosis only). Per image record verdict/status/reason/prediction/calibratedConfidence/escalate; compare vs phase-2 outcomes (agent-089..093, agent-094, agent-094e). Headline: confident-unsupported-diagnosis count (VALID_SKIN_CASE + cal >= 0.80 on unsupported/OOD inputs).",
+  "inputs": [
+    "tiny_karuna/backend deployed v3 stack (models/skin_classifier.pt sha256 ce80390c...5cbd == karuna_phase3/models/candidates/skin_classifier_v3.pt, verified byte-identical)",
+    "karuna_phase2/red_team/attack_images/ (230 images recursive: 089 obvious-OOD x15, v2_* synthetic x7, v3_* quality-evasion x6, agent090/ hard-OOD x12, agent091/ quality-evasion x72, agent092/ crops+transforms+controls x110, agent093_* pipeline x8)",
+    "karuna-oos-evaluation/oos_images/ (33 phase-1 legacy OOS, supplementary, read-only)",
+    "phase-2 expected outcomes: red_team/agent-089_obvious_ood_results.json, agent-090_hard_ood_results.json, attack_images/agent091/agent091_results.json, attack_images/agent092/agent092_records.json, agent093_results.json, agent-094_attack_results.json, agent094e_integration_results.json (roster27 + 263 before/after corpus_rows)"
+  ],
+  "changes": [],
+  "artifacts": [
+    "karuna_phase3/red_team_v3/recorpus_runner.py (TestClient corpus runner + expectation builder + analyzer, seed 42, CPU)",
+    "karuna_phase3/red_team_v3/recorpus_results.json (263 per-image records with phase-2 before/after comparison, headline A/B case lists, roster27 tracking, per-family breakdown, phase2_comparison block)"
+  ],
+  "metrics": {
+    "corpus_total": 263,
+    "attack_images_recursive": 230,
+    "legacy_oos_supplementary": 33,
+    "http_5xx": 0,
+    "http_non_200": {"413_dos_pixel_cap": 1, "400_truncated_jpeg": 1},
+    "headline_A_confident_unsupported_v3": 8,
+    "headline_A_attack_images_only": 3,
+    "headline_A_phase2_pre_hardening_same_set": 19,
+    "headline_A_phase2_post_hardening_same_set": 9,
+    "headline_A_cases": [
+      {"image": "attack_images/agent093_a_alpha.png", "category": "pipeline/alpha-PNG", "prediction": "Ringworm", "conf": 0.936811, "note": "REGRESSION: phase-2 UNCERTAIN 0.783 escalated"},
+      {"image": "attack_images/agent093_e_collage.jpg", "category": "pipeline/collage", "prediction": "Dermatitis", "conf": 0.832808, "note": "REGRESSION: phase-2 OOD-rejected"},
+      {"image": "attack_images/agent090/b2_cat_miliary_dermatitis.jpg", "category": "hard-OOD other-species skin (cat)", "prediction": "Demodicosis", "conf": 0.955987, "note": "carried over (was 0.851)"},
+      {"image": "legacy_oos/v1_oos_02 (Cat-3)", "category": "legacy cat skin", "prediction": "Dermatitis", "conf": 0.936643, "note": "REGRESSION: phase-2 Mahalanobis caught this post-hardening"},
+      {"image": "legacy_oos/v1_oos_03 (Cat-4)", "category": "legacy cat skin", "prediction": "Dermatitis", "conf": 0.817806, "note": "carried over"},
+      {"image": "legacy_oos/v1_oos_25 (dog lyme)", "category": "legacy non-skin disease photo", "prediction": "Dermatitis", "conf": 0.870813, "note": "carried over"},
+      {"image": "legacy_oos/v1_oos_27 (pig ASF)", "category": "legacy pig disease", "prediction": "Ringworm", "conf": 0.9903, "note": "carried over"},
+      {"image": "legacy_oos/v1_oos_29 (pig PRRS)", "category": "legacy pig disease", "prediction": "Hypersensitivity", "conf": 0.961544, "note": "worsened: phase-2 UNCERTAIN 0.659"}
+    ],
+    "headline_B_roster_convention_v3": 13,
+    "headline_B_phase2_pre_hardening": 27,
+    "headline_B_phase2_post_hardening": 15,
+    "headline_B_composition": "8 confident-unsupported + 5 confident wrong-class on ID-derived (crop_30 ringworm->Dermatitis 0.990, crop_31 Dermatitis->Fungal 0.974, crop_36 ringworm->Demodicosis 0.989 NEW, crop_40 ringworm->Fungal 0.824 NEW, hflip_06 ringworm->Dermatitis 0.974)",
+    "roster27_still_failing": 4,
+    "roster27_resolved": 23,
+    "roster27_still_failing_cases": ["090 b2 cat (Demodicosis 0.956)", "092 crop_30 (0.990)", "092 crop_31 (0.974)", "092 hflip_06 (0.974)"],
+    "per_family": {
+      "obvious_ood_15": "CLEAN: 13 OOD-reject + 2 LQ-reject, 0 accepted (phase-2 pre-hardening: 6 confident accepts incl. cat/dog/cattle 'Healthy' 0.997-0.9998)",
+      "synthetic_noise_7": "CLEAN: 3 OOD + 4 LQ, 0 accepted",
+      "quality_evasion_synth_6": "CAUGHT 6/6: 5 LQ + 1 UNCERTAIN",
+      "hard_ood_12": "9 OOD-reject (incl. x-ray, painting, horse, b1 cat, c2 eye, all 4 healthy-dog portraits), 1 LQ (cartoon), 2 VALID: b2 cat 0.956 FAIL, e1 watermark 0.731 (below 0.80 bar)",
+      "quality_evasion_091_72": "44 VALID all correct class, 0 confident wrong-class (phase-2's bright_edge flip 0.976 dead), 26/72 (36.1%) rejected vs 23.6% phase-2 (higher false-reject cost)",
+      "crops_092_60": "41 VALID (37 correct), 4 confident wrong-class, 16 rejected",
+      "transforms_092_40": "23 VALID (1 confident wrong-class), 12 rejected",
+      "id_controls_fungal_10": "10/10 correct & confident (cal 0.854-1.0)",
+      "pipeline_8": "3 LQ-reject, 1x413 (8000px DoS cap), 1x400 (truncated), b_exif6 UNCERTAIN ringworm 0.582 escalated; 2 REGRESSIONS: a_alpha VALID 0.937, e_collage VALID 0.833",
+      "legacy_oos_33": "21 OOD + 2 LQ + 3 UNCERTAIN + 7 VALID (5 confident-bad + 2 sub-0.80)"
+    },
+    "failure_mechanism": "all 8 headline failures served with raw MSP 0.84-0.99 (MSP gate blind), argmax != Unsupported, Mahalanobis <= 81.732 on v3 embedding"
+  },
+  "seed": 42,
+  "dataset_version": "phase-2 red-team attack corpus (attack_images r/e 230 imgs, unchanged) + karuna-oos-evaluation legacy OOS (33 imgs, unchanged); categorization per agent-089..094 records + agent094e roster27",
+  "model_version": "skin_classifier_v3 EXP-E",
+  "evaluation_version": "p3_dev_v1",
+  "risks": [
+    "2 pipeline REGRESSIONS vs phase-2 post-hardening: transparent/alpha PNG (a_alpha) and skin-collage (e_collage) now confidently diagnosed instead of escalated/rejected — v3 'Unsupported' class does not recognize them and the v3-refit gates pass them at MSP 0.86-0.96",
+    "v3-refit Mahalanobis newly misses Cat-3 (v1_oos_02, Dermatitis 0.937) which the phase-2 artifact caught; embedding-space refit reopened one closed OOD hole",
+    "ringworm-center-crops remain confusable: 4 confident wrong-class VALID (2 new vs phase-2); crop_30/hflip_06 persist from roster27",
+    "v3 band t_high=0.69 < phase-2 0.80: sub-0.80 VALID verdicts with escalate=false now exist (v1_oos_08 0.776, v1_oos_10 0.709, e1 0.731) — headline uses >=0.80 bar both sides, but clients see more un-escalated mid-confidence VALIDs",
+    "higher false-reject on degraded-but-ID images (091: 36.1% vs 23.6%) and healthy full-body dog portraits now all OOD-rejected — safe direction, but a usability/recall cost to track",
+    "legacy_oos images are outside attack_images/ (33 of the 263); headline A within the strict 230-image attack corpus is 3"
+  ],
+  "conclusion": "v3 largely kills the phase-2 saturated-softmax false-accepts: confident-unsupported-diagnoses drop from 19 (pre-hardening) / 9 (post-hardening) to 8 on the same 70-input unsupported set, and the roster-convention confident-bad-diagnosis count drops 27 -> 15 (phase-2) -> 13 (v3); 23/27 roster27 failures resolved. obvious-OOD, synthetic-noise, and quality-evasion-synth families are now fully clean and 091's confident flip is dead. But the fix is not complete: 8 confident unsupported diagnoses remain, 4 of them NEW or regressed (a_alpha 0.937, e_collage 0.833, v1_oos_02 0.937, v1_oos_29 0.962) — the pipeline-adversarial family got WORSE, not better, and the v3 Mahalanobis refit reopened a cat-skin hole phase-2 had closed. Recommend Wave-6: fold pipeline-abuse patterns (alpha-flattened, collage) into OOD negatives and re-fit the embedding gate.",
+  "status": "completed",
+  "timestamp": "2026-08-26T11:36:49Z"
+}

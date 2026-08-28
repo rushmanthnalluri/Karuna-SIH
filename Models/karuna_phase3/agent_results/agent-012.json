@@ -1,0 +1,46 @@
+{
+  "agent_id": "agent-012",
+  "objective": "Phase-3 lineage + contamination tooling: write datasets/lineage.md skeleton (phase-1 origin, phase-2 recovery/cleaning, phase-3 OOD-negative acquisition [TBF], curation actions [TBF], experiment usage, hash references) and a reusable contamination checker datasets/contamination_check.py gating every phase-3 dataset addition (exact-dup sha256 + near-dup pHash<=8, between new corpus and existing role splits and within the new corpus).",
+  "inputs": [
+    "karuna_phase2/datasets/manifest_seed.json (4315 entries: image_id, rel, path, class, role, sha256, bytes)",
+    "karuna_phase2/datasets/lineage_report.json (KARUNA-P2-LINEAGE-001, agent-009)",
+    "karuna_phase2/datasets/dataset_hashes.json (agent-008 role aggregates)",
+    "karuna_phase2/datasets/train_clean_manifest.json (TRAIN_CLEAN_v2, 2584 imgs)",
+    "karuna_phase2/datasets/train_bal_manifest.json (TRAIN_BAL_v1)",
+    "karuna_phase2/datasets/label_audit.json (agent-020 advisory flags)",
+    "karuna_phase2/datasets/train_clean/Healthy/*.jpg (2 files copied to temp dir for gate smoke test only)"
+  ],
+  "changes": [
+    "Created karuna_phase3/datasets/lineage.md: living lineage skeleton; phase-1 origin and phase-2 recovery/cleaning pre-filled from verified phase-2 records; phase-3 OOD-negative acquisition and curation actions sections left as [TO BE FILLED] with required-field templates; experiment usage table (phase-1 baseline, EXP-007, TBF phase-3 rows); full hash-reference table; gates every phase-3 addition on contamination_check.py.",
+    "Created karuna_phase3/datasets/contamination_check.py v1.0.0: CLI gate + library. Exact-dup (sha256) vs all manifest roles without reading reference images; near-dup (imagehash pHash Hamming <=8) vs reference via --phash-cache or on-the-fly computation; within-corpus exact+near-dup detection; aggregate sha256 per phase-2 convention; JSON report; exit 0=PASS/1=FAIL/2=error. Sealed FINAL_HOLDOUT_B excluded from pixel reads by default (--exclude-roles). __main__ demo on 10 synthetic seed-42 images with planted collisions."
+  ],
+  "artifacts": [
+    "karuna_phase3/datasets/lineage.md",
+    "karuna_phase3/datasets/contamination_check.py",
+    "karuna_phase3/agent_results/agent-012.json"
+  ],
+  "metrics": {
+    "manifest_entries_indexed": 4315,
+    "manifest_roles": {"TRAIN": 3022, "VALIDATION": 428, "CALIBRATION": 432, "FINAL_HOLDOUT_B": 433},
+    "demo_synthetic_images": 10,
+    "demo_planted_collisions_found": {"exact_vs_reference": 1, "exact_within_corpus": 1, "near_vs_reference": 1, "near_within_corpus": 1},
+    "demo_result": "PASSED",
+    "smoke_test_copied_train_clean_images_detected": 2,
+    "smoke_test_verdict_dirty_corpus": "FAIL (exit 1, correct)",
+    "smoke_test_verdict_clean_corpus": "PASS (exit 0, correct)",
+    "sealed_holdout_reads": 0
+  },
+  "seed": 42,
+  "dataset_version": "phase-2 manifest_seed.json (4315 imgs; grand aggregate 5ac0f0dbf2a31dd2a692826a822fe70001713a4f3e6b176c9ae19594f9a30a12); TRAIN_CLEAN_v2 7e302be58cbd1fedb4c625397596fba09d53d75520ddabfd55e95d74199e1aa0",
+  "model_version": "n/a (no model training/evaluation in this assignment)",
+  "evaluation_version": "contamination_check.py v1.0.0 (sha256 exact-dup; imagehash 4.3.2 pHash Hamming <=8 near-dup)",
+  "risks": [
+    "Reference pHash coverage vs FINAL_HOLDOUT_B is impossible without reading sealed images; near-dup vs holdout is only enforceable if an authorized process supplies a pHash cache (--phash-cache). Exact-dup vs holdout is covered via manifest sha256.",
+    "lineage.md phase-3 sections are placeholders; downstream agents must fill them and attach gate reports or the lineage chain is incomplete.",
+    "pHash<=8 near-dup threshold inherited from phase-2 convention; threshold sensitivity not re-validated this wave.",
+    "TRAIN_BAL_v1 aggregate sha256 not yet confirmed in lineage.md (marked for confirmation on first use)."
+  ],
+  "conclusion": "Tooling delivered and verified. lineage.md skeleton records the full phase-1/phase-2 provenance chain with hash references and reserves templated sections for phase-3 OOD-negative acquisition and curation. contamination_check.py passed its 10-image synthetic demo (all 4 planted collision types found) and a real-manifest smoke test (2 copied train_clean images flagged as exact dups vs TRAIN role, exit 1; clean corpus PASS, exit 0), reading zero sealed-holdout images. The gate is ready to vet every phase-3 dataset addition.",
+  "status": "completed",
+  "timestamp": "2026-08-25T16:46:04Z"
+}

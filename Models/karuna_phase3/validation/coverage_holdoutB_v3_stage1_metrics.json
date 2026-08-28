@@ -1,0 +1,168 @@
+{
+ "overall": {
+  "n": 433,
+  "valid": 312,
+  "uncertain": 19,
+  "rejected": 102,
+  "http_errors": 0,
+  "coverage_valid": 0.720554,
+  "escalation_rate": 0.04388,
+  "rejection_rate": 0.235566,
+  "acceptance_rate": 0.764434,
+  "accuracy_on_valid": 0.961538,
+  "accuracy_on_accepted": 0.939577,
+  "system_accuracy_rejected_wrong": 0.718245,
+  "reject_layers": {
+   "R3_msp": 12,
+   "R2_unsupported_class": 53,
+   "R1_quality": 37
+  },
+  "quality_failed_checks": {
+   "BLUR": 30,
+   "UNDEREXPOSED": 4,
+   "OVEREXPOSED": 7,
+   "HIGHLIGHT_CLIPPED": 2
+  }
+ },
+ "per_class": {
+  "Dermatitis": {
+   "n": 66,
+   "valid": 57,
+   "uncertain": 5,
+   "rejected": 4,
+   "http_errors": 0,
+   "coverage_valid": 0.863636,
+   "escalation_rate": 0.075758,
+   "rejection_rate": 0.060606,
+   "acceptance_rate": 0.939394,
+   "accuracy_on_valid": 0.894737,
+   "accuracy_on_accepted": 0.854839,
+   "system_accuracy_rejected_wrong": 0.80303,
+   "reject_layers": {
+    "R3_msp": 1,
+    "R2_unsupported_class": 2,
+    "R1_quality": 1
+   },
+   "quality_failed_checks": {
+    "BLUR": 1,
+    "UNDEREXPOSED": 1
+   }
+  },
+  "Fungal_infections": {
+   "n": 54,
+   "valid": 34,
+   "uncertain": 6,
+   "rejected": 14,
+   "http_errors": 0,
+   "coverage_valid": 0.62963,
+   "escalation_rate": 0.111111,
+   "rejection_rate": 0.259259,
+   "acceptance_rate": 0.740741,
+   "accuracy_on_valid": 0.941176,
+   "accuracy_on_accepted": 0.9,
+   "system_accuracy_rejected_wrong": 0.666667,
+   "reject_layers": {
+    "R2_unsupported_class": 4,
+    "R3_msp": 2,
+    "R1_quality": 8
+   },
+   "quality_failed_checks": {
+    "OVEREXPOSED": 2,
+    "BLUR": 6,
+    "UNDEREXPOSED": 2
+   }
+  },
+  "Healthy": {
+   "n": 69,
+   "valid": 5,
+   "uncertain": 0,
+   "rejected": 64,
+   "http_errors": 0,
+   "coverage_valid": 0.072464,
+   "escalation_rate": 0.0,
+   "rejection_rate": 0.927536,
+   "acceptance_rate": 0.072464,
+   "accuracy_on_valid": 1.0,
+   "accuracy_on_accepted": 1.0,
+   "system_accuracy_rejected_wrong": 0.072464,
+   "reject_layers": {
+    "R1_quality": 22,
+    "R2_unsupported_class": 42
+   },
+   "quality_failed_checks": {
+    "BLUR": 17,
+    "OVEREXPOSED": 5,
+    "HIGHLIGHT_CLIPPED": 2,
+    "UNDEREXPOSED": 1
+   }
+  },
+  "Hypersensitivity": {
+   "n": 29,
+   "valid": 19,
+   "uncertain": 1,
+   "rejected": 9,
+   "http_errors": 0,
+   "coverage_valid": 0.655172,
+   "escalation_rate": 0.034483,
+   "rejection_rate": 0.310345,
+   "acceptance_rate": 0.689655,
+   "accuracy_on_valid": 1.0,
+   "accuracy_on_accepted": 1.0,
+   "system_accuracy_rejected_wrong": 0.689655,
+   "reject_layers": {
+    "R2_unsupported_class": 3,
+    "R1_quality": 4,
+    "R3_msp": 2
+   },
+   "quality_failed_checks": {
+    "BLUR": 4
+   }
+  },
+  "demodicosis": {
+   "n": 100,
+   "valid": 98,
+   "uncertain": 1,
+   "rejected": 1,
+   "http_errors": 0,
+   "coverage_valid": 0.98,
+   "escalation_rate": 0.01,
+   "rejection_rate": 0.01,
+   "acceptance_rate": 0.99,
+   "accuracy_on_valid": 1.0,
+   "accuracy_on_accepted": 1.0,
+   "system_accuracy_rejected_wrong": 0.99,
+   "reject_layers": {
+    "R1_quality": 1
+   },
+   "quality_failed_checks": {
+    "BLUR": 1
+   }
+  },
+  "ringworm": {
+   "n": 115,
+   "valid": 99,
+   "uncertain": 6,
+   "rejected": 10,
+   "http_errors": 0,
+   "coverage_valid": 0.86087,
+   "escalation_rate": 0.052174,
+   "rejection_rate": 0.086957,
+   "acceptance_rate": 0.913043,
+   "accuracy_on_valid": 0.959596,
+   "accuracy_on_accepted": 0.933333,
+   "system_accuracy_rejected_wrong": 0.852174,
+   "reject_layers": {
+    "R3_msp": 7,
+    "R2_unsupported_class": 2,
+    "R1_quality": 1
+   },
+   "quality_failed_checks": {
+    "BLUR": 1
+   }
+  }
+ },
+ "seal_integrity": {
+  "aggregate_hash_match": true,
+  "rehash20_ok": true
+ }
+}

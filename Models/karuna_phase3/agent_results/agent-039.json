@@ -1,0 +1,56 @@
+{
+ "agent_id": "agent-039",
+ "objective": "Multi-seed robustness run 2 of 2 (Wave 3c-2): retrain the winning EXP-E configuration (datasets/exp_c_train, yolov8n-cls, 6 epochs, imgsz 128, batch 32, dropout 0.2, weight_decay 0.001, patience 30, policy augs) with seed 123 as EXP-E-s123, and report ID + safety metrics versus the seed-42 EXP-E run.",
+ "inputs": [
+  "karuna_phase3/datasets/exp_c_train (5193 files, EXP_C_TRAIN_v1)",
+  "experiments/run_train_p3.py (runner; evaluates phase-2 VALIDATION 428 ID, EVAL_NEG 222, safety_panel 27 — all eval-only, no sealed holdout trained on)",
+  "experiments/EXP-E/record.json (seed-42 reference run)"
+ ],
+ "changes": [
+  "Ran: .venv-eval python experiments/run_train_p3.py --exp EXP-E-s123 --data datasets/exp_c_train --model yolov8n-cls.pt --epochs 6 --imgsz 128 --batch 32 --seed 123 --extra \"scale=0.2,fliplr=0.5,flipud=0.0,auto_augment=null,hsv_h=0.01,hsv_s=0.2,hsv_v=0.25,erasing=0.25,dropout=0.2,weight_decay=0.001,patience=30\" (deterministic=true, exit 0, 2488.7 s).",
+  "No code, dataset, or config changes; training-only run producing a new experiment directory."
+ ],
+ "artifacts": [
+  "karuna_phase3/experiments/EXP-E-s123/record.json",
+  "karuna_phase3/experiments/EXP-E-s123/train/weights/best.pt (sha256 e21129bebd67e2f286f348febf0b48f2925cf2306afcdbd629ede3758eab8b5b)",
+  "karuna_phase3/experiments/EXP-E-s123_run.log"
+ ],
+ "metrics": {
+  "seed123_id_top1": 0.75,
+  "seed123_id_macroF1": 0.7412,
+  "seed123_id_false_reject_to_unsupported": 59,
+  "seed123_high_conf_error_ge0.9_rate": 0.1831,
+  "seed123_evalneg_catch_rate": 0.9369,
+  "seed123_evalneg_caught": 208,
+  "seed123_evalneg_confident_accepts": 6,
+  "seed123_evalneg_confident_accept_rate": 0.027,
+  "seed123_panel_confident_false_accepts": 11,
+  "seed42_id_top1": 0.785,
+  "seed42_id_macroF1": 0.7806,
+  "seed42_high_conf_error_ge0.9_rate": 0.1686,
+  "seed42_evalneg_catch_rate": 0.9414,
+  "seed42_evalneg_confident_accepts": 6,
+  "seed42_panel_confident_false_accepts": 9,
+  "delta_top1": -0.035,
+  "delta_macroF1": -0.0394,
+  "delta_evalneg_catch_rate": -0.0045,
+  "delta_evalneg_confident_accepts": 0,
+  "delta_panel_false_accepts": 2,
+  "evalneg_confident_accept_id_overlap_seeds": ["OODNEG-textures_skin-007"],
+  "panel_false_accept_id_overlap_count": 7,
+  "training_duration_s": 2488.7
+ },
+ "seed": 123,
+ "dataset_version": "EXP_C_TRAIN_v1 (datasets/exp_c_train, 5193 files); eval: phase-2 VALIDATION 428 + EVAL_NEG 222 + safety_panel 27",
+ "model_version": "EXP-E-s123 yolov8n-cls best.pt sha256 e21129bebd67e2f286f348febf0b48f2925cf2306afcdbd629ede3758eab8b5b",
+ "evaluation_version": "p3_dev_v1",
+ "risks": [
+  "Seed sensitivity is moderate: top1 drops 3.5 pts (0.785 -> 0.750) and macroF1 3.9 pts with seed 123; panel confident false accepts rise 9 -> 11.",
+  "Confident-accept IDs on EVAL_NEG are mostly non-overlapping across seeds (only OODNEG-textures_skin-007 shared), i.e. borderline rather than systematic failures; textures_skin remains the weakest OOD category in both seeds.",
+  "Panel false accepts b2_cat_miliary_dermatitis, crop_30/crop_31, hflip_06, v1_oos_03/08/25/27 recur in both seeds (7 shared) — systematic; e1_dog_skin_watermarked, crop_09, rot90_08 are seed-123-only.",
+  "EVAL_NEG safety catch rate is stable across seeds (0.9414 vs 0.9369, delta -0.45 pt)."
+ ],
+ "conclusion": "Seed-123 rerun of the winning EXP-E config completes successfully with deterministic=true. Safety behavior is robust to seed choice: EVAL_NEG catch rate 93.7% vs 94.1% and confident-accept count identical (6, rate 0.027). ID accuracy varies moderately (top1 0.750 vs 0.785; macroF1 0.741 vs 0.781) within expected seed noise for a 6-epoch run; panel false accepts 11 vs 9 with a 7-case shared systematic core. Verdict: EXP-E configuration is multi-seed robust on safety metrics; ID metric spread (~3.5-4 pts) should be reported as the seed-variance band for the selected model.",
+ "status": "completed",
+ "timestamp": "2026-08-26T10:35:40Z"
+}

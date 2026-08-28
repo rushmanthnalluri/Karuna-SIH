@@ -1,0 +1,64 @@
+[KDownloading https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8n-cls.pt to 'yolov8n-cls.pt': 0% ──────────── 40.0KB/5.3MB 105.2KB/s 0.1s<51.3s[KDownloading https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8n-cls.pt to 'yolov8n-cls.pt': 6% ╸─────────── 376.0KB/5.3MB 3.3MB/s 0.2s<1.5s[KDownloading https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8n-cls.pt to 'yolov8n-cls.pt': 29% ━━━╸──────── 1.6/5.3MB 11.9MB/s 0.3s<0.3s[KDownloading https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8n-cls.pt to 'yolov8n-cls.pt': 43% ━━━━━─────── 2.3/5.3MB 7.3MB/s 0.4s<0.4s[KDownloading https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8n-cls.pt to 'yolov8n-cls.pt': 57% ━━━━━━╸───── 3.1/5.3MB 7.2MB/s 0.5s<0.3s[KDownloading https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8n-cls.pt to 'yolov8n-cls.pt': 66% ━━━━━━━━──── 3.5/5.3MB 4.7MB/s 0.6s<0.4s[KDownloading https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8n-cls.pt to 'yolov8n-cls.pt': 72% ━━━━━━━━╸─── 3.9/5.3MB 2.6MB/s 0.7s<0.6s[KDownloading https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8n-cls.pt to 'yolov8n-cls.pt': 93% ━━━━━━━━━━━─ 5.0/5.3MB 10.6MB/s 0.8s<0.0s[KDownloading https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8n-cls.pt to 'yolov8n-cls.pt': 100% ━━━━━━━━━━━━ 5.3MB 5.9MB/s 0.9s
+New https://pypi.org/project/ultralytics/8.4.128 available  Update with 'pip install -U ultralytics'
+Ultralytics 8.4.127  Python-3.12.13 torch-2.13.0+cpu CPU (Intel Core 7 150U)
+[34m[1mengine\trainer: [0magnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=32, bgr=0.0, box=7.5, cache=False, cfg=None, channels_last=False, classes=None, close_mosaic=10, cls=0.5, cls_pw=0.0, cls_remap=True, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=D:/Karuna_Full_Project/Models/karuna_phase2/experiments/probe/subset, degrees=0.0, deterministic=True, device=, dfl=1.5, dgrad=0.5, dis=6.0, distill_model=None, dlam=1.0, dlog=1.0, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=1, erasing=0.4, exist_ok=True, fliplr=0.5, flipud=0.0, format=torchscript, fraction=1.0, freeze=None, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=128, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.01, lrf=0.01, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolov8n-cls.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=run1, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=100, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=D:/Karuna_Full_Project/Models/karuna_phase2/experiments/probe, quantize=None, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=D:\Karuna_Full_Project\Models\karuna_phase2\experiments\probe\run1, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=0, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=classify, time=None, tracker=tracktrack.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.0, warmup_momentum=0.8, weight_decay=0.0005, workers=2, workspace=None
+WARNING Dataset 'split=train' not found at D:\Karuna_Full_Project\Models\karuna_phase2\experiments\probe\subset\train
+Found 300 images in subdirectories. Attempting to split...
+Splitting D:\Karuna_Full_Project\Models\karuna_phase2\experiments\probe\subset (6 classes, 300 images) into 80% train, 20% val...
+Split complete in D:\Karuna_Full_Project\Models\karuna_phase2\experiments\probe\subset_split 
+[34m[1mtrain:[0m D:\Karuna_Full_Project\Models\karuna_phase2\experiments\probe\subset_split\train... found 240 images in 6 classes  
+[34m[1mval:[0m D:\Karuna_Full_Project\Models\karuna_phase2\experiments\probe\subset_split\val... found 60 images in 6 classes  
+[34m[1mtest:[0m None...
+Overriding model.yaml nc=1000 with nc=6
+
+                   from  n    params  module                                       arguments                     
+  0                  -1  1       464  ultralytics.nn.modules.conv.Conv             [3, 16, 3, 2]                 
+  1                  -1  1      4672  ultralytics.nn.modules.conv.Conv             [16, 32, 3, 2]                
+  2                  -1  1      7360  ultralytics.nn.modules.block.C2f             [32, 32, 1, True]             
+  3                  -1  1     18560  ultralytics.nn.modules.conv.Conv             [32, 64, 3, 2]                
+  4                  -1  2     49664  ultralytics.nn.modules.block.C2f             [64, 64, 2, True]             
+  5                  -1  1     73984  ultralytics.nn.modules.conv.Conv             [64, 128, 3, 2]               
+  6                  -1  2    197632  ultralytics.nn.modules.block.C2f             [128, 128, 2, True]           
+  7                  -1  1    295424  ultralytics.nn.modules.conv.Conv             [128, 256, 3, 2]              
+  8                  -1  1    460288  ultralytics.nn.modules.block.C2f             [256, 256, 1, True]           
+  9                  -1  1    337926  ultralytics.nn.modules.head.Classify         [256, 6]                      
+YOLOv8n-cls summary: 56 layers, 1,445,974 parameters, 1,445,974 gradients, 3.4 GFLOPs
+Transferred 156/158 items from pretrained weights
+[34m[1mtrain: [0mFast image access  (ping: 0.20.1 ms, read: 115.930.5 MB/s, size: 45.9 KB)
+[K[34m[1mtrain: [0mScanning D:\Karuna_Full_Project\Models\karuna_phase2\experiments\probe\subset_split\train... 117 images, 0 corrupt: 48% ━━━━━╸────── 117/240 349.1it/s 0.1s<0.4s[K[34m[1mtrain: [0mScanning D:\Karuna_Full_Project\Models\karuna_phase2\experiments\probe\subset_split\train... 240 images, 0 corrupt: 100% ━━━━━━━━━━━━ 240/240 1.3Kit/s 0.2s
+[34m[1mtrain: [0mNew cache created: D:\Karuna_Full_Project\Models\karuna_phase2\experiments\probe\subset_split\train.cache
+[34m[1mval: [0mFast image access  (ping: 0.20.0 ms, read: 164.850.7 MB/s, size: 53.3 KB)
+[K[34m[1mval: [0mScanning D:\Karuna_Full_Project\Models\karuna_phase2\experiments\probe\subset_split\val... 60 images, 0 corrupt: 100% ━━━━━━━━━━━━ 60/60 1.2Kit/s 0.0s
+[34m[1mval: [0mNew cache created: D:\Karuna_Full_Project\Models\karuna_phase2\experiments\probe\subset_split\val.cache
+[34m[1moptimizer:[0m 'optimizer=auto' found, ignoring 'lr0=0.01' and 'momentum=0.937' and determining best 'optimizer', 'lr0' and 'momentum' automatically... 
+[34m[1moptimizer:[0m AdamW(lr=0.001, momentum=0.9) with parameter groups 26 weight(decay=0.0), 27 weight(decay=0.0005), 27 bias(decay=0.0)
+Image sizes 128 train, 128 val
+Using 0 dataloader workers
+Logging results to [1mD:\Karuna_Full_Project\Models\karuna_phase2\experiments\probe\run1[0m
+Starting training for 1 epochs...
+
+      Epoch    GPU_mem       loss  Instances       Size
+[K        1/1         0G      1.767         32        128: 0% ──────────── 0/8  10.7s[K        1/1         0G      1.797         32        128: 12% ━─────────── 1/8 9.7s/it 13.6s<1:08[KDownloading https://ultralytics.com/assets/Arial.ttf to 'C:\Users\rushm\AppData\Roaming\Ultralytics\Arial.ttf': 10% ━─────────── 80.0/755.1KB 233.3KB/s 0.1s<2.9s[KDownloading https://ultralytics.com/assets/Arial.ttf to 'C:\Users\rushm\AppData\Roaming\Ultralytics\Arial.ttf': 50% ━━━━━━────── 384.0/755.1KB 2.9MB/s 0.2s<0.1s[KDownloading https://ultralytics.com/assets/Arial.ttf to 'C:\Users\rushm\AppData\Roaming\Ultralytics\Arial.ttf': 80% ━━━━━━━━━╸── 608.0/755.1KB 2.1MB/s 0.3s<0.1s[KDownloading https://ultralytics.com/assets/Arial.ttf to 'C:\Users\rushm\AppData\Roaming\Ultralytics\Arial.ttf': 100% ━━━━━━━━━━━━ 755.1KB 2.4MB/s 0.3s
+[K        1/1         0G      1.803         32        128: 25% ━━━───────── 2/8 11.0s/it 29.2s<1:06[K        1/1         0G      1.795         32        128: 37% ━━━━──────── 3/8 11.3s/it 41.3s<56.5s[K        1/1         0G       1.72         32        128: 50% ━━━━━━────── 4/8 11.4s/it 53.1s<45.8s[K        1/1         0G      1.704         32        128: 62% ━━━━━━━───── 5/8 8.7s/it 58.8s<26.2s[K        1/1         0G      1.677         32        128: 75% ━━━━━━━━━─── 6/8 8.6s/it 1:07<17.2s[K        1/1         0G      1.677         16        128: 87% ━━━━━━━━━━── 7/8 8.7s/it 1:16<8.7s[K        1/1         0G      1.677         16        128: 100% ━━━━━━━━━━━━ 8/8 9.5s/it 1:16
+[K               classes   top1_acc   top5_acc: 100% ━━━━━━━━━━━━ 1/1 2.7s/it 2.7s
+                   all      0.433       0.95
+
+1 epochs completed in 0.031 hours.
+Optimizer stripped from D:\Karuna_Full_Project\Models\karuna_phase2\experiments\probe\run1\weights\last.pt, 3.0MB
+Optimizer stripped from D:\Karuna_Full_Project\Models\karuna_phase2\experiments\probe\run1\weights\best.pt, 3.0MB
+
+Validating D:\Karuna_Full_Project\Models\karuna_phase2\experiments\probe\run1\weights\best.pt...
+Ultralytics 8.4.127  Python-3.12.13 torch-2.13.0+cpu CPU (Intel Core 7 150U)
+YOLOv8n-cls summary (fused): 30 layers, 1,442,566 parameters, 0 gradients, 3.3 GFLOPs
+WARNING Dataset 'split=train' not found at D:\Karuna_Full_Project\Models\karuna_phase2\experiments\probe\subset\train
+Found 300 images in subdirectories. Attempting to split...
+Splitting D:\Karuna_Full_Project\Models\karuna_phase2\experiments\probe\subset (6 classes, 300 images) into 80% train, 20% val...
+Split complete in D:\Karuna_Full_Project\Models\karuna_phase2\experiments\probe\subset_split 
+[34m[1mtrain:[0m D:\Karuna_Full_Project\Models\karuna_phase2\experiments\probe\subset_split\train... found 288 images in 6 classes  
+[34m[1mval:[0m D:\Karuna_Full_Project\Models\karuna_phase2\experiments\probe\subset_split\val... found 108 images in 6 classes  
+[34m[1mtest:[0m None...
+[K               classes   top1_acc   top5_acc: 100% ━━━━━━━━━━━━ 1/1 2.7s/it 2.7s
+                   all      0.433       0.95
+Speed: 0.0ms preprocess, 11.1ms inference, 0.0ms loss, 0.0ms postprocess per image
+Results saved to [1mD:\Karuna_Full_Project\Models\karuna_phase2\experiments\probe\run1[0m
+ Learn more at https://docs.ultralytics.com/modes/train

@@ -1,0 +1,69 @@
+{
+  "agent_id": "agent-027",
+  "task": "Design class-balance artifacts: inverse-frequency weights, ENS weights (beta=0.9999), WeightedRandomSampler expected-draws table; recommend one for EXP-003",
+  "status": "completed",
+  "timestamp": "2026-08-25T07:13:34Z",
+  "samples_evaluated": 3022,
+  "findings": [
+    "TRAIN (3022): Dermatitis 546, Fungal_infections 375, Healthy 492, Hypersensitivity 230, demodicosis 588, ringworm 791; max imbalance ratio 3.44x",
+    "Inverse-frequency weights (mean=1): 0.548 (ringworm) to 1.884 (Hypersensitivity); yields exactly balanced sampler draws (503.7/class/epoch)",
+    "ENS weights beta=0.9999 (mean=1): 0.558 (ringworm) to 1.865 (Hypersensitivity); near-balanced draws 496.9-510.9/class/epoch",
+    "Recommended ENS for EXP-003: mildest correction vs. original unweighted training, avoids over-duplication of the 230-image rare class"
+  ],
+  "metrics": {
+    "train_total": 3022,
+    "num_classes": 6,
+    "class_counts": {
+      "Dermatitis": 546,
+      "Fungal_infections": 375,
+      "Healthy": 492,
+      "Hypersensitivity": 230,
+      "demodicosis": 588,
+      "ringworm": 791
+    },
+    "max_imbalance_ratio": 3.4391,
+    "inverse_frequency_weights": {
+      "Dermatitis": 0.793808,
+      "Fungal_infections": 1.155784,
+      "Healthy": 0.880933,
+      "Hypersensitivity": 1.88443,
+      "demodicosis": 0.737107,
+      "ringworm": 0.547938
+    },
+    "ens_weights_beta_0.9999": {
+      "Dermatitis": 0.798232,
+      "Fungal_infections": 1.152407,
+      "Healthy": 0.883475,
+      "Hypersensitivity": 1.865419,
+      "demodicosis": 0.742759,
+      "ringworm": 0.557708
+    },
+    "wrs_expected_draws_inverse_frequency": {
+      "Dermatitis": 503.67,
+      "Fungal_infections": 503.67,
+      "Healthy": 503.67,
+      "Hypersensitivity": 503.67,
+      "demodicosis": 503.67,
+      "ringworm": 503.67
+    },
+    "wrs_expected_draws_ens": {
+      "Dermatitis": 504.71,
+      "Fungal_infections": 500.45,
+      "Healthy": 503.36,
+      "Hypersensitivity": 496.85,
+      "demodicosis": 505.76,
+      "ringworm": 510.86
+    }
+  },
+  "failures": [],
+  "evidence": [
+    "datasets/class_weights.json",
+    "datasets/manifest_seed.json (role=TRAIN subset)"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "agent-021 results not yet available; class counts recomputed independently from manifest_seed.json (as permitted)",
+    "Weights apply to TRAIN only; VALIDATION/CALIBRATION/holdouts left untouched",
+    "No training performed in this wave; recommendation is design-level and awaits EXP-003 validation"
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "spec": "karuna-quality-gate-logic",
+  "version": "1.0.0",
+  "author": "agent-072",
+  "created_utc": "2026-08-25T13:26:21Z",
+  "status": "normative",
+  "depends_on": {
+    "thresholds": "quality_gate/thresholds.json",
+    "note": "thresholds.json was missing at authoring time; agent-072 built it from datasets/train_clean (n=2584) — see that file's derivation section. If the owning Team-H agent later publishes different values, only the numeric thresholds change; this logic is unaffected."
+  },
+  "metric_extraction": {
+    "description": "All metrics are computed on the RAW uploaded image after decode, BEFORE any resize/letterbox/normalization for the model.",
+    "decode": "cv2.imread(path, cv2.IMREAD_COLOR); decode failure -> verdict 'reject' with reason code IMAGE_UNREADABLE (see edge_cases)",
+    "min_dim": "min(width_px, height_px)",
+    "sharpness": "float(cv2.Laplacian(gray, cv2.CV_64F).var()), gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)",
+    "brightness": "float(gray.mean()) in [0, 255]",
+    "determinism": "pure functions of the image bytes; no RNG involved; seed 42 policy unaffected; CPU only"
+  },
+  "assess_function": {
+    "signature": "assess(image) -> QualityVerdict",
+    "steps": [
+      "1. Decode image; if undecodable, return reject(IMAGE_UNREADABLE) immediately.",
+      "2. Compute min_dim, sharpness, brightness exactly as in metric_extraction.",
+      "3. Evaluate ALL reject rules (never short-circuit): collect every fired check id into reasons[].",
+      "4. If reasons is non-empty -> verdict = 'reject'.",
+      "5. Else evaluate ALL soft-warning rules; collect fired warning ids into warnings[].",
+      "6. verdict = 'pass'; return {verdict, reasons, warnings, metrics}."
+    ],
+    "reject_rules": [
+      {"id": "RESOLUTION_TOO_LOW", "condition": "min_dim < thresholds.min_dim_px", "current_value": "min_dim < 224"},
+      {"id": "IMAGE_TOO_BLURRY", "condition": "sharpness < thresholds.sharpness_laplacian_var_min", "current_value": "sharpness < 15.3"},
+      {"id": "IMAGE_TOO_DARK", "condition": "brightness < thresholds.brightness_mean_range[0]", "current_value": "brightness < 30.6"},
+      {"id": "IMAGE_TOO_BRIGHT", "condition": "brightness > thresholds.brightness_mean_range[1]", "current_value": "brightness > 197.0"}
+    ],
+    "reject_semantics": "REJECT if ANY reject rule fires (logical OR). reasons[] lists ALL fired check ids, in the fixed order RESOLUTION_TOO_LOW, IMAGE_TOO_BLURRY, IMAGE_TOO_DARK, IMAGE_TOO_BRIGHT.",
+    "boundary_semantics": "Strict inequalities: a value exactly equal to a threshold PASSES the reject rule but falls inside the soft-warning zone."
+  },
+  "soft_warning_tier": {
+    "description": "Image PASSES the gate but lies within 20% of a reject threshold (on the pass side). The image is processed normally; warnings annotate the response so the client may optionally prompt for a better photo. Warnings NEVER block inference and NEVER alter the model output.",
+    "definition": "A check warns when the metric passes its reject rule but the inward distance to the threshold is less than 20% of the threshold value.",
+    "warning_rules": [
+      {"id": "WARN_NEAR_RESOLUTION_LIMIT", "for_check": "RESOLUTION_TOO_LOW", "condition": "min_dim < thresholds.min_dim_px * 1.20", "current_value": "min_dim < 268.8 (i.e. 224..268 px)"},
+      {"id": "WARN_NEAR_BLUR_LIMIT", "for_check": "IMAGE_TOO_BLURRY", "condition": "sharpness < thresholds.sharpness_laplacian_var_min * 1.20", "current_value": "sharpness < 18.36 (i.e. 15.3..18.36)"},
+      {"id": "WARN_NEAR_DARK_LIMIT", "for_check": "IMAGE_TOO_DARK", "condition": "brightness < thresholds.brightness_mean_range[0] * 1.20", "current_value": "brightness < 36.72 (i.e. 30.6..36.72)"},
+      {"id": "WARN_NEAR_BRIGHT_LIMIT", "for_check": "IMAGE_TOO_BRIGHT", "condition": "brightness > thresholds.brightness_mean_range[1] * 0.80", "current_value": "brightness > 157.6 (i.e. 157.6..197.0)"}
+    ],
+    "semantics": "Warnings are only evaluated when no reject rule fired. A rejected image never carries soft warnings (the fired reject checks already say why). Observed warn-only rate on train_clean: 12.3% (bright-side band dominates: 318/2584; blur 9, dark 11, resolution 0)."
+  },
+  "api_contract": {
+    "rejected_response": {
+      "http_status": 422,
+      "body_schema": {
+        "status": "rejected",
+        "reason": "LOW_IMAGE_QUALITY",
+        "details": {
+          "failed_checks": ["<check id>", "..."],
+          "metrics": {
+            "min_dim_px": "<int>",
+            "sharpness_laplacian_var": "<float, 1 decimal>",
+            "brightness_mean": "<float, 1 decimal>"
+          },
+          "thresholds": {
+            "min_dim_px": "<int>",
+            "sharpness_laplacian_var_min": "<float>",
+            "brightness_mean_range": ["<float>", "<float>"]
+          }
+        },
+        "message": "<user-facing string, see message_rules>"
+      },
+      "example": {
+        "status": "rejected",
+        "reason": "LOW_IMAGE_QUALITY",
+        "details": {
+          "failed_checks": ["IMAGE_TOO_BLURRY"],
+          "metrics": {"min_dim_px": 1280, "sharpness_laplacian_var": 8.2, "brightness_mean": 121.4},
+          "thresholds": {"min_dim_px": 224, "sharpness_laplacian_var_min": 15.3, "brightness_mean_range": [30.6, 197.0]}
+        },
+        "message": "This photo is too blurry to assess. Please retake it in good light, hold the camera steady, and tap to focus on the skin area before trying again."
+      }
+    },
+    "message_rules": [
+      "The message MUST invite the user to take a better photo and MUST give one concrete, actionable tip matched to the FIRST failed check.",
+      "The message MUST NOT name, hint at, or rule out any disease, condition, or severity — quality rejection is never a diagnosis.",
+      "The message MUST NOT say the image 'shows' or 'looks like' anything; it describes only photo quality.",
+      "Per-check message templates (first failed check selects the template):",
+      "RESOLUTION_TOO_LOW: \"This photo is too small to assess. Please use the original photo (not a screenshot or thumbnail), or move a little closer so the skin area fills more of the frame, then try again.\"",
+      "IMAGE_TOO_BLURRY: \"This photo is too blurry to assess. Please retake it in good light, hold the camera steady, and tap to focus on the skin area before trying again.\"",
+      "IMAGE_TOO_DARK: \"This photo is too dark to assess. Please retake it in brighter, even lighting — daylight near a window works well — and try again.\"",
+      "IMAGE_TOO_BRIGHT: \"This photo is overexposed (too bright) to assess. Please retake it out of direct harsh light or flash, so the skin's natural color and texture are visible, then try again.\"",
+      "IMAGE_UNREADABLE: \"We couldn't read this image. Please upload a standard photo file (JPG or PNG) and try again.\"",
+      "If multiple checks fail, the message uses the first failed check's template and MAY append: ' A couple of other quality issues were also detected, so a fresh photo is the quickest fix.'"
+    ],
+    "passed_response_annotation": {
+      "description": "On pass, quality information is attached to the normal inference response under a 'quality' key; it never changes status or the prediction.",
+      "schema": {
+        "quality": {
+          "status": "pass",
+          "warnings": [
+            {"code": "<WARN_*>", "message": "<short user-facing tip, optional to display>"}
+          ],
+          "metrics": {
+            "min_dim_px": "<int>",
+            "sharpness_laplacian_var": "<float>",
+            "brightness_mean": "<float>"
+          }
+        }
+      },
+      "warning_message_templates": {
+        "WARN_NEAR_RESOLUTION_LIMIT": "Photo resolution is on the low side — a closer, full-size photo may give a clearer result.",
+        "WARN_NEAR_BLUR_LIMIT": "The photo is slightly soft-focus — a sharper photo may give a clearer result.",
+        "WARN_NEAR_DARK_LIMIT": "The photo is quite dim — brighter lighting may give a clearer result.",
+        "WARN_NEAR_BRIGHT_LIMIT": "The photo is very bright — softer, even lighting may give a clearer result."
+      },
+      "example": {
+        "quality": {
+          "status": "pass",
+          "warnings": [{"code": "WARN_NEAR_BRIGHT_LIMIT", "message": "The photo is very bright — softer, even lighting may give a clearer result."}],
+          "metrics": {"min_dim_px": 1024, "sharpness_laplacian_var": 210.5, "brightness_mean": 162.3}
+        }
+      }
+    }
+  },
+  "edge_cases": {
+    "undecodable_image": "reject with failed_checks=[\"IMAGE_UNREADABLE\"]; metrics omitted; thresholds included as usual.",
+    "alpha_or_cmyk": "convert to 3-channel BGR before metric computation (cv2 default decode already does this); do not reject for format.",
+    "extreme_aspect_ratio": "not gated — only min_dim matters; the classifier letterboxes.",
+    "thresholds_file_missing": "fail closed: refuse inference (HTTP 503) rather than bypassing the gate. Never silently skip quality checks."
+  },
+  "non_goals": [
+    "The gate does not estimate disease likelihood and never modifies model probabilities.",
+    "The gate does not check image content (e.g. whether skin is visible) — that belongs to the OOD/abstention layer (Team G).",
+    "Threshold tuning on holdouts is forbidden; values derive from train_clean only."
+  ],
+  "validation": {
+    "method": "Reference implementation of these rules dry-run over all 2584 train_clean images (cv2, CPU, deterministic).",
+    "results": {
+      "reject_any_rate": 0.0310,
+      "reject_counts": {"RESOLUTION_TOO_LOW": 0, "IMAGE_TOO_BLURRY": 52, "IMAGE_TOO_DARK": 26, "IMAGE_TOO_BRIGHT": 25},
+      "warn_only_rate": 0.1231,
+      "warn_only_counts": {"WARN_NEAR_RESOLUTION_LIMIT": 0, "WARN_NEAR_BLUR_LIMIT": 9, "WARN_NEAR_DARK_LIMIT": 11, "WARN_NEAR_BRIGHT_LIMIT": 318},
+      "clean_pass_no_annotation_rate": 0.8460
+    },
+    "interpretation": "~3.1% of clean training-quality images would be rejected (acceptable false-reject budget for a gate that must catch genuinely unusable uploads). No image is ever rejected on resolution because the dataset is uniformly 640x640; the resolution rule only guards real-world uploads."
+  }
+}

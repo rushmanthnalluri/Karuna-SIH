@@ -1,0 +1,2683 @@
+{
+ "hash_method": "imagehash.phash default (hash_size=8, 64-bit DCT perceptual hash)",
+ "n_images": 33,
+ "phashes": {
+  "KARUNA-OOS-0001": "c61346ca6e2dade1",
+  "KARUNA-OOS-0002": "fd854058b467cd1b",
+  "KARUNA-OOS-0003": "a5d396d861dce074",
+  "KARUNA-OOS-0004": "d569aac2872e3273",
+  "KARUNA-OOS-0006": "f290b11b1b6f1e64",
+  "KARUNA-OOS-0007": "e3e6cce8c31664c9",
+  "KARUNA-OOS-0008": "edc0cb13b958c369",
+  "KARUNA-OOS-0009": "a69e9d006a64f64f",
+  "KARUNA-OOS-0011": "d640f97067d8dc34",
+  "KARUNA-OOS-0012": "dc1d1d3078e231bd",
+  "KARUNA-OOS-0013": "aa3a95cdf2d28692",
+  "KARUNA-OOS-0014": "b82eca610e5bb45e",
+  "KARUNA-OOS-0015": "d069e985960f67e4",
+  "KARUNA-OOS-0016": "fa7f85c228689b07",
+  "KARUNA-OOS-0017": "c0f47e5e0c68ed85",
+  "KARUNA-OOS-0018": "8d8506221f5f3edc",
+  "KARUNA-OOS-0019": "c88594cbe749e3e4",
+  "KARUNA-OOS-0020": "aae1cb251744ce37",
+  "KARUNA-OOS-0021": "907e2652ad9ca5b9",
+  "KARUNA-OOS-0022": "fe1e8c6572cc3648",
+  "KARUNA-OOS-0023": "a383f1605cf830fb",
+  "KARUNA-OOS-0024": "d5336861632b9d2e",
+  "KARUNA-OOS-0025": "cf7990864b313c3e",
+  "KARUNA-OOS-0026": "87ad415dab538876",
+  "KARUNA-OOS-0027": "f0793e38dc2189e5",
+  "KARUNA-OOS-0028": "92994732567aac57",
+  "KARUNA-OOS-0029": "ff4ea0441f2358e5",
+  "KARUNA-OOS-0030": "819a3ad033e77347",
+  "KARUNA-OOS-0031": "c0c23b95df6be061",
+  "KARUNA-OOS-0032": "ebd644b14f12385d",
+  "KARUNA-OOS-0033": "84da2d79a63c5aa6",
+  "KARUNA-OOS-0034": "d89eaeddd6688814",
+  "KARUNA-OOS-0035": "f0e39e4686f31619"
+ },
+ "pairs": [
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 20
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0022",
+   "hamming": 20
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0015",
+   "hamming": 22
+  },
+  {
+   "a": "KARUNA-OOS-0017",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 22
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0017",
+   "hamming": 24
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0019",
+   "hamming": 24
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0019",
+   "hamming": 24
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 24
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 24
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0016",
+   "hamming": 24
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 24
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0024",
+   "hamming": 24
+  },
+  {
+   "a": "KARUNA-OOS-0012",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 24
+  },
+  {
+   "a": "KARUNA-OOS-0013",
+   "b": "KARUNA-OOS-0022",
+   "hamming": 24
+  },
+  {
+   "a": "KARUNA-OOS-0014",
+   "b": "KARUNA-OOS-0018",
+   "hamming": 24
+  },
+  {
+   "a": "KARUNA-OOS-0014",
+   "b": "KARUNA-OOS-0022",
+   "hamming": 24
+  },
+  {
+   "a": "KARUNA-OOS-0015",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 24
+  },
+  {
+   "a": "KARUNA-OOS-0017",
+   "b": "KARUNA-OOS-0021",
+   "hamming": 24
+  },
+  {
+   "a": "KARUNA-OOS-0017",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 24
+  },
+  {
+   "a": "KARUNA-OOS-0018",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 24
+  },
+  {
+   "a": "KARUNA-OOS-0018",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 24
+  },
+  {
+   "a": "KARUNA-OOS-0030",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 24
+  },
+  {
+   "a": "KARUNA-OOS-0031",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 24
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0021",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0024",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0026",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0011",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0025",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0020",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0012",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0020",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0012",
+   "b": "KARUNA-OOS-0022",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0013",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0014",
+   "b": "KARUNA-OOS-0024",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0014",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0014",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0014",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0015",
+   "b": "KARUNA-OOS-0019",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0015",
+   "b": "KARUNA-OOS-0020",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0017",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0019",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0019",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0020",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0022",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0023",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0024",
+   "b": "KARUNA-OOS-0025",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0025",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0025",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0027",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0027",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0028",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0028",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0029",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0033",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 26
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0003",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0016",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0008",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0024",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0007",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0008",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0009",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0021",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0023",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0021",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0024",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0009",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0011",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0015",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0018",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0009",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0022",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0019",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0013",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0014",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0023",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0023",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0012",
+   "b": "KARUNA-OOS-0016",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0012",
+   "b": "KARUNA-OOS-0023",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0012",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0013",
+   "b": "KARUNA-OOS-0016",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0013",
+   "b": "KARUNA-OOS-0026",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0013",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0014",
+   "b": "KARUNA-OOS-0020",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0014",
+   "b": "KARUNA-OOS-0023",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0014",
+   "b": "KARUNA-OOS-0026",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0014",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0015",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0015",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0016",
+   "b": "KARUNA-OOS-0017",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0016",
+   "b": "KARUNA-OOS-0022",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0016",
+   "b": "KARUNA-OOS-0025",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0016",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0016",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0017",
+   "b": "KARUNA-OOS-0019",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0017",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0018",
+   "b": "KARUNA-OOS-0019",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0018",
+   "b": "KARUNA-OOS-0025",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0020",
+   "b": "KARUNA-OOS-0026",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0021",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0023",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0024",
+   "b": "KARUNA-OOS-0026",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0024",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0025",
+   "b": "KARUNA-OOS-0026",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0026",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0027",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0027",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0029",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0030",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 28
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0002",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0004",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0007",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0009",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0018",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0025",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0012",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0017",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0018",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0020",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0013",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0026",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0007",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0014",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0016",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0018",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0008",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0016",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0019",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0020",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0022",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0024",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0025",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0026",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0013",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0014",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0015",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0019",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0023",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0011",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0026",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0020",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0025",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0012",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0014",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0017",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0022",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0025",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0026",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0012",
+   "b": "KARUNA-OOS-0018",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0012",
+   "b": "KARUNA-OOS-0021",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0012",
+   "b": "KARUNA-OOS-0024",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0012",
+   "b": "KARUNA-OOS-0025",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0012",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0012",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0013",
+   "b": "KARUNA-OOS-0014",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0013",
+   "b": "KARUNA-OOS-0019",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0013",
+   "b": "KARUNA-OOS-0020",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0014",
+   "b": "KARUNA-OOS-0015",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0014",
+   "b": "KARUNA-OOS-0016",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0014",
+   "b": "KARUNA-OOS-0021",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0014",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0015",
+   "b": "KARUNA-OOS-0024",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0015",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0016",
+   "b": "KARUNA-OOS-0019",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0016",
+   "b": "KARUNA-OOS-0021",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0016",
+   "b": "KARUNA-OOS-0024",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0016",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0016",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0016",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0017",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0017",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0018",
+   "b": "KARUNA-OOS-0020",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0018",
+   "b": "KARUNA-OOS-0022",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0018",
+   "b": "KARUNA-OOS-0023",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0018",
+   "b": "KARUNA-OOS-0026",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0018",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0018",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0019",
+   "b": "KARUNA-OOS-0026",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0020",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0020",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0021",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0021",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0022",
+   "b": "KARUNA-OOS-0024",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0022",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0022",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0022",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0023",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0023",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0023",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0024",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0024",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0024",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0025",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0026",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0026",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0026",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0027",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0028",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0029",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0029",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0031",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0031",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0032",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0034",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 30
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0006",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0015",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0022",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0023",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0007",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0014",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0016",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0019",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0004",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0017",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0018",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0022",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0025",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0006",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0008",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0011",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0019",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0020",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0023",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0017",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0023",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0008",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0017",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0018",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0020",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0021",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0009",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0015",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0016",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0017",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0018",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0021",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0023",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0011",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0017",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0018",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0019",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0015",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0019",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0021",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0012",
+   "b": "KARUNA-OOS-0017",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0012",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0012",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0013",
+   "b": "KARUNA-OOS-0023",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0013",
+   "b": "KARUNA-OOS-0025",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0013",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0013",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0014",
+   "b": "KARUNA-OOS-0025",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0015",
+   "b": "KARUNA-OOS-0017",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0015",
+   "b": "KARUNA-OOS-0022",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0015",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0015",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0015",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0016",
+   "b": "KARUNA-OOS-0020",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0016",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0016",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0017",
+   "b": "KARUNA-OOS-0020",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0017",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0018",
+   "b": "KARUNA-OOS-0021",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0018",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0019",
+   "b": "KARUNA-OOS-0022",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0019",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0019",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0019",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0020",
+   "b": "KARUNA-OOS-0023",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0020",
+   "b": "KARUNA-OOS-0025",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0020",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0020",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0020",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0020",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0021",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0021",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0022",
+   "b": "KARUNA-OOS-0023",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0022",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0022",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0023",
+   "b": "KARUNA-OOS-0025",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0023",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0024",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0024",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0024",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0025",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0026",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0026",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0027",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0028",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0028",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0028",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0029",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0029",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0030",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0030",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0031",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 32
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0011",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0012",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0026",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0003",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0004",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0006",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0009",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0011",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0021",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0023",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0006",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0012",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0016",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0020",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0022",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0026",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0012",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0013",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0014",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0011",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0024",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0025",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0026",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0012",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0014",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0022",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0024",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0026",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0013",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0016",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0012",
+   "b": "KARUNA-OOS-0013",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0012",
+   "b": "KARUNA-OOS-0014",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0012",
+   "b": "KARUNA-OOS-0019",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0012",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0012",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0012",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0013",
+   "b": "KARUNA-OOS-0015",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0013",
+   "b": "KARUNA-OOS-0021",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0013",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0014",
+   "b": "KARUNA-OOS-0017",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0014",
+   "b": "KARUNA-OOS-0019",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0014",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0014",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0015",
+   "b": "KARUNA-OOS-0018",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0015",
+   "b": "KARUNA-OOS-0021",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0015",
+   "b": "KARUNA-OOS-0025",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0015",
+   "b": "KARUNA-OOS-0026",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0015",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0016",
+   "b": "KARUNA-OOS-0023",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0016",
+   "b": "KARUNA-OOS-0026",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0016",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0017",
+   "b": "KARUNA-OOS-0018",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0017",
+   "b": "KARUNA-OOS-0024",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0017",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0017",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0018",
+   "b": "KARUNA-OOS-0024",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0018",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0019",
+   "b": "KARUNA-OOS-0020",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0019",
+   "b": "KARUNA-OOS-0021",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0019",
+   "b": "KARUNA-OOS-0024",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0019",
+   "b": "KARUNA-OOS-0025",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0019",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0019",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0019",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0020",
+   "b": "KARUNA-OOS-0022",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0020",
+   "b": "KARUNA-OOS-0024",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0020",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0021",
+   "b": "KARUNA-OOS-0022",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0021",
+   "b": "KARUNA-OOS-0023",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0021",
+   "b": "KARUNA-OOS-0024",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0021",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0021",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0021",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0022",
+   "b": "KARUNA-OOS-0025",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0022",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0023",
+   "b": "KARUNA-OOS-0024",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0023",
+   "b": "KARUNA-OOS-0026",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0023",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0023",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0024",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0024",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0025",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0026",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0027",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0027",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0030",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0032",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0032",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 34
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0008",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0013",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0014",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0013",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0015",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0022",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0014",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0024",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0009",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0012",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0017",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0024",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0021",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0018",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0011",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0012",
+   "b": "KARUNA-OOS-0015",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0012",
+   "b": "KARUNA-OOS-0026",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0013",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0013",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0014",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0014",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0015",
+   "b": "KARUNA-OOS-0016",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0017",
+   "b": "KARUNA-OOS-0023",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0017",
+   "b": "KARUNA-OOS-0025",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0017",
+   "b": "KARUNA-OOS-0026",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0018",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0018",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0019",
+   "b": "KARUNA-OOS-0023",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0019",
+   "b": "KARUNA-OOS-0028",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0020",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0021",
+   "b": "KARUNA-OOS-0025",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0021",
+   "b": "KARUNA-OOS-0026",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0021",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0025",
+   "b": "KARUNA-OOS-0030",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0025",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0025",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0026",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0033",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 36
+  },
+  {
+   "a": "KARUNA-OOS-0001",
+   "b": "KARUNA-OOS-0020",
+   "hamming": 38
+  },
+  {
+   "a": "KARUNA-OOS-0002",
+   "b": "KARUNA-OOS-0025",
+   "hamming": 38
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 38
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0007",
+   "hamming": 38
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0016",
+   "hamming": 38
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0013",
+   "hamming": 38
+  },
+  {
+   "a": "KARUNA-OOS-0008",
+   "b": "KARUNA-OOS-0025",
+   "hamming": 38
+  },
+  {
+   "a": "KARUNA-OOS-0009",
+   "b": "KARUNA-OOS-0015",
+   "hamming": 38
+  },
+  {
+   "a": "KARUNA-OOS-0013",
+   "b": "KARUNA-OOS-0024",
+   "hamming": 38
+  },
+  {
+   "a": "KARUNA-OOS-0013",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 38
+  },
+  {
+   "a": "KARUNA-OOS-0013",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 38
+  },
+  {
+   "a": "KARUNA-OOS-0015",
+   "b": "KARUNA-OOS-0023",
+   "hamming": 38
+  },
+  {
+   "a": "KARUNA-OOS-0016",
+   "b": "KARUNA-OOS-0018",
+   "hamming": 38
+  },
+  {
+   "a": "KARUNA-OOS-0018",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 38
+  },
+  {
+   "a": "KARUNA-OOS-0022",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 38
+  },
+  {
+   "a": "KARUNA-OOS-0023",
+   "b": "KARUNA-OOS-0034",
+   "hamming": 38
+  },
+  {
+   "a": "KARUNA-OOS-0025",
+   "b": "KARUNA-OOS-0033",
+   "hamming": 38
+  },
+  {
+   "a": "KARUNA-OOS-0026",
+   "b": "KARUNA-OOS-0035",
+   "hamming": 38
+  },
+  {
+   "a": "KARUNA-OOS-0028",
+   "b": "KARUNA-OOS-0029",
+   "hamming": 38
+  },
+  {
+   "a": "KARUNA-OOS-0003",
+   "b": "KARUNA-OOS-0015",
+   "hamming": 40
+  },
+  {
+   "a": "KARUNA-OOS-0004",
+   "b": "KARUNA-OOS-0013",
+   "hamming": 40
+  },
+  {
+   "a": "KARUNA-OOS-0006",
+   "b": "KARUNA-OOS-0021",
+   "hamming": 40
+  },
+  {
+   "a": "KARUNA-OOS-0007",
+   "b": "KARUNA-OOS-0012",
+   "hamming": 40
+  },
+  {
+   "a": "KARUNA-OOS-0012",
+   "b": "KARUNA-OOS-0020",
+   "hamming": 40
+  },
+  {
+   "a": "KARUNA-OOS-0013",
+   "b": "KARUNA-OOS-0017",
+   "hamming": 40
+  },
+  {
+   "a": "KARUNA-OOS-0013",
+   "b": "KARUNA-OOS-0018",
+   "hamming": 40
+  },
+  {
+   "a": "KARUNA-OOS-0015",
+   "b": "KARUNA-OOS-0032",
+   "hamming": 40
+  },
+  {
+   "a": "KARUNA-OOS-0016",
+   "b": "KARUNA-OOS-0031",
+   "hamming": 40
+  },
+  {
+   "a": "KARUNA-OOS-0017",
+   "b": "KARUNA-OOS-0022",
+   "hamming": 40
+  },
+  {
+   "a": "KARUNA-OOS-0020",
+   "b": "KARUNA-OOS-0021",
+   "hamming": 40
+  },
+  {
+   "a": "KARUNA-OOS-0022",
+   "b": "KARUNA-OOS-0026",
+   "hamming": 40
+  },
+  {
+   "a": "KARUNA-OOS-0022",
+   "b": "KARUNA-OOS-0027",
+   "hamming": 40
+  }
+ ],
+ "flagged_pairs_le10": [],
+ "failures": []
+}

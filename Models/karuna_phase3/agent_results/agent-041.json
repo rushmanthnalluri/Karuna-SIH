@@ -1,0 +1,61 @@
+{
+ "agent_id": "agent-041",
+ "objective": "OOD threshold refit for skin_classifier_v3 (EXP-E, 7-class: 6 ID + Unsupported): extract probs/logits/embeddings on 432 ID CALIBRATION images via final-Linear hook; refit MSP gate thresholds at 1/5/10% ID-FRR on the post-Unsupported-gate subset; quantify ID false-reject rate of the Unsupported path; build uncertainty band (deciles, t_high) with phase-2-method temperature handling.",
+ "inputs": [
+  "models/candidates/skin_classifier_v3.pt (sha256 ce80390c...5cbd, verified at run time)",
+  "karuna_phase2/datasets/manifest_seed.json role=CALIBRATION (n=432, ID only; sha256 fa7ed2cc24bc6596...)",
+  "phase-2 methods: ood/_fit_thresholds_agent061.py (inverted_cdf quantile FRR thresholds), calibration/_agent078_compute.py (stratified seed-42 50/50 temperature fit), ood/uncertainty_band.json agent-066 (decile band on raw MSP)",
+  "validation/temperature_v3.json (agent-043, published during this run; used for cross-validation)"
+ ],
+ "changes": [
+  "NEW validation/_agent041_ood_refit.py — deterministic (seed 42, CPU) extraction + refit script",
+  "NEW validation/calibration_scores_v3.npz — per-image image_ids, paths, y_true, y_pred, class_names(7), probs(432x7), logits(432x7), emb/embeddings(432x1280), msp, margin, entropy, energy, correct, seed",
+  "NEW validation/ood_thresholds_v3.json — primary reject path stats, msp/margin/entropy FRR thresholds + separability, temperature diagnostics, uncertainty band, recommendation"
+ ],
+ "artifacts": [
+  "validation/calibration_scores_v3.npz",
+  "validation/ood_thresholds_v3.json",
+  "validation/_agent041_ood_refit.py"
+ ],
+ "metrics": {
+  "n_calibration": 432,
+  "unsupported_index_runtime": 4,
+  "id_false_reject_to_unsupported": 65,
+  "id_false_reject_rate": 0.1505,
+  "top1_7class_all432": 0.7755,
+  "top1_given_passes_unsupported_gate": 0.9128,
+  "msp_post_gate": {
+   "n": 367, "mean": 0.915247, "median": 0.9888, "min": 0.334828,
+   "thr_1pct": 0.389914, "frr_1pct": 0.008174,
+   "thr_5pct": 0.54959, "frr_5pct": 0.049046,
+   "thr_10pct": 0.682629, "frr_10pct": 0.098093,
+   "auroc_error_detection": 0.8794, "n_errors": 32
+  },
+  "temperature_crosscheck": {
+   "agent043_T_7class": 3.5781, "agent041_grid_T": 3.58,
+   "eval_nll_before": 2.2874, "eval_nll_after": 1.171,
+   "eval_ece_before": 0.1749, "eval_ece_after": 0.2232,
+   "post_gate_subset_T": 1.42, "post_gate_ece_T1": 0.051
+  },
+  "uncertainty_band": {
+   "score": "raw MSP, post-Unsupported-gate subset (n=367)",
+   "t_low": 0.3, "t_high": 0.73,
+   "t_high_coverage": 0.8801, "t_high_empirical_error": 0.0495,
+   "t_high_calibrated_reference": 0.34
+  }
+ },
+ "seed": 42,
+ "dataset_version": "manifest_seed.json sha256:fa7ed2cc24bc6596... (CALIBRATION subset, n=432)",
+ "model_version": "skin_classifier_v3 EXP-E",
+ "evaluation_version": "p3_dev_v1",
+ "risks": [
+  "Unsupported gate false-rejects 15.05% of ID CALIBRATION traffic (65/432) at median confidence 0.999 — dominant ID-side cost of the v3 gate stack; per-class worst: see ood_thresholds_v3.json primary_reject_path.per_class.",
+  "Checkpoint class order is alphabetical: Unsupported is index 4, NOT 6 as MODEL_CARD_v3.json lists — downstream gate code must read r.names, not assume the card order.",
+  "Temperature T=3.5781 (agent-043, cross-validated here) improves NLL but WORSENS top-label ECE (0.175->0.223); uncertainty band therefore shipped on raw MSP (post-gate ECE 0.051 at T=1). If the API adopts calibrated_confidence anyway, use reference t_high=0.34 (T=3.5781, post-gate).",
+  "Thresholds fit on ID CALIBRATION only; OOD/EVAL_NEG-side validation deferred to red team (Wave 5) and sealed validation (Wave 6).",
+  "MSP thresholds and band are conditional on passing the Unsupported gate; over all 432 unconditioned, the top confidence decile collapses (47.7% error) due to confident Unsupported routing — do not apply the band pre-gate."
+ ],
+ "conclusion": "v3 gate stack refit on ID CALIBRATION: (1) PRIMARY reject = argmax==Unsupported (runtime index 4), ID false-reject 15.05% (65/432); (2) SECONDARY MSP gate on the 367 passing images — reject if MSP < 0.3899 / 0.5496 / 0.6826 for 1% / 5% / 10% ID-FRR (error-detection AUROC 0.8794, 32 errors); margin/entropy backups in JSON; (3) uncertainty band on raw MSP post-gate: t_low=0.30, t_high=0.73 (88.0% coverage, 4.95% empirical error). Temperature cross-validated with agent-043 (T=3.5781 == grid 3.58, identical NLL); ECE worsens under T, so band stays on raw MSP per phase-2 method. Recommend 5% FRR operating point for screening (phase-2 parity).",
+ "status": "completed",
+ "timestamp": "2026-08-26T10:33:14Z"
+}

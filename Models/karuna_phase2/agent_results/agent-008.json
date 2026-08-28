@@ -1,0 +1,87 @@
+{
+ "agent_id": "agent-008",
+ "task": "Team A role-manifests owner: build final role manifests (train/validation/calibration/holdout) and dataset_hashes.json from manifest_seed.json roles + legacy-33 holdout; verify file existence and re-hash 20 random entries (seed 42)",
+ "status": "completed",
+ "timestamp": "2026-08-25T07:14:09Z",
+ "samples_evaluated": 4348,
+ "findings": [
+  "Role counts match manifest_seed.json spec exactly: TRAIN=3022, VALIDATION=428, CALIBRATION=432, FINAL_HOLDOUT_B=433; legacy FINAL_HOLDOUT_A=33; grand total 4348.",
+  "All 4315 seed entries and all 33 legacy holdout images verified present on disk (0 missing).",
+  "Re-hashed 20 random entries (random.seed(42)) from the combined 4348-entry pool; all 20 sha256 match the recorded manifest values.",
+  "FINAL_HOLDOUT_A aggregate sha256 recomputed as 8dbd58c91a567b67bbbf212ff548866736d1f97b2475245c9092c97f1bb6dc89, identical to dataset_hash_sha256 recorded in final_holdout/holdout_manifest.json \u2014 independent cross-check passed.",
+  "holdout_manifest.json carries legacy-33 entries verbatim as partition FINAL_HOLDOUT_A (with freeze rules/label version/provenance preserved) and the 433 Kaggle test images as partition FINAL_HOLDOUT_B.",
+  "Class distribution per role confirms known imbalance: ringworm largest in every role (TRAIN 791, VAL 106, CAL 106, HOLDOUT_B 115); Hypersensitivity smallest (TRAIN 230, VAL 31, CAL 32, HOLDOUT_B 29)."
+ ],
+ "metrics": {
+  "counts": {
+   "TRAIN": 3022,
+   "VALIDATION": 428,
+   "CALIBRATION": 432,
+   "FINAL_HOLDOUT_A": 33,
+   "FINAL_HOLDOUT_B": 433,
+   "grand_total": 4348
+  },
+  "class_counts": {
+   "TRAIN": {
+    "Dermatitis": 546,
+    "Fungal_infections": 375,
+    "Healthy": 492,
+    "Hypersensitivity": 230,
+    "demodicosis": 588,
+    "ringworm": 791
+   },
+   "VALIDATION": {
+    "Dermatitis": 87,
+    "Fungal_infections": 48,
+    "Healthy": 69,
+    "Hypersensitivity": 31,
+    "demodicosis": 87,
+    "ringworm": 106
+   },
+   "CALIBRATION": {
+    "Dermatitis": 88,
+    "Fungal_infections": 49,
+    "Healthy": 70,
+    "Hypersensitivity": 32,
+    "demodicosis": 87,
+    "ringworm": 106
+   },
+   "FINAL_HOLDOUT_B": {
+    "Dermatitis": 66,
+    "Fungal_infections": 54,
+    "Healthy": 69,
+    "Hypersensitivity": 29,
+    "demodicosis": 100,
+    "ringworm": 115
+   }
+  },
+  "files_missing": 0,
+  "rehash_sample_n": 20,
+  "rehash_seed": 42,
+  "rehash_failures": 0,
+  "aggregate_sha256": {
+   "TRAIN": "0e35191931f1cc48cff6b952208dfcca3ccc300e43931a50c8e92037f249022e",
+   "VALIDATION": "0e9f307e161be119f501b059f500a0814da72e1839a9d9efae8048fc189f7f4e",
+   "CALIBRATION": "72fcd242dbf0f13e414db93386ed1888f31048434e48b59a59e491b4e337e361",
+   "FINAL_HOLDOUT_A": "8dbd58c91a567b67bbbf212ff548866736d1f97b2475245c9092c97f1bb6dc89",
+   "FINAL_HOLDOUT_B": "6597fefc90d1c83324067e7d5a0c0a5712ac0d092ed123cd8abf7c4269f10e5f"
+  },
+  "dataset_aggregate_sha256": "5ac0f0dbf2a31dd2a692826a822fe70001713a4f3e6b176c9ae19594f9a30a12",
+  "source_zip_sha256": "29667af7de8a483c4c86749997f75600619bdb858b3b8ba240538a2d28157574"
+ },
+ "failures": [],
+ "evidence": [
+  "datasets/train_manifest.json",
+  "datasets/validation_manifest.json",
+  "datasets/calibration_manifest.json",
+  "datasets/holdout_manifest.json",
+  "datasets/dataset_hashes.json",
+  "rehashed image_ids (seed 42): KARUNA-DS-000913, KARUNA-DS-000205, KARUNA-DS-002254, KARUNA-DS-002007, KARUNA-DS-001829, KARUNA-DS-001144, KARUNA-DS-000840, KARUNA-DS-000713, KARUNA-DS-003457, KARUNA-DS-000261, KARUNA-DS-000245, KARUNA-DS-000768, KARUNA-DS-001792, KARUNA-DS-001906, KARUNA-DS-004140, KARUNA-DS-000218, KARUNA-DS-001629, KARUNA-DS-003437, KARUNA-DS-001806, KARUNA-DS-003680"
+ ],
+ "confidence": 0.98,
+ "limitations": [
+  "Aggregate hash method (sha256 over sorted per-image sha256 hex concatenation) is defined by this agent; other tooling must reuse the same method to reproduce.",
+  "The seed-42 re-hash sample of 20 covered only Kaggle seed entries this draw (no legacy image was sampled); legacy integrity is nonetheless covered by the aggregate-hash match against the frozen phase-1 manifest.",
+  "Byte sizes recorded in manifests were not re-verified against disk stat (sha256 spot-check covers content integrity)."
+ ]
+}

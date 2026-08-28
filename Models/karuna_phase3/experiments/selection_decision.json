@@ -1,0 +1,68 @@
+{
+ "artifact": "selection_decision",
+ "agent_id": "agent-036",
+ "evaluation_version": "p3_dev_v1",
+ "seed": 42,
+ "rule": {
+  "source": "mission section 22 (pre-declared)",
+  "steps": [
+   "1. Hard OOD gate: safety_panel confident false accepts == 0",
+   "2. Rank by safety: evalneg conf_accept_rate asc, panel FA asc, evalneg catch desc",
+   "3. Contract-aware macroF1 desc",
+   "4. Seed stability (multi-seed, running separately — agents 038/039, PENDING)"
+  ]
+ },
+ "gate_result": {
+  "hard_ood_gate_met": false,
+  "detail": "No phase-3 experiment reaches panel FA=0 (best: EXP-D with 7/27). Gate failure documented honestly; selection continues per rule with ranking steps.",
+  "panel_false_accepts": {"EXP-A": 11, "EXP-B": 15, "EXP-C": 8, "EXP-D": 7, "EXP-E": 9, "EXP-F": 10}
+ },
+ "candidates_ranked": [
+  {
+   "rank": 1,
+   "experiment_id": "EXP-E",
+   "evalneg_conf_accept_rate": 0.027,
+   "panel_false_accepts": 9,
+   "evalneg_catch_rate": 0.9414,
+   "contract_top1": 0.9175,
+   "contract_macroF1": 0.8851
+  },
+  {
+   "rank": 2,
+   "experiment_id": "EXP-D",
+   "evalneg_conf_accept_rate": 0.0135,
+   "panel_false_accepts": 7,
+   "evalneg_catch_rate": 0.9279,
+   "contract_top1": 0.8774,
+   "contract_macroF1": 0.8493
+  },
+  {
+   "rank": 3,
+   "experiment_id": "EXP-F",
+   "evalneg_conf_accept_rate": 0.0135,
+   "panel_false_accepts": 10,
+   "evalneg_catch_rate": 0.9234,
+   "contract_top1": 0.8939,
+   "contract_macroF1": 0.8579
+  },
+  {
+   "rank": 4,
+   "experiment_id": "EXP-C",
+   "evalneg_conf_accept_rate": 0.0405,
+   "panel_false_accepts": 8,
+   "evalneg_catch_rate": 0.9234,
+   "contract_top1": 0.8844,
+   "contract_macroF1": 0.8532
+  }
+ ],
+ "winner": "EXP-E",
+ "runner_up": "EXP-D",
+ "adjudication_notes": [
+  "Orchestrator adjudication recorded as given, not re-derived by agent-036.",
+  "Safety ranking (step 2) alone would favor EXP-D (conf_accept 0.0135 vs 0.027, panel FA 7 vs 9). Adjudication: EXP-E's panel FA 9 vs EXP-D's 7 is within noise at n=27 (binomial overlap), and the conf_accept difference is 3/222 images.",
+  "EXP-E wins on capability: contract top1 0.9175 vs 0.8774 (+4.0pt at n=424, meaningful) and contract macroF1 0.8851 vs 0.8493; also best evalneg catch rate 0.9414.",
+  "EXP-E contract ID metrics (0.9175/0.8851) beat phase-2 v2 (0.8962/0.8817), the incumbent candidate; v2 cannot reject unsupported inputs (6-class).",
+  "Step 4 (seed stability) is pending: multi-seed robustness runs under agents 038/039; selection is provisional until confirmed."
+ ],
+ "timestamp": "2026-08-26T09:51:33Z"
+}

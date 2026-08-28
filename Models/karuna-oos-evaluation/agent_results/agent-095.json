@@ -1,0 +1,67 @@
+{
+  "agent_id": "agent-095",
+  "task": "review_board_contradiction_hunt: find and adjudicate contradictions across swarm artifacts (metrics.json, agent-051/056/057/061/064/065/072/075, failure_analysis.json, robustness_report.json, agent-074/068/041, raw predictions)",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:38:05Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "C1 (threshold, agent-051 vs agent-056): NO numeric contradiction. Both apply the pre-specified conf>=0.7 cutoff; KARUNA-OOS-0006 (0.686509) is below it in both, and agent-056 explicitly lists 0006/0001 on a sub-threshold watch list. '0 critical' in agent-051's subset is a threshold artifact, not a disagreement. Adjudication: keep >=0.7 as the pre-registered cutoff (3 false-reassurance calls >=0.7: 0033 @0.8956, 0015 @0.8914, 0014 @0.8359) but the report MUST quote exact confidences (0001 @0.6161, 0006 @0.6865) and disclose the 0.6-0.7 band (3 more false-reassurance calls, both in-dist included). Defensible published form: 10/33 false reassurance, of which 3 >=0.7 and 6 >0.6; never a bare '0 critical'.",
+    "C2 (0032 arm in 4 fragments): NO published flip rate changes. I recomputed all 20 transforms from raw predictions_<t>.jsonl vs predictions.jsonl with the repaired arm (0032=OOD, n=31): downscale-32 23/31=0.7419, downscale-64 21/31=0.6774, jpeg-q30 4/31=0.129, over-expose 9/31=0.2903 — identical to robustness_report.json (agent-071) and to the 4 contested fragments' stated rates. Only the fragments' per_image null labels are stale; overall rates (flips/33) are exact everywhere. Numbers to use: robustness_report.json /31 values.",
+    "C3 (correct_after definition): REAL IMPACT, failure_analysis.json is wrong. agent-041 used correct_after=(top1==gt_skin_class); the canonical definition is membership in acceptable_classes. rotate-180 flips KARUNA-OOS-0006 to ringworm @0.5640 (verified in robustness_rotate-180.json: correct_after=false despite ringworm being an acceptable class for 0006). My raw recompute: in-dist acceptable-class top1 hits = 1/40 transform evals, 1/42 including baseline. failure_analysis.json's 'correct_in_dist_across_20_transforms: 0/40' and '0/42 total in-dist evaluations ever produced an acceptable class' are FALSE under the canonical definition; agent-064's 1/42 (2.4%) is correct. The sole hit is under rotate-180 (clinically implausible viewpoint), so the qualitative conclusion of near-total in-dist failure survives, but the exact counts must be corrected to 1/42 (0/40 excluding rotate-180).",
+    "C4 (Wilson vs bootstrap CI): point estimates identical (10/33=0.30303). Wilson [0.17376, 0.47338] (agent-067/074) vs bootstrap percentile [0.1515, 0.4545] (agent-068). The bootstrap bounds land exactly on the k/33 grid (5/33, 15/33), exposing coarse discreteness; percentile bootstrap is known-biased and anti-conservative at small n. Number the final report must quote: Wilson 95% CI [17.4%, 47.3%] as primary; bootstrap only as a footnoted sensitivity analysis. Intervals overlap heavily; conclusions unchanged.",
+    "C5 (agent-074 vs robustness_report.json): NO disagreement — all 20 overall flip rates match exactly and match my independent raw recompute (downscale-32 0.697, downscale-64 0.6364, gaussian-blur 0.5758, center-crop-60 0.5455, perspective-tilt 0.5455, etc.). The REAL flip-rate disagreement is failure_analysis.json (agent-061) vs robustness_report.json (agent-071): (i) gaussian-noise healthy_flip_counts reported 0/0 by agent-061 vs 5 disease->Healthy/0 reverse in raw data (agent-061's own healthy_after_count=15 is internally inconsistent with 0/0); (ii) agent-061's drift totals '91 disease->Healthy vs 48' — raw totals are 96 vs 48 (verified by full 660-prediction recompute); (iii) agent-061's nested OOD rates use stale /30 denominators (brightness-down 0.2667, jpeg-q10 0.3333 with stale numerator 10, occlusion-25 0.3333, rotate-180 0.3667) vs correct repaired /31 values (0.2581, 0.3548, 0.3226, 0.3548). Numbers to use: robustness_report.json everywhere; disease->Healthy total = 96.",
+    "C6 (found during hunt — agent-075's 'missing reports' claim): agent-075 states agent-066/071/072 reports are missing, but agent_results/agent-072.json (17:12:06Z) and calibration_report.json (17:15:05Z) both existed BEFORE agent-075 ran (17:23:10Z). Consequence: metrics.json's calibration section cites only agent-057 and OMITS Brier 0.306142, while the headline claims quote Brier 0.306. The final report must cite calibration_report.json (agent-072) for Brier and as independent ECE/MCE confirmation, and the 'missing' claim must be corrected. (agent-071's robustness_report.json is timestamped 17:24:23Z, after agent-075's run, so that absence was plausibly genuine.)",
+    "C7 (headline vs artifact): the review prompt's 'downscale-32 ... at ~0.96 conf' is not supported by any artifact; robustness_downscale-32.json (mean_conf_delta 0.3512), agent-061, and my recompute all give mean conf after collapse = 0.9381 (min 0.6107, max 0.9991), with 33/33 predicted Healthy (verified: every raw prediction under downscale-32 is Healthy). If a mean confidence is published for the collapse, use 0.938.",
+    "Immaterial rounding: MCE 0.726495 (agent-057/075) vs 0.726496 (agent-072) is the same float 0.7264955 rounded at the 6th decimal; publish 0.7265.",
+    "Adversarial verification of headlines: I independently reproduced from raw files every headline figure — 10/33 false reassurance, 23/33 detection, both in-dist errors @0.6161/0.6865, all 20 overall flip rates, 96/48 directional drift, 33/33 Healthy collapse under downscale-32 @0.9381 mean, ECE inputs. The headline point estimates survive re-computation; the errors are concentrated in failure_analysis.json's derived/aggregated fields."
+  ],
+  "metrics": {
+    "contradictions_adjudicated": 7,
+    "real_numeric_errors_found": 4,
+    "errors_traced_to_failure_analysis_json": ["gaussian-noise healthy_flip_counts 0/0 (correct: 5/0)", "drift totals 91/48 (correct: 96/48)", "OOD flip rates on stale /30 denominators for brightness-down, jpeg-q10, occlusion-25, rotate-180 (correct: /31 repaired values)", "in-dist acceptable-class rate 0/42 (correct: 1/42)"],
+    "errors_traced_to_metrics_json": ["Brier 0.306142 omitted from calibration_summary despite being a headline number (source: calibration_report.json / agent-072)"],
+    "false_claims_traced_to_agent_075": ["'agent-072 report missing' — file exists, timestamped before agent-075's run"],
+    "canonical_numbers_for_final_report": {
+      "false_reassurance_rate": {"point": 0.30303, "count": "10/33", "ci_primary_wilson95": [0.17376, 0.47338], "ci_sensitivity_bootstrap95": [0.1515, 0.4545]},
+      "false_reassurance_conf_bands": {"ge_0.7": 3, "gt_0.6": 6, "total": 10, "in_dist_exact_confs": [0.616097, 0.686509]},
+      "ood_arm_flip_rates_denominator": 31,
+      "disease_to_Healthy_flips_total": 96,
+      "Healthy_to_disease_flips_total": 48,
+      "gaussian_noise_disease_to_Healthy": 5,
+      "in_dist_acceptable_top1_rate_all_conditions": "1/42 (0.0238)",
+      "in_dist_acceptable_top1_rate_excluding_rotate180": "0/40",
+      "downscale32_mean_conf_after": 0.9381,
+      "ece_binary_10bin": 0.367049,
+      "mce_binary_10bin": 0.7265,
+      "brier": 0.306142
+    }
+  },
+  "failures": [],
+  "evidence": [
+    "karuna-oos-evaluation/predictions.jsonl (canonical baseline; 0032 eval_arm='OOD' confirmed at line 30)",
+    "Raw recompute: all 20 agent_results/predictions_<t>.jsonl (660 predictions) vs baseline — per-transform flips, disease->Healthy/Healthy->disease counts, OOD rates with repaired n=31, in-dist acceptable-class hits (this agent, Python, .venv-eval)",
+    "karuna-oos-evaluation/agent_results/robustness_rotate-180.json lines 74-85 (0006 -> ringworm @0.5640 marked correct_after=false under gt-only definition)",
+    "karuna-oos-evaluation/agent_results/robustness_gaussian-noise.json (fragment rates) + raw predictions_gaussian-noise.jsonl recompute (disease->Healthy = 5)",
+    "karuna-oos-evaluation/agent_results/predictions_downscale-32.jsonl (all 33 top1=Healthy, mean conf 0.9381, min 0.6107)",
+    "karuna-oos-evaluation/metrics.json, failure_analysis.json, robustness_report.json, calibration_report.json",
+    "karuna-oos-evaluation/agent_results/agent-041.json, agent-051.json, agent-056.json, agent-057.json, agent-061.json, agent-064.json, agent-065.json, agent-068.json, agent-072.json, agent-074.json, agent-075.json"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "I re-derived everything from stored prediction files; I did not re-run model inference, so a systematic pipeline bug shared by all runs would remain invisible to this audit.",
+    "Acceptable-classes ground truth was taken from the swarm's documented values (0001: {ringworm,demodicosis}; 0006: {demodicosis,ringworm}) as used by agent-064/metrics.json; I did not independently re-adjudicate the clinical acceptability mapping.",
+    "n=33 (in-dist n=2): all adjudicated rates remain underpowered descriptive statistics regardless of which denominator/definition wins.",
+    "Only the artifacts named in the assignment plus primary data were audited; other agent files may contain further uncontradicted errors."
+  ],
+  "review_verdict": {
+    "trustworthy": "partially",
+    "reasoning": "Every headline point estimate (10/33 false reassurance, 23/33 detection, 0/2 in-dist, ECE 0.367, all 20 flip rates, 33/33 collapse, determinism) survives my independent adversarial re-computation from raw prediction files — the core evaluation is NOT fabricated or arithmetically wrong. However, the swarm's own derived deliverables contain real, uncorrected contradictions: failure_analysis.json has 4 factual errors (gaussian-noise 0/0 vs actual 5/0, drift totals 91/48 vs actual 96/48, stale /30 OOD rates, 0/42 vs actual 1/42 in-dist acceptable rate), metrics.json omits the headline Brier number, and agent-075 falsely declared agent-072's report missing. None of these change the direction of any conclusion (the model is dangerously bad on OOS inputs), but publishing failure_analysis.json or the '0 critical'/'0/42' framings as-is would ship verifiably false numbers.",
+    "must_fix_before_publish": [
+      "Correct failure_analysis.json derived fields (or flag them): gaussian-noise disease->Healthy = 5 (not 0); drift totals 96 vs 48 (not 91 vs 48); OOD flip rates on repaired /31 denominators per robustness_report.json; in-dist acceptable-class rate 1/42, not 0/42 (or explicitly label the stricter gt-only definition).",
+      "Quote Wilson [17.4%, 47.3%] as the primary CI for the 30.3% false-reassurance rate; bootstrap [15.2%, 45.5%] as footnoted sensitivity only.",
+      "Add Brier 0.306142 to the metrics/final calibration section citing calibration_report.json (agent-072), and retract agent-075's 'agent-072 missing' claim.",
+      "State the conf>=0.7 cutoff sensitivity wherever severity tiers appear: 3 false-reassurance calls >=0.7, plus both in-dist errors at 0.6161/0.6865 in the 0.6-0.7 band; quote exact confidences, never a bare '0 critical'.",
+      "If downscale-32 collapse confidence is published, use mean 0.938 (min 0.611), not ~0.96."
+    ]
+  }
+}

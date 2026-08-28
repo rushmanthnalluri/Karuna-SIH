@@ -1,0 +1,51 @@
+{
+  "agent_id": "agent-024",
+  "task": "Team C background/context distribution: visually inspect 15 TRAIN images per class (seed 42), categorize dominant context per class, flag systematic context differences (shortcut-learning fuel)",
+  "status": "completed",
+  "timestamp": "2026-08-25T07:20:03Z",
+  "samples_evaluated": 90,
+  "findings": [
+    "DOMINANT SHORTCUT AXIS = FRAMING, not location: all 5 disease classes are dominated by tight lesion close-ups with no environmental context (demodicosis 15/15, Hypersensitivity 10/15, ringworm 10/15, Dermatitis 6/15, Fungal_infections 6/15), whereas Healthy is dominated by full/three-quarter-body shots in real environments (6/15 outdoor street/yard/pen, 2/15 home indoor, 0 pure lesion close-ups; its 6 close-ups are intact-fur/face crops). A model can separate Healthy-vs-disease by zoom level/background alone, without reading skin condition.",
+    "Healthy 'dogs_*' subseries carries heavy salt-and-pepper noise augmentation (dogs_131, dogs_147, dogs_168, dogs_169, dogs_112 in this sample) — a synthetic artifact essentially unique to Healthy outdoor shots; another class-separable shortcut.",
+    "Text/watermark shortcuts are class-specific: Dermatitis has 4/15 frames from ONE meme video with yellow text overlay ('most common cause for itching is fleas and manges', concrete-floor context); Fungal_infections has a paper figure with caption ('Figure 8. Malassezia dermatitis...') and a caption screenshot; Hypersensitivity has a Dreamstime stock-watermarked image (1400) and Elsevier textbook figures (B978... series incl. panel label 'A'); ringworm has a commercial 'paw cbd' watermark (ringworm-118); Healthy has a name overlay 'Roki' (dogs_168).",
+    "Bare (ungloved) human hands/fingers appear across disease classes (Dermatitis 3, ringworm 4, Hypersensitivity 2, demodicosis 1, Fungal 1 in sample); NO gloved-hand/clinical images found in any class — the 'clinical/gloved hands' category is effectively absent from TRAIN.",
+    "Cage/kennel context is rare and concentrated: 1 clear cage shot (Fungal_infections 1672, green kennel with bowl) plus crate-bar hints in ringworm R10 and demodicosis D115.",
+    "No black-background studio images; only 1 plain-backdrop studio shot overall (Hypersensitivity B978...f007-001, blue carpet backdrop, textbook style).",
+    "Near-blank/corrupt images found in 3 classes, all from the 'picN' filename family: pic13 (Fungal_infections, near-solid dark blue), pic33 (Healthy, near-solid dark blue), pic6 (Hypersensitivity, near-solid dark brown). ~3/90 sampled images carry no usable content.",
+    "Augmented duplicate pairs visible even within a 15-image sample: ringworm-77 (two rotations of same black-dog face), 15_jpg (two versions of same French-bulldog textbook photo), Hypersensitivity_2 (two crops of same belly), 4 HOT-SPOT video frames (Dermatitis), 436xxx-series same-session ear photos (ringworm) — indicates heavy within-class source duplication inflated by augmentation.",
+    "Rotation augmentation with black corner wedges is ubiquitous across disease-class images (majority of sampled close-ups rotated), itself a potential artifact cue."
+  ],
+  "metrics": {
+    "sample_rule": "random.Random(42).sample(sorted TRAIN paths per class, 15); TRAIN counts: Dermatitis 546, Fungal_infections 375, Healthy 492, Hypersensitivity 230, demodicosis 588, ringworm 791",
+    "context_distribution_per_class": {
+      "Dermatitis": {"lesion_closeup_no_context": 6, "bare_hand_held": 3, "home_indoor": 2, "outdoor": 1, "text_overlay_video_frames": 4, "clinical_gloved": 0, "black_background": 0, "cage": 0},
+      "Fungal_infections": {"lesion_closeup_no_context": 6, "home_or_clinic_indoor_fullbody": 4, "clinical_figure_with_caption": 1, "web_screenshot_with_caption": 1, "illustration_painting": 1, "cage_kennel": 1, "blank_corrupt": 1, "clinical_gloved": 0, "black_background": 0, "outdoor": 0},
+      "Healthy": {"outdoor_fullbody": 6, "home_indoor_fullbody": 2, "fur_face_closeup": 6, "blank_corrupt": 1, "lesion_closeup": 0, "clinical_gloved": 0, "cage": 0, "black_background": 0},
+      "Hypersensitivity": {"lesion_closeup_no_context": 10, "textbook_figure_hand_held": 2, "plain_blue_studio_backdrop": 1, "stock_watermark_outdoor": 1, "blank_corrupt": 1, "clinical_gloved": 0, "cage": 0, "home_indoor": 0},
+      "demodicosis": {"lesion_closeup_no_context": 15, "of_which_minor_hints_cage_bars_or_fabric_or_hand": 3, "clinical_gloved": 0, "outdoor": 0, "home_indoor": 0, "cage": 0, "black_background": 0},
+      "ringworm": {"lesion_closeup_no_context": 10, "bare_hand_held": 4, "commercial_watermark": 1, "of_which_crate_hint": 1, "clinical_gloved": 0, "outdoor": 0, "home_indoor": 0, "cage": 0, "black_background": 0}
+    },
+    "pct_closeup_framing": {"Dermatitis": 0.60, "Fungal_infections": 0.40, "Healthy": 0.40, "Hypersensitivity": 0.80, "demodicosis": 1.00, "ringworm": 0.87},
+    "pct_fullbody_environmental": {"Healthy": 0.53, "disease_classes_combined": 0.07},
+    "images_with_text_or_watermark": 9,
+    "near_blank_corrupt_images": 3,
+    "augmented_duplicate_pairs_or_clusters_in_sample": 5,
+    "gloved_hand_images_found": 0
+  },
+  "failures": [],
+  "evidence": [
+    "Dermatitis sample: 143539111 (hand-held paw), 1000010558 (close-up), IMG_4525 (hand-held muzzle), HOT-SPOT-...-000504/000485/000482/000496 (4 frames, one yellow-text meme video, concrete floor), Bacteria3 (close-up), 1000011972 (home bedding), 1000010765 (home bedding), bacc2 (close-up), 1000010597 (face close-up), 1000010590 (hand-held muzzle), 1000010770 (outdoor dirt paw), hotspot-72 (close-up)",
+    "Fungal_infections sample: pic68 (close-up), FUNGAL-INFECTION_005 (caption screenshot), 1134 (illustration), FUNGAL-INFECTION_056 (indoor floor), FUNGAL-INFECTION_044 (dark-bg close-up), FUNGAL-INFECTION_040 (close-up), FUNGAL-INFECTION_013 (home couch), FUNGAL-INFECTION_003 (paper figure 'Malassezia dermatitis' caption, exam table), pic78 (close-up), pic13 (NEAR-BLANK dark blue), 1672 (green cage/kennel with bowl), pic53 (close-up + 'Senior Tail Waggers' watermark), Fungal_Image_2 (close-up), 1154 (indoor tiled floor full-body), 1147 (indoor puppy)",
+    "Healthy sample: dogs_131 (outdoor+noise), HEALTHY_009 (face close-up), 037 (home carpet), dogs_169 (street+noise), HEALTHY_050 (fur close-up), HEALTHY_044 (outdoor grass), HEALTHY_039 (fur close-up), HEALTHY_016 (fur close-up), dogs_168 (yard, 'Roki' overlay+noise), HEALTHY_006 (home couch), dogs_147 (concrete pen+noise), pic33 (NEAR-BLANK dark blue), dogs_082 (portrait+noise), HEALTHY_002 (fur close-up), dogs_112 (street+noise)",
+    "Hypersensitivity sample: Hypersensitivity4 (close-up), 15_jpg x2 (same French-bulldog textbook photo, bare hand with watch, one has panel label 'A'), 1209 (hand-held puppy), Hypersensitivity_2 x2 (same belly, two crops), B978...f007-005 (eye close-up), B978...f007-001 (blue-backdrop studio), 6_jpg (close-up), 1713 (close-up), Hypersensitivity5 (close-up), pic6 (NEAR-BLANK dark brown), B978...f007-040 (close-up), 1400 (Dreamstime stock watermark, pavement), B978...f007-044 (close-up)",
+    "demodicosis sample: 1-72, 1-2, 1-66, 1-57, 1-25, 1-24, 1-6, P12 (all pure fur/lesion close-ups), D115 (close-up + bare hand + green cage bars), scabies_126 (close-up + fabric collar), 2024-05-13-164256_1/163616/134130_1/162923/164132 (single-session close-ups, one with fabric)",
+    "ringworm sample: ringworm-141 (nose close-up), 436799686 (hand-held ear), 1000010651 (hand-held nose, tiled wall), ringworm-77 rf.416f & rf.2346 (DUPLICATE pair, same black-dog face, two rotations), R10 (hand-held belly, plastic crate), NEWR4/NEWR34 (circular-lesion close-ups, likely same dog), 438065176/436768270/436690070 (same-session white-dog ear close-ups, fingers), ringworm-74 (muzzle close-up), ringworm-32 (puppy face), hotspot-16 (close-up + fingers), ringworm-118 ('paw cbd' watermark, carpet)"
+  ],
+  "confidence": 0.85,
+  "limitations": [
+    "15 images/class is a small probe (2-6.5% of each TRAIN class); percentages are indicative, not exact population distributions.",
+    "Context categories were assigned by single-agent visual judgment; borderline cases (blurry indoor home vs clinic) required estimation.",
+    "Some near-blank 'picN' images may be very dark photos rather than truly empty; pixel-level analysis was out of scope for this visual task.",
+    "Duplicate/source-cluster observations are based on visual similarity within the sample, not hash-based dedup (other teams cover that)."
+  ]
+}

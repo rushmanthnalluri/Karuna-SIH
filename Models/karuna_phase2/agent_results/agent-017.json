@@ -1,0 +1,42 @@
+{
+  "agent_id": "agent-017",
+  "task": "Cross-class boundary analysis (Team B): visual comparison of seed-42 TRAIN samples - 20 Dermatitis vs 20 Hypersensitivity, 20 Fungal_infections vs 20 ringworm; assess learnability of class boundaries and recommend class-scheme strategy",
+  "status": "completed",
+  "timestamp": "2026-08-25T07:16:31Z",
+  "samples_evaluated": 80,
+  "findings": [
+    "SAMPLING: 20 images per class drawn with random.Random(42).sample from sorted TRAIN rel-path lists (Dermatitis n=546, Hypersensitivity n=230, Fungal_infections n=375, ringworm n=791); all 80 visually inspected via labeled contact sheets.",
+    "DERMATITIS vs HYPERSENSITIVITY: boundary NOT reliably learnable from images alone. Both classes present as erythema + alopecia + excoriation. Dermatitis sample skews focal acute moist ('hot spot') lesions; Hypersensitivity skews face/pinna/ventrum, more diffuse erythema-alopecia and includes near-normal-looking whole-body shots. No consistent morphological discriminator: hypersensitivity is an etiologic/history-based diagnosis whose lesions are clinically dermatitis. A substantial subset (roughly a third of each sample) would be interchangeable if labels were hidden.",
+    "FUNGAL_INFECTIONS vs RINGWORM: nosologically incoherent (ringworm IS a dermatophyte fungal infection), yet the dataset's label usage is visually separable in typical cases: ringworm = focal annular alopecic plaques with raised erythematous border; Fungal_infections = generalized crusting/hyperpigmented alopecic dermatosis (one embedded figure caption reads 'Malassezia dermatitis; erythema' - Malassezia is a yeast causing dermatitis, further blurring the scheme). Boundary is partially learnable for classic presentations but focal ringworm vs focal dermatitis/hot-spot lesions look alike.",
+    "CROSS-CLASS NEAR-DUPLICATES WITH CONFLICTING LABELS (rotation/mirror-tolerant phash, verified visually): Dermatitis/bacc2 <-> Fungal_infections/fungal2 (d=8, same matted pink-white lesion); Dermatitis/bacc2 <-> Hypersensitivity/Hypersensitivity4 (d=12); Dermatitis/bacc2 <-> Fungal_infections/Fungal_Image_2 (d=12); Dermatitis/Bacteria3 <-> Hypersensitivity/Hypersensitivity_2 (d=12); Hypersensitivity/Hypersensitivity4 <-> Fungal_infections/fungal2 (d=12). Side-by-side re-inspection confirmed same-source imagery across 3 classes.",
+    "FILENAME/CONTENT LABEL-NOISE SIGNALS: ringworm class contains file named 'hotspot-16'; Dermatitis class contains 'Bacteria3' (bacterial, not covered by any class); Fungal_infections contains a Malassezia-dermatitis textbook figure. Class names do not form a consistent taxonomic axis (morphology 'Dermatitis' vs etiology 'Hypersensitivity' vs pathogen group 'Fungal_infections' vs single disease 'ringworm').",
+    "WITHIN-CLASS AUGMENTATION DUPLICATES in the 80-image sample: Dermatitis HOT-SPOT-IN-DOG-HOW 000484<->000485 (d=4) plus ~4-5 rotated/flipped copies of the same text-overlaid hot-spot image; ringworm ringworm-77 pair (d=4), NEWR4<->NEWR34 (d=10), and a repeated white-dog muzzle-lesion photo series (438065176<->436704541, d=12); Hypersensitivity 1277_ upside-down beagle twice (d=12) and the same bulldog face twice.",
+    "EFFECTIVELY INDISTINGUISHABLE PAIRS (images alone): Dermatitis<->Hypersensitivity (high confusion expected, plus literal near-dupes); focal ringworm <-> focal Dermatitis hot spots (moderate). Separable in typical cases: generalized Fungal_infections vs focal ringworm - but this separation contradicts the biological hierarchy.",
+    "RECOMMENDATION: adopt HIERARCHICAL LABELS. Coarse level: {inflammatory/allergic = Dermatitis+Hypersensitivity}, {fungal = Fungal_infections+ringworm}, {parasitic = demodicosis}, {Healthy}; fine (leaf) level retains current 6 classes where a confident subtype label exists. Justification: (a) flat 6-class softmax forces mutually exclusive labels over a non-exclusive taxonomy (ringworm subset of fungal; hypersensitivity presentation is dermatitis), injecting label noise that caps achievable accuracy; (b) merging outright discards the genuinely learnable focal-annular vs generalized-crusting visual distinction. If a flat scheme is mandated, merge Dermatitis+Hypersensitivity and merge Fungal_infections+ringworm (4 classes) - do NOT keep the 6 flat classes as-is."
+  ],
+  "metrics": {
+    "images_inspected_per_class": {"Dermatitis": 20, "Hypersensitivity": 20, "Fungal_infections": 20, "ringworm": 20},
+    "train_class_counts": {"Dermatitis": 546, "Hypersensitivity": 230, "Fungal_infections": 375, "ringworm": 791},
+    "cross_class_near_duplicate_pairs_in_sample": 5,
+    "within_class_near_duplicate_pairs_in_sample": 6,
+    "min_cross_class_phash_distance": 8,
+    "phash_method": "imagehash.phash, min over 4 rotations x mirror, pairs flagged at d<=12 (d<=14 inspected for false positives)",
+    "dermatitis_hypersensitivity_boundary_learnable": "no - morphology overlap plus cross-class near-duplicates",
+    "fungal_ringworm_boundary_learnable": "partially - typical cases separable, scheme hierarchically incoherent",
+    "recommended_scheme": "hierarchical (coarse etiologic groups + fine leaf labels); fallback: merge to 4 classes"
+  },
+  "failures": [],
+  "evidence": [
+    "Contact sheets rendered from seed-42 samples and inspected with ReadMediaFile (Dermatitis.jpg, Hypersensitivity.jpg, Fungal_infections.jpg, ringworm.jpg; temp dir C:\\Users\\rushm\\AppData\\Local\\Temp\\a017_1qnu0pr2)",
+    "Cross-class cluster verification sheet: C:\\Users\\rushm\\AppData\\Local\\Temp\\a017_cluster.jpg (Dermatitis bacc2 / Fungal_infections fungal2 / Hypersensitivity4 / Bacteria3 / Hypersensitivity_2)",
+    "phash near-duplicate computation over the 80 sampled TRAIN images (rotation/mirror tolerant), output captured in session log",
+    "datasets/manifest_seed.json used for TRAIN role filtering and paths; no holdout data accessed"
+  ],
+  "confidence": 0.85,
+  "limitations": [
+    "Qualitative visual judgment by model-based inspection of 20 images per class (not exhaustive); interchangeable-subset fraction (~1/3) is an estimate, not a measured rate",
+    "phash even with rotation/mirror variants misses crop-resize duplicates; duplicate counts are lower bounds and d<=14 hits were treated as noisy",
+    "No holdout, validation, or calibration images used; findings concern TRAIN labels and class-scheme coherence only",
+    "Not a veterinary diagnosis; clinical plausibility arguments are based on standard dermatology knowledge"
+  ]
+}

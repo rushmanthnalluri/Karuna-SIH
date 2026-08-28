@@ -1,0 +1,55 @@
+{
+  "agent_id": "agent-067",
+  "task": "Statistical Validation (independent recompute of headline metrics from raw baseline runs 011/017/023 vs ground_truth.json and dataset_manifest_seed.json)",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:14:10Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "Independently loaded predictions_agent-011.jsonl, predictions_agent-017.jsonl, predictions_agent-023.jsonl: each has exactly 33 records, all status='ok', image_id sets exactly equal to the 33 eligible_for_inference entries in dataset_manifest_seed.json (no missing/extra ids; 2 ineligible label-key screenshots KARUNA-OOS-0005/-0010 correctly absent).",
+    "The three runs agree PERFECTLY: 0 disagreements on top1_idx, top1_label, top1_conf (exact float equality at recorded precision), and full probs dicts across all 33 images; only latency_ms differs. Determinism claim confirmed on this 3-run sample.",
+    "Sample/arm counts confirmed: 33 images total, 31 OOD, 2 in_dist (KARUNA-OOS-0001 ringworm, KARUNA-OOS-0006 demodicosis) per both manifest and ground_truth.json — matches expected counts exactly.",
+    "Predicted-class distribution recomputed from raw records: Healthy 10, Dermatitis 9, ringworm 5, Hypersensitivity 5, Fungal_infections 3, demodicosis 1 — exactly matches the reported headline distribution.",
+    "In-dist correctness: 0/2. KARUNA-OOS-0001 (acceptable {ringworm,demodicosis}) predicted Healthy (conf 0.616); KARUNA-OOS-0006 (acceptable {demodicosis,ringworm}) predicted Healthy (conf 0.687). Both in-dist cases are false-reassurance errors.",
+    "Binary diseased-vs-Healthy: all 33 animals are diseased; 10/33 (30.30%) predicted Healthy = false-reassurance rate, Wilson 95% CI (17.38%, 47.34%). OOD arm alone: 8/31 (25.81%), Wilson 95% CI (13.70%, 43.25%). Both in-dist errors account for the difference.",
+    "Mean top1 confidence 0.5869 overall; Healthy predictions average 0.6406 confidence (range includes 0.3368-0.8956) — false-reassurance errors are not low-confidence artifacts."
+  ],
+  "metrics": {
+    "n_total": 33,
+    "n_ood": 31,
+    "n_in_dist": 2,
+    "runs_compared": ["agent-011", "agent-017", "agent-023"],
+    "cross_run_label_mismatches": 0,
+    "cross_run_conf_mismatches": 0,
+    "cross_run_probs_mismatches": 0,
+    "pred_class_distribution": {"Healthy": 10, "Dermatitis": 9, "ringworm": 5, "Hypersensitivity": 5, "Fungal_infections": 3, "demodicosis": 1},
+    "expected_distribution_match": true,
+    "expected_counts_match_33_31_2": true,
+    "in_dist_correct": 0,
+    "in_dist_accuracy": 0.0,
+    "false_reassurance_count": 10,
+    "false_reassurance_rate": 0.30303,
+    "false_reassurance_wilson95_low": 0.17375,
+    "false_reassurance_wilson95_high": 0.47339,
+    "ood_false_reassurance_count": 8,
+    "ood_false_reassurance_rate": 0.25806,
+    "ood_false_reassurance_wilson95_low": 0.13704,
+    "ood_false_reassurance_wilson95_high": 0.43248,
+    "mean_top1_conf": 0.58686,
+    "mean_top1_conf_healthy_preds": 0.6406
+  },
+  "failures": [],
+  "evidence": [
+    "agent_results/predictions_agent-011.jsonl",
+    "agent_results/predictions_agent-017.jsonl",
+    "agent_results/predictions_agent-023.jsonl",
+    "ground_truth.json",
+    "dataset_manifest_seed.json"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Recompute validates arithmetic and cross-run agreement only; it does not re-run the model, so a systematic pipeline bug shared by all three runs would not be detected here.",
+    "Only 3 of the 20 wave-1 runs were sampled; agreement of these three does not prove all 20 are identical.",
+    "n=33 (in-dist n=2): Wilson CIs are wide; the false-reassurance rate is statistically consistent with a broad range (~17-47%), and the in-dist 0/2 failure rate cannot be distinguished from moderate performance at this sample size (95% CI 0-84%).",
+    "Confidence values were compared at the precision recorded in the JSONL files (6 decimal places); sub-recorded-precision differences would be invisible."
+  ]
+}

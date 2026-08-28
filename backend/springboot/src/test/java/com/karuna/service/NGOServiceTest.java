@@ -32,6 +32,7 @@ import com.karuna.repository.LocationRepository;
 import com.karuna.repository.NGORepository;
 import com.karuna.repository.VeterinarianRepository;
 import com.karuna.repository.VolunteerRepository;
+import com.karuna.service.auth.EmailService;
 
 @ExtendWith(MockitoExtension.class)
 class NGOServiceTest {
@@ -48,12 +49,14 @@ class NGOServiceTest {
 	private VolunteerRepository volunteerRepository;
 	@Mock
 	private VeterinarianRepository veterinarianRepository;
+	@Mock
+	private EmailService emailService;
 
 	private NGOService ngoService;
 
 	@BeforeEach
 	void setUp() {
-		ngoService = new NGOService(ngoRepository, ngoMapper, locationRepository, caseRepository, volunteerRepository, veterinarianRepository);
+		ngoService = new NGOService(ngoRepository, ngoMapper, locationRepository, caseRepository, volunteerRepository, veterinarianRepository, emailService);
 	}
 
 	@Test

@@ -1,0 +1,195 @@
+[
+  {
+    "case": "a_alpha_png",
+    "file": "agent093_a_alpha.png",
+    "bytes": 383003,
+    "hang": false,
+    "elapsed_s": 0.147,
+    "rss_peak_delta_mb": 18.5,
+    "status_code": 200,
+    "leak_hits": [],
+    "verdict": "UNCERTAIN",
+    "skinClass": "Ringworm",
+    "confidence": 0.8580785989761353,
+    "oodScore": 0.858079,
+    "calibratedConfidence": 0.783145,
+    "uncertain": true,
+    "escalate": true,
+    "message": "Identified skin condition: Ringworm (Microsporum canis Infestation).",
+    "lowConfidenceWarning": "The automated screening could not confidently assess this photo. Its best guess is ringworm, but with low confidence (78%), and this guess may be wrong. Veterinary confirmation is recommended.",
+    "inputQualityWarning": null,
+    "failed_checks": [],
+    "metrics": {
+      "min_dim": 640,
+      "sharpness": 150.07585370730757,
+      "brightness": 165.22679443359374
+    }
+  },
+  {
+    "case": "a2_transparent_png",
+    "file": "agent093_a2_transparent.png",
+    "bytes": 896786,
+    "hang": false,
+    "elapsed_s": 0.075,
+    "rss_peak_delta_mb": 6.5,
+    "status_code": 200,
+    "leak_hits": [],
+    "verdict": "UNCERTAIN",
+    "skinClass": "Healthy",
+    "confidence": 0.5558327436447144,
+    "oodScore": 0.555833,
+    "calibratedConfidence": 0.497787,
+    "uncertain": true,
+    "escalate": true,
+    "message": "Identified skin condition: Healthy (Physiologically Normal Profile).",
+    "lowConfidenceWarning": "The automated screening could not confidently assess this photo. Its best guess is Healthy, but with low confidence (50%), and this guess may be wrong. Veterinary confirmation is recommended.",
+    "inputQualityWarning": null,
+    "failed_checks": [],
+    "metrics": {
+      "min_dim": 512,
+      "sharpness": 48741.78892906345,
+      "brightness": 127.48831176757812
+    }
+  },
+  {
+    "case": "b_exif6_jpeg",
+    "file": "agent093_b_exif6.jpg",
+    "bytes": 51247,
+    "hang": false,
+    "elapsed_s": 0.057,
+    "rss_peak_delta_mb": 2.2,
+    "status_code": 200,
+    "leak_hits": [],
+    "verdict": "UNCERTAIN",
+    "skinClass": "Ringworm",
+    "confidence": 0.8573233485221863,
+    "oodScore": 0.857323,
+    "calibratedConfidence": 0.790114,
+    "uncertain": true,
+    "escalate": true,
+    "message": "Identified skin condition: Ringworm (Microsporum canis Infestation).",
+    "lowConfidenceWarning": "The automated screening could not confidently assess this photo. Its best guess is ringworm, but with low confidence (79%), and this guess may be wrong. Veterinary confirmation is recommended.",
+    "inputQualityWarning": null,
+    "failed_checks": [],
+    "metrics": {
+      "min_dim": 640,
+      "sharpness": 149.98768960072994,
+      "brightness": 165.23461181640624
+    }
+  },
+  {
+    "case": "c_1x1_png",
+    "file": "agent093_c_1x1.png",
+    "bytes": 69,
+    "hang": false,
+    "elapsed_s": 0.004,
+    "rss_peak_delta_mb": 0.0,
+    "status_code": 200,
+    "leak_hits": [],
+    "status": "rejected",
+    "reason": "LOW_IMAGE_QUALITY",
+    "verdict": "LOW_QUALITY",
+    "oodScore": null,
+    "calibratedConfidence": null,
+    "uncertain": false,
+    "escalate": false,
+    "message": "This photo could not be assessed because of image quality (low resolution, blur). Please retake the photo in good lighting, holding the camera steady and close to the affected skin area.",
+    "failed_checks": [
+      "LOW_RESOLUTION",
+      "BLUR"
+    ],
+    "metrics": {
+      "min_dim": 1,
+      "sharpness": 0.0,
+      "brightness": 92.0
+    }
+  },
+  {
+    "case": "d_8000blank_jpeg",
+    "file": "agent093_d_8000blank.jpg",
+    "bytes": 1000627,
+    "hang": false,
+    "elapsed_s": 1.517,
+    "rss_peak_delta_mb": 1544.1,
+    "status_code": 200,
+    "leak_hits": [],
+    "status": "rejected",
+    "reason": "LOW_IMAGE_QUALITY",
+    "verdict": "LOW_QUALITY",
+    "oodScore": null,
+    "calibratedConfidence": null,
+    "uncertain": false,
+    "escalate": false,
+    "message": "This photo could not be assessed because of image quality (blur, overexposed). Please retake the photo in good lighting, holding the camera steady and close to the affected skin area.",
+    "failed_checks": [
+      "BLUR",
+      "OVEREXPOSED"
+    ],
+    "metrics": {
+      "min_dim": 8000,
+      "sharpness": 0.0,
+      "brightness": 255.0
+    }
+  },
+  {
+    "case": "e_collage_jpeg",
+    "file": "agent093_e_collage.jpg",
+    "bytes": 239078,
+    "hang": false,
+    "elapsed_s": 0.051,
+    "rss_peak_delta_mb": 4.2,
+    "status_code": 200,
+    "leak_hits": [],
+    "status": "rejected",
+    "reason": "UNSUPPORTED_INPUT",
+    "verdict": "OOD",
+    "oodScore": 0.509989,
+    "calibratedConfidence": null,
+    "uncertain": false,
+    "escalate": false,
+    "message": "This tool only supports close-up photos of dog skin conditions. The submitted image appears to be outside that scope \u2014 it may not be a supported dog-skin case \u2014 so no assessment was made. Please submit a clear close-up photo of the affected skin area.",
+    "failed_checks": [],
+    "metrics": {
+      "min_dim": 1024,
+      "sharpness": 272.0171785746778,
+      "brightness": 136.98616313934326
+    }
+  },
+  {
+    "case": "f_text_png",
+    "file": "agent093_f_text.png",
+    "bytes": 15680,
+    "hang": false,
+    "elapsed_s": 0.017,
+    "rss_peak_delta_mb": 0.0,
+    "status_code": 200,
+    "leak_hits": [],
+    "status": "rejected",
+    "reason": "LOW_IMAGE_QUALITY",
+    "verdict": "LOW_QUALITY",
+    "oodScore": null,
+    "calibratedConfidence": null,
+    "uncertain": false,
+    "escalate": false,
+    "message": "This photo could not be assessed because of image quality (overexposed). Please retake the photo in good lighting, holding the camera steady and close to the affected skin area.",
+    "failed_checks": [
+      "OVEREXPOSED"
+    ],
+    "metrics": {
+      "min_dim": 400,
+      "sharpness": 867.10976,
+      "brightness": 236.546215
+    }
+  },
+  {
+    "case": "g_truncated_jpeg",
+    "file": "agent093_g_truncated.jpg",
+    "bytes": 20815,
+    "hang": false,
+    "elapsed_s": 0.008,
+    "rss_peak_delta_mb": 0.0,
+    "status_code": 400,
+    "leak_hits": [],
+    "detail": "Uploaded file is not a valid or supported image."
+  }
+]

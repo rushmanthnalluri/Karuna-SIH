@@ -1,0 +1,50 @@
+{
+ "agent_id": "agent-038",
+ "objective": "Wave 3c-2 multi-seed robustness: re-run winning configuration EXP-E with seed 7 (run 1 of 2) and compare safety/ID metrics against the seed-42 run.",
+ "inputs": [
+  "experiments/run_train_p3.py",
+  "datasets/exp_c_train",
+  "yolov8n-cls.pt",
+  "experiments/EXP-E/record.json (seed-42 baseline)"
+ ],
+ "changes": [
+  "Launched EXP-E-s7 training via experiments/run_train_p3.py with --seed 7, epochs=6, imgsz=128, batch=32, and the EXP-E augmentation/regularization extra set (scale=0.2, fliplr=0.5, flipud=0.0, auto_augment=null, hsv_h=0.01, hsv_s=0.2, hsv_v=0.25, erasing=0.25, dropout=0.2, weight_decay=0.001, patience=30). No code or dataset modifications."
+ ],
+ "artifacts": [
+  "experiments/EXP-E-s7/record.json",
+  "experiments/EXP-E-s7/train/weights/best.pt (sha256 cb3e8dfac9ed28e93e44bf7776c93eff6bd834fb0a15c1ca0fb445592e397714)",
+  "agent_results/agent-038.json"
+ ],
+ "metrics": {
+  "seed7_id_top1": 0.7687,
+  "seed7_id_macroF1_strict": 0.7605,
+  "seed7_evalneg_catch_rate": 0.9189,
+  "seed7_evalneg_confident_accepts": 7,
+  "seed7_evalneg_confident_accept_rate": 0.0315,
+  "seed7_safety_panel_confident_false_accepts": 9,
+  "seed7_id_false_reject_to_unsupported": 55,
+  "seed7_high_conf_error_ge0.9_rate": 0.1785,
+  "seed42_id_top1": 0.785,
+  "seed42_id_macroF1_strict": 0.7806,
+  "seed42_evalneg_catch_rate": 0.9414,
+  "seed42_evalneg_confident_accepts": 6,
+  "seed42_safety_panel_confident_false_accepts": 9,
+  "delta_top1": -0.0163,
+  "delta_macroF1_strict": -0.0201,
+  "delta_catch_rate": -0.0225,
+  "delta_panel_false_accepts": 0,
+  "training_duration_s": 2463.5
+ },
+ "seed": 7,
+ "dataset_version": "datasets/exp_c_train (p3 dev, n_id_eval=428)",
+ "model_version": "EXP-E-s7 best.pt sha256:cb3e8dfac9ed28e93e44bf7776c93eff6bd834fb0a15c1ca0fb445592e397714",
+ "evaluation_version": "p3_dev_v1",
+ "risks": [
+  "Seed-7 run is slightly weaker than seed-42 on all ID metrics (top1 -1.63pp, macroF1 -2.01pp) and EVAL_NEG catch rate (-2.25pp, 0.9189 vs 0.9414), with one more confident accept (7 vs 6).",
+  "Safety panel confident false accepts unchanged at 9/27; panel remains the dominant safety weakness across seeds.",
+  "textures_skin and other_animals EVAL_NEG categories remain the main catch-rate failure sources (9/15 and 14/19 caught)."
+ ],
+ "conclusion": "EXP-E re-trained successfully with seed 7 under deterministic settings. Performance is robust across seeds: ID top1 0.7687 vs 0.785, strict macroF1 0.7605 vs 0.7806, EVAL_NEG catch 0.9189 vs 0.9414, panel false accepts identical at 9. Degradations are small (<=2.3pp), consistent with normal seed variance; no safety collapse observed. Verdict: EXP-E configuration is seed-robust on dev evaluation.",
+ "status": "completed",
+ "timestamp": "2026-08-26T10:33:50Z"
+}

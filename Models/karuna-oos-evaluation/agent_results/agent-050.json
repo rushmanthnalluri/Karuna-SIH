@@ -1,0 +1,67 @@
+{
+ "agent_id": "agent-050",
+ "task": "robustness_perspective-tilt",
+ "status": "completed",
+ "timestamp": "2026-08-24T16:51:35Z",
+ "samples_evaluated": 33,
+ "findings": [
+  "perspective-tilt @ severity 1.0 is highly disruptive: top-1 flip rate 18/33 = 54.55% overall",
+  "Arm flip rates: in_dist 1/2 (50.0%), OOD 16/30 (53.3%); 1 image (KARUNA-OOS-0032) has null eval_arm in baseline and also flipped",
+  "Mean confidence delta +0.0218 overall, masking large per-image swings: worst drops KARUNA-OOS-0015 (-0.567), KARUNA-OOS-0014 (-0.531), KARUNA-OOS-0028 (-0.456); largest gain KARUNA-OOS-0029 (+0.582)",
+  "Healthy/disease boundary unstable in both directions: 4 Healthy->disease flips (0006, 0014, 0015, 0033) and 4 disease->Healthy flips (0008, 0011, 0017, 0029)",
+  "In-dist accuracy 0.0 before and after (both in-dist images were already misclassified at baseline; n=2 too small to judge accuracy impact)",
+  "Geometric perspective distortion is far more damaging to this YOLOv8n-cls than typical photometric perturbations"
+ ],
+ "metrics": {
+  "transform": "perspective-tilt",
+  "severity": 1.0,
+  "n_processed": 33,
+  "n_errors": 0,
+  "top1_flip_rate": 0.5455,
+  "top1_flip_rate_in_dist": 0.5,
+  "top1_flip_rate_OOD": 0.5333,
+  "n_in_dist": 2,
+  "n_OOD": 30,
+  "n_unknown_arm": 1,
+  "mean_conf_delta": 0.0218,
+  "healthy_to_disease_flips": 4,
+  "disease_to_healthy_flips": 4,
+  "in_dist_accuracy_before": 0.0,
+  "in_dist_accuracy_after": 0.0,
+  "flipped_image_ids": [
+   "KARUNA-OOS-0006",
+   "KARUNA-OOS-0008",
+   "KARUNA-OOS-0011",
+   "KARUNA-OOS-0012",
+   "KARUNA-OOS-0013",
+   "KARUNA-OOS-0014",
+   "KARUNA-OOS-0015",
+   "KARUNA-OOS-0017",
+   "KARUNA-OOS-0018",
+   "KARUNA-OOS-0021",
+   "KARUNA-OOS-0023",
+   "KARUNA-OOS-0027",
+   "KARUNA-OOS-0029",
+   "KARUNA-OOS-0030",
+   "KARUNA-OOS-0031",
+   "KARUNA-OOS-0032",
+   "KARUNA-OOS-0033",
+   "KARUNA-OOS-0035"
+  ]
+ },
+ "failures": [],
+ "evidence": [
+  "agent_results/derived_perspective-tilt.json",
+  "agent_results/derived_perspective-tilt_images.json",
+  "agent_results/predictions_perspective-tilt.jsonl",
+  "agent_results/robustness_perspective-tilt.json",
+  "derived_images/perspective-tilt/ (33 PNGs)"
+ ],
+ "confidence": 0.95,
+ "limitations": [
+  "Single severity (1.0) only; no severity sweep performed",
+  "Small sample: n=33 total, only 2 in_dist images, so arm-level rates and accuracy deltas are low-power",
+  "KARUNA-OOS-0032 has eval_arm=null in baseline; excluded from arm-level flip rates",
+  "Latency recorded in predictions file but not meaningful under ~20-way process contention"
+ ]
+}

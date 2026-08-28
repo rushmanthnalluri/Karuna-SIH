@@ -1,0 +1,59 @@
+{
+  "agent_id": "agent-032",
+  "task": "robustness_brightness-up",
+  "status": "completed",
+  "timestamp": "2026-08-24T16:47:23Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "Brightness-up at severity 1.0 flipped top-1 on 10/33 images (30.3%): overall flip rate 0.3030, in_dist 0.0 (0/2), OOD 0.3226 (10/31 incl. eval_arm=null KARUNA-OOS-0032 excluded from arm buckets; OOD-arm-only rate 10/30 = 0.3333).",
+    "Confidence shifted on average +0.0339 (mean signed delta) but mean absolute delta was 0.1586, i.e. brightness-up perturbs confidence substantially in both directions.",
+    "Safety-relevant asymmetry: 3 disease->Healthy flips (KARUNA-OOS-0008, -0011, -0018) vs 2 Healthy->disease flips (KARUNA-OOS-0016, -0019); net direction is toward under-diagnosis under brightening.",
+    "No correctness changes in the in_dist arm (both in_dist images were already misclassified as Healthy and stayed Healthy).",
+    "Hypersensitivity was the most fragile class: 4 of 10 flips originated from Hypersensitivity predictions (3 -> Fungal_infections, 1 -> demodicosis)."
+  ],
+  "metrics": {
+    "top1_flip_rate_overall": 0.303,
+    "top1_flip_rate_in_dist": 0.0,
+    "top1_flip_rate_OOD": 0.3333,
+    "mean_conf_delta": 0.0339,
+    "mean_abs_conf_delta": 0.1586,
+    "n_processed": 33,
+    "n_errors": 0,
+    "Healthy_before_to_disease_after": 2,
+    "disease_before_to_Healthy_after": 3,
+    "most_affected_images_by_conf_delta": {
+      "KARUNA-OOS-0003": -0.4362,
+      "KARUNA-OOS-0018": 0.3593,
+      "KARUNA-OOS-0020": 0.3585,
+      "KARUNA-OOS-0034": 0.3456,
+      "KARUNA-OOS-0011": 0.2706
+    },
+    "flipped_images": [
+      "KARUNA-OOS-0008: Dermatitis->Healthy",
+      "KARUNA-OOS-0011: demodicosis->Healthy",
+      "KARUNA-OOS-0012: Hypersensitivity->Fungal_infections",
+      "KARUNA-OOS-0013: Hypersensitivity->Fungal_infections",
+      "KARUNA-OOS-0016: Healthy->Fungal_infections",
+      "KARUNA-OOS-0018: Dermatitis->Healthy",
+      "KARUNA-OOS-0019: Healthy->Fungal_infections",
+      "KARUNA-OOS-0026: Dermatitis->Hypersensitivity",
+      "KARUNA-OOS-0027: Hypersensitivity->demodicosis",
+      "KARUNA-OOS-0031: Hypersensitivity->Fungal_infections"
+    ]
+  },
+  "failures": [],
+  "evidence": [
+    "agent_results/derived_brightness-up.json",
+    "agent_results/derived_brightness-up_images.json",
+    "agent_results/predictions_brightness-up.jsonl",
+    "agent_results/robustness_brightness-up.json",
+    "derived_images/brightness-up/ (33 PNGs)"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "KARUNA-OOS-0032 has eval_arm=null in the baseline predictions.jsonl, so it is counted in the overall flip rate but excluded from both arm-specific rates.",
+    "in_dist arm contains only 2 images, so its 0% flip rate is not statistically meaningful.",
+    "Latency was recorded by the tooling under ~20-way process contention and is not reported as meaningful.",
+    "Results characterize only severity 1.0 of brightness-up as defined by tools/transform.py; other severities not evaluated."
+  ]
+}

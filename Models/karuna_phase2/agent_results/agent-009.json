@@ -1,0 +1,39 @@
+{
+  "agent_id": "agent-009",
+  "task": "Team A lineage report owner: write datasets/lineage_report.json with the full provenance chain (Kaggle source, zip sha256, extraction layout, role assignment policy, original training config, class folders, known unknowns)",
+  "status": "completed",
+  "timestamp": "2026-08-25T07:12:28Z",
+  "samples_evaluated": 4315,
+  "findings": [
+    "Consolidated artifact written: datasets/lineage_report.json (6929 bytes)",
+    "Zip integrity verified: sha256sum -c datasets/raw/dataset_zip.sha256 -> OK (29667af7de8a483c4c86749997f75600619bdb858b3b8ba240538a2d28157574, 229,384,250 bytes)",
+    "Role counts independently recomputed from manifest_seed.json and match the assigned roles: TRAIN=3022, VALIDATION=428, CALIBRATION=432, FINAL_HOLDOUT_B=433 (total 4315; valid/ 860 = 428+432 seed-42 stratified halves)",
+    "Class folder casing confirmed identical across train/valid/test: Dermatitis, Fungal_infections, Healthy, Hypersensitivity, demodicosis, ringworm (2 lowercase)",
+    "Baseline model sha256 verified: 906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db",
+    "All 4315 filenames carry a Roboflow '.rf.<hex>' export suffix; 146 contain '_x16_' (augmentation marker) - upstream image sources undocumented",
+    "Original training config extracted from backend/ai-service/train_skin_classifier.py: yolov8n-cls.pt, epochs=3, imgsz=128, batch=16, workers=2, data='datasets/archive (4)'"
+  ],
+  "metrics": {
+    "total_images": 4315,
+    "zip_bytes": 229384250,
+    "roles": {"TRAIN": 3022, "VALIDATION": 428, "CALIBRATION": 432, "FINAL_HOLDOUT_B": 433, "FINAL_HOLDOUT_A": 33},
+    "n_classes": 6,
+    "roboflow_pattern_files": 4315,
+    "x16_marker_files": 146
+  },
+  "failures": [],
+  "evidence": [
+    "datasets/lineage_report.json",
+    "datasets/raw/dataset_zip.sha256 (sha256sum -c: OK)",
+    "datasets/manifest_seed.json",
+    "final_holdout/holdout_manifest.json",
+    "backend/ai-service/train_skin_classifier.py",
+    "models/baseline/skin_classifier_original.pt"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Cannot verify the recovered Kaggle split equals the split the original model trained on (script used 'datasets/archive (4)', no surviving run manifest) - recorded as a known unknown",
+    "Kaggle dataset version/timestamp at download not pinned",
+    "Cross-holdout leakage (FINAL_HOLDOUT_A vs Kaggle images) not in scope"
+  ]
+}

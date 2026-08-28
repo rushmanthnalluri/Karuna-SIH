@@ -1,0 +1,96 @@
+{
+ "agent_id": "agent-059",
+ "objective": "Reproducibility & integrity audit (phase 3): independently recompute sealed-holdout final-eval numbers before reading agent-054/055, then compare; hash-sweep the deployed v3 stack and sealed manifests; verify experiments/contamination_audit_p3.json from sources; audit agent_results completeness (001..061).",
+ "inputs": [
+  "karuna_phase2/datasets/manifest_seed.json (role FINAL_HOLDOUT_B, n=433)",
+  "karuna_phase2/final_holdout/holdout_manifest.json (FINAL_HOLDOUT_A, n=33)",
+  "tiny_karuna/backend (TestClient POST /predict-skin, production code untouched)",
+  "karuna_phase3/deployment/deployment_hash_manifest.md (agent-044/045 reference hashes)",
+  "karuna_phase3/experiments/contamination_audit_p3.json (agent-037, audit under test)",
+  "karuna_phase3/datasets/{ood_corpus_split,ood_corpus_manifest,safety_panel,unsupported_pool_manifest,synthetic_negatives_manifest}.json",
+  "karuna_phase3/agent_results/agent-054.json + validation/holdoutB_v3_predictions.jsonl",
+  "karuna_phase3/agent_results/agent-055.json + validation/holdoutA_v3_eval.json"
+ ],
+ "changes": [
+  "Created validation/final_holdoutAB_v3_agent059.py + .json (own TestClient recompute, 433+33 images)",
+  "Created validation/contamination_verify_agent059.py + .json (full 25,716-file exact-dup sweep + claim verification)",
+  "Created validation/agent_files_audit_agent059.json (per-file contract audit)",
+  "Created agent_results/agent-059.json (this file). No other file created/modified; no retraining/tuning/threshold changes."
+ ],
+ "artifacts": [
+  "validation/final_holdoutAB_v3_agent059.py",
+  "validation/final_holdoutAB_v3_agent059.json",
+  "validation/contamination_verify_agent059.py",
+  "validation/contamination_verify_agent059.json",
+  "validation/agent_files_audit_agent059.json",
+  "agent_results/agent-059.json"
+ ],
+ "checks": {
+  "1_independent_recompute_vs_054_055": {
+   "status": "PASS",
+   "method": "Own TestClient run over sealed holdouts completed BEFORE reading agent-054/055 numbers; then per-image diff.",
+   "holdout_b_mine": {"coverage_valid": 0.720554, "top1_strict_correct_valid_over_433": 0.692841, "top1_strict_correct_served_over_433": 0.718245, "acc_on_valid": 0.961538, "acc_on_served": 0.939577, "verdicts": {"VALID_SKIN_CASE": 312, "UNCERTAIN": 19, "OOD": 65, "LOW_QUALITY": 37}},
+   "holdout_a_mine": {"confident_false_accept_cal_ge_080": "5/31 (KARUNA-OOS-0003,0004,0026,0028,0030)", "valid_served_on_ood_any_cal": "7/31", "ood_arm_verdicts": {"OOD": 19, "VALID_SKIN_CASE": 7, "UNCERTAIN": 3, "LOW_QUALITY": 2}},
+   "per_image_mismatches_vs_agent054": "0/433 (verdict, prediction, calibratedConfidence)",
+   "per_image_mismatches_vs_agent055": "0/33"
+  },
+  "2_hash_sweep": {
+   "status": "PASS",
+   "served_skin_classifier_pt": "ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd == deployment manifest == phase-3 candidate (MATCH)",
+   "preserved_v1_v2": "v2 f1206e0f...77ed8d, v1 90655371...e970db (MATCH, intact)",
+   "mahalanobis_npz": "served ff22d09e...5c59d7 == validation/mahalanobis_v3.npz (MATCH); v2 backup b21bc162...3f08b (MATCH); internals (6,1280) means, 6 ID classes, seed 42, model_sha256 ce80390c (consistent)",
+   "gate_thresholds_json": "1a702dfe...d86cb4 (MATCH); values consistent with phase-3 sources: R3 MSP 0.54959 = ood_thresholds_v3 5%-FRR, R4 81.732 = mahalanobis_thresholds_v3 81.731904, T=1.1 = temperature_ece_agent044, band 0.30/0.69 = uncertainty_band_t11_agent044",
+   "sealed_manifests_unchanged": "aggregate_sha256 reproduced from current manifests for ALL 5 roles (method: sha256 of sorted per-image hex, dataset_hashes.json/agent-008); manifest_seed.json file hash fa7ed2cc == agent-041 record; holdout_manifest.json f77f34fd == agent-043 record",
+   "spot_check_30_sealed_images": "30/30 sha256+bytes match manifest (22 HOLDOUT_B + 8 HOLDOUT_A, seed 42)"
+  },
+  "3_contamination_audit": {
+   "status": "PASS",
+   "exact_dup_sweep": "ALL 25,716 files under exp_{a,b,c,d,f}_train re-hashed: 0 collisions vs 1,560-hash sealed union (audit claims verified per tree, counts match)",
+   "five_random_sealed_samples": "5/5 absent from every training tree (explicit)",
+   "unsupported_composition": "all 5 trees match audit exactly (exp_a 736/736/520, exp_c 777/520/520, exp_d 957/520/520, exp_f 1166/778/520); 0 EVAL_NEG ids in any tree",
+   "synthetic_lineage": "180/180 synthetic negatives source under train_clean, 0 sealed source hashes",
+   "training_code_grep": "run_train_p3.py trains only on --data datasets/exp_*_train; EVAL_NEG/VALIDATION/SAFETY_PANEL used eval-only; no holdout reference in any tree-building script (datasets/*.py honor the seal; contamination_check.py never reads HOLDOUT_B pixels)",
+   "notes": [
+    "Definitional, not a violation: audit counts are entry counts; CALIBRATION has 432 entries / 431 unique sha256 (byte-identical pair KARUNA-DS-003456 == KARUNA-DS-003457).",
+    "Freeze-inherited phase-2 observation: byte-identical images across manifest_seed roles (TRAIN&HOLDOUT_B = 7, TRAIN&VAL = 13, TRAIN&CAL = 8). NOT phase-3 tree contamination (0 collisions above); may inflate HOLDOUT_B scores by at most ~7/433; reported for transparency."
+   ]
+  },
+  "4_agent_file_completeness": {
+   "status": "PASS",
+   "snapshot_utc": "2026-08-28T15:07Z",
+   "n_json": 61,
+   "invalid_json": 0,
+   "contract_complete": "59/61; the 2 partials are named auxiliary evidence files (agent-044_smoke.json, agent-045_audit.json), not agent result contracts",
+   "missing_base_001_061": ["agent-015", "agent-017", "agent-019", "agent-022", "agent-024", "agent-061"],
+   "missing_note": "015/019/024 superseded by b-variants (015b/019b/024b present, contract-complete); 017, 022, 061 have no file and no variant; agent-059 written by this run",
+   "extras": ["agent-014b.json", "agent-015b.json", "agent-019b.json", "agent-024b.json", "agent-044_smoke.json", "agent-045_audit.json", "agent047_panel_eval.py", "audit_agent045.py", "smoke_agent044.py"]
+  }
+ },
+ "metrics": {
+  "holdout_b_coverage_valid": 0.720554,
+  "holdout_b_top1_strict": 0.692841,
+  "holdout_b_top1_strict_served": 0.718245,
+  "holdout_b_acc_on_valid": 0.961538,
+  "holdout_a_confident_false_accept_ge080": 5,
+  "holdout_a_valid_on_ood_any_cal": 7,
+  "mismatches_vs_054": 0,
+  "mismatches_vs_055": 0,
+  "hash_checks_passed": "8/8 served+source hashes",
+  "sealed_images_spot_checked": "30/30",
+  "training_tree_files_hashed": 25716,
+  "sealed_collisions_in_training_trees": 0,
+  "agent_files_valid_json": "61/61"
+ },
+ "seed": 42,
+ "dataset_version": "FINAL_HOLDOUT_A/B (sealed)",
+ "model_version": "skin_classifier_v3 EXP-E (deployed)",
+ "evaluation_version": "p3_final_v1",
+ "risks": [
+  "7 byte-identical TRAIN/HOLDOUT_B pairs inherited from the frozen phase-2 split (pre-freeze property; not phase-3 contamination) may slightly inflate HOLDOUT_B scores.",
+  "Aggregate-hash reproduction covers manifest content; dataset_hashes.json documents the scheme, and role aggregates for all 5 roles reproduce exactly.",
+  "agent-017/022/061 result files absent at audit time; b-variant supersession (015/019/024) is inferred from file presence, not an explicit registry entry."
+ ],
+ "conclusion": "ALL CHECKS PASS. (1) Independent recompute of the sealed-holdout final evaluation (run before reading their numbers) matches agent-054 and agent-055 per-image with 0 mismatches: HOLDOUT_B coverage 0.7206, top1-strict 0.6928 (served-best-guess 0.7182), acc-on-VALID 0.9615; HOLDOUT_A confident-false-accept 5/31 (down from phase-2's 6/31). (2) Deployed stack is byte-identical to the deployment hash manifest; gate config consistent with phase-3 validation sources; sealed manifests unchanged (aggregate hashes reproduced; 30/30 image spot-check OK). (3) contamination_audit_p3.json verified from sources on all 25,716 training-tree files: 0 sealed collisions, 0 EVAL_NEG ids in training trees, synthetic lineage clean; grep confirms eval-only usage of sealed sets. (4) agent_results 001..061: all JSON valid; only auxiliary evidence files lack the full contract; 017/022/061 absent. No integrity violations found in phase 3.",
+ "status": "completed",
+ "timestamp": "2026-08-28T15:06:16Z"
+}

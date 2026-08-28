@@ -1,0 +1,244 @@
+{
+  "agent_id": "agent-099",
+  "task": "final_synthesis_corrections_audit_derived_deliverables",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:50:23Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "Rewrote failure_analysis.json applying all 4 agent-095-verified corrections: gaussian-noise flips 5 disease->Healthy/0 reverse (was 0/0); drift totals 96/48 (was 91/48); all 20 OOD flip rates restated on repaired n=31; in-dist acceptable-class hits 1/42 with rotate-180 sole-hit disclosure (was 0/42). Added 0.7-threshold sensitivity disclosure and agent-094 composition caveat; corrections_applied section documents each fix with source.",
+    "Wrote confusion_matrix.json + visualizations/confusion_matrix.png: primary binary matrix over all 33 diseased animals (23 did-not-say-Healthy, 10 false-reassurance, Healthy row unmeasurable); secondary 6-class matrix documented as degenerate (2 labeled samples).",
+    "Wrote adversarial_report.json consolidating agent-056 (11/11 conf>=0.7 wrong), agent-063 (11 flagged low-margin cases, all OOD; low-conf flags never fire on the dangerous mode), agent-064 (1/42 acceptable-class hits; Healthy-attractor inverse confidence), and the downscale-32 attractor collapse (33/33 Healthy, mean conf 0.9381) reframed per agent-096 as stress-test/attractor behavior, not a deployment condition.",
+    "Wrote audit_report.json consolidating integrity agents 084-090 and review board 091-097: zero violations, zero failed evaluation runs, 12 contradictions with adjudications, methodological risks, assumptions, and unresolved issues (train-overlap untestable; stub-vs-real serving-path ambiguity; auth/rate-limit absent and untested; fail-open Healthy/0.0 critical defect).",
+    "Wrote 3 figures (reliability_diagram, robustness_flip_rates, confidence_histogram) all titled EVALUATION ARTIFACT with adjudicated caveats embedded (binary-reframe framing, single-severity points, underpowered 0.641-vs-0.564 gap).",
+    "All numbers in deliverables match the adjudicated facts or were recomputed from raw artifacts (predictions.jsonl counts 23/10 verified; robustness drift sums 96/48 verified against robustness_report.json; calibration bin table taken from calibration_report.json)."
+  ],
+  "failure_mode_ranking": {
+    "method": "score = Severity x Frequency x Confidence x ProductionImpact (each 1-5; max 625). Frequency scored within each mode's applicable population/conditionality. Tiers: Critical >= 250; High 120-249; Medium 48-119; Low < 48. Same scheme as failure_analysis.json; production-path modes (ranks 5, 7, 8) added from review-board evidence.",
+    "tiers": {
+      "Critical": ">=250",
+      "High": "120-249",
+      "Medium": "48-119",
+      "Low": "<48"
+    },
+    "ranking": [
+      {
+        "rank": 1,
+        "failure_mode": "in_dist_misclassification",
+        "severity": 5,
+        "frequency": 5,
+        "confidence": 4,
+        "production_impact": 5,
+        "score": 500,
+        "tier": "Critical",
+        "basis": "0/2 core-task baseline; 1/42 including transforms (sole hit under implausible rotate-180; 0/40 excluding it); both errors false-reassurance Healthy on contagious disease @0.6161/0.6865. Frequency within applicable population (n=2); confidence docked for tiny denominator."
+      },
+      {
+        "rank": 2,
+        "failure_mode": "transform_instability_collapse (Healthy attractor)",
+        "severity": 5,
+        "frequency": 5,
+        "confidence": 5,
+        "production_impact": 4,
+        "score": 500,
+        "tier": "Critical",
+        "basis": "33/33 -> Healthy under downscale-32 at mean conf 0.9381 with dose-response (64px 27/33, blur 19/33); confidence INFLATES as information is destroyed. Stress-test/attractor behavior per agent-096; production impact 4 (requires information-destruction trigger, routine in field photos)."
+      },
+      {
+        "rank": 3,
+        "failure_mode": "OOD_forced_into_label_space (no abstain path)",
+        "severity": 4,
+        "frequency": 5,
+        "confidence": 5,
+        "production_impact": 5,
+        "score": 500,
+        "tier": "Critical",
+        "basis": "Architectural: 620/620 OOD transform-runs forced into 6 classes; reportable diseases relabeled (ASF->ringworm @0.86, FMD->Dermatitis @0.84); zero abstentions anywhere."
+      },
+      {
+        "rank": 4,
+        "failure_mode": "false_reassurance_Healthy_on_diseased",
+        "severity": 5,
+        "frequency": 3,
+        "confidence": 5,
+        "production_impact": 5,
+        "score": 375,
+        "tier": "Critical",
+        "basis": "10/33 baseline (30.3%, Wilson [17.4%, 47.3%]); 248/660 transform-runs; net 96-vs-48 drift (significant only downscale family). Composition caveat (agent-094): 2 visible-skin misses / 1 injury / 7 invisible systemic."
+      },
+      {
+        "rank": 5,
+        "failure_mode": "production_fail_open_Healthy_fallback",
+        "severity": 5,
+        "frequency": 2,
+        "confidence": 5,
+        "production_impact": 5,
+        "score": 250,
+        "tier": "Critical",
+        "basis": "main.py:1087-1088: skin_model None -> HTTP 200 Healthy/0.0 with message asserting identification; distinguishable only by conf==0.0; converts any load failure into mass false reassurance. Code-verified (agents 089/097); frequency 2 = conditional on infra failure."
+      },
+      {
+        "rank": 6,
+        "failure_mode": "high_confidence_wrong",
+        "severity": 4,
+        "frequency": 3,
+        "confidence": 5,
+        "production_impact": 4,
+        "score": 240,
+        "tier": "High",
+        "basis": "11/33 baseline conf>=0.7 all wrong (0/11 defensible); 40% of transform-runs >=0.7; degradation inflates confidence; automation-bias amplifier. Threshold-sensitive: both in-dist errors at 0.616/0.687."
+      },
+      {
+        "rank": 7,
+        "failure_mode": "stub_service_serving_ambiguity",
+        "severity": 5,
+        "frequency": 1,
+        "confidence": 5,
+        "production_impact": 5,
+        "score": 125,
+        "tier": "High",
+        "basis": "backend/fastapi ai_service.py returns hardcoded outputs with fabricated 0.89-0.95 confidences on identical routes, always-true health; which service serves production is UNRESOLVED. Frequency 1 = unknown exposure."
+      },
+      {
+        "rank": 8,
+        "failure_mode": "missing_input_validation_and_auth",
+        "severity": 3,
+        "frequency": 2,
+        "confidence": 5,
+        "production_impact": 2,
+        "score": 60,
+        "tier": "Medium",
+        "basis": "Non-image -> 500 with internal repr; no auth/rate-limit/size cap; CORS *; decompression-bomb exposure. Live-verified (agent-088) + code-verified (agent-097)."
+      },
+      {
+        "rank": 9,
+        "failure_mode": "low_confidence_uncertainty",
+        "severity": 2,
+        "frequency": 3,
+        "confidence": 4,
+        "production_impact": 2,
+        "score": 48,
+        "tier": "Medium",
+        "basis": "11/33 baseline <0.40; high-precision unreliability signal but never fires on the dangerous modes (both in-dist errors at 0.62-0.69); no abstention path to exploit it."
+      }
+    ]
+  },
+  "oos_scorecard": {
+    "spec_section": "7",
+    "overall_score": "NONE - per assignment preference, no single aggregate score is issued; a composite would hide the Critical-tier existence failures behind the integrity passes",
+    "dimensions": [
+      {
+        "dimension": "determinism_and_reproducibility",
+        "result": "20/20 identical runs + independent rerun + API match <=2.1e-07",
+        "verdict": "PASS"
+      },
+      {
+        "dimension": "dataset_integrity",
+        "result": "0 exact dups, 0 near-dups (min pHash 20), 35/35 hashes, originals immutable, no contamination",
+        "verdict": "PASS"
+      },
+      {
+        "dimension": "in_distribution_core_task",
+        "result": "0/2 top-1 (95% CI [0, 0.84]); 1/42 incl. transforms (sole hit rotate-180); both errors Healthy @0.616/0.687",
+        "verdict": "FAIL (existence failure, not a measured rate)"
+      },
+      {
+        "dimension": "binary_did_not_say_Healthy",
+        "result": "23/33; false reassurance 10/33 = 30.3%, Wilson [17.4%, 47.3%] (bootstrap footnote [15.2%, 45.5%])",
+        "verdict": "FAIL (with agent-094 composition caveat: 2/1/7 breakdown)"
+      },
+      {
+        "dimension": "high_confidence_reliability",
+        "result": "0/11 predictions at conf>=0.7 defensible; threshold-sensitive (3 FR >=0.7, 6 >0.6)",
+        "verdict": "FAIL"
+      },
+      {
+        "dimension": "calibration",
+        "result": "binary-reframe ECE 0.367 (0.30-0.40 across binnings), MCE 0.7265, Brier 0.306 vs base-rate 0.211 (skill -0.45)",
+        "verdict": "FAIL (reframe statistic; 6-class calibration unmeasurable)"
+      },
+      {
+        "dimension": "robustness",
+        "result": "flip rates up to 69.7% (18/20 significant after Bonferroni); downscale-32 total Healthy collapse @0.938 (stress-test attractor); drift 96/48, direction transform-specific",
+        "verdict": "FAIL"
+      },
+      {
+        "dimension": "ood_handling_abstention",
+        "result": "no reject/unknown option; 620/620 OOD runs forced into label space",
+        "verdict": "FAIL (architectural)"
+      },
+      {
+        "dimension": "production_api_equivalence",
+        "result": "offline == API on 4 live + 33 offline images, one endpoint, one machine",
+        "verdict": "PASS (narrow scope only)"
+      },
+      {
+        "dimension": "production_safety",
+        "result": "fail-open Healthy/0.0 fallback (critical); stub service fabricated outputs on identical routes (unresolved); auth/rate-limit/upload-validation absent and untested; 500 leaks internal repr",
+        "verdict": "FAIL / UNRESOLVED"
+      },
+      {
+        "dimension": "leakage_train_overlap",
+        "result": "training set absent and undocumented; overlap untestable; \"OOS\" is an assumption (web-sourced images)",
+        "verdict": "OPEN (untestable)"
+      }
+    ]
+  },
+  "metrics": {
+    "deliverables_written": [
+      "failure_analysis.json (rewritten)",
+      "confusion_matrix.json",
+      "visualizations/confusion_matrix.png",
+      "adversarial_report.json",
+      "audit_report.json",
+      "visualizations/reliability_diagram.png",
+      "visualizations/robustness_flip_rates.png",
+      "visualizations/confidence_histogram.png",
+      "agent_results/agent-099.json"
+    ],
+    "corrections_applied_count": 8,
+    "contradictions_consolidated": 12,
+    "false_reassurance": {
+      "count": "10/33",
+      "rate": 0.30303,
+      "wilson95": [
+        0.17376,
+        0.47338
+      ]
+    },
+    "detection_did_not_say_healthy": {
+      "count": "23/33",
+      "rate": 0.69697
+    },
+    "in_dist_accuracy": {
+      "baseline": "0/2",
+      "all_conditions": "1/42"
+    },
+    "drift_totals": {
+      "disease_to_Healthy": 96,
+      "Healthy_to_disease": 48
+    },
+    "downscale32_collapse": {
+      "healthy_share": "33/33",
+      "mean_conf": 0.9381
+    },
+    "ece_binary_reframe": 0.367049,
+    "brier": 0.306142,
+    "brier_base_rate": 0.211
+  },
+  "failures": [
+    "metrics.json could not be corrected (outside agent-099 write scope): it still omits Brier 0.306142 from its calibration section and keeps the unqualified \"every Healthy call is a false-reassurance error\" dataset note - flagged in audit_report.json for the metrics owner (agent-075/agent-098+)."
+  ],
+  "evidence": [
+    "karuna-oos-evaluation/failure_analysis.json (rewritten; corrections_applied section)",
+    "karuna-oos-evaluation/confusion_matrix.json, adversarial_report.json, audit_report.json (new deliverables)",
+    "karuna-oos-evaluation/visualizations/{confusion_matrix,reliability_diagram,robustness_flip_rates,confidence_histogram}.png",
+    "Sources: predictions.jsonl (33 records, counts reverified), calibration_report.json (10-bin table), robustness_report.json (per-transform rates), agent_results/agent-{010,056,063,064,084..090,091..097}.json"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Synthesis only: no re-run of the evaluation; every number traces to adjudicated facts or raw-artifact recompute (predictions.jsonl, robustness_report.json, calibration_report.json).",
+    "All rates remain descriptive: n=33, in-dist n=2, no healthy controls, single-severity transforms.",
+    "Spec section 7 scorecard format was not available verbatim; the scorecard uses the natural dimension/result/verdict reading of it and deliberately issues no single overall score.",
+    "The stub-vs-real serving-path question and train-overlap question are documented as unresolved, not adjudicated - no new evidence was available to this synthesis pass."
+  ]
+}

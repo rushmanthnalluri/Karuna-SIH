@@ -1,0 +1,42 @@
+{
+  "agent_id": "agent-082",
+  "task": "Team J Wave-4 end-to-end regression of POST /diagnose-image (tiny_karuna/backend/main.py) via FastAPI TestClient: (a) valid dog-skin image 200 legacy+new structure, (b) 'injured cattle on road' species != cat word-boundary check, (c) non-image sanitized 400, (d) skin_model=None fail-closed 503, (e) 64x64 LOW_QUALITY rejection without fabrication, (f) legacy skinClassification.uncertain vs new gate fields coexistence.",
+  "status": "completed",
+  "timestamp": "2026-08-25T14:32:36Z",
+  "samples_evaluated": 8,
+  "findings": [
+    "(a) PASS: valid train_clean Dermatitis image (1000010494_...00d359.jpg) + description -> HTTP 200, verdict VALID_SKIN_CASE, oodScore 0.897195, calibratedConfidence 0.837516, uncertain=false, escalate=false. All 7 legacy blocks present (species/skinClassification/symptomNLP/triage/painScale/diagnosis/modelsUsed) and all 6 new additive gate fields present (verdict/quality/oodScore/calibratedConfidence/uncertain/escalate). Values: species 'Dog (Canis lupus familiaris)', skin 'Dermatitis (Atopic Dermatitis)' conf 0.8972, NLP 'Skin irritations', triage URGENT, pain MODERATE, diagnosis Parvovirus, all modelsUsed flags true.",
+    "(b) PASS: description 'injured cattle on road' did NOT force species=cat. Word-boundary fix confirmed: description override never fired (species_confidence 0.2869, not 1.0); neutral-control description produced the identical species, proving the parser ignored 'cattle'. Actual species = 'Bird (Aves (Class))' conf 0.287 from YOLO on the skin close-up. No regression, but note: YOLO species detection on dog-skin close-ups is unreliable (bird at 0.287 on a dog image; a cat detection at ~0.28 was also observed on a neighboring image) — species falls back to YOLO only because no whitelisted species word matches; 'cattle' is not mapped to cow.",
+    "(c) PASS: text/plain upload -> HTTP 400, detail 'Uploaded file is not a valid or supported image.' — sanitized, no traceback or internal paths.",
+    "(d) PASS: main.skin_model set to None in-process -> HTTP 503, detail 'Skin classification model is unavailable. Image diagnosis is temporarily disabled.' Fail-closed intact; global restored after test.",
+    "(e) PASS: 64x64 PNG -> HTTP 200 status=rejected, verdict LOW_QUALITY, reason LOW_IMAGE_QUALITY, failed_checks [LOW_RESOLUTION, BLUR] (min_dim 64, sharpness 0.0, brightness 98.0). Response contains no skinClassification block and prediction=null — no fabricated skin condition; message invites a retake.",
+    "(f) PASS (coexistence): on VALID image, legacy skinClassification.uncertain (raw conf 0.8972 < 0.5 -> false) and gate uncertain (calibrated 0.8375 < 0.80 -> false) consistent; escalate==uncertain; lowConfidenceWarning=null.",
+    "(f) PASS (divergence probe): on UNCERTAIN image (1000010494_...27270a.jpg), raw conf 0.5971 => legacy uncertain=false, calibrated conf 0.562722 < 0.80 => gate uncertain=true, escalate=true — the two flags diverge exactly as designed, and skinClassification.lowConfidenceWarning correctly carries the gate vet-confirmation message ('...best guess is Hypersensitivity, but with low confidence (56%)...')."
+  ],
+  "metrics": {
+    "cases_passed": 6,
+    "cases_failed": 0,
+    "checks_total": 8,
+    "checks_passed": 8,
+    "case_a": {"status_code": 200, "verdict": "VALID_SKIN_CASE", "oodScore": 0.897195, "calibratedConfidence": 0.837516, "legacy_blocks_present": 7, "new_gate_fields_present": 6, "skin_conf_raw": 0.897195},
+    "case_b": {"status_code": 200, "species": "Bird (Aves (Class))", "species_confidence": 0.2869, "species_is_cat": false, "description_override_fired": false, "neutral_control_identical": true},
+    "case_c": {"status_code": 400, "sanitized": true},
+    "case_d": {"status_code": 503, "fail_closed": true},
+    "case_e": {"status_code": 200, "verdict": "LOW_QUALITY", "failed_checks": ["LOW_RESOLUTION", "BLUR"], "no_fabricated_skin_condition": true},
+    "case_f_divergence": {"raw_conf": 0.59706, "calibrated_conf": 0.562722, "legacy_uncertain": false, "gate_uncertain": true, "escalate": true, "warning_carries_gate_message": true}
+  },
+  "failures": [],
+  "evidence": [
+    "karuna_phase2/regression/agent-082_diagnose_image_regression.py (TestClient matrix, run from tiny_karuna/backend with .venv-eval python)",
+    "karuna_phase2/regression/agent-082_raw_responses.json (full responses incl. case_a full_response and per-case verdicts)",
+    "tiny_karuna/backend/main.py:776-1046 (endpoint under test, read-only inspection)",
+    "tiny_karuna/backend/skin_gate.py (gate contract, read-only inspection)"
+  ],
+  "confidence": 0.92,
+  "limitations": [
+    "Case (a) legacy structure was validated on one VALID_SKIN_CASE image; other classes not exercised through the full pipeline in this run.",
+    "Case (d) simulated skin_model=None by toggling the module global in-process (restored immediately); a true on-disk model-missing boot was not tested.",
+    "YOLO species unreliability on skin close-ups (bird/cat at ~0.28 on dog-skin images) is a model-level limitation surfaced as an observation, not a wave-4 code regression; no production code was modified.",
+    "Diagnosis model output ('Parvovirus' for a dermatitis image + generic description) reflects legacy heuristic feature construction, out of scope for this regression matrix."
+  ]
+}

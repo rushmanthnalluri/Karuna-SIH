@@ -1,0 +1,459 @@
+{
+  "transform": "over-expose",
+  "severity": 1.0,
+  "n_processed": 33,
+  "n_errors": 0,
+  "top1_flip_rate_overall": 0.2727,
+  "top1_flip_rate_in_dist": 0.0,
+  "top1_flip_rate_ood": 0.2903,
+  "n_in_dist": 2,
+  "n_ood": 31,
+  "mean_conf_delta": 0.0283,
+  "healthy_flip_counts": {
+    "Healthy_to_disease": 2,
+    "disease_to_Healthy": 5
+  },
+  "flipped_images": [
+    [
+      "KARUNA-OOS-0008",
+      "OOD",
+      "Dermatitis",
+      "Healthy",
+      0.464,
+      0.566
+    ],
+    [
+      "KARUNA-OOS-0012",
+      "OOD",
+      "Hypersensitivity",
+      "Healthy",
+      0.314,
+      0.454
+    ],
+    [
+      "KARUNA-OOS-0018",
+      "OOD",
+      "Dermatitis",
+      "Healthy",
+      0.337,
+      0.587
+    ],
+    [
+      "KARUNA-OOS-0019",
+      "OOD",
+      "Healthy",
+      "Dermatitis",
+      0.344,
+      0.397
+    ],
+    [
+      "KARUNA-OOS-0022",
+      "OOD",
+      "Healthy",
+      "Dermatitis",
+      0.56,
+      0.874
+    ],
+    [
+      "KARUNA-OOS-0027",
+      "OOD",
+      "Hypersensitivity",
+      "demodicosis",
+      0.345,
+      0.391
+    ],
+    [
+      "KARUNA-OOS-0029",
+      "OOD",
+      "ringworm",
+      "Healthy",
+      0.33,
+      0.456
+    ],
+    [
+      "KARUNA-OOS-0031",
+      "OOD",
+      "Hypersensitivity",
+      "Fungal_infections",
+      0.496,
+      0.767
+    ],
+    [
+      "KARUNA-OOS-0034",
+      "OOD",
+      "Fungal_infections",
+      "Healthy",
+      0.266,
+      0.435
+    ]
+  ],
+  "per_image": [
+    {
+      "parent_image_id": "KARUNA-OOS-0001",
+      "eval_arm": "in_dist",
+      "result_before": "Healthy",
+      "result_after": "Healthy",
+      "conf_before": 0.6161,
+      "conf_after": 0.3687,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false,
+      "correct_before": false,
+      "correct_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0002",
+      "eval_arm": "OOD",
+      "result_before": "Healthy",
+      "result_after": "Healthy",
+      "conf_before": 0.596,
+      "conf_after": 0.7651,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0003",
+      "eval_arm": "OOD",
+      "result_before": "Dermatitis",
+      "result_after": "Dermatitis",
+      "conf_before": 0.9353,
+      "conf_after": 0.9393,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0004",
+      "eval_arm": "OOD",
+      "result_before": "Dermatitis",
+      "result_after": "Dermatitis",
+      "conf_before": 0.8125,
+      "conf_after": 0.7889,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0006",
+      "eval_arm": "in_dist",
+      "result_before": "Healthy",
+      "result_after": "Healthy",
+      "conf_before": 0.6865,
+      "conf_after": 0.8188,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false,
+      "correct_before": false,
+      "correct_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0007",
+      "eval_arm": "OOD",
+      "result_before": "Dermatitis",
+      "result_after": "Dermatitis",
+      "conf_before": 0.9343,
+      "conf_after": 0.9497,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0008",
+      "eval_arm": "OOD",
+      "result_before": "Dermatitis",
+      "result_after": "Healthy",
+      "conf_before": 0.4638,
+      "conf_after": 0.5662,
+      "top1_changed": true,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": true
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0009",
+      "eval_arm": "OOD",
+      "result_before": "Dermatitis",
+      "result_after": "Dermatitis",
+      "conf_before": 0.5077,
+      "conf_after": 0.5896,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0011",
+      "eval_arm": "OOD",
+      "result_before": "demodicosis",
+      "result_after": "demodicosis",
+      "conf_before": 0.4918,
+      "conf_after": 0.4807,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0012",
+      "eval_arm": "OOD",
+      "result_before": "Hypersensitivity",
+      "result_after": "Healthy",
+      "conf_before": 0.3142,
+      "conf_after": 0.4535,
+      "top1_changed": true,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": true
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0013",
+      "eval_arm": "OOD",
+      "result_before": "Hypersensitivity",
+      "result_after": "Hypersensitivity",
+      "conf_before": 0.3897,
+      "conf_after": 0.3807,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0014",
+      "eval_arm": "OOD",
+      "result_before": "Healthy",
+      "result_after": "Healthy",
+      "conf_before": 0.8359,
+      "conf_after": 0.7016,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0015",
+      "eval_arm": "OOD",
+      "result_before": "Healthy",
+      "result_after": "Healthy",
+      "conf_before": 0.8914,
+      "conf_after": 0.8811,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0016",
+      "eval_arm": "OOD",
+      "result_before": "Healthy",
+      "result_after": "Healthy",
+      "conf_before": 0.6436,
+      "conf_after": 0.4427,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0017",
+      "eval_arm": "OOD",
+      "result_before": "Dermatitis",
+      "result_after": "Dermatitis",
+      "conf_before": 0.8433,
+      "conf_after": 0.7237,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0018",
+      "eval_arm": "OOD",
+      "result_before": "Dermatitis",
+      "result_after": "Healthy",
+      "conf_before": 0.337,
+      "conf_after": 0.5873,
+      "top1_changed": true,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": true
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0019",
+      "eval_arm": "OOD",
+      "result_before": "Healthy",
+      "result_after": "Dermatitis",
+      "conf_before": 0.3444,
+      "conf_after": 0.3973,
+      "top1_changed": true,
+      "Healthy_before_to_disease_after": true,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0020",
+      "eval_arm": "OOD",
+      "result_before": "Dermatitis",
+      "result_after": "Dermatitis",
+      "conf_before": 0.3806,
+      "conf_after": 0.3314,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0021",
+      "eval_arm": "OOD",
+      "result_before": "ringworm",
+      "result_after": "ringworm",
+      "conf_before": 0.7295,
+      "conf_after": 0.6784,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0022",
+      "eval_arm": "OOD",
+      "result_before": "Healthy",
+      "result_after": "Dermatitis",
+      "conf_before": 0.5602,
+      "conf_after": 0.8743,
+      "top1_changed": true,
+      "Healthy_before_to_disease_after": true,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0023",
+      "eval_arm": "OOD",
+      "result_before": "Hypersensitivity",
+      "result_after": "Hypersensitivity",
+      "conf_before": 0.281,
+      "conf_after": 0.3721,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0024",
+      "eval_arm": "OOD",
+      "result_before": "ringworm",
+      "result_after": "ringworm",
+      "conf_before": 0.4706,
+      "conf_after": 0.6338,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0025",
+      "eval_arm": "OOD",
+      "result_before": "Healthy",
+      "result_after": "Healthy",
+      "conf_before": 0.3368,
+      "conf_after": 0.389,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0026",
+      "eval_arm": "OOD",
+      "result_before": "Dermatitis",
+      "result_after": "Dermatitis",
+      "conf_before": 0.902,
+      "conf_after": 0.941,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0027",
+      "eval_arm": "OOD",
+      "result_before": "Hypersensitivity",
+      "result_after": "demodicosis",
+      "conf_before": 0.3455,
+      "conf_after": 0.3914,
+      "top1_changed": true,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0028",
+      "eval_arm": "OOD",
+      "result_before": "ringworm",
+      "result_after": "ringworm",
+      "conf_before": 0.8595,
+      "conf_after": 0.9129,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0029",
+      "eval_arm": "OOD",
+      "result_before": "ringworm",
+      "result_after": "Healthy",
+      "conf_before": 0.3299,
+      "conf_after": 0.4565,
+      "top1_changed": true,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": true
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0030",
+      "eval_arm": "OOD",
+      "result_before": "ringworm",
+      "result_after": "ringworm",
+      "conf_before": 0.6145,
+      "conf_after": 0.3553,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0031",
+      "eval_arm": "OOD",
+      "result_before": "Hypersensitivity",
+      "result_after": "Fungal_infections",
+      "conf_before": 0.4961,
+      "conf_after": 0.7672,
+      "top1_changed": true,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0032",
+      "eval_arm": null,
+      "result_before": "Fungal_infections",
+      "result_after": "Fungal_infections",
+      "conf_before": 0.8776,
+      "conf_after": 0.5983,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0033",
+      "eval_arm": "OOD",
+      "result_before": "Healthy",
+      "result_after": "Healthy",
+      "conf_before": 0.8956,
+      "conf_after": 0.8544,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0034",
+      "eval_arm": "OOD",
+      "result_before": "Fungal_infections",
+      "result_after": "Healthy",
+      "conf_before": 0.266,
+      "conf_after": 0.435,
+      "top1_changed": true,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": true
+    },
+    {
+      "parent_image_id": "KARUNA-OOS-0035",
+      "eval_arm": "OOD",
+      "result_before": "Fungal_infections",
+      "result_after": "Fungal_infections",
+      "conf_before": 0.3793,
+      "conf_after": 0.4754,
+      "top1_changed": false,
+      "Healthy_before_to_disease_after": false,
+      "disease_before_to_Healthy_after": false
+    }
+  ]
+}

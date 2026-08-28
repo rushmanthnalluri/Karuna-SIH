@@ -1,0 +1,46 @@
+{
+  "agent_id": "agent-022",
+  "task": "Image-quality distribution per class over all TRAIN images: width/height, Laplacian-variance sharpness, brightness mean (cv2); per-class + overall distributions; flag systematic resolution/sharpness confounds; class-vs-sharpness association.",
+  "status": "completed",
+  "timestamp": "2026-08-25T07:16:30Z",
+  "samples_evaluated": 3022,
+  "findings": [
+    "Resolution is a non-confound: all 3022 TRAIN images are exactly 640x640 (std=0 across every class) — the dataset was uniformly pre-resized (Roboflow), so no per-class resolution difference exists and none can be learned. Native pre-resize resolution is unobservable.",
+    "Sharpness IS a significant class confound: Kruskal-Wallis H=226.9, p=4.8e-47, eta^2=0.098. Overall median Laplacian var = 183.8.",
+    "FLAGGED: Hypersensitivity median sharpness 107.5 (-41.5% vs overall) — strongest blur confound risk; model could learn 'blurry = Hypersensitivity'.",
+    "FLAGGED: Fungal_infections median sharpness 132.8 (-27.7% vs overall) — blur confound risk.",
+    "Healthy is systematically SHARPER (median 254.2, point-biserial r=+0.287, p=2.0e-58; very wide spread p75=967.6) — inverse confound: 'sharp = Healthy' shortcut possible.",
+    "Point-biserial r (class indicator vs sharpness): Healthy +0.287 (p=2e-58), Fungal_infections -0.111 (p=1e-09), Hypersensitivity -0.099 (p=5e-08), ringworm -0.095 (p=1e-07), Dermatitis -0.042 (p=0.02), demodicosis +0.038 (p=0.04).",
+    "Brightness shows a weaker but real association (KW H=119.0, p=5.1e-24, eta^2=0.033): Hypersensitivity is systematically darker (median 105.8 vs overall 125.8, -15.9%; r=-0.136, p=6.6e-14) — below the 25% flag threshold but notable as a secondary cue.",
+    "Per-class medians (sharpness): Healthy 254.2 > demodicosis 222.4 > Dermatitis 212.3 > ringworm 159.3 > Fungal_infections 132.8 > Hypersensitivity 107.5.",
+    "Per-class medians (brightness): Fungal_infections 134.9 > Healthy 132.5 > demodicosis 129.2 > ringworm 126.4 > Dermatitis 120.8 > Hypersensitivity 105.8."
+  ],
+  "metrics": {
+    "n_train": 3022,
+    "n_decode_failures": 0,
+    "resolution_constant_640x640": true,
+    "sharpness_overall": {"mean": 344.20, "std": 526.36, "median": 183.8, "min": 1.2, "max": 7471.8},
+    "sharpness_median_by_class": {"Dermatitis": 212.3, "Fungal_infections": 132.8, "Healthy": 254.2, "Hypersensitivity": 107.5, "demodicosis": 222.4, "ringworm": 159.3},
+    "sharpness_mean_by_class": {"Dermatitis": 296.92, "Fungal_infections": 189.56, "Healthy": 686.77, "Hypersensitivity": 162.85, "demodicosis": 384.52, "ringworm": 259.83},
+    "brightness_overall": {"mean": 124.29, "std": 33.67, "median": 125.8, "min": 8.6, "max": 230.3},
+    "brightness_median_by_class": {"Dermatitis": 120.8, "Fungal_infections": 134.9, "Healthy": 132.5, "Hypersensitivity": 105.8, "demodicosis": 129.2, "ringworm": 126.4},
+    "sharpness_kruskal_wallis": {"H": 226.9, "p": 4.84e-47, "eta_squared": 0.0981},
+    "brightness_kruskal_wallis": {"H": 119.0, "p": 5.13e-24, "eta_squared": 0.0332},
+    "pointbiserial_sharpness_vs_class": {"Dermatitis": -0.042, "Fungal_infections": -0.111, "Healthy": 0.287, "Hypersensitivity": -0.099, "demodicosis": 0.038, "ringworm": -0.095},
+    "pointbiserial_brightness_vs_class": {"Dermatitis": -0.074, "Fungal_infections": 0.062, "Healthy": 0.062, "Hypersensitivity": -0.136, "demodicosis": 0.077, "ringworm": -0.021},
+    "flagged_classes": ["Hypersensitivity", "Fungal_infections"]
+  },
+  "failures": [],
+  "evidence": [
+    "karuna_phase2/agent_results/agent-022-stats.json (full distribution tables: count/mean/std/min/p05/p25/median/p75/p95/max per class and overall, all association tests)",
+    "karuna_phase2/agent_results/agent-022-per-image-quality.csv (per-image rows: image_id, class, width, height, pixels, min_dim, max_dim, aspect_ratio, laplacian_var, brightness)",
+    "karuna_phase2/quality_gate/agent022_image_quality.py (reproducible script, cv2-based, reads datasets/manifest_seed.json, read-only on datasets/raw/)"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "All images are pre-resized to 640x640 by the dataset publisher, so any native-resolution class confound that existed before resizing is unobservable from these files.",
+    "Laplacian variance conflates optical blur with scene texture (e.g. Healthy skin is naturally smoother/more uniform yet scored sharper here), so it is a proxy, not a pure blur measurement.",
+    "Flag thresholds (median >20% below overall for sharpness, >25% for brightness) are heuristic, not holdout-tuned.",
+    "Analysis covers the TRAIN split only per assignment; no holdout/calibration data was touched."
+  ]
+}

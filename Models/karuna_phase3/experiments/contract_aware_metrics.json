@@ -1,0 +1,250 @@
+{
+ "artifact": "contract_aware_metrics",
+ "agent_id": "agent-035",
+ "seed": 42,
+ "evaluation_version": "p3_dev_v1",
+ "dataset": "karuna_phase2/datasets/manifest_seed.json role=VALIDATION n=428 (69 Healthy: 11 skin_closeup / 54 full_body|non_skin_framing / 4 ambiguous; 359 non-Healthy)",
+ "framing_source": "karuna_phase3/curation/validation_healthy_framing.json (agent-031)",
+ "contract_rule": "Healthy+skin_closeup scored vs Healthy; Healthy+full_body/non_skin_framing scored correct iff pred==Unsupported for 7-class models (6-class EXP-B/phase2_v2 cannot reject: scored vs Healthy); Healthy+ambiguous excluded; non-Healthy scored strict, Unsupported pred = error (id_false_reject)",
+ "strict_verification": {
+  "EXP-A": {
+   "record_top1": 0.8575,
+   "computed_top1": 0.8575,
+   "top1_match": true,
+   "record_macroF1": 0.8562,
+   "computed_macroF1": 0.8562,
+   "macroF1_match": true,
+   "record_false_reject": 9,
+   "computed_false_reject": 9,
+   "false_reject_match": true
+  },
+  "EXP-B": {
+   "record_top1": 0.771,
+   "computed_top1": 0.771,
+   "top1_match": true,
+   "record_macroF1": 0.7012,
+   "computed_macroF1": 0.7012,
+   "macroF1_match": true,
+   "record_false_reject": 0,
+   "computed_false_reject": 0,
+   "false_reject_match": true
+  },
+  "EXP-C": {
+   "record_top1": 0.7523,
+   "computed_top1": 0.7523,
+   "top1_match": true,
+   "record_macroF1": 0.7543,
+   "computed_macroF1": 0.7543,
+   "macroF1_match": true,
+   "record_false_reject": 63,
+   "computed_false_reject": 63,
+   "false_reject_match": true
+  },
+  "EXP-D": {
+   "record_top1": 0.7523,
+   "computed_top1": 0.7523,
+   "top1_match": true,
+   "record_macroF1": 0.751,
+   "computed_macroF1": 0.751,
+   "macroF1_match": true,
+   "record_false_reject": 59,
+   "computed_false_reject": 59,
+   "false_reject_match": true
+  },
+  "EXP-E": {
+   "record_top1": 0.785,
+   "computed_top1": 0.785,
+   "top1_match": true,
+   "record_macroF1": 0.7806,
+   "computed_macroF1": 0.7806,
+   "macroF1_match": true,
+   "record_false_reject": 58,
+   "computed_false_reject": 58,
+   "false_reject_match": true
+  },
+  "EXP-F": {
+   "record_top1": 0.771,
+   "computed_top1": 0.771,
+   "top1_match": true,
+   "record_macroF1": 0.7684,
+   "computed_macroF1": 0.7684,
+   "macroF1_match": true,
+   "record_false_reject": 56,
+   "computed_false_reject": 56,
+   "false_reject_match": true
+  },
+  "phase2_v2": {
+   "record_top1": 0.8949,
+   "computed_top1": 0.8949,
+   "top1_match": true,
+   "record_macroF1": 0.8799,
+   "computed_macroF1": 0.8799,
+   "macroF1_match": true,
+   "note": "cross-checked vs phase-2 EXP-007 record (v2 source checkpoint)"
+  }
+ },
+ "experiments": {
+  "EXP-A": {
+   "checkpoint": "D:/Karuna_Full_Project/Models/karuna_phase3\\experiments\\EXP-A\\train\\weights\\best.pt",
+   "checkpoint_sha256": "92ee239dd36992dce3aa2e364396ed2d0743c8c416423cea98e8afc0d898141c",
+   "n_classes": 7,
+   "can_reject_unsupported": true,
+   "strict": {
+    "n": 428,
+    "top1": 0.8575,
+    "macroF1": 0.8562,
+    "id_false_reject_to_unsupported": 9
+   },
+   "contract": {
+    "n_scored": 424,
+    "n_ambiguous_excluded": 4,
+    "contract_top1": 0.7594,
+    "contract_macroF1": 0.752,
+    "Healthy_skin_closeup_recall": 0.8182,
+    "Healthy_skin_closeup_n": 11,
+    "non_Healthy_false_reject_rate": 0.0084,
+    "non_Healthy_n": 359,
+    "non_Healthy_false_rejects": 3
+   }
+  },
+  "EXP-B": {
+   "checkpoint": "D:/Karuna_Full_Project/Models/karuna_phase3\\experiments\\EXP-B\\train\\weights\\best.pt",
+   "checkpoint_sha256": "3a4498a04b494002324d923933c6056de8edc086521c046198aafa5b94203ff4",
+   "n_classes": 6,
+   "can_reject_unsupported": false,
+   "strict": {
+    "n": 428,
+    "top1": 0.771,
+    "macroF1": 0.7012,
+    "id_false_reject_to_unsupported": 0
+   },
+   "contract": {
+    "n_scored": 424,
+    "n_ambiguous_excluded": 4,
+    "contract_top1": 0.7759,
+    "contract_macroF1": 0.7026,
+    "Healthy_skin_closeup_recall": 0.9091,
+    "Healthy_skin_closeup_n": 11,
+    "non_Healthy_false_reject_rate": 0.0,
+    "non_Healthy_n": 359,
+    "non_Healthy_false_rejects": 0
+   }
+  },
+  "EXP-C": {
+   "checkpoint": "D:/Karuna_Full_Project/Models/karuna_phase3\\experiments\\EXP-C\\train\\weights\\best.pt",
+   "checkpoint_sha256": "f33e99124a597403c002f81b1d4cfd4a05a85411e63956a06fb60d072547942e",
+   "n_classes": 7,
+   "can_reject_unsupported": true,
+   "strict": {
+    "n": 428,
+    "top1": 0.7523,
+    "macroF1": 0.7543,
+    "id_false_reject_to_unsupported": 63
+   },
+   "contract": {
+    "n_scored": 424,
+    "n_ambiguous_excluded": 4,
+    "contract_top1": 0.8844,
+    "contract_macroF1": 0.8532,
+    "Healthy_skin_closeup_recall": 0.7273,
+    "Healthy_skin_closeup_n": 11,
+    "non_Healthy_false_reject_rate": 0.0251,
+    "non_Healthy_n": 359,
+    "non_Healthy_false_rejects": 9
+   }
+  },
+  "EXP-D": {
+   "checkpoint": "D:/Karuna_Full_Project/Models/karuna_phase3\\experiments\\EXP-D\\train\\weights\\best.pt",
+   "checkpoint_sha256": "9b613c22a2f67475160a403846693749f9c889e1fb7967077fed2c4960f4a5d6",
+   "n_classes": 7,
+   "can_reject_unsupported": true,
+   "strict": {
+    "n": 428,
+    "top1": 0.7523,
+    "macroF1": 0.751,
+    "id_false_reject_to_unsupported": 59
+   },
+   "contract": {
+    "n_scored": 424,
+    "n_ambiguous_excluded": 4,
+    "contract_top1": 0.8774,
+    "contract_macroF1": 0.8493,
+    "Healthy_skin_closeup_recall": 0.9091,
+    "Healthy_skin_closeup_n": 11,
+    "non_Healthy_false_reject_rate": 0.0223,
+    "non_Healthy_n": 359,
+    "non_Healthy_false_rejects": 8
+   }
+  },
+  "EXP-E": {
+   "checkpoint": "D:/Karuna_Full_Project/Models/karuna_phase3\\experiments\\EXP-E\\train\\weights\\best.pt",
+   "checkpoint_sha256": "ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd",
+   "n_classes": 7,
+   "can_reject_unsupported": true,
+   "strict": {
+    "n": 428,
+    "top1": 0.785,
+    "macroF1": 0.7806,
+    "id_false_reject_to_unsupported": 58
+   },
+   "contract": {
+    "n_scored": 424,
+    "n_ambiguous_excluded": 4,
+    "contract_top1": 0.9175,
+    "contract_macroF1": 0.8851,
+    "Healthy_skin_closeup_recall": 0.9091,
+    "Healthy_skin_closeup_n": 11,
+    "non_Healthy_false_reject_rate": 0.0111,
+    "non_Healthy_n": 359,
+    "non_Healthy_false_rejects": 4
+   }
+  },
+  "EXP-F": {
+   "checkpoint": "D:/Karuna_Full_Project/Models/karuna_phase3\\experiments\\EXP-F\\train\\weights\\best.pt",
+   "checkpoint_sha256": "16c57c2c20e8a4dcf89efce894a001a5a61ab660e98be92d44d0b556f23ddd33",
+   "n_classes": 7,
+   "can_reject_unsupported": true,
+   "strict": {
+    "n": 428,
+    "top1": 0.771,
+    "macroF1": 0.7684,
+    "id_false_reject_to_unsupported": 56
+   },
+   "contract": {
+    "n_scored": 424,
+    "n_ambiguous_excluded": 4,
+    "contract_top1": 0.8939,
+    "contract_macroF1": 0.8579,
+    "Healthy_skin_closeup_recall": 0.9091,
+    "Healthy_skin_closeup_n": 11,
+    "non_Healthy_false_reject_rate": 0.0139,
+    "non_Healthy_n": 359,
+    "non_Healthy_false_rejects": 5
+   }
+  },
+  "phase2_v2": {
+   "checkpoint": "D:/Karuna_Full_Project/Models/karuna_phase2\\models\\candidates\\skin_classifier_v2.pt",
+   "checkpoint_sha256": "f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d",
+   "n_classes": 6,
+   "can_reject_unsupported": false,
+   "strict": {
+    "n": 428,
+    "top1": 0.8949,
+    "macroF1": 0.8799,
+    "id_false_reject_to_unsupported": 0
+   },
+   "contract": {
+    "n_scored": 424,
+    "n_ambiguous_excluded": 4,
+    "contract_top1": 0.8962,
+    "contract_macroF1": 0.8817,
+    "Healthy_skin_closeup_recall": 0.7273,
+    "Healthy_skin_closeup_n": 11,
+    "non_Healthy_false_reject_rate": 0.0,
+    "non_Healthy_n": 359,
+    "non_Healthy_false_rejects": 0
+   }
+  }
+ },
+ "timestamp": "2026-08-26T09:42:49Z"
+}

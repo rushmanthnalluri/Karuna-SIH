@@ -1,0 +1,76 @@
+{
+  "agent_id": "agent-091",
+  "task": "review_board_metric_falsification",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:40:47Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "FALSIFICATION FAILED - headline metrics survive full independent recomputation. Every primary number in metrics.json was recomputed from predictions.jsonl (33 records) and all 20 raw run files predictions_agent-011..030.jsonl without using any prior agent's code or conclusions.",
+    "Counts verified exact: 33 unique image_ids (no dupes), arms 31 OOD + 2 in_dist; false-reassurance (top1=Healthy) = 10/33 = 0.30303; detected (top1!=Healthy) = 23/33 = 0.69697; OOD arm FR = 8/31 = 0.25806; OOD disease-call = 23/31 = 0.74194. No off-by-one anywhere.",
+    "In-dist arm 0/2 verified: KARUNA-OOS-0001 (gt ringworm) and KARUNA-OOS-0006 (gt demodicosis) both predicted Healthy at conf 0.616097 / 0.686509. Acceptable-classes leniency has ZERO effect on the result: 'Healthy' is in neither acceptable set, so strict and lenient scoring both give 0/2. correct flags in predictions.jsonl are internally consistent (in-dist false; OOD null).",
+    "Class distribution verified exact: Healthy 10, Dermatitis 9, ringworm 5, Hypersensitivity 5, Fungal_infections 3, demodicosis 1 (sums to 33); OOD-only counts identical minus 2 Healthy (sums to 31). Per-class confidence stats (n/mean/min/max for all 6 classes) and mean prob masses match to 1e-6.",
+    "Six Wilson CI endpoints recomputed from scratch (z=1.959964): FR 10/33 [0.17376, 0.47338] EXACT; detection 23/33 [0.52662, 0.82624] vs reported [0.5266, 0.8262]; OOD FR 8/31 [0.13702, 0.43246] EXACT; downscale-64 21/33 [0.46616, 0.77813]; gaussian-blur 19/33 [0.40807, 0.72764]; 18/33 [0.37986, 0.70157] - all match reported values to rounding.",
+    "Bootstrap CIs replicated exactly (B=10000, python random.seed(42) percentile): FR [0.1515, 0.4545] and OOD disease-call [0.5806, 0.8710] - identical to metrics.json.",
+    "Calibration recomputed: ECE-10bin 0.367049 EXACT; MCE 0.726495 (matches metrics.json; calibration_report.json prints 0.726496 - 1e-6 rounding inconsistency between the two artifacts); Brier 0.306142 matches, with the correct definition (confidence as P(correct call) vs correctness indicator; the naive conf-vs-diseased-outcome Brier would be 0.2209 and is NOT what is reported - report uses the right one). 15-bin ECE 0.3745 confirmed. Confidence inversion confirmed: FR calls mean conf 0.640648 > disease calls 0.563541; 6/10 FR calls conf>0.6; mid-band [0.5,0.7) empirical correctness 2/7.",
+    "Determinism verified independently: all 20 run files (011..030) plus predictions_agent-085-rerun.jsonl each hold 33 records; 0 top1-label mismatches, max |conf diff| = 0.0, 0 probability-vector element differences vs canonical predictions.jsonl, and 0 cross-run mismatches. '20/20 identical' is TRUE (21/21 including the rerun).",
+    "Robustness recomputed from raw per_image blocks (result_before/result_after): flips downscale-32=23, downscale-64=21, gaussian-blur=19, center-crop-60=18, perspective-tilt=18 (all match); disease->Healthy flip counts 23/17/10/0/4 match; every per_image baseline label matches the canonical prediction (0 mismatches); downscale-32 confirmed to collapse ALL 33 predictions to Healthy.",
+    "KARUNA-OOS-0032 audit: eval_arm='OOD' in predictions.jsonl and manifest (Glässer's Disease, pig), but null/'unknown' arm in wave-2 per_image blocks - defect is REAL but disclosed in metrics.json robustness_summary.metadata_defect, robustness_report.json arm_repair_note (repaired n_OOD=31 includes 0032), and failure_analysis.json; wave-2 denominators of 30 vs repaired 31 are disclosed in validation_discrepancies. No hidden arm reassignment found.",
+    "Manifest cross-check: dataset_manifest_seed.json holds 35 entries; KARUNA-OOS-0005 and -0010 are the two excluded label-key screenshots (eligible_for_inference=false), explaining the numbering gap - Dog-1 = KARUNA-OOS-0006 is NOT an arm-assignment error. All 33 eligible entries match predictions.jsonl on sha256, eval_arm, and gt_skin_class (0 mismatches). Internal consistency of predictions.jsonl: top1 == argmax(probs) and confidence == probs[top1] for all 33 records.",
+    "Chi-squared tests verified: overall chi2=10.8182 p=0.055106 EXACT; OOD chi2=8.6774 p=0.122644 (metrics.json prints 0.122643 - 1e-6 rounding). Bonferroni-corrected binomial p-values for 23/21/19/18 flips (1.35e-21, 1.88e-18, 1.58e-15, 3.82e-14) all reproduced exactly."
+  ],
+  "metrics": {
+    "recomputed_false_reassurance_count": 10,
+    "recomputed_false_reassurance_rate": 0.30303,
+    "recomputed_detection_count": 23,
+    "recomputed_detection_rate": 0.69697,
+    "recomputed_in_dist_accuracy": 0.0,
+    "recomputed_wilson_fr95": [0.17376, 0.47338],
+    "recomputed_wilson_detection95": [0.52662, 0.82624],
+    "recomputed_wilson_ood_fr95": [0.13702, 0.43246],
+    "recomputed_bootstrap_fr95": [0.1515, 0.4545],
+    "recomputed_bootstrap_ood_disease_call95": [0.5806, 0.871],
+    "recomputed_ece_10bin": 0.367049,
+    "recomputed_mce_10bin": 0.726495,
+    "recomputed_brier": 0.306142,
+    "recomputed_ece_15bin": 0.3745,
+    "recomputed_mean_conf_all": 0.586907,
+    "recomputed_mean_conf_fr_calls": 0.640648,
+    "recomputed_mean_conf_disease_calls": 0.563541,
+    "recomputed_class_counts": {"Healthy": 10, "Dermatitis": 9, "ringworm": 5, "Hypersensitivity": 5, "Fungal_infections": 3, "demodicosis": 1},
+    "determinism_runs_checked": 21,
+    "determinism_label_mismatches": 0,
+    "determinism_max_conf_diff": 0.0,
+    "recomputed_flip_counts": {"downscale-32": 23, "downscale-64": 21, "gaussian-blur": 19, "center-crop-60": 18, "perspective-tilt": 18},
+    "downscale32_all33_healthy": true,
+    "downscale32_conf_after_mean": 0.9381,
+    "downscale32_conf_after_median": 0.9824
+  },
+  "failures": [],
+  "evidence": [
+    "EVAL/predictions.jsonl (33 records; recomputed all counts, distributions, confidences, calibration, correct-flag consistency)",
+    "EVAL/agent_results/predictions_agent-011..030.jsonl + predictions_agent-085-rerun.jsonl (21 files x 33 records; 0 label/conf/probs differences vs canonical and cross-run)",
+    "EVAL/agent_results/robustness_{downscale-32,downscale-64,gaussian-blur,center-crop-60,perspective-tilt,jpeg-q30,contrast-up}.json per_image blocks (flip counts and baseline labels independently retabulated)",
+    "EVAL/ground_truth.json (33 entries: 2 in_dist + 31 OOD; acceptable_classes inspected - leniency cannot affect 0/2)",
+    "EVAL/dataset_manifest_seed.json (35 entries; 0005/0010 = excluded screenshots; all 33 eligible match predictions.jsonl on hash/arm/gt)",
+    "EVAL/calibration_report.json (ECE/MCE/Brier definitions and reliability table match my recompute bin-by-bin)",
+    "EVAL/robustness_report.json (arm_repair_note + validation_discrepancies disclose the 0032 wave-2 null-arm defect and 30-vs-31 denominators)",
+    "tools/agent091_recompute.py, tools/agent091_recompute2.py, tools/agent091_recompute3.py (independent recompute scripts written by agent-091)"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "I verified the production 2.1e-07 API-match claim only indirectly (offline determinism is exact); I did not re-run the live API comparison myself.",
+    "Bootstrap CI replication matched exactly with python random.seed(42); a numpy default_rng(42) variant yields a different upper endpoint for the OOD disease-call interval (0.9032 vs 0.8710) - bootstrap endpoints are RNG-seed-dependent, and metrics.json correctly attributes its values to agent-068's method.",
+    "I did not re-derive the wave-2 transform images themselves; flip-count verification trusts the per_image result_after labels in the robustness reports (baseline labels were cross-checked against canonical and match).",
+    "Wilson/binomial/chi2 recomputation used scipy 1.x and closed-form formulas; agreement to 1e-6 in all cases."
+  ],
+  "review_verdict": {
+    "trustworthy": true,
+    "reasoning": "All headline metrics - 10/33 false reassurance, 23/33 detection, in-dist 0/2, class distribution, Wilson/bootstrap CIs, ECE/MCE/Brier, 20/20 determinism, and the five largest robustness flip rates - were independently recomputed from primary data and match the published values exactly or to 1e-6 rounding. The 0032 arm defect is real but disclosed with its repair; acceptable-classes leniency provably cannot alter 0/2; no off-by-one, no arm misassignment, no inflated 'correct' flags. The evaluation is, if anything, conservative and self-critical (limitations, power caveats, and metadata defects are all documented in the artifacts themselves). Discrepancies found are cosmetic: (1) MCE printed as 0.726495 in metrics.json vs 0.726496 in calibration_report.json (true 0.7264954); (2) OOD chi2 p printed 0.122643 vs true 0.122644; (3) headline 'downscale-32 ... ~0.96 conf' matches neither the mean (0.9381) nor median (0.9824) exactly - it sits between them and should name its statistic; (4) the blanket phrase 'systematic disease->Healthy bias under perturbation' is transform-specific: center-crop-60 flips 18x with ZERO disease->Healthy (8x Healthy->disease, i.e. it REDUCES false reassurance) and perspective-tilt is balanced 4/4 - metrics.json's own per-transform notes are accurate, but the one-line headline overgeneralizes.",
+    "must_fix_before_publish": [
+      "State the statistic behind 'downscale-32 collapses all 33 to Healthy at ~0.96 conf': mean conf_after is 0.9381, median 0.9824 - pick one and label it.",
+      "Qualify the 'systematic disease->Healthy bias under perturbation' headline as concentrated in downscale-32/64 and gaussian-blur; center-crop-60 moves predictions AWAY from Healthy (8 Healthy->disease, 0 disease->Healthy) and perspective-tilt is balanced.",
+      "Reconcile the 1e-6 print inconsistencies (MCE 0.726495 vs 0.726496; OOD chi2 p 0.122643 vs 0.122644) between metrics.json and calibration_report.json so all artifacts print identical values.",
+      "Fix the mojibake in dataset_manifest_seed.json rel_path for KARUNA-OOS-0032 ('GlÃ¤sser's' double-encoded; the 'path' field is correct) - cosmetic, but it is the file path of record."
+    ]
+  }
+}

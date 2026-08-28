@@ -1,0 +1,210 @@
+{
+  "agent_id": "agent-084",
+  "task": "Team J: offline-vs-API parity for v2 skin model - 5 TRAIN_CLEAN images (1/class, seed 42): direct-load karuna_phase2 candidate weights vs TestClient POST /predict-skin; labels must match, raw conf ~1e-4, calibratedConfidence must follow T=1.2574 scaling.",
+  "status": "completed",
+  "timestamp": "2026-08-25T14:32:13Z",
+  "samples_evaluated": 5,
+  "findings": [
+    "PARITY PASS: served backend model and karuna_phase2 candidate are byte-identical (sha256 f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d for both models/skin_classifier.pt and models/candidates/skin_classifier_v2.pt).",
+    "Labels match on all 5 gate-passing samples after the API's documented cosmetic transform (skinClass = label.replace('_',' ').capitalize(), e.g. offline 'Fungal_infections' -> API 'Fungal infections', 'demodicosis' -> 'Demodicosis'); exact string equality = False. Same predicted class in every case.",
+    "Raw confidence parity is EXACT: max |API confidence - offline top1conf| = 0.000e+00 (bit-identical float32 pipelines; well within the 1e-4 requirement).",
+    "calibratedConfidence follows the T=1.2573781426917823 relationship: max |API calibratedConfidence - max softmax(log(raw_probs)/T)| = 3.917e-07 (<= 6-decimal rounding in API response). T>1 flattens the distribution, so calibrated < raw on every sample (e.g. Healthy raw 0.99897 -> calibrated 0.99505; Fungal_infections raw 0.93605 -> calibrated 0.88580).",
+    "Seed-42 first pick for Dermatitis (8_jpg.rf.e68442c163575c135e4c75d68f66cead.jpg) was REJECTED by the production quality gate (BLUR: Laplacian-var 32.26 < 38.59) - HTTP 200 status:'rejected' verdict LOW_QUALITY. Notably the raw offline model would have misclassified this blurry TRAIN_CLEAN image as Hypersensitivity @ 0.9775 (dir label Dermatitis): the quality gate correctly suppressed a confident wrong prediction. A replacement Dermatitis image (same rng stream) restored the 5-row parity table.",
+    "All 5 gate-passing API responses carried the additive phase-2 fields (verdict/quality/oodScore/calibratedConfidence/uncertain/escalate); all 5 verdicts VALID_SKIN_CASE with uncertain=false, escalate=false (lowest calibrated confidence 0.8858 on the Fungal_infections sample, above the 0.80 band edge).",
+    "Sample selection: seed 42, shuffle of the 6 sorted class dirs -> kept [Dermatitis, Fungal_infections, Healthy, Hypersensitivity, demodicosis], dropped 'ringworm'; 1 image/class via rng.choice over sorted files."
+  ],
+  "metrics": {
+    "model_sha256_served": "f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d",
+    "model_sha256_candidate": "f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d",
+    "temperature": 1.2573781426917823,
+    "n_seed42_primary_samples": 5,
+    "n_gate_rejected_primary": 1,
+    "n_replacement_samples": 1,
+    "n_comparable_pairs": 5,
+    "labels_match_normalized": true,
+    "labels_exact_string_match": false,
+    "max_abs_diff_raw_conf": 0.0,
+    "max_abs_diff_calibrated_vs_T_relation": 3.9168552190549377e-07,
+    "raw_conf_within_1e-4": true,
+    "calib_within_1e-4_of_T_relation": true,
+    "dropped_class_seed42": [
+      "ringworm"
+    ],
+    "parity_table": [
+      {
+        "class_dir": "Dermatitis",
+        "file": "8_jpg.rf.e68442c163575c135e4c75d68f66cead.jpg",
+        "replacement": false,
+        "size": [
+          640,
+          640
+        ],
+        "http": 200,
+        "offline_label": "Hypersensitivity",
+        "offline_raw_conf": 0.9774890542030334,
+        "offline_calib_from_raw_T": 0.94614106,
+        "api_status": "rejected",
+        "api_verdict": "LOW_QUALITY",
+        "api_skinClass": null,
+        "api_confidence": null,
+        "api_calibratedConfidence": null,
+        "api_oodScore": null,
+        "api_uncertain": false,
+        "api_escalate": false,
+        "api_quality_failed": [
+          "BLUR"
+        ],
+        "label_exact_str": null,
+        "label_match_normalized": null,
+        "abs_diff_raw_conf": null,
+        "abs_diff_calib_vs_T_relation": null,
+        "gate_rejection_reason": "LOW_IMAGE_QUALITY",
+        "offline_would_have_predicted": "Hypersensitivity",
+        "offline_would_have_conf": 0.9774890542030334
+      },
+      {
+        "class_dir": "Dermatitis",
+        "file": "1000010646_x16_jpg.rf.46fdb734a2df88ae127e4b4655265e9e.jpg",
+        "replacement": true,
+        "size": [
+          640,
+          640
+        ],
+        "http": 200,
+        "offline_label": "Dermatitis",
+        "offline_raw_conf": 0.9984667897224426,
+        "offline_calib_from_raw_T": 0.9938217,
+        "api_status": null,
+        "api_verdict": "VALID_SKIN_CASE",
+        "api_skinClass": "Dermatitis",
+        "api_confidence": 0.9984667897224426,
+        "api_calibratedConfidence": 0.993822,
+        "api_oodScore": 0.998467,
+        "api_uncertain": false,
+        "api_escalate": false,
+        "api_quality_failed": [],
+        "label_exact_str": true,
+        "label_match_normalized": true,
+        "abs_diff_raw_conf": 0.0,
+        "abs_diff_calib_vs_T_relation": 2.973220309954172e-07
+      },
+      {
+        "class_dir": "Fungal_infections",
+        "file": "FUNGAL-INFECTION_046_jpg.rf.1683ca4e06113a7cdf08e8856e30d9d2.jpg",
+        "replacement": false,
+        "size": [
+          640,
+          640
+        ],
+        "http": 200,
+        "offline_label": "Fungal_infections",
+        "offline_raw_conf": 0.9360524415969849,
+        "offline_calib_from_raw_T": 0.88580022,
+        "api_status": null,
+        "api_verdict": "VALID_SKIN_CASE",
+        "api_skinClass": "Fungal infections",
+        "api_confidence": 0.9360524415969849,
+        "api_calibratedConfidence": 0.8858,
+        "api_oodScore": 0.936052,
+        "api_uncertain": false,
+        "api_escalate": false,
+        "api_quality_failed": [],
+        "label_exact_str": false,
+        "label_match_normalized": true,
+        "abs_diff_raw_conf": 0.0,
+        "abs_diff_calib_vs_T_relation": 2.1607661915279408e-07
+      },
+      {
+        "class_dir": "Healthy",
+        "file": "HEALTHY_029_jpg.rf.004ae9de03fc6114b127b11c1266fe7d.jpg",
+        "replacement": false,
+        "size": [
+          640,
+          640
+        ],
+        "http": 200,
+        "offline_label": "Healthy",
+        "offline_raw_conf": 0.998971700668335,
+        "offline_calib_from_raw_T": 0.99504861,
+        "api_status": null,
+        "api_verdict": "VALID_SKIN_CASE",
+        "api_skinClass": "Healthy",
+        "api_confidence": 0.998971700668335,
+        "api_calibratedConfidence": 0.995049,
+        "api_oodScore": 0.998972,
+        "api_uncertain": false,
+        "api_escalate": false,
+        "api_quality_failed": [],
+        "label_exact_str": true,
+        "label_match_normalized": true,
+        "abs_diff_raw_conf": 0.0,
+        "abs_diff_calib_vs_T_relation": 3.9168552190549377e-07
+      },
+      {
+        "class_dir": "Hypersensitivity",
+        "file": "15_jpg.rf.d513e68daf4c89f13d0c86d52db188e0.jpg",
+        "replacement": false,
+        "size": [
+          640,
+          640
+        ],
+        "http": 200,
+        "offline_label": "Hypersensitivity",
+        "offline_raw_conf": 0.990951418876648,
+        "offline_calib_from_raw_T": 0.97512506,
+        "api_status": null,
+        "api_verdict": "VALID_SKIN_CASE",
+        "api_skinClass": "Hypersensitivity",
+        "api_confidence": 0.990951418876648,
+        "api_calibratedConfidence": 0.975125,
+        "api_oodScore": 0.990951,
+        "api_uncertain": false,
+        "api_escalate": false,
+        "api_quality_failed": [],
+        "label_exact_str": true,
+        "label_match_normalized": true,
+        "abs_diff_raw_conf": 0.0,
+        "abs_diff_calib_vs_T_relation": 6.001770935792905e-08
+      },
+      {
+        "class_dir": "demodicosis",
+        "file": "scabies_88_png_jpg.rf.2d379c7f5af907bddee0e7bf064ef685.jpg",
+        "replacement": false,
+        "size": [
+          640,
+          640
+        ],
+        "http": 200,
+        "offline_label": "demodicosis",
+        "offline_raw_conf": 0.9997203946113586,
+        "offline_calib_from_raw_T": 0.99813578,
+        "api_status": null,
+        "api_verdict": "VALID_SKIN_CASE",
+        "api_skinClass": "Demodicosis",
+        "api_confidence": 0.9997203946113586,
+        "api_calibratedConfidence": 0.998136,
+        "api_oodScore": 0.99972,
+        "api_uncertain": false,
+        "api_escalate": false,
+        "api_quality_failed": [],
+        "label_exact_str": false,
+        "label_match_normalized": true,
+        "abs_diff_raw_conf": 0.0,
+        "abs_diff_calib_vs_T_relation": 2.2166522994915283e-07
+      }
+    ]
+  },
+  "failures": [],
+  "evidence": [
+    "parity table embedded in metrics.parity_table (per-sample offline label/conf, API skinClass/confidence/calibratedConfidence/oodScore/verdict, abs diffs)",
+    "tiny_karuna/backend/main.py:1126 (/predict-skin), tiny_karuna/backend/skin_gate.py (quality->OOD->calibrated band)",
+    "tiny_karuna/backend/gate_thresholds.json (T=1.2573781426917823, MSP 0.531761, band t_high 0.80)"
+  ],
+  "confidence": 0.97,
+  "limitations": [
+    "n=5 comparable pairs (6th primary sample gate-rejected, replaced); parity shown for CPU float32 pipeline only.",
+    "API skinClass is a cosmetically transformed label (underscore->space, capitalize); 'exact' class identity verified after normalization.",
+    "Calibration relationship verified via max softmax(log(raw_probs)/T) reconstruction (identical up to a shift constant to logit-space scaling); logits themselves not exposed by the API.",
+    "TestClient startup loads the full production stack (incl. joblib models, yolov8n.pt); DB connections succeeded in this environment."
+  ]
+}

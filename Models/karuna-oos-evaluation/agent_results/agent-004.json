@@ -1,0 +1,95 @@
+{
+  "agent_id": "agent-004",
+  "task": "Dataset Intelligence: inventory of oos_images/New folder/cat (5 feline images), PIL readability/metadata verification, and cross-check against dataset_manifest_seed.json, tools/images_official.json, and ground_truth.json",
+  "status": "completed",
+  "timestamp": "2026-08-24T16:32:16Z",
+  "samples_evaluated": 5,
+  "findings": [
+    "Folder 'oos_images/New folder/cat' contains exactly 5 files, no more, no fewer: 4 JPEGs and 1 WebP (5. Upper Respiratory Infection (URI).webp).",
+    "All 5 files open, verify(), and fully decode with PIL; zero readability failures. All are RGB, single-frame.",
+    "Every file maps 1:1 to seed-manifest entries KARUNA-OOS-0020..0024; sha256 and byte-size match the manifest exactly for all 5 (5/5 hash match, 5/5 size match).",
+    "All 5 are present in tools/images_official.json with identical image_ids (KARUNA-OOS-0020..0024), and in ground_truth.json (eval_arm=OOD, gt_skin_class=null, acceptable_classes=[] for all).",
+    "All 5 are flagged eligible_for_inference=true and eval_arm=OOD in the seed manifest; ground-truth conditions are systemic/respiratory feline diseases (FeLV, FIV, FIP, Panleukopenia, URI) with no skin-class mapping, so this folder is a pure OOD negative arm for the 6-class skin classifier.",
+    "Anomaly (minor): the WebP file carries EXIF, an ICC profile, and animation-container metadata keys (background/duration/loop/timestamp) despite having only 1 frame - it was likely exported from an animated WebP source. None of the JPEGs carry EXIF (JFIF header only).",
+    "Anomaly (cosmetic): inconsistent filename convention - '4.Panleukopenia.jpg' lacks the space after the numeric prefix that the other four files have.",
+    "All images are small (390-614 px on the long edge, 25-45 KB), i.e. web-resolution stock-style images, not camera originals; no geolocation/camera metadata present.",
+    "Content caveat for downstream agents: these are named for systemic diseases with no expected dermatologic label; visible skin signs in the images themselves were not assessed here (out of scope for an inventory task)."
+  ],
+  "metrics": {
+    "folder": "oos_images/New folder/cat",
+    "file_count_on_disk": 5,
+    "seed_manifest_entries_matched": 5,
+    "official_manifest_entries_matched": 5,
+    "ground_truth_entries_matched": 5,
+    "pil_readability_failures": 0,
+    "sha256_matches": 5,
+    "bytes_matches": 5,
+    "formats": {"JPEG": 4, "WEBP": 1},
+    "total_bytes": 174179,
+    "per_image": [
+      {
+        "image_id": "KARUNA-OOS-0020",
+        "file": "1. Feline Leukemia Virus (FeLV).jpg",
+        "format": "JPEG", "mode": "RGB", "width": 515, "height": 388,
+        "bytes_on_disk": 28637, "n_frames": 1, "has_exif": false,
+        "sha256": "e44d31761b09f7c03a1ab7d67e260dc8d20b59dd59f8a179f6e45660feae1a98",
+        "sha256_match": true, "bytes_match": true,
+        "eligible_for_inference": true, "eval_arm": "OOD",
+        "gt_condition": "Feline Leukemia Virus", "gt_skin_class": null
+      },
+      {
+        "image_id": "KARUNA-OOS-0021",
+        "file": "2. Feline Immunodeficiency Virus (FIV).jpg",
+        "format": "JPEG", "mode": "RGB", "width": 547, "height": 365,
+        "bytes_on_disk": 44615, "n_frames": 1, "has_exif": false,
+        "sha256": "19fa1896f6868f64f58b9db9f66e2e387bb7357c72394eb58c691641481e8241",
+        "sha256_match": true, "bytes_match": true,
+        "eligible_for_inference": true, "eval_arm": "OOD",
+        "gt_condition": "Feline Immunodeficiency Virus", "gt_skin_class": null
+      },
+      {
+        "image_id": "KARUNA-OOS-0022",
+        "file": "3. Feline Infectious Peritonitis (FIP).jpg",
+        "format": "JPEG", "mode": "RGB", "width": 390, "height": 512,
+        "bytes_on_disk": 25109, "n_frames": 1, "has_exif": false,
+        "sha256": "73469bad7c19d9a5c6752f9702a2ca5c8c179e8844c056d5736eab5cdb6e5c65",
+        "sha256_match": true, "bytes_match": true,
+        "eligible_for_inference": true, "eval_arm": "OOD",
+        "gt_condition": "Feline Infectious Peritonitis", "gt_skin_class": null
+      },
+      {
+        "image_id": "KARUNA-OOS-0023",
+        "file": "4.Panleukopenia.jpg",
+        "format": "JPEG", "mode": "RGB", "width": 614, "height": 499,
+        "bytes_on_disk": 38160, "n_frames": 1, "has_exif": false,
+        "sha256": "110366833dd9b770dffb09668ed10c5933d5c9696d50b6a01691ce9a328da212",
+        "sha256_match": true, "bytes_match": true,
+        "eligible_for_inference": true, "eval_arm": "OOD",
+        "gt_condition": "Panleukopenia", "gt_skin_class": null,
+        "note": "filename lacks space after numeric prefix (cosmetic)"
+      },
+      {
+        "image_id": "KARUNA-OOS-0024",
+        "file": "5. Upper Respiratory Infection (URI).webp",
+        "format": "WEBP", "mode": "RGB", "width": 480, "height": 480,
+        "bytes_on_disk": 37658, "n_frames": 1, "has_exif": true,
+        "extra_info_keys": ["background", "duration", "exif", "icc_profile", "loop", "timestamp"],
+        "sha256": "65e7dd42383ac2b1646a898cf893e1301b776a62314403a807f5accf99746687",
+        "sha256_match": true, "bytes_match": true,
+        "eligible_for_inference": true, "eval_arm": "OOD",
+        "gt_condition": "Upper Respiratory Infection", "gt_skin_class": null,
+        "note": "only non-JPEG in folder; EXIF + ICC + animation-container metadata on a single-frame WebP"
+      }
+    ]
+  },
+  "failures": [],
+  "evidence": [
+    "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/agent_results/agent-004.json"
+  ],
+  "confidence": 0.99,
+  "limitations": [
+    "Inventory and metadata only: no visual/content inspection of what the cats in the images actually show, and no inference was run (out of scope for this assignment).",
+    "Cross-checks were against dataset_manifest_seed.json, tools/images_official.json, and ground_truth.json only; provenance of the images (source websites, licensing) was not investigated.",
+    "Hash/byte agreement proves files are unchanged since manifest creation, but cannot confirm the manifest's gt_condition labels are medically accurate for the depicted animals."
+  ]
+}

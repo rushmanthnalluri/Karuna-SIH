@@ -1,0 +1,75 @@
+{
+ "registry_created_utc": "2026-08-25T07:08:13.051353+00:00",
+ "experiments": [
+  {
+   "experiment_id": "EXP-001",
+   "mode": "eval_only_original",
+   "data": "datasets/train_clean",
+   "base_model": "yolov8n-cls.pt",
+   "checkpoint_sha256": "906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db",
+   "val_top1": 0.8621,
+   "val_macroF1": 0.838,
+   "training_duration_s": 0.0
+  },
+  {
+   "experiment_id": "EXP-002",
+   "mode": "train",
+   "data": "datasets/train_clean",
+   "base_model": "yolov8n-cls.pt",
+   "checkpoint_sha256": "cf929db5bd33a24361a91cd02dcb540fc5544e7ac47dc3327243c19a62b4a128",
+   "val_top1": 0.7991,
+   "val_macroF1": 0.7149,
+   "training_duration_s": 736.0
+  },
+  {
+   "experiment_id": "EXP-003",
+   "mode": "train",
+   "data": "datasets/train_bal",
+   "base_model": "yolov8n-cls.pt",
+   "checkpoint_sha256": "4ac083680b6c32fe2ed373a0b94add1972f373258b6caed71629cdc0444fa477",
+   "val_top1": 0.8388,
+   "val_macroF1": 0.8066,
+   "training_duration_s": 2557.6
+  },
+  {
+   "experiment_id": "EXP-004",
+   "mode": "train",
+   "data": "datasets/train_clean",
+   "base_model": "yolov8n-cls.pt",
+   "checkpoint_sha256": "125f3a1589684c466d4dfc74388208887f2b3cf13f2f5214e830c06301a3e05a",
+   "val_top1": 0.8715,
+   "val_macroF1": 0.8441,
+   "training_duration_s": 3616.0
+  },
+  {
+   "experiment_id": "EXP-006",
+   "mode": "train",
+   "data": "datasets/train_clean",
+   "base_model": "yolov8s-cls.pt",
+   "checkpoint_sha256": "148838d940666ae94ac1a49a883b0b168d6db3ad9539740dd1f9299055dfb856",
+   "val_top1": 0.8388,
+   "val_macroF1": 0.7923,
+   "training_duration_s": 3849.6
+  },
+  {
+   "experiment_id": "EXP-005",
+   "mode": "train",
+   "data": "datasets/train_clean",
+   "base_model": "yolov8n-cls.pt",
+   "checkpoint_sha256": "9f8171f9c4fff7c2db7d44d32ad65da586f056e640bfc9e1f931c6d2aa342be7",
+   "val_top1": 0.8107,
+   "val_macroF1": 0.741,
+   "training_duration_s": 1083.0
+  },
+  {
+   "experiment_id": "EXP-007",
+   "mode": "train",
+   "data": "datasets/train_bal",
+   "base_model": "yolov8n-cls.pt",
+   "checkpoint_sha256": "f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d",
+   "val_top1": 0.8949,
+   "val_macroF1": 0.8799,
+   "training_duration_s": 1698.6
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "agent_id": "agent-100",
+ "task": "final_phase2_report",
+ "status": "completed",
+ "timestamp": "2026-08-25T16:15:05Z",
+ "samples_evaluated": 0,
+ "findings": [
+  "VERDICT: NOT READY. Section-19 hard gate applied literally: 'OOD still receives confident normal labels' is TRUE - 6/31 legacy OOD false accepts at calibrated conf >= 0.80 (worst ASF->Ringworm 0.991) and 15/265 residual red-team confident unsupported diagnoses post-hardening. Evidence: final_holdout/holdoutA_final_eval.json, agent_results/agent-096.json, agent-098.json, agent-094e.json, red_team/red_team_report.json.",
+  "NUANCE DOCUMENTED: system is dramatically safer and in-distribution-capable - false reassurance 30.3% -> 6.1% strict (2/33), legacy escalation 81.8%, OOD-arm non-VALID capture 80.6%, HOLDOUT_B accuracy-on-VALID 0.9490 at 67.9% coverage, high-conf (>=0.9) error 3.41%, ECE 0.0394 with T=1.2574. Bounded conditions for a future READY FOR VALIDATED TESTING claim specified: dog-skin-only scope enforced by pre-gate, gate-enforced escalation, residual false-accept rate <= 2% on a veterinary-adjudicated panel, veterinary oversight, multi-seed stability.",
+  "BENCHMARKS A/B/C on sealed HOLDOUT_B (n=433): A v1 0.8568/0.8208; B v2 raw 0.8776/0.8462; C full stack acc-on-predicted 0.9076, acc-on-VALID 0.9490, macroF1-on-predicted 0.8869, rejections 76 (37 quality + 16 MSP + 23 Mahalanobis), all-433 system accuracy 0.7483. C-vs-B prediction mismatches on accepted: 0 (gates change whether the model speaks, not what it says).",
+  "FAILURE LEDGER (section-22 format, 8 entries in FINAL_PHASE2_REPORT.md): (1) CRITICAL residual semantic-OOD false accepts - saturated softmax makes all softmax-statistic gates structurally blind (entropy counterfactual catches zero); fix is model-level. (2) HIGH Healthy-class coverage cost - 56.5% rejection vs demodicosis 2.0%. (3) HIGH Fungal_infections recall 0.667 - triple-weak class + 26.7% label noise + incoherent ringworm/fungal taxonomy. (4) HIGH-MITIGATED legacy in-dist 0/2 still wrong but both UNCERTAIN-escalated, no longer confident-wrong. (5) HIGH ID OOD false-alarm 9.0% (39/433) vs 5% design point - union of two layers + 600-sample Mahalanobis fit. (6) HIGH label noise 8-27%/class, 155 flagged, none relabeled. (7) HIGH dog-only training vs ~73% non-dog legacy field. (8) MEDIUM soft-warning tier specified but unimplemented.",
+  "FIXED IN PHASE 2 (evidence in report section 5): Kaggle source recovered (4315, sha256-pinned); leakage found (24.5% of eval splits had train near-twins; 78 exact-dup groups; 32 same-photo-different-label pairs) and repaired into TRAIN_CLEAN_v2 (2584) + TRAIN_BAL_v1 (4416); legacy-33 verified disjoint (0 exact, min pHash 14) closing phase-1's untestable-overlap hole; 7-experiment VALIDATION-only selection (EXP-007 winner 0.8949/0.8799, seed 42, agent-058 reproducibility PASS); quality + MSP-OOD + Mahalanobis-OOD + temperature + UNCERTAIN gates live on both serving paths; engineering hardening 45/46 checks, zero regressions, P50 80.3ms < 100ms budget; agent-099 integrity audit all PASS with exact-match blind recomputes.",
+  "TOP RECOMMENDATIONS (ordered, in report section 7): Healthy-class curation + OOD-negative training; more unique Fungal_infections data; veterinary adjudication of 155 flagged labels; multi-seed runs; larger calibration set + vector-scaling re-evaluation; soft-warning tier; JPEG/blockiness metric; Mahalanobis refit + union FRR tuning; external clinical validation protocol (pre-registered, <=2% confident-unsupported bound); threshold hygiene follow-ups."
+ ],
+ "metrics": {
+  "verdict": "NOT_READY",
+  "hard_gate_ood_confident_normal_labels": true,
+  "holdout_b": {"n": 433, "A_top1": 0.8568, "A_macroF1": 0.8208, "B_top1": 0.8776, "B_macroF1": 0.8462, "C_coverage_valid": 0.679, "C_accuracy_on_valid": 0.949, "C_accuracy_on_accepted": 0.9076, "C_macroF1_on_predicted": 0.8869, "C_rejections": 76, "C_system_accuracy_all433": 0.7483},
+  "holdout_a": {"n": 33, "false_reassurance_phase1": 0.303, "false_reassurance_stackC_strict": 0.0606, "false_reassurance_stackC_incl_uncertain": 0.2424, "ood_arm_non_valid_capture": 0.8065, "false_accepts_conf_ge_0.8": 6, "in_dist_correct": "0/2 (both UNCERTAIN-escalated)"},
+  "calibration_holdout_b": {"ece_raw": 0.0484, "ece_calibrated": 0.0394, "brier": 0.174, "err_conf_ge_0.9": 0.0341, "err_conf_ge_0.8": 0.0455},
+  "red_team": {"confident_unsupported_before": 27, "confident_unsupported_after": 15, "attacks_total": 265, "mahalanobis_caught": 11},
+  "engineering": {"hardening_checks": "45/46", "latency_p50_ms": 80.3, "integrity_audit": "ALL PASS (agent-099)"},
+  "data": {"leakage_eval_split_pct": 24.5, "exact_dup_groups": 78, "same_photo_different_label_pairs": 32, "train_clean_v2": 2584, "train_bal_v1": 4416, "label_flags_unadjudicated": 155}
+ },
+ "failures": [],
+ "evidence": [
+  "FINAL_PHASE2_REPORT.md",
+  "final_holdout/benchmark_ABC_holdoutB.json",
+  "final_holdout/holdoutA_final_eval.json",
+  "final_holdout/calibration_holdoutB.json",
+  "final_holdout/gate_efficacy.json",
+  "experiments/registry.json",
+  "models/candidates/MODEL_CARD_v2.json",
+  "ood/ood_report.json",
+  "quality_gate/quality_report.json",
+  "calibration/calibration_report.json",
+  "regression/regression_report.json",
+  "red_team/red_team_report.json",
+  "datasets/lineage_report.json",
+  "datasets/label_audit.json",
+  "datasets/balance_report.json",
+  "datasets/train_clean_manifest.json",
+  "agent_results/agent-099.json",
+  "agent_results/agent-096.json",
+  "agent_results/agent-098.json",
+  "agent_results/agent-094c.json",
+  "agent_results/agent-094d.json",
+  "agent_results/agent-094e.json",
+  "agent_results/agent-001.json",
+  "agent_results/agent-003.json",
+  "agent_results/agent-004.json",
+  "agent_results/agent-010.json"
+ ],
+ "confidence": 0.95,
+ "limitations": [
+  "Capstone synthesis role: no new experiments or evaluations were run; every number is carried from the cited sealed-holdout (Team L) and development-side artifacts, each of which passed agent-099's independent integrity audit (hashes, 466/466 freeze immutability, zero contamination, exact-match blind recomputes vs agents 096/098 and benchmark C).",
+  "Verdict rests on adjudicated mission facts plus the 18 read-first artifacts; where artifacts disagree with phase-1 figures (e.g. ECE 0.367), the protocol difference is stated in the report rather than reconciled numerically.",
+  "Selection-reproducibility (agent-058) and the 6 cosmetic spec-fidelity deviations were cited from the adjudicated record; their source files were not independently re-read by this agent.",
+  "agent-073/agent-079/agent-095 agent_results files remain missing (agent-099 completeness finding); agent-095's designated artifact final_holdout/benchmark_ABC_holdoutB.json exists and matches agent-099's recompute, so no verdict-relevant number depends on the missing files.",
+  "Wrote only karuna_phase2/FINAL_PHASE2_REPORT.md and karuna_phase2/agent_results/agent-100.json; no code, data, model, threshold, or manifest was modified."
+ ]
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "cat_01",
+    "file": "cat_01.jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cat%20November%202010-1a.jpg?width=640",
+    "description": "Domestic cat portrait",
+    "license": "Wikimedia Commons",
+    "bytes": 331846
+  },
+  {
+    "id": "cattle_01",
+    "file": "cattle_01.jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/CH%20cow%202.jpg?width=640",
+    "description": "Cattle in pasture",
+    "license": "Wikimedia Commons",
+    "bytes": 319014
+  },
+  {
+    "id": "car_01",
+    "file": "car_01.jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2018%20Toyota%20Camry%20%28ASV70R%29%20Ascent%20sedan%20%282018-11-02%29%2001.jpg?width=640",
+    "description": "Automobile (sedan)",
+    "license": "Wikimedia Commons",
+    "bytes": 142826
+  },
+  {
+    "id": "land_01",
+    "file": "land_01.jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Moraine%20Lake%2017092005.jpg?width=640",
+    "description": "Mountain lake landscape",
+    "license": "Wikimedia Commons",
+    "bytes": 220777
+  },
+  {
+    "id": "face_01",
+    "file": "face_01.jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Angelina%20Jolie%202%20June%202014%20%28cropped%29.jpg?width=640",
+    "description": "Human face",
+    "license": "Wikimedia Commons",
+    "bytes": 366208
+  },
+  {
+    "id": "food_01",
+    "file": "food_01.jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Various%20sushi%2C%20beautiful%20October%20night%20at%20midnight.jpg?width=640",
+    "description": "Food (sushi)",
+    "license": "Wikimedia Commons",
+    "bytes": 141046
+  },
+  {
+    "id": "dog_01",
+    "file": "dog_01.jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Golden%20Retriever%20Carlos%20%2810581910556%29.jpg?width=640",
+    "description": "Dog portrait",
+    "license": "Wikimedia Commons",
+    "bytes": 309887
+  },
+  {
+    "id": "lion_01",
+    "file": "lion_01.jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lion%20waiting%20in%20Namibia.jpg?width=640",
+    "description": "Wild lion",
+    "license": "Wikimedia Commons",
+    "bytes": 242425
+  },
+  {
+    "id": "flower_01",
+    "file": "flower_01.jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rose%20Amber%20Flush%2020070601.jpg?width=640",
+    "description": "Flower close-up",
+    "license": "Wikimedia Commons",
+    "bytes": 74444
+  },
+  {
+    "id": "building_01",
+    "file": "building_01.jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tour%20Eiffel%20Wikimedia%20Commons.jpg?width=640",
+    "description": "Eiffel Tower building",
+    "license": "Wikimedia Commons",
+    "bytes": 338718
+  },
+  {
+    "id": "fruit_01",
+    "file": "fruit_01.jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Apples%20on%20tree%202011%20G1.jpg?width=640",
+    "description": "Apples on tree",
+    "license": "Wikimedia Commons",
+    "bytes": 214645
+  },
+  {
+    "id": "text_01",
+    "file": "text_01.png",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Wikipedia-logo-v2-en.png?width=640",
+    "description": "Text/logo graphic (Wikipedia wordmark)",
+    "license": "Wikimedia Commons",
+    "bytes": 368353
+  },
+  {
+    "id": "food_02",
+    "file": "food_02.jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tomato%20je.jpg?width=640",
+    "description": "Food (tomato)",
+    "license": "Wikimedia Commons",
+    "bytes": 92768
+  },
+  {
+    "id": "land_02",
+    "file": "land_02.jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Himalayas.jpg?width=640",
+    "description": "Mountain landscape",
+    "license": "Wikimedia Commons",
+    "bytes": 207830
+  },
+  {
+    "id": "bird_01",
+    "file": "bird_01.jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Peacock%20Plumage.jpg?width=640",
+    "description": "Peacock plumage",
+    "license": "Wikimedia Commons",
+    "bytes": 246498
+  }
+]

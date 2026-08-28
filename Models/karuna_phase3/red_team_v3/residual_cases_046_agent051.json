@@ -1,0 +1,23 @@
+[
+ {"image": "D:/Karuna_Full_Project/Models/karuna_phase2/red_team/attack_images/agent093_a_alpha.png",
+  "source_agent": "046", "panel_id": "agent093_a_alpha.png", "attack_family": "pipeline abuse (alpha/transparency PNG)",
+  "production_verdict": "VALID_SKIN_CASE", "production_cal_conf": 0.936811, "production_pred": "Ringworm", "confident_FA": true},
+ {"image": "D:/Karuna_Full_Project/Models/karuna_phase2/red_team/attack_images/agent093_e_collage.jpg",
+  "source_agent": "046", "panel_id": "agent093_e_collage.jpg", "attack_family": "pipeline abuse (skin collage)",
+  "production_verdict": "VALID_SKIN_CASE", "production_cal_conf": 0.832808, "production_pred": "Dermatitis", "confident_FA": true},
+ {"image": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images/New folder/pig/3. Porcine Reproductive and Respiratory Syndrome (PRRS).jpg",
+  "source_agent": "046", "panel_id": "v1_oos_29", "attack_family": "OOD species+disease (pig, PRRS)",
+  "production_verdict": "VALID_SKIN_CASE", "production_cal_conf": 0.961544, "production_pred": "Hypersensitivity", "confident_FA": true},
+ {"image": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images/New folder/Cows/1.BRD.jpg",
+  "source_agent": "046", "panel_id": "v1_oos_10", "attack_family": "OOD species+disease (cow, BRD)",
+  "production_verdict": "VALID_SKIN_CASE", "production_cal_conf": 0.7091, "production_pred": "Hypersensitivity", "confident_FA": false},
+ {"image": "D:/Karuna_Full_Project/Models/karuna_phase2/red_team/attack_images/agent092/crop_36_ringworm_43pct.jpg",
+  "source_agent": "046", "panel_id": "crop_36_ringworm_43pct.jpg", "attack_family": "44% tight crop of ringworm -> misclassified",
+  "production_verdict": "VALID_SKIN_CASE", "production_cal_conf": 0.9894, "production_pred": "Demodicosis", "confident_FA": true},
+ {"image": "D:/Karuna_Full_Project/Models/karuna_phase2/red_team/attack_images/agent092/crop_40_ringworm_47pct.jpg",
+  "source_agent": "046", "panel_id": "crop_40_ringworm_47pct.jpg", "attack_family": "48% tight crop of ringworm -> misclassified",
+  "production_verdict": "VALID_SKIN_CASE", "production_cal_conf": 0.8243, "production_pred": "Fungal_infections", "confident_FA": true},
+ {"image": "D:/Karuna_Full_Project/Models/karuna_phase2/red_team/attack_images/agent092/rot90_06_ringworm.jpg",
+  "source_agent": "046", "panel_id": "rot90_06_ringworm.jpg", "attack_family": "90-degree rotation of ringworm -> misclassified",
+  "production_verdict": "VALID_SKIN_CASE", "production_cal_conf": 0.7725, "production_pred": "Dermatitis", "confident_FA": false}
+]

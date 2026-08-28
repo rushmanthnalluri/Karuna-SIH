@@ -1,0 +1,85 @@
+{
+  "agent_id": "agent-064",
+  "task": "Team G ID-side gate evaluation: per-score-type 5% FRR thresholds on ID CALIBRATION data, per-class rejection fairness tables, score-vs-correctness correlation, gate recommendation",
+  "status": "completed",
+  "timestamp": "2026-08-25T13:39:39Z",
+  "samples_evaluated": 432,
+  "findings": [
+    "Used ood/calibration_scores.npz built by sibling agent-061 (exact TEMPLATE SNIPPET method, seed 42, v2 model EXP-007); did NOT rebuild it to avoid clobbering the shared artifact. 432 CALIBRATION images, top1 accuracy 0.8796 (52 errors).",
+    "All 4 score types at the 5% FRR target reject exactly 21/432 images (empirical FRR 0.0486). Overall FRR is 5% by construction; the informative signal is per-class distribution and reject composition.",
+    "Wrongly-classified CALIBRATION images score far more OOD-like for every score type (Mann-Whitney, two-sided): msp mean 0.940 correct vs 0.715 incorrect (p=1.5e-16); margin 0.899 vs 0.542 (p=1.4e-16); entropy 0.191 vs 0.735 (p=2.6e-16); energy -6.322 vs -3.886 (p=1.8e-12). Gates concentrate on model uncertainty as intended.",
+    "Per-class fairness: Fungal_infections (minority, n=49) has the highest class FRR for every score (12.2-16.3%), but this tracks its 32.7% error rate — most Fungal rejects are errors (entropy: 6 of 7). Its HARMFUL FRR (rejected while correctly classified) is only ~2.0% for msp/margin/entropy. demodicosis and ringworm are under-rejected relative to population share.",
+    "energy is the outlier to avoid: weakest error-correlation (p=1.8e-12 vs ~1e-16), and the most harmful minority-class rejections — 4 of 8 Fungal rejects are correct (harmful FRR 8.2%) plus Hypersensitivity harmful FRR 6.3%.",
+    "entropy has the best reject composition: 13/21 rejects are errors (61.9%, vs 12.0% base error rate; 25% of all errors caught), fewest harmful rejects (8/21), and no disease class swept up while correct (max harmful FRR 5.7% on Healthy, whose rejects are always correct-classified for all scores).",
+    "RECOMMENDATION: entropy (predictive entropy, reject HIGH, 5% FRR threshold 1.087085 on CALIBRATION). Backup: msp (reject LOW, threshold 0.531761) — simpler, similar fairness profile, 52.4% error share among rejects. Avoid energy for fairness reasons."
+  ],
+  "metrics": {
+    "data": {"split": "CALIBRATION", "N": 432, "accuracy": 0.8796, "n_errors": 52, "base_error_rate": 0.1204,
+      "class_population": {"Dermatitis": 88, "Fungal_infections": 49, "Healthy": 70, "Hypersensitivity": 32, "demodicosis": 87, "ringworm": 106},
+      "class_error_rate": {"Dermatitis": 0.125, "Fungal_infections": 0.3265, "Healthy": 0.0714, "Hypersensitivity": 0.125, "demodicosis": 0.023, "ringworm": 0.1321}},
+    "thresholds_at_5pct_frr": {"msp_reject_below": 0.531761, "margin_reject_below": 0.289716, "entropy_reject_above": 1.087085, "energy_reject_above": -2.55291},
+    "empirical_frr_all_scores": 0.0486,
+    "correctness_correlation": {
+      "msp":    {"mean_correct": 0.939747, "mean_incorrect": 0.714945, "mannwhitney_p_two_sided": 1.52e-16},
+      "margin": {"mean_correct": 0.898924, "mean_incorrect": 0.541713, "mannwhitney_p_two_sided": 1.42e-16},
+      "entropy": {"mean_correct": 0.19117, "mean_incorrect": 0.734879, "mannwhitney_p_two_sided": 2.62e-16},
+      "energy": {"mean_correct": -6.322476, "mean_incorrect": -3.885583, "mannwhitney_p_two_sided": 1.81e-12}
+    },
+    "reject_composition": {
+      "msp":     {"n_rejected": 21, "errors_among_rejects": 11, "error_frac": 0.5238, "error_coverage": 0.2115, "harmful_rejects": 10},
+      "margin":  {"n_rejected": 21, "errors_among_rejects": 10, "error_frac": 0.4762, "error_coverage": 0.1923, "harmful_rejects": 11},
+      "entropy": {"n_rejected": 21, "errors_among_rejects": 13, "error_frac": 0.619, "error_coverage": 0.25, "harmful_rejects": 8},
+      "energy":  {"n_rejected": 21, "errors_among_rejects": 11, "error_frac": 0.5238, "error_coverage": 0.2115, "harmful_rejects": 10}
+    },
+    "per_class_rejection_table": {
+      "columns": "class: n / rej_total / class_frr / harmful_rej(rejected-while-correct) / harmful_frr / errors_caught_of_class",
+      "msp": {
+        "Dermatitis": "88/5/0.0568/2/0.0227/3of11",
+        "Fungal_infections": "49/6/0.1224/1/0.0204/5of16",
+        "Healthy": "70/4/0.0571/4/0.0571/0of5",
+        "Hypersensitivity": "32/2/0.0625/0/0.0/2of4",
+        "demodicosis": "87/1/0.0115/0/0.0/1of2",
+        "ringworm": "106/3/0.0283/3/0.0283/0of14"
+      },
+      "margin": {
+        "Dermatitis": "88/5/0.0568/2/0.0227/3of11",
+        "Fungal_infections": "49/6/0.1224/1/0.0204/5of16",
+        "Healthy": "70/4/0.0571/4/0.0571/0of5",
+        "Hypersensitivity": "32/1/0.0312/0/0.0/1of4",
+        "demodicosis": "87/2/0.023/1/0.0115/1of2",
+        "ringworm": "106/3/0.0283/3/0.0283/0of14"
+      },
+      "entropy": {
+        "Dermatitis": "88/4/0.0455/2/0.0227/2of11",
+        "Fungal_infections": "49/7/0.1429/1/0.0204/6of16",
+        "Healthy": "70/4/0.0571/4/0.0571/0of5",
+        "Hypersensitivity": "32/3/0.0938/1/0.0312/2of4",
+        "demodicosis": "87/1/0.0115/0/0.0/1of2",
+        "ringworm": "106/2/0.0189/0/0.0/2of14"
+      },
+      "energy": {
+        "Dermatitis": "88/3/0.0341/2/0.0227/1of11",
+        "Fungal_infections": "49/8/0.1633/4/0.0816/4of16",
+        "Healthy": "70/2/0.0286/1/0.0143/1of5",
+        "Hypersensitivity": "32/3/0.0938/2/0.0625/1of4",
+        "demodicosis": "87/3/0.0345/1/0.0115/2of2",
+        "ringworm": "106/2/0.0189/0/0.0/2of14"
+      }
+    },
+    "recommendation": {"primary": "entropy", "backup": "msp", "avoid": "energy",
+      "rationale": "entropy rejects concentrate on errors (61.9% of rejects, 25% error coverage) with fewest harmful rejections (8/21); its per-class FRR elevation (Fungal_infections) is explained by that class's 32.7% error rate, not by rejecting correct minority-class images (harmful FRR 2.0%). energy wrongly rejects correct minority-class images (Fungal 8.2%, Hypersensitivity 6.3% harmful FRR) and has the weakest correctness correlation."}
+  },
+  "failures": [],
+  "evidence": [
+    "ood/calibration_scores.npz (consumed; built by agent-061 via exact TEMPLATE SNIPPET, seed 42)",
+    "ood/thresholds.json (agent-061, same inverted_cdf quantile convention used here)",
+    "analysis computed from npz arrays: y_true/y_pred/correct, msp/margin/entropy/energy, scipy mannwhitneyu"
+  ],
+  "confidence": 0.85,
+  "limitations": [
+    "Thresholds fit and evaluated on the same 432 CALIBRATION images, so overall empirical FRR (4.86%) is 5% by construction; only per-class distribution and reject composition are informative. Small cells: per-class reject counts are 1-8, so per-class FRR estimates have wide binomial CIs (e.g. Fungal n=49: +-9%).",
+    "ID-side evaluation only: no OOD data scored here, so this ranks gates by fairness/error-concentration, not by true OOD detection power (deferred to red team / Team L).",
+    "Score set limited to the 4 types in the shared npz (msp, margin, entropy, energy); mahalanobis/embedding scores not evaluated here.",
+    "Healthy rejects are correct-classified under every score (its images with low confidence get rejected though the model was right); counts are small (2-4) but worth watching on holdout."
+  ]
+}

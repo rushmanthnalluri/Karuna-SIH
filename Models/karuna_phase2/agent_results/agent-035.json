@@ -1,0 +1,171 @@
+{
+  "agent_id": "agent-035",
+  "task": "Team D: per-class augmentation matrix - convert agent-028 allow/deny table + label_audit noise flags into per-class transform-family enable/disable and strength multipliers for Wave-2b/3 training",
+  "status": "completed",
+  "timestamp": "2026-08-25T09:19:10Z",
+  "samples_evaluated": 0,
+  "findings": [
+    "Multiplier convention: 1.0 = reference strength of the global YOLOv8-cls-style pipeline (hsv_h 0.015, hsv_s 0.7, hsv_v 0.4, degrees 10, fliplr 0.5, mild blur/noise/cutout optional); 0.0 = hard-disabled; values scale both magnitude AND probability of that family.",
+    "Erythema-dependent classes (Dermatitis, Hypersensitivity, ringworm) get photometric multipliers 0.2-0.5 and hue/grayscale/channel_shuffle hard-off; texture classes (Fungal_infections, demodicosis) get geometric ~1.0 and blur hard-off (Fungal) or blur capped at sigma<=1 (demodicosis).",
+    "ringworm is the only class with rotation multiplier >1.0 (1.5, any angle): the annular lesion is rotation-invariant and agent-028 judged rotation the safest augmentation; elastic warp is near-off (0.1) because it destroys the diagnostic ring geometry.",
+    "Hypersensitivity is asymmetric: brightness_up 0.75 enabled, brightness_down 0.0 (already darkest class, 22% near-black pixels); it also gets the highest aug_probability_multiplier (1.2) because it is the smallest class (168 train_clean) but all strength multipliers stay low.",
+    "Fungal_infections gets a reduced aug_probability_multiplier (0.8): highest estimated label noise (0.267, label_audit) - aggressively amplifying unadjudicated noisy labels multiplies wrong-label gradient; revisit after veterinary adjudication.",
+    "Healthy takes the broadest enabled set (10 families) but mixup/cutmix stays 0.0 everywhere - cross-class mixing creates disease/healthy hybrid labels, denied globally by agent-028.",
+    "Aug multipliers are complementary to, not stacked on, class_weights.json ENS weights: Hypersensitivity's ENS weight is 1.87, so augmentation adds DIVERSITY while sampling adds FREQUENCY - do not also raise its aug probability beyond 1.2 or the 18+ already-duplicated bases get triple-amplified.",
+    "Label-noise interaction: per-class aug_probability_multiplier = clip(1.0 + size_bonus - noise_penalty): Hypersensitivity 1.2, Healthy 1.0, ringworm 1.0, Dermatitis 0.9 (53% duplicate-looking bases already inflate exposure), demodicosis 0.9 (0.175 noise + 11.1% scabies_* wrong-etiology files), Fungal_infections 0.8 (0.267 noise)."
+  ],
+  "metrics": {
+    "inputs": {
+      "allow_deny_source": "agent_results/agent-028.json (per-class allow/caution/deny + class stats)",
+      "noise_source": "datasets/label_audit.json (agent-020 consolidation, TRAIN scope, unadjudicated)",
+      "class_counts_train_clean": {"Dermatitis": 479, "Fungal_infections": 284, "Healthy": 349, "Hypersensitivity": 168, "demodicosis": 568, "ringworm": 736},
+      "estimated_label_noise": {"Dermatitis": 0.017, "Fungal_infections": 0.267, "Healthy": 0.05, "Hypersensitivity": 0.257, "demodicosis": 0.175, "ringworm": 0.0375}
+    },
+    "multiplier_convention": "1.0 = reference pipeline strength; 0.0 = disabled; magnitude and application probability both scale by the multiplier",
+    "global_disabled_all_classes": ["mixup_cross_class", "cutmix_cross_class", "channel_shuffle"],
+    "augmentation_matrix": {
+      "Dermatitis": {
+        "cue_profile": "erythema-driven (redness 23.6, highest); protect red/pink hue",
+        "aug_probability_multiplier": 0.9,
+        "families": {
+          "hflip": {"enabled": true, "multiplier": 1.0},
+          "vflip": {"enabled": true, "multiplier": 0.5, "note": "label-preserving but unrealistic on whole-body shots"},
+          "rotation": {"enabled": true, "multiplier": 0.8, "params": {"max_deg": 20}},
+          "translate_scale": {"enabled": true, "multiplier": 0.8},
+          "elastic_warp": {"enabled": true, "multiplier": 0.25, "note": "mild only"},
+          "brightness": {"enabled": true, "multiplier": 0.5, "params": {"range": "+/-15%"}},
+          "contrast": {"enabled": true, "multiplier": 0.5, "params": {"range": "+/-15%"}},
+          "saturation": {"enabled": true, "multiplier": 0.3, "params": {"range": "+/-15%"}, "note": "keep small; red cue"},
+          "hue_shift": {"enabled": false, "multiplier": 0.0, "reason": "destroys erythema cue (agent-028 deny)"},
+          "grayscale": {"enabled": false, "multiplier": 0.0, "reason": "agent-028 deny"},
+          "gaussian_blur": {"enabled": true, "multiplier": 0.3, "params": {"sigma_max": 0.6}},
+          "noise_injection": {"enabled": true, "multiplier": 0.5, "params": {"level": "light"}},
+          "cutout": {"enabled": true, "multiplier": 0.5, "params": {"max_area_frac": 0.10}},
+          "mixup_cutmix": {"enabled": false, "multiplier": 0.0, "reason": "global deny"}
+        }
+      },
+      "Fungal_infections": {
+        "cue_profile": "texture-dependent (crust/scale); softest after Hypersensitivity; green Wood's-lamp variants are real",
+        "aug_probability_multiplier": 0.8,
+        "families": {
+          "hflip": {"enabled": true, "multiplier": 1.0},
+          "vflip": {"enabled": true, "multiplier": 0.5},
+          "rotation": {"enabled": true, "multiplier": 1.0, "params": {"max_deg": 20}},
+          "translate_scale": {"enabled": true, "multiplier": 1.0},
+          "elastic_warp": {"enabled": true, "multiplier": 0.25, "note": "caution per agent-028"},
+          "brightness": {"enabled": true, "multiplier": 0.5, "params": {"range": "+/-15%"}},
+          "contrast": {"enabled": true, "multiplier": 0.6, "params": {"range": "+/-20%"}},
+          "saturation": {"enabled": true, "multiplier": 0.5, "params": {"range": "+/-20%"}},
+          "hue_shift": {"enabled": true, "multiplier": 0.25, "params": {"max_delta": 10}, "note": "small only; fluorescence/erythema are real variants"},
+          "grayscale": {"enabled": false, "multiplier": 0.0, "reason": "agent-028 deny"},
+          "gaussian_blur": {"enabled": false, "multiplier": 0.0, "reason": "destroys scale/crust texture on already-soft images (agent-028 deny)"},
+          "noise_injection": {"enabled": true, "multiplier": 0.25, "note": "speckle noise already present in class"},
+          "cutout": {"enabled": true, "multiplier": 0.5, "params": {"max_area_frac": 0.10}},
+          "mixup_cutmix": {"enabled": false, "multiplier": 0.0, "reason": "global deny"}
+        }
+      },
+      "Healthy": {
+        "cue_profile": "no lesion cue to protect; sharpest class; risk is synthesizing disease-like artifacts",
+        "aug_probability_multiplier": 1.0,
+        "families": {
+          "hflip": {"enabled": true, "multiplier": 1.0},
+          "vflip": {"enabled": true, "multiplier": 0.5, "note": "unrealistic for whole-body context"},
+          "rotation": {"enabled": true, "multiplier": 1.0, "params": {"max_deg": 20}},
+          "translate_scale": {"enabled": true, "multiplier": 1.0},
+          "elastic_warp": {"enabled": true, "multiplier": 0.5},
+          "brightness": {"enabled": true, "multiplier": 1.0, "params": {"range": "+/-20%"}},
+          "contrast": {"enabled": true, "multiplier": 1.0, "params": {"range": "+/-20%"}},
+          "saturation": {"enabled": true, "multiplier": 1.0, "params": {"range": "+/-20%"}},
+          "hue_shift": {"enabled": true, "multiplier": 0.5, "params": {"max_delta": 10}},
+          "grayscale": {"enabled": true, "multiplier": 0.25, "note": "large distribution shift, little benefit"},
+          "gaussian_blur": {"enabled": true, "multiplier": 0.75, "params": {"sigma_max": 1.0}},
+          "noise_injection": {"enabled": true, "multiplier": 0.5, "note": "speckle artifacts already common; heavy noise can mimic lesion speckle"},
+          "cutout": {"enabled": true, "multiplier": 0.75, "params": {"max_area_frac": 0.15}},
+          "mixup_cutmix": {"enabled": false, "multiplier": 0.0, "reason": "creates ambiguous positive/negative hybrids (agent-028 deny)"}
+        }
+      },
+      "Hypersensitivity": {
+        "cue_profile": "red papules/wheals; darkest (brightness 108.4, dark_frac 0.22) AND blurriest (sharpness 107.5) class",
+        "aug_probability_multiplier": 1.2,
+        "families": {
+          "hflip": {"enabled": true, "multiplier": 1.0},
+          "vflip": {"enabled": true, "multiplier": 0.5},
+          "rotation": {"enabled": true, "multiplier": 0.75, "params": {"max_deg": 15}},
+          "translate_scale": {"enabled": true, "multiplier": 0.75},
+          "elastic_warp": {"enabled": false, "multiplier": 0.0, "reason": "soft images; warp compounds blur"},
+          "brightness_up": {"enabled": true, "multiplier": 0.75, "params": {"range": "+5%..+20%"}, "note": "asymmetric, up-only"},
+          "brightness_down": {"enabled": false, "multiplier": 0.0, "reason": "pushes lesions below visibility (agent-028 deny)"},
+          "contrast": {"enabled": true, "multiplier": 0.3, "params": {"range": "+/-10%"}},
+          "saturation": {"enabled": true, "multiplier": 0.25, "params": {"range": "+/-10%"}, "note": "keep red papules intact"},
+          "hue_shift": {"enabled": false, "multiplier": 0.0, "reason": "erythema cue (agent-028 deny)"},
+          "grayscale": {"enabled": false, "multiplier": 0.0, "reason": "agent-028 deny"},
+          "gaussian_blur": {"enabled": false, "multiplier": 0.0, "reason": "already softest class (agent-028 deny)"},
+          "sharpen_mild": {"enabled": true, "multiplier": 0.25, "note": "agent-035 addition (not in agent-028): counteracts class-native softness; optional"},
+          "noise_injection": {"enabled": true, "multiplier": 0.25, "note": "light only (caution)"},
+          "cutout": {"enabled": true, "multiplier": 0.4, "params": {"max_area_frac": 0.08}},
+          "mixup_cutmix": {"enabled": false, "multiplier": 0.0, "reason": "global deny"}
+        }
+      },
+      "demodicosis": {
+        "cue_profile": "alopecia pattern + comedone speckle texture; most color-tolerant disease class (saturation 57.6, sharpness 222.4)",
+        "aug_probability_multiplier": 0.9,
+        "families": {
+          "hflip": {"enabled": true, "multiplier": 1.0},
+          "vflip": {"enabled": true, "multiplier": 0.5},
+          "rotation": {"enabled": true, "multiplier": 1.0, "params": {"max_deg": 20}},
+          "translate_scale": {"enabled": true, "multiplier": 1.0},
+          "elastic_warp": {"enabled": true, "multiplier": 0.25, "note": "caution per agent-028"},
+          "brightness": {"enabled": true, "multiplier": 0.5, "params": {"range": "+/-15%"}},
+          "contrast": {"enabled": true, "multiplier": 0.6, "params": {"range": "+/-20%"}},
+          "saturation": {"enabled": true, "multiplier": 0.75, "params": {"range": "+/-25%"}},
+          "hue_shift": {"enabled": true, "multiplier": 0.5, "params": {"max_delta": 10}},
+          "grayscale": {"enabled": true, "multiplier": 0.25, "note": "color carries little signal here, but big distribution shift"},
+          "gaussian_blur": {"enabled": true, "multiplier": 0.4, "params": {"sigma_max": 1.0}, "note": "strong blur (sigma>1) denied: erases speckle texture"},
+          "noise_injection": {"enabled": true, "multiplier": 0.5, "params": {"level": "light"}},
+          "cutout": {"enabled": true, "multiplier": 0.5, "params": {"max_area_frac": 0.10}},
+          "mixup_cutmix": {"enabled": false, "multiplier": 0.0, "reason": "global deny"}
+        }
+      },
+      "ringworm": {
+        "cue_profile": "annular lesion, raised RED border + central scale; highest red-hue fraction 0.42; ring geometry itself diagnostic",
+        "aug_probability_multiplier": 1.0,
+        "families": {
+          "hflip": {"enabled": true, "multiplier": 1.0},
+          "vflip": {"enabled": true, "multiplier": 0.75, "note": "fine for close-ups"},
+          "rotation": {"enabled": true, "multiplier": 1.5, "params": {"max_deg": 180}, "note": "strongest-safe aug: radially symmetric lesion, class is cleanest (noise 0.0375)"},
+          "translate_scale": {"enabled": true, "multiplier": 1.0},
+          "elastic_warp": {"enabled": true, "multiplier": 0.1, "note": "strong warp denied: destroys annular shape"},
+          "brightness": {"enabled": true, "multiplier": 0.5, "params": {"range": "+/-15%"}},
+          "contrast": {"enabled": true, "multiplier": 0.5, "params": {"range": "+/-15%"}},
+          "saturation": {"enabled": true, "multiplier": 0.25, "note": "protect red border cue"},
+          "hue_shift": {"enabled": false, "multiplier": 0.0, "reason": "red border cue (agent-028 deny)"},
+          "grayscale": {"enabled": false, "multiplier": 0.0, "reason": "agent-028 deny"},
+          "gaussian_blur": {"enabled": true, "multiplier": 0.25, "params": {"sigma_max": 0.4}, "note": "mild max; ring-edge scale texture at risk"},
+          "noise_injection": {"enabled": true, "multiplier": 0.5, "params": {"level": "light"}},
+          "cutout": {"enabled": true, "multiplier": 0.4, "params": {"max_area_frac": 0.08}, "note": "ring border must survive"},
+          "mixup_cutmix": {"enabled": false, "multiplier": 0.0, "reason": "global deny"}
+        }
+      }
+    },
+    "handoff_notes": {
+      "for_agent_036": "sample-grid validation should prioritize: Dermatitis/ringworm with saturation 0.3 and hue off (confirm erythema survives), Hypersensitivity brightness_up-only (confirm no darkening), Fungal with blur off (confirm crust texture intact).",
+      "for_agent_038": "when wiring the training config, implement brightness as asymmetric range for Hypersensitivity only; all other classes symmetric. aug_probability_multiplier scales the per-epoch probability an image receives ANY stochastic augmentation.",
+      "not_yolo_default": "default ultralytics hsv_s=0.7/hsv_v=0.4 must be scaled down per multipliers above for erythema classes; do not train with stock augment hypers."
+    }
+  },
+  "failures": [],
+  "evidence": [
+    "D:/Karuna_Full_Project/Models/karuna_phase2/agent_results/agent-028.json (allow/caution/deny table, class stats)",
+    "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/label_audit.json (per-class estimated_label_noise, systematic_issues)",
+    "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/class_weights.json (ENS weights; aug/weight complementarity note)",
+    "Read-only: no dataset, model, or other-agent file modified; no training run; no holdout access"
+  ],
+  "confidence": 0.8,
+  "limitations": [
+    "Multipliers are heuristic translations of agent-028's qualitative allow/caution/deny, not empirically tuned values - no training or evaluation was run in this wave; Team E experiments (EXP-003+) must validate on TRAIN/VALIDATION only.",
+    "Label-noise estimates are sample-based (7-30% per class) and unadjudicated; the Fungal_infections 0.8 probability multiplier should be revisited if flags are resolved.",
+    "agent-028's own caveat applies: cue attribution rests on 10 samples/class + aggregate stats, not model ablation.",
+    "Hypersensitivity 'sharpen_mild' is an agent-035 suggestion absent from agent-028; treat as optional pending agent-036 visual grid check.",
+    "Duplicate-inflation (~52% ringworm, ~46% demodicosis, 53% Dermatitis sample) means effective aug diversity is lower than nominal counts suggest."
+  ]
+}

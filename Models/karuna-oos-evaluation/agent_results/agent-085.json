@@ -1,0 +1,45 @@
+{
+  "agent_id": "agent-085",
+  "task": "Reproducibility & Integrity: independent re-run of the official baseline (tools/run_inference.py --manifest tools/images_official.json) and exact-match comparison against canonical predictions.jsonl (tolerance 0)",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:15:05Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "Pipeline is fully deterministic run-to-run: all 33/33 image_ids reproduced with IDENTICAL top1 labels (0 label mismatches) and IDENTICAL confidences (0 confidence diffs, max abs diff 0.0, tolerance 0).",
+    "Full 6-class probability vectors also match exactly for all 33 images (0 prob-vector mismatches), and per-image status fields are identical (all 'ok').",
+    "Image-id coverage identical: same 33 image_ids in rerun as canonical baseline, none missing, none extra.",
+    "Confirms wave-1 claim of 100% determinism across 20 baseline runs: an independent agent-085 re-run reproduces the canonical baseline bit-for-bit at the recorded float precision.",
+    "Only expected non-determinism is wall-clock latency_ms (baseline median 496.2 ms vs rerun median 24.0 ms), which reflects system load at run time, not model output; latency is not a prediction and does not affect labels or probabilities.",
+    "Rerun output schema differs from canonical predictions.jsonl (top1_label/top1_conf vs final_prediction/confidence; lacks eval_arm/ground_truth/gt_skin_class/correct/file_hash fields); comparison was done on the shared semantic fields (top1 label, confidence, probs, status)."
+  ],
+  "metrics": {
+    "n_baseline": 33,
+    "n_rerun": 33,
+    "image_id_sets_equal": true,
+    "top1_label_matches": 33,
+    "top1_label_mismatches": 0,
+    "mismatching_image_ids": [],
+    "confidence_matches": 33,
+    "confidence_mismatches": 0,
+    "max_abs_confidence_diff": 0.0,
+    "tolerance": 0.0,
+    "prob_vector_mismatches": 0,
+    "status_mismatches": 0,
+    "deterministic": true,
+    "latency_ms_median_baseline": 496.2,
+    "latency_ms_median_rerun": 24.0
+  },
+  "failures": [],
+  "evidence": [
+    "agent_results/predictions_agent-085-rerun.jsonl (33 records, produced by: python tools/run_inference.py --manifest tools/images_official.json --out agent_results/predictions_agent-085-rerun.jsonl)",
+    "predictions.jsonl (canonical baseline, 33 records, read-only)",
+    "Exact zero-tolerance comparison of top1 label, confidence, full probs vector, and status per image_id: 33/33 match on all fields"
+  ],
+  "confidence": 0.99,
+  "limitations": [
+    "Determinism verified on this machine/environment only (same venv, CPU, torch/ultralytics versions); cross-machine or cross-GPU reproducibility was not tested.",
+    "Confidence/probs compared at the 6-decimal float precision recorded in the JSONL files; any sub-print-precision divergence would not be visible, but at recorded precision the match is exact.",
+    "n=33 with in-dist arm n=2: determinism result is a binary pipeline property (not a statistical estimate), so power caveats do not apply, but it does not generalize to other hardware/software stacks.",
+    "run_inference.py stderr/stdout console output was observed to complete all 33 images with status ok; no timing/ordering anomalies recorded."
+  ]
+}

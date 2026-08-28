@@ -1,0 +1,48 @@
+{
+ "agent_id": "agent-011",
+ "objective": "Design the formal Healthy-curation protocol (curation/curation_pipeline.md) and re-prioritize the 155 phase-2 label-audit flags into a veterinary review queue (curation/vet_review_queue.json) per mission section 20. No relabeling, no training.",
+ "inputs": [
+  "karuna_phase2/datasets/label_audit.json (155 unadjudicated advisory flags, agents 011-019 phase-2)",
+  "karuna_phase2/datasets/train_clean_manifest.json (TRAIN_CLEAN_v2, 2584 images, frozen)",
+  "mission brief section-20 prioritization rubric (high-risk classes first, boundary, high-loss, hard negatives, suspected mislabeled Healthy)"
+ ],
+ "changes": [
+  "Created karuna_phase3/curation/curation_pipeline.md: governance invariants (frozen train_clean, sealed holdouts, no deletes, no silent relabels), input schema for agents 004-006 audit labels, decision rules R1-R7 (full_body/non_skin_framing -> Unsupported-negative pool, NOT delete; mislabeled_suspect -> vet review queue; ambiguous -> keep with flag; corrupt -> quarantine), 10-field recording schema, versioned TRAIN_CURATED_v3 manifest spec with acceptance checks",
+  "Created karuna_phase3/curation/vet_review_queue.json: all 155 flags re-scored deterministically (class_weight + flag_category_weight + audit_confidence*20 + role_weight), tiered P1-P5, FINAL_HOLDOUT_B records demoted to advisory-only tier",
+  "No files modified in karuna_phase2 or karuna-oos-evaluation; no relabeling performed"
+ ],
+ "artifacts": [
+  "karuna_phase3/curation/curation_pipeline.md",
+  "karuna_phase3/curation/vet_review_queue.json",
+  "karuna_phase3/agent_results/agent-011.json"
+ ],
+ "metrics": {
+  "queue_records": 155,
+  "by_priority": {
+   "P1_critical": 26,
+   "P2_high": 84,
+   "P3_medium": 35,
+   "P5_holdout_advisory": 10
+  },
+  "healthy_class_records": 13,
+  "train_role_records": 134,
+  "mislabel_evidence_records": 25,
+  "hygiene_duplicate_records": 61,
+  "images_relabeled": 0,
+  "images_deleted": 0,
+  "phase2_files_modified": 0
+ },
+ "seed": 42,
+ "dataset_version": "TRAIN_CLEAN_v2 (frozen source; queue does not alter it)",
+ "model_version": "skin_classifier_v2.pt (EXP-007; not touched, no training in wave 1)",
+ "evaluation_version": "label_audit.json @ 2026-08-25T09:00:50Z; VET_REVIEW_QUEUE_v1",
+ "risks": [
+  "Queue priorities derive from AI-reviewer flags and confidences (single-reviewer, unadjudicated); mis-prioritization possible until veterinary review",
+  "Agents 004-006 Healthy-audit labels are not yet available; decision rules R1-R7 are specified but unexecuted",
+  "10 FINAL_HOLDOUT_B records remain flagged advisory-only; holdout label noise (est. <=5%) is documented but permanently unactionable",
+  "No veterinarian available; all 155 records remain pending_vet_review"
+ ],
+ "conclusion": "Curation protocol and prioritized vet review queue delivered. Key structure: 26 P1_critical records are dominated by Healthy-class integrity failures (3 blank/corrupt 'Healthy' frames, conf 0.95) and high-confidence mislabels in zoonotic classes (ringworm, Fungal_infections) - exactly the attractor-poisoning population; all 13 Healthy flags land in P1/P2. 61 hygiene/duplicate records deprioritized to P3. Protocol guarantees frozen originals (move-to-pool, never delete; vet-only relabels; new versioned manifest). Execution blocked on agents 004-006 labels and veterinary adjudication.",
+ "status": "completed",
+ "timestamp": "2026-08-25T16:42:32Z"
+}

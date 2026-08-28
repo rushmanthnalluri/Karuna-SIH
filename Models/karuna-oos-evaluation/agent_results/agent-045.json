@@ -1,0 +1,38 @@
+{
+ "agent_id": "agent-045",
+ "task": "robustness_downscale-32",
+ "status": "completed",
+ "timestamp": "2026-08-24T16:55:23Z",
+ "samples_evaluated": 33,
+ "findings": [
+  "Catastrophic class collapse: after downscale-32 (severity 1.0), ALL 33/33 images are predicted 'Healthy' regardless of baseline prediction or ground truth.",
+  "Top-1 flip rate 69.7% (23/33), driven entirely by OOD arm (74.2%, 23/31); in-dist arm 0/2 flipped (both were already predicted Healthy).",
+  "23 disease->Healthy flips, 0 Healthy->disease flips: the transform destroys fine-grained skin-lesion texture the model relies on, and it falls back to the Healthy prior.",
+  "Mean confidence delta +0.3512: confidence INCREASED while predictions collapsed (mean conf_after ~0.96), i.e. the model is confidently wrong - a high-severity silent-failure mode for triage.",
+  "Largest single confidence drop: KARUNA-OOS-0028 (-0.2316) yet it still did not flip; flips were driven by label change with rising confidence, not confidence loss."
+ ],
+ "metrics": {
+  "top1_flip_rate": 0.697,
+  "top1_flip_rate_in_dist": 0.0,
+  "top1_flip_rate_ood": 0.7419,
+  "mean_conf_delta": 0.3512,
+  "healthy_to_disease": 0,
+  "disease_to_Healthy": 23,
+  "n_processed": 33,
+  "n_errors": 0
+ },
+ "failures": [],
+ "evidence": [
+  "agent_results/robustness_downscale-32.json",
+  "agent_results/predictions_downscale-32.jsonl",
+  "agent_results/derived_downscale-32.json",
+  "agent_results/derived_downscale-32_images.json",
+  "derived_images/downscale-32/ (33 png)"
+ ],
+ "confidence": 0.95,
+ "limitations": [
+  "n=33 single-severity (1.0) deterministic run; no latency interpretation (measured under ~20-way contention).",
+  "Only 2 in-dist samples, so in-dist flip-rate estimate is low-powered.",
+  "correct_after is only defined for the in-dist arm; OOD arm has no correctness ground truth in baseline schema beyond gt label presence."
+ ]
+}

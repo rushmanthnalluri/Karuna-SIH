@@ -1,0 +1,47 @@
+{
+  "agent_id": "agent-038",
+  "task": "robustness_jpeg-q10",
+  "status": "completed",
+  "timestamp": "2026-08-24T16:53:31Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "JPEG quality-10 recompression flipped top-1 predictions on 11/33 images (overall flip rate 0.3333).",
+    "All 10 arm-classified flips occurred in the OOD arm (10/30 = 0.3333); the in_dist arm (n=2) had zero flips.",
+    "Confidence shifted only modestly on average (mean conf delta -0.0157), but individual images swung up to -0.578 (KARUNA-OOS-0026, Dermatitis 0.902 -> Hypersensitivity 0.324).",
+    "Healthy/disease boundary was unstable: 1 Healthy->disease flip (KARUNA-OOS-0019) and 5 disease->Healthy flips (0011, 0018, 0027, 0029, 0032).",
+    "KARUNA-OOS-0032 (eval_arm=null in baseline) flipped Fungal_infections 0.878 -> Healthy 0.551, the largest disease->Healthy drop."
+  ],
+  "metrics": {
+    "transform": "jpeg-q10",
+    "severity": 1.0,
+    "n_processed": 33,
+    "n_errors": 0,
+    "top1_flip_rate_overall": 0.3333,
+    "top1_flip_rate_in_dist": 0.0,
+    "top1_flip_rate_OOD": 0.3333,
+    "top1_flip_rate_unknown_arm": 1.0,
+    "n_flips_overall": 11,
+    "n_flips_in_dist": 0,
+    "n_flips_OOD": 10,
+    "n_flips_unknown_arm": 1,
+    "arm_sizes": {"in_dist": 2, "OOD": 30, "unknown_arm": 1},
+    "mean_conf_delta": -0.015695,
+    "healthy_to_disease_flips": 1,
+    "disease_to_healthy_flips": 5
+  },
+  "failures": [],
+  "evidence": [
+    "agent_results/derived_jpeg-q10.json",
+    "agent_results/derived_jpeg-q10_images.json",
+    "agent_results/predictions_jpeg-q10.jsonl",
+    "agent_results/robustness_jpeg-q10.json",
+    "derived_images/jpeg-q10/ (33 PNG files)"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "in_dist arm contains only 2 images, so its 0.0 flip rate carries little statistical weight.",
+    "KARUNA-OOS-0032 has eval_arm=null in the canonical baseline; it is excluded from arm-level rates and reported as unknown_arm.",
+    "Latency was measured under ~20-way process contention and is not reported as meaningful.",
+    "correct_after could only be computed for the in_dist arm (correct is null for OOD/unknown arms)."
+  ]
+}

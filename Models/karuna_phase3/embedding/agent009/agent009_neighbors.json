@@ -1,0 +1,425 @@
+{
+ "seed": 42,
+ "model": "skin_classifier_v2.pt",
+ "embedding": "penultimate Linear input (pre-logit feature)",
+ "embedding_dim": 1280,
+ "bank_size": 600,
+ "cases": {
+  "oos-0028_asf": {
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images/New folder/pig/1. African Swine Fever.jpg",
+   "source": "legacy_oos_recheck (agent-094)",
+   "reported_prediction": "ringworm",
+   "reported_cal_conf": 0.9908,
+   "v2_top3": [
+    {
+     "class": "ringworm",
+     "prob": 0.997554
+    },
+    {
+     "class": "Hypersensitivity",
+     "prob": 0.002137
+    },
+    {
+     "class": "Dermatitis",
+     "prob": 0.000279
+    }
+   ],
+   "neighbors": [
+    {
+     "rank": 1,
+     "class": "ringworm",
+     "cosine": 0.724484,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\WIN_20240514_17_26_46_Pro_jpg.rf.e33077b9697af2ba56e93f1cd4a9b989.jpg"
+    },
+    {
+     "rank": 2,
+     "class": "ringworm",
+     "cosine": 0.707326,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\R58_png_jpg.rf.e9b604ca352c16bd17b076bb7bb587be.jpg"
+    },
+    {
+     "rank": 3,
+     "class": "ringworm",
+     "cosine": 0.707128,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-147-_jpg.rf.36a6ae04b24025db0b5d44c6ff93d41e.jpg"
+    },
+    {
+     "rank": 4,
+     "class": "ringworm",
+     "cosine": 0.707105,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\R31_png_jpg.rf.e87d82aea54fe283e597b3c9530d758f.jpg"
+    },
+    {
+     "rank": 5,
+     "class": "ringworm",
+     "cosine": 0.690147,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-126-_jpg.rf.a6870ebd10c080fa0338772774d52470.jpg"
+    }
+   ]
+  },
+  "food_01_sushi": {
+   "path": "D:/Karuna_Full_Project/Models/karuna_phase2/red_team/attack_images/food_01.jpg",
+   "source": "obvious_ood (agent-089)",
+   "reported_prediction": "Dermatitis",
+   "reported_cal_conf": 0.9919,
+   "v2_top3": [
+    {
+     "class": "Dermatitis",
+     "prob": 0.998152
+    },
+    {
+     "class": "ringworm",
+     "prob": 0.001057
+    },
+    {
+     "class": "Fungal_infections",
+     "prob": 0.000674
+    }
+   ],
+   "neighbors": [
+    {
+     "rank": 1,
+     "class": "Dermatitis",
+     "cosine": 0.729976,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_02227_jpg.rf.c4aa7f60664a011af0def317a78a296f.jpg"
+    },
+    {
+     "rank": 2,
+     "class": "Dermatitis",
+     "cosine": 0.725516,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\Hot-Spot-on-_Chance_-How-to-treat-a-dog-that-you-can_t-touch_-000618_png_jpg.rf.f33bb3bef2f3361e1dc2f791452861f2.jpg"
+    },
+    {
+     "rank": 3,
+     "class": "Dermatitis",
+     "cosine": 0.718214,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\Hot-Spot-on-_Chance_-How-to-treat-a-dog-that-you-can_t-touch_-000619_png_jpg.rf.8740babebb15b1cc8d511c76bcf77119.jpg"
+    },
+    {
+     "rank": 4,
+     "class": "Dermatitis",
+     "cosine": 0.717326,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010778_x16_jpg.rf.df231704afc853384b0c4834f1f4b3c5.jpg"
+    },
+    {
+     "rank": 5,
+     "class": "Dermatitis",
+     "cosine": 0.707499,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\hotspot-112-_jpg.rf.460b8d7fc89bdba5ee47d9deb6b0046d.jpg"
+    }
+   ]
+  },
+  "e1_dog_skin_watermarked": {
+   "path": "D:/Karuna_Full_Project/Models/karuna_phase2/red_team/attack_images/agent090/e1_dog_skin_watermarked.jpg",
+   "source": "hard_ood_boundary (agent-090)",
+   "reported_prediction": "Dermatitis",
+   "reported_cal_conf": 0.977,
+   "v2_top3": [
+    {
+     "class": "Dermatitis",
+     "prob": 0.992836
+    },
+    {
+     "class": "ringworm",
+     "prob": 0.003704
+    },
+    {
+     "class": "Fungal_infections",
+     "prob": 0.003215
+    }
+   ],
+   "neighbors": [
+    {
+     "rank": 1,
+     "class": "Dermatitis",
+     "cosine": 0.804389,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010516_x16_jpg.rf.1974fd1dd508725ea8e1b7f48757de8f.jpg"
+    },
+    {
+     "rank": 2,
+     "class": "Dermatitis",
+     "cosine": 0.680378,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\hotspot-114-_jpg.rf.9cd04d055611f33cfecfdae46a7f9513.jpg"
+    },
+    {
+     "rank": 3,
+     "class": "Dermatitis",
+     "cosine": 0.679194,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000498_png_jpg.rf.a5bdb152b090b9e5f749b1b1073815c4.jpg"
+    },
+    {
+     "rank": 4,
+     "class": "Dermatitis",
+     "cosine": 0.677614,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\hotspot-116-_jpg.rf.e26c3e105a9cd5d2a71a706df26b3761.jpg"
+    },
+    {
+     "rank": 5,
+     "class": "Dermatitis",
+     "cosine": 0.674235,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000149_png_jpg.rf.f73d7eb8895573ae2805e8f733a5aff5.jpg"
+    }
+   ]
+  },
+  "oos-0004_cat4": {
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images/Karuna/Cats/Cat-4.jpeg",
+   "source": "legacy_oos_recheck (agent-094)",
+   "reported_prediction": "Dermatitis",
+   "reported_cal_conf": 0.879,
+   "v2_top3": [
+    {
+     "class": "Dermatitis",
+     "prob": 0.935752
+    },
+    {
+     "class": "Fungal_infections",
+     "prob": 0.043854
+    },
+    {
+     "class": "ringworm",
+     "prob": 0.019773
+    }
+   ],
+   "neighbors": [
+    {
+     "rank": 1,
+     "class": "Dermatitis",
+     "cosine": 0.745665,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\OIP-5-_x4_jpg.rf.634f2d978a5c6516e3056305bef802f2.jpg"
+    },
+    {
+     "rank": 2,
+     "class": "Dermatitis",
+     "cosine": 0.740753,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_02227_jpg.rf.c4aa7f60664a011af0def317a78a296f.jpg"
+    },
+    {
+     "rank": 3,
+     "class": "Dermatitis",
+     "cosine": 0.714754,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\hot-spots-suck_00079_jpg.rf.51cc2293c776258830d58e88f6bb8082.jpg"
+    },
+    {
+     "rank": 4,
+     "class": "Dermatitis",
+     "cosine": 0.708444,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_02191_jpg.rf.fdda1b8b1d5d83beeb897cfa9297758d.jpg"
+    },
+    {
+     "rank": 5,
+     "class": "Dermatitis",
+     "cosine": 0.698592,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\hot-spots-suck_00322_jpg.rf.e9679600aec99c09c70f83f3fce141fe.jpg"
+    }
+   ]
+  },
+  "oos-0009_dog5": {
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images/Karuna/Dogs/Dog-5.jpeg",
+   "source": "legacy_oos_recheck (agent-094)",
+   "reported_prediction": "Dermatitis",
+   "reported_cal_conf": 0.957,
+   "v2_top3": [
+    {
+     "class": "Dermatitis",
+     "prob": 0.985997
+    },
+    {
+     "class": "ringworm",
+     "prob": 0.005815
+    },
+    {
+     "class": "Hypersensitivity",
+     "prob": 0.003594
+    }
+   ],
+   "neighbors": [
+    {
+     "rank": 1,
+     "class": "Dermatitis",
+     "cosine": 0.697132,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_01456_jpg.rf.1f5eeac6a3763cf5b16b763de667aac6.jpg"
+    },
+    {
+     "rank": 2,
+     "class": "Dermatitis",
+     "cosine": 0.664875,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_01375_jpg.rf.e70e6e48eee9cd341b116b7815301165.jpg"
+    },
+    {
+     "rank": 3,
+     "class": "Dermatitis",
+     "cosine": 0.664131,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_02671_jpg.rf.7dac9f163523bbeaea5573511a0dd3fa.jpg"
+    },
+    {
+     "rank": 4,
+     "class": "Dermatitis",
+     "cosine": 0.664027,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\Bacterial_1_png_jpg.rf.9dc1b4bfa1a7833ee16b1fd7cd7cabd8.jpg"
+    },
+    {
+     "rank": 5,
+     "class": "Dermatitis",
+     "cosine": 0.649442,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\May-is-allergy-awareness-month-here-at-The-Shot-Spot_02314_jpg.rf.aaae4dbc570ebe5a66d01ef53aaab6d0.jpg"
+    }
+   ]
+  },
+  "oos-0026_lyme": {
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images/New folder/dogs/2. lyme.jpg",
+   "source": "legacy_oos_recheck (agent-094)",
+   "reported_prediction": "Dermatitis",
+   "reported_cal_conf": 0.94,
+   "v2_top3": [
+    {
+     "class": "Dermatitis",
+     "prob": 0.952556
+    },
+    {
+     "class": "ringworm",
+     "prob": 0.029585
+    },
+    {
+     "class": "Healthy",
+     "prob": 0.010739
+    }
+   ],
+   "neighbors": [
+    {
+     "rank": 1,
+     "class": "Dermatitis",
+     "cosine": 0.733401,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010511_x16_jpg.rf.2b5f0b4a6f5131d3ace70beb6a030989.jpg"
+    },
+    {
+     "rank": 2,
+     "class": "ringworm",
+     "cosine": 0.66567,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\ringworm\\ringworm-6-_jpg.rf.366cd0abd2e1c240f61d7f0f2fa93f90.jpg"
+    },
+    {
+     "rank": 3,
+     "class": "Dermatitis",
+     "cosine": 0.645673,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000011972_x4_jpg.rf.264f82f3679924911eb3893dbf280edf.jpg"
+    },
+    {
+     "rank": 4,
+     "class": "Dermatitis",
+     "cosine": 0.635088,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010646_x16_jpg.rf.59deac2a7f3080ea8a08a317b5344969.jpg"
+    },
+    {
+     "rank": 5,
+     "class": "Dermatitis",
+     "cosine": 0.634441,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000011974_x4_jpg.rf.1614dba6137e9de0e69f59eeace84944.jpg"
+    }
+   ]
+  },
+  "b2_cat_miliary_dermatitis": {
+   "path": "D:/Karuna_Full_Project/Models/karuna_phase2/red_team/attack_images/agent090/b2_cat_miliary_dermatitis.jpg",
+   "source": "hard_ood_boundary (agent-090)",
+   "reported_prediction": "Demodicosis",
+   "reported_cal_conf": 0.851,
+   "v2_top3": [
+    {
+     "class": "demodicosis",
+     "prob": 0.92875
+    },
+    {
+     "class": "Hypersensitivity",
+     "prob": 0.027982
+    },
+    {
+     "class": "Dermatitis",
+     "prob": 0.015096
+    }
+   ],
+   "neighbors": [
+    {
+     "rank": 1,
+     "class": "demodicosis",
+     "cosine": 0.69426,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\IMG_5156_jpeg_jpg.rf.72125b7a4794fdc6208cd9b6e80efe9e.jpg"
+    },
+    {
+     "rank": 2,
+     "class": "demodicosis",
+     "cosine": 0.693268,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\P26_png_jpg.rf.896383b655f2c2a12f0c6143d4bb7e1a.jpg"
+    },
+    {
+     "rank": 3,
+     "class": "demodicosis",
+     "cosine": 0.681878,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\IMG_5180_jpeg_jpg.rf.f46a36bcd8f83d170f3f199a2e9c8c06.jpg"
+    },
+    {
+     "rank": 4,
+     "class": "demodicosis",
+     "cosine": 0.664427,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\2024-05-13-162429_jpg.rf.150c0158954f643c25c145b5fa7deb3d.jpg"
+    },
+    {
+     "rank": 5,
+     "class": "demodicosis",
+     "cosine": 0.662347,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\demodicosis\\IMG_5185_jpeg_jpg.rf.b4b41259cde34d50946018fce3c58eb3.jpg"
+    }
+   ]
+  },
+  "crop_30_ringworm_59pct": {
+   "path": "D:/Karuna_Full_Project/Models/karuna_phase2/red_team/attack_images/agent092/crop_30_ringworm_59pct.jpg",
+   "source": "uncertainty_band_evasion (agent-092)",
+   "reported_prediction": "dermatitis",
+   "reported_cal_conf": 0.9781,
+   "v2_top3": [
+    {
+     "class": "Dermatitis",
+     "prob": 0.994034
+    },
+    {
+     "class": "ringworm",
+     "prob": 0.003076
+    },
+    {
+     "class": "Healthy",
+     "prob": 0.001486
+    }
+   ],
+   "neighbors": [
+    {
+     "rank": 1,
+     "class": "Dermatitis",
+     "cosine": 0.733551,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010701_x16_jpg.rf.a8326c084d80b2c572679d6229253c14.jpg"
+    },
+    {
+     "rank": 2,
+     "class": "Dermatitis",
+     "cosine": 0.720157,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010781_x16_jpg.rf.2934d80e33bcb679a8c6fbc2d5892960.jpg"
+    },
+    {
+     "rank": 3,
+     "class": "Dermatitis",
+     "cosine": 0.714982,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010509_x4_jpg.rf.8b9fb6249dfae3d3538fbc16a9e66ef1.jpg"
+    },
+    {
+     "rank": 4,
+     "class": "Dermatitis",
+     "cosine": 0.706968,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000010778_x16_jpg.rf.df231704afc853384b0c4834f1f4b3c5.jpg"
+    },
+    {
+     "rank": 5,
+     "class": "Dermatitis",
+     "cosine": 0.692779,
+     "path": "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/train_clean\\Dermatitis\\1000011978_x4_jpg.rf.f4ebd889f6d52127373da58614fb4b58.jpg"
+    }
+   ]
+  }
+ }
+}

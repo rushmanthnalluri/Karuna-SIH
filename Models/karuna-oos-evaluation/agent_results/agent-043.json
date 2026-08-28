@@ -1,0 +1,37 @@
+{
+  "agent_id": "agent-043",
+  "task": "robustness_center-crop-60",
+  "status": "completed",
+  "timestamp": "2026-08-24T16:50:37Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "Top-1 flip rate under center-crop-60 (severity 1.0): 54.5% overall, 50.0% in-dist, 56.7% OOD.",
+    "Mean confidence delta (after-before): -0.0257.",
+    "Healthy->disease flips: 8; disease->Healthy flips: 0.",
+    "In-dist accuracy before: 0/2; after crop: 0/2."
+  ],
+  "metrics": {
+    "top1_flip_rate_overall": 0.5455,
+    "top1_flip_rate_in_dist": 0.5,
+    "top1_flip_rate_OOD": 0.5667,
+    "mean_conf_delta": -0.025652,
+    "healthy_to_disease": 8,
+    "disease_to_healthy": 0,
+    "n_flips": 18,
+    "n_processed": 33,
+    "n_errors": 0
+  },
+  "failures": [],
+  "evidence": [
+    "agent_results/predictions_center-crop-60.jsonl",
+    "agent_results/robustness_center-crop-60.json",
+    "agent_results/derived_center-crop-60.json",
+    "derived_images/center-crop-60/ (33 PNGs)"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Center-crop-60 removes peripheral context; flips reflect crop sensitivity, not adversarial noise.",
+    "Latency recorded under ~20-way process contention; not meaningful.",
+    "correct_after computed as top1_label == gt_skin_class for in-dist arm only."
+  ]
+}

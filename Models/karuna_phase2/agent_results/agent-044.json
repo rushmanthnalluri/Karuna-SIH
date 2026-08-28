@@ -1,0 +1,57 @@
+{
+  "agent_id": "agent-044",
+  "task": "CPU training budget probe: 1-epoch yolov8n-cls run on a 300-image subset (50/class, seed 42) of datasets/train_clean at imgsz=128, batch=32, workers=2; extrapolate per-epoch costs for 2584 images at imgsz 128/224 and yolov8s-cls; recommend epochs/patience for a 45-60 min/run budget with up to 3 concurrent runs",
+  "status": "completed",
+  "timestamp": "2026-08-25T09:24:52Z",
+  "samples_evaluated": 300,
+  "findings": [
+    "Probe hardware: Intel Core 7 150U (mobile CPU), torch 2.13.0+cpu, ultralytics 8.4.127. yolov8n-cls.pt (5.3MB, 3.3 GFLOPs at probe size) auto-downloaded successfully.",
+    "Measured train-step cost: 8 steps (7x32 + 1x16; ultralytics drops the trailing partial batch) completed in ~76s => ~9.5 s/step (~0.30 s/image) at batch=32, imgsz=128. First step ~13.6s includes warmup; steady-state ~8.5-9.5 s/it.",
+    "Ultralytics reported the single epoch (train loop + val pass over the auto-split 60-image val) in 0.031 h = ~112s; total process wall time was ~190s including one-time weights/font downloads, dataset scan/split, plotting and weight-stripping. Recurring per-run startup overhead is ~45-60s.",
+    "workers=2 was requested but the log shows 'Using 0 dataloader workers' (CPU/Windows fallback); measured timing is therefore with 0 workers. Do not count on workers>0 for speedups.",
+    "BEHAVIORAL FINDING for Team E: given a flat class-folder dataset, ultralytics auto-splits it 80/20 into <data>_split (240 train / 60 val here) and validates on that split. Real experiments on train_clean MUST materialize a train/val directory structure (or symlinks) to control the val split, otherwise ultralytics carves its own 20% out of train_clean. A second auto-split during final best.pt validation produced anomalous counts (288/108 from 300 images) - do not trust auto-split bookkeeping.",
+    "Probe val top1=0.433/top5=0.95 after 1 epoch on a 240-image train split is meaningless for quality; recorded only as evidence the run executed.",
+    "Extrapolation to 2584 images (80 full batches of 32, ~24 imgs dropped/epoch): imgsz=128 epoch ~= 80 x 9.5s + ~15s val/bookkeeping ~= 13 min/epoch (+~1 min run startup). imgsz=224 scales compute by (224/128)^2 = 3.06 => ~29 s/step => ~39-40 min/epoch (slight over-estimate since data-loading does not scale). yolov8s-cls (~3x FLOPs): ~28.5 s/step at 128 => ~38-40 min/epoch; at 224 ~87 s/step => ~116 min/epoch (infeasible in budget).",
+    "Concurrency: torch CPU training already uses all cores; 3 concurrent runs will share the CPU and inflate per-run epoch time roughly 2.5-3x (not measured; single-run probe only)."
+  ],
+  "metrics": {
+    "hardware": "Intel Core 7 150U, torch 2.13.0+cpu",
+    "probe_config": {"model": "yolov8n-cls", "imgsz": 128, "batch": 32, "workers_requested": 2, "workers_actual": 0, "epochs": 1, "subset_images": 300, "train_images_after_autosplit": 240, "steps": 8},
+    "wall_seconds_total": 190,
+    "epoch_seconds_reported": 112,
+    "train_loop_seconds": 76,
+    "seconds_per_step_batch32_imgsz128": 9.5,
+    "seconds_per_image_train_imgsz128": 0.30,
+    "val_inference_ms_per_image": 11.1,
+    "run_startup_overhead_seconds": 55,
+    "probe_val_top1_meaningless": 0.433,
+    "extrapolated_epoch_minutes_2584imgs": {
+      "yolov8n-cls_imgsz128": 13.0,
+      "yolov8n-cls_imgsz224": 39.5,
+      "yolov8s-cls_imgsz128": 39.5,
+      "yolov8s-cls_imgsz224": 116.0
+    },
+    "extrapolation_notes": "2584 imgs => 80 full batches; 224 estimate = 128 x 3.0625 FLOPs scaling (upper-ish bound); s-cls = n x 3 FLOPs; add ~1 min startup per run; val-pass over 428-image VALIDATION adds ~15-20s/epoch if used as val",
+    "recommended_budgets": {
+      "screening_yolov8n-cls_imgsz128": {"epochs": 4, "patience": 2, "est_run_minutes": 53, "note": "fits 45-60 min only when run solo; with 3 concurrent runs expect ~2.5-3x inflation -> use epochs=2, patience=1"},
+      "main_yolov8n-cls_imgsz224": {"epochs": 1, "patience": 0, "est_run_minutes": 41, "note": "2 epochs (~80 min) exceeds budget; use 224 as a 1-epoch fine-tune from 128-screened weights"},
+      "yolov8s-cls_imgsz128": {"epochs": 1, "patience": 0, "est_run_minutes": 41},
+      "yolov8s-cls_imgsz224": {"feasible": false, "est_epoch_minutes": 116}
+    },
+    "recommended_concurrency": "Max 2 concurrent yolov8n-cls@128 runs (set OMP_NUM_THREADS~4-6 each); run @224 and yolov8s-cls sequentially; never 3 concurrent @224/s-cls runs"
+  },
+  "failures": [],
+  "evidence": [
+    "karuna_phase2/experiments/probe/train_log.txt (full ultralytics log)",
+    "karuna_phase2/experiments/probe/run1/results.csv, results.png, weights/ (1-epoch probe outputs)",
+    "karuna_phase2/experiments/probe/yolov8n-cls.pt (cached pretrained weights for future runs)"
+  ],
+  "confidence": 0.75,
+  "limitations": [
+    "Single 1-epoch probe at one config; 224 and yolov8s-cls numbers are FLOPs-scaled estimates, not measurements.",
+    "Concurrency inflation (2.5-3x for 3 parallel runs) is an estimate; the probe ran solo.",
+    "Ultralytics ignored workers=2 (used 0); timing assumes 0-worker data loading.",
+    "Ultralytics auto-split (80/20) kicked in for the flat subset; real runs must define train/val structure explicitly to avoid an uncontrolled val split.",
+    "Wall-clock total includes one-time downloads (~15s); per-run startup on a warm cache is ~45-60s."
+  ]
+}

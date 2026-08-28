@@ -1,0 +1,59 @@
+{
+  "agent_id": "agent-039",
+  "task": "Baseline architecture inspection: skin_classifier_original.pt architecture card + capacity-vs-data bottleneck assessment",
+  "status": "completed",
+  "timestamp": "2026-08-25T09:17:46Z",
+  "samples_evaluated": 0,
+  "findings": [
+    "Architecture family: YOLOv8 nano classification (yolov8n-cls), Ultralytics ClassificationModel, scale='n', nc=6, built from pretrained yolov8n-cls.pt (train_args.model confirms).",
+    "Structure: 10 top-level layers = 9 backbone blocks (Conv 3->64->128, C2f x3, Conv 256, C2f x6, Conv 512, C2f x6, Conv 1024, C2f x3) + single Classify head; 99 total modules, 26 Conv2d, 26 BatchNorm2d, 1 Linear.",
+    "Total parameters: 1,445,974 (backbone 1,108,048 identical to ImageNet-pretrained base; head 337,926 dominated by 256->1280 1x1 conv). At scale-n, backbone yaml widths [64..1024] are scaled down (actual last conv output 256 ch).",
+    "Classify head: Conv(256->1280, 1x1) + BatchNorm + SiLU -> AdaptiveAvgPool2d(1) -> Dropout(p=0.0, INEFFECTIVE) -> Linear(1280->6). Dropout layer exists but p=0.0, i.e. zero regularization in the head; train_args.dropout=0.0.",
+    "Input imgsz baked into checkpoint train_args: 128 (trained at 128x128, batch 16, ONLY 3 epochs, optimizer auto lr0=0.01, erasing=0.4, fliplr=0.5, no mosaic-relevant for cls). Checkpoint saved epoch=-1 (final), ultralytics 8.4.124, date 2026-08-21.",
+    "FLOPs: 0.1344 GFLOPs @128px (0.4115 @224px) - extremely light, CPU-friendly; resolution, not compute, is the constraint.",
+    "Pretrained base yolov8n-cls.pt (v8.4.0 asset): same backbone (1,108,048 params), 1000-class ImageNet head (Linear 1280->1000), total 2,719,288 params, 0.1369 GFLOPs @128; standard pretrained resolution is 224px. Fine-tuning swapped only the final Linear (1000->6) and kept the ImageNet-trained head conv.",
+    "Class names baked in: {0:Dermatitis, 1:Fungal_infections, 2:Healthy, 3:Hypersensitivity, 4:demodicosis, 5:ringworm} - matches train_clean layout.",
+    "Capacity verdict: capacity is plausibly NOT the primary bottleneck. 1.45M params with an ImageNet-pretrained backbone vs 2584 images / 6 classes is a standard low-data fine-tune regime (pretrained features do the heavy lifting). Far more damning: (a) only 3 training epochs - the model is likely severely under-trained, consistent with 0/2 in-dist failures; (b) 128px input destroys fine-grained skin-lesion texture and explains collapse under quality loss; (c) label noise 8-27% by class corrupts supervision; (d) dropout=0.0 and no label smoothing means no regularization against that noise. A scale-up (yolov8s/m-cls, ~5-11M params) is cheap in FLOPs terms and worth ONE controlled experiment, but alone will not fix under-training, 128px inputs, or noisy labels - data/labels/training-budget are the bottlenecks to remediate first."
+  ],
+  "metrics": {
+    "architecture_family": "yolov8n-cls (YOLOv8 nano classify)",
+    "top_level_layers": 10,
+    "total_modules": 99,
+    "conv2d_layers": 26,
+    "batchnorm_layers": 26,
+    "linear_layers": 1,
+    "total_params": 1445974,
+    "backbone_params": 1108048,
+    "head_params": 337926,
+    "imgsz_baked_in": 128,
+    "flops_gflops_128px": 0.1344,
+    "flops_gflops_224px": 0.4115,
+    "head_dropout_p": 0.0,
+    "head_linear_in_features": 1280,
+    "head_linear_out_features": 6,
+    "trained_epochs": 3,
+    "train_batch": 16,
+    "pretrained_base": "yolov8n-cls.pt (ImageNet-1k, 1000 classes)",
+    "pretrained_base_params": 2719288,
+    "pretrained_base_flops_gflops_128px": 0.1369,
+    "train_clean_images": 2584,
+    "num_classes": 6,
+    "params_per_training_image": 559.6,
+    "capacity_is_primary_bottleneck": false
+  },
+  "failures": [],
+  "evidence": [
+    "models/baseline/skin_classifier_original.pt loaded via ultralytics 8.4.127 YOLO(); model.model structure enumerated (10 blocks, per-block param counts)",
+    "checkpoint train_args extracted with torch.load: model=yolov8n-cls.pt, data='datasets/archive (4)', epochs=3, imgsz=128, dropout=0.0, erasing=0.4",
+    "Classify head repr: Conv(256->1280,1x1)+BN+SiLU, AdaptiveAvgPool2d(1), Dropout(p=0.0), Linear(1280->6)",
+    "FLOPs via ultralytics.utils.torch_utils.get_flops: 0.1344G @128, 0.4115G @224",
+    "yolov8n-cls.pt v8.4.0 pretrained asset downloaded to a temp dir (cleaned up after), inspected identically: 2,719,288 params, Linear(1280->1000), same backbone param count 1,108,048"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "FLOPs from get_flops are theoretical multiply-accumulate estimates, not measured latency (agent-044's probe covers timing).",
+    "Pretrained base was the official v8.4.0 asset; the baseline was trained under ultralytics 8.4.124 - backbone weights assumed identical across 8.4.x (standard for this asset line).",
+    "Capacity verdict is architectural reasoning, not an ablation; only a controlled scale-up experiment (Wave 3) can confirm how much an s/m backbone recovers.",
+    "No forward-pass or eval run against any dataset split; checkpoint was only introspected."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "agent_id": "agent-020",
+  "task": "label_audit_consolidation",
+  "status": "completed",
+  "timestamp": "2026-08-25T09:11:13Z",
+  "samples_evaluated": 0,
+  "findings": [
+    "Consolidated 155 unique flagged records from all 9 Team-B label-audit fragments (agent-011..019) into datasets/label_audit.json; actions: 112 review, 20 remove, 20 relabel, 3 keep-with-note. No image was relabeled or removed - all relabel/remove recommendations require human/veterinary review; no veterinarian was available in phase 2, so every flag remains advisory.",
+    "Worst TRAIN class for hard label noise: Fungal_infections - 16/60 sampled (26.7%) label problems (3 mislabeled, 4 unusable monochrome 'picN' frames, 9 ambiguous mostly demodicosis-like) plus 18/60 duplicate-source images; only 30/60 clearly supported.",
+    "demodicosis: 17.5% of 80-sample ambiguous/unsupported PLUS a population-level 11.1% (65/588 TRAIN files) named scabies_* - sarcoptic mange filed under demodectic mange; 46% of the class is augmented duplicates and its severe phenotype is dominated by one dog.",
+    "Hypersensitivity: 25.7% of 70-sample flagged (2 ungradable, 3 no-lesion, 5 morphology-of-another-class, 8 ambiguous-mild); ringworm: 3/80 likely mislabeled with up to 19% ambiguous non-annular content, and only ~380 unique base photos under 791 images (~52% augmented duplicates).",
+    "Dermatitis labels are well supported (59/60) but 53% of the sample is duplicate-looking video-frame content with burned-in diagnosis text; Healthy is cleanest (5% hard flags, 3 blank frames).",
+    "Cross-split: VALIDATION+CALIBRATION (860 pool) carries ~8.3% definite label noise (Wilson 95% CI 3.6-18.1%; ~72 images estimated), concentrated in Fungal_infections and a systematic corrupt 'picNN' monochrome-frame cluster that recurs across all splits; FINAL_HOLDOUT_B max label error ~5% with no confirmed mislabels.",
+    "Systematic boundary incoherence confirmed: ringworm-vs-Fungal_infections splits one etiology by lesion extent; Dermatitis-vs-Hypersensitivity is not image-learnable (~1/3 interchangeable, with phash-verified same-source images carrying conflicting labels across 3 classes); agent-017's hierarchical/4-class merge recommendation is preserved in full.",
+    "Other systemic issues catalogued: 66 cross-class duplicate stems with contradictory labels dataset-wide, single-source/single-animal clusters, label leakage into pixels via caption text, an apparently human-skin tinea photo in ringworm TRAIN leaking into CALIBRATION, and non-domestic canids in Healthy."
+  ],
+  "metrics": {
+    "fragments_consolidated": 9,
+    "total_flagged_records": 155,
+    "unique_flagged_images": 155,
+    "flags_by_action": {"review": 112, "remove": 20, "relabel": 20, "keep": 3},
+    "flags_by_class": {"Dermatitis": 36, "Fungal_infections": 35, "Healthy": 13, "Hypersensitivity": 21, "demodicosis": 25, "ringworm": 25},
+    "flags_by_role": {"TRAIN": 134, "VALIDATION": 8, "CALIBRATION": 3, "FINAL_HOLDOUT_B": 10},
+    "train_flag_rates_by_class": {"Dermatitis": 0.55, "Fungal_infections": 0.5, "Healthy": 0.1, "Hypersensitivity": 0.257, "demodicosis": 0.275, "ringworm": 0.3125},
+    "label_noise_estimates": {
+      "Dermatitis_train": 0.017,
+      "Fungal_infections_train": 0.267,
+      "Healthy_train": 0.05,
+      "Hypersensitivity_train": 0.257,
+      "demodicosis_train": 0.175,
+      "demodicosis_train_scabies_etiology_population": 0.111,
+      "ringworm_train": 0.0375,
+      "validation_calibration_pool_definite": 0.083,
+      "final_holdout_b_max": 0.05
+    },
+    "images_relabeled_or_removed": 0
+  },
+  "failures": [],
+  "evidence": ["datasets/label_audit.json"],
+  "confidence": 0.8,
+  "limitations": [
+    "Consolidation only - no new images inspected (samples_evaluated=0); all content derives from agent-011..019 fragments, whose single-reviewer AI visual assessments are not veterinary adjudication.",
+    "Recommended actions were normalized to keep|review|remove|relabel; source agents' custom actions (e.g. expert_review, dedup_review, exclude_or_replace_image) were mapped to the nearest canonical value with the original wording preserved in the reason text.",
+    "Per-record confidences are as reported by source agents; agent-014 and agent-015 provided none (null preserved).",
+    "Sampling fractions of 7-30% per class/split mean all noise rates are estimates with sampling error."
+  ]
+}

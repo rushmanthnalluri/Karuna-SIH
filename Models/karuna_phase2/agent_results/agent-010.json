@@ -1,0 +1,56 @@
+{
+"agent_id": "agent-010",
+"task": "Same-subject duplication in TRAIN: pHash (hash_size=8, 64-bit) clustering at Hamming<=12, color-histogram (8x8x8 RGB, intersection) check of near-cluster pairs, and visual verification (ReadMediaFile) of 12 clusters across all 6 classes (selection seeded 42)",
+"status": "completed",
+"timestamp": "2026-08-25T08:22:27Z",
+"samples_evaluated": 3022,
+"findings": [
+"TRAIN is dominated by multi-image subjects. 1221/3022 images (40.4%) fall into 375 multi-image pHash clusters (Hamming<=12). Cluster-size histogram: 261 pairs, 75 triples, ... up to one chained 199-member cluster.",
+"Filename base-ID analysis (Roboflow '.rf.' augmentation siblings share the pre-.rf. base name) shows 926 groups covering 2412/3022 images (79.8%) that are augmentations of the same source photo. Union of base-ID groups and pHash clusters: 2562/3022 = 84.8% of TRAIN belongs to a multi-image subject (best estimate; pHash adds cross-base recolors but includes some transitive-chain false positives, so true value ~80-85%).",
+"Worst classes by pHash multi-image fraction: Healthy 56.7% (279/492), Fungal_infections 49.1% (184/375), Hypersensitivity 47.0% (108/230), ringworm 37.2% (294/791), Dermatitis 35.9% (196/546), demodicosis 27.2% (160/588).",
+"Pair distance profile: 213 exact (d=0), 80 d=2, 42 d=4, 55 d=6, 99 d=8, 171 d=10, 484 d=12 - many loose links, so large clusters chain. The 199-member cluster (Dermatitis/ringworm/demodicosis mix) chains same-video frames with merely similar hot-spot imagery; treat giant clusters with suspicion.",
+"Color-histogram check on 400 seed-42-sampled near pairs (d 7-12): mean intersection 0.509, median 0.452, 106/400 >= 0.75. Visual inspection shows many loose pairs are hue-shifted recolors of the same photo (histogram shifted but structure identical), so histogram similarity underestimates duplication for aggressively color-augmented pairs.",
+"Visual verification of 12 clusters (27 images opened): 10/12 confirmed same-subject/same-photo, 2/12 false positives (both cross-class pairs of similar-looking fur close-ups). Cluster-level visual precision ~83%.",
+"CRITICAL cross-class duplicates of the same photo with different labels: train/demodicosis/IMG_5309_jpeg_jpg.rf.3cdbf4af...jpg and train/ringworm/R3_png_jpg.rf.47a23887...jpg are the SAME photo (R3 has a red annotation circle added). Also a Fungal_infections/Healthy recolor series (cluster: pic16/pic18/pic19 fungal vs pic27/pic28/pic29 healthy) shares one phone-screen source series.",
+"95 TRAIN images are frames of a single KineMaster-captioned video ('HOT-SPOT-IN-DOG...dog-itching-NNNNNN'); multiple near-identical frames (e.g. 000479 x2, 000480) appear as separate samples.",
+"Many 'picNN' images are photographs of a phone/monitor screen showing skin images (black device border visible), augmented with extreme hue shifts (green/orange/blue/red). Same screen photo appears under different picNN base names, so filename base-ID alone undercounts duplication; pHash catches these.",
+"Leakage amplifier flag (indicative, cross-split ownership belongs to other agents): 359 VALIDATION, 350 CALIBRATION and 357 FINAL_HOLDOUT_B images share a TRAIN augmentation base-ID, i.e. siblings of TRAIN subjects saturate every other split."
+],
+"metrics": {
+"n_train": 3022,
+"phash_pairs_le12": 1144,
+"phash_exact_dup_pairs_d0": 213,
+"multi_clusters": 375,
+"train_images_in_phash_multi_clusters": 1221,
+"train_fraction_phash_multi": 0.404,
+"per_class_phash_multi_fraction": {"Healthy": 0.567, "Fungal_infections": 0.491, "Hypersensitivity": 0.470, "ringworm": 0.372, "Dermatitis": 0.359, "demodicosis": 0.272},
+"augmentation_baseid_multi_groups": 926,
+"train_images_with_aug_sibling_same_source": 2412,
+"train_fraction_aug_sibling": 0.798,
+"union_phash_or_baseid_multi": 2562,
+"train_fraction_multi_image_subject_estimate": 0.848,
+"estimate_note": "true fraction ~0.80-0.85; pHash-only clusters include ~17% visually-false chains, base-ID misses cross-base recolors",
+"near_pair_hist_check": {"sampled_pairs_d7_12_seed42": 400, "hist_intersection_mean": 0.509, "hist_intersection_median": 0.452, "pairs_ge_0_75": 106},
+"visual_inspection": {"clusters_inspected": 12, "images_opened": 27, "confirmed_same_subject": 10, "false_positive": 2, "cluster_precision_estimate": 0.83},
+"single_video_frames_in_train": 95,
+"cross_split_shared_baseid_indicative": {"VALIDATION": 359, "CALIBRATION": 350, "FINAL_HOLDOUT_B": 357}
+},
+"failures": [],
+"evidence": [
+"Example group 1 (same photo, TWO different class labels): train/demodicosis/IMG_5309_jpeg_jpg.rf.3cdbf4af73732a8a744b8ce81013651c.jpg + train/ringworm/R3_png_jpg.rf.47a2388710ce3b6ec7190c738dd2e46f.jpg (R3 = same photo with red annotation circle)",
+"Example group 2 (same photo hue-augmented x7, Healthy): train/Healthy/pic50_jpg.rf.1ccee71983192be93453f23f403ecf02.jpg, pic54_jpg.rf.911eb2b6d4b5258a86fa55199c2851c7.jpg, pic55_jpg.rf.b6f4fab99958d51c9be343b24099a0a5.jpg, pic56_jpg.rf.58304a5fb896391461cb8cc17edb6077.jpg (+pic57, pic58) - identical hair/skin pattern, green/orange/gray recolors of one phone-screen photo",
+"Example group 3 (same paw photo x3, Fungal_infections): train/Fungal_infections/FUNGAL-INFECTION_014_jpg.rf.2defb313fdbbce86ef0b8f782a3a968a.jpg, FUNGAL-INFECTION_014_jpg.rf.55df38cbfe6ac8770ea14cd1b7942afd.jpg, pic62_jpg.rf.bb420cb957244c883019dc5a3331022c.jpg",
+"Example group 4 (same dog same session, ringworm): train/ringworm/436685073_799772981646313_4606726835859676318_n_jpg.rf.a9ad6ccd163f412b8bfd506772a7d428.jpg + train/ringworm/NEWR57_jpeg_jpg.rf.10008cca9f2de07fdd4c652d85a61043.jpg (same lesion, same green background, same hand)",
+"Example group 5 (same video frame x3, Dermatitis): train/Dermatitis/HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000479_png_jpg.rf.57dda82c1734008740c8d7df316dcdda.jpg, ...000479_png_jpg.rf.589571188ab494f7553cdcfa6938dec8.jpg, ...000480_png_jpg.rf.4459f8a90debad673de8f01f873e701b.jpg (identical KineMaster captioned frame)",
+"Additional confirmed: train/Healthy/009_jpg.rf.1fd488f91d5c31fe42c60a0d377563aa.jpg + train/Healthy/HEALTHY_007_jpg.rf.7dad0dfd20c18cbc02c76ec66d2b26ad.jpg (same Chinese Crested photo); train/demodicosis/2024-05-13-164256_1_jpg.rf.b5b5e802af2d590220c2dfd00683f847.jpg + ..._2_jpg.rf.ed88a02a2a7d7569def5b6f382fb1fec.jpg (near-identical); train/ringworm/R58 + R59 (same photo rotated)",
+"False positives observed: train/Hypersensitivity/Hypersensitivity2_png_jpg.rf.78d6979bd66e637689e74d8eaedea204.jpg vs train/ringworm/1000010581_x16_jpg.rf.f67492add501c36416c165d1fea34eb2.jpg; train/Dermatitis/...dog-itching-000356...c87ded71.jpg vs train/demodicosis/P11_png_jpg.rf.db41669d49e1a87dc96fb54befb079be.jpg (both pairs merely similar fur close-ups)"
+],
+"confidence": 0.85,
+"limitations": [
+"pHash at Hamming<=12 produces transitive chaining: the 199-member cluster mixes genuinely duplicate video frames with merely similar hot-spot images, so raw cluster counts overstate duplication while filename base-ID grouping (79.8%) understates it (misses recolored cross-base duplicates). The 84.8% union is an upper estimate; ~80% is the defensible floor.",
+"Visual verification covered 12 of 375 multi clusters (27 images); precision estimate (~83%) is based on that sample, seeded 42, biased toward cross-base clusters.",
+"Histogram check used 8x8x8 RGB intersection at 128x128; aggressive hue augmentation defeats color similarity, so it corroborates but cannot confirm identity for recolor pairs.",
+"pHash computed with imagehash default settings (hash_size=8); no dHash/aHash cross-validation performed.",
+"Did not assess cross-split subject leakage beyond indicative base-ID counts (owned by other Team-A agents); holdout roles were only counted by filename, never inspected."
+]
+}

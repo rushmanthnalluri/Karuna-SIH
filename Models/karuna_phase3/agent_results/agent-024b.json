@@ -1,0 +1,48 @@
+{
+ "agent_id": "agent-024b",
+ "objective": "Consolidate the phase-3 OOD-negative corpus: contamination gate vs phase-2 splits + within corpus, quarantine colliders, provenance audit, corpus manifest, deterministic 70/30 TRAIN_NEG/EVAL_NEG split (seed 42).",
+ "inputs": [
+  "datasets/ood_negatives/ (10 canonical categories, 743 images; Domestic_cats demo + oxford_pets source excluded)",
+  "karuna_phase2/datasets/manifest_seed.json (4315 entries; FINAL_HOLDOUT_B never read, exact-dup via manifest sha256 only)",
+  "datasets/ood_negatives_quarantine/_work/ref_phash_cache.json (3809 phase-2 pHashes, non-holdout roles)",
+  "datasets/contamination_check.py (agent-012, driven as a module)"
+ ],
+ "changes": [
+  "Moved datasets/ood_negatives/scenes/scene_064.jpg -> datasets/ood_negatives_quarantine/scenes/scene_064.jpg (pHash near-dup h=8 of scene_016.jpg)",
+  "Added datasets/agent024b_consolidate.py (gate+quarantine+manifest+split pipeline)"
+ ],
+ "artifacts": [
+  "datasets/ood_contamination_report.json",
+  "datasets/ood_negatives_quarantine/quarantine_log.jsonl",
+  "datasets/ood_corpus_manifest.json",
+  "datasets/ood_corpus_split.json",
+  "datasets/agent024b_consolidate.py"
+ ],
+ "metrics": {
+  "images_scanned": 743,
+  "unreadable": 0,
+  "exact_vs_reference": 0,
+  "exact_within_corpus": 0,
+  "near_vs_reference": 0,
+  "near_within_corpus": 1,
+  "quarantined": 1,
+  "files_lacking_provenance": 0,
+  "total_usable_negatives": 742,
+  "per_category": {"cats": 105, "dog_fullbody": 150, "food": 67, "livestock": 94, "medical_nonskin": 32, "objects": 60, "other_animals": 65, "scenes": 59, "screenshots_text": 60, "textures_skin": 50},
+  "train_neg": 520,
+  "eval_neg": 222,
+  "corpus_sha256": "b3918889853ac007cde04a572f685418f19a425fc75c6fa751dd3ac68ee07ca7"
+ },
+ "seed": 42,
+ "dataset_version": "ood_corpus_v1",
+ "model_version": "n/a",
+ "evaluation_version": "n/a",
+ "risks": [
+  "73/3882 non-holdout phase-2 entries lack pHash cache coverage (unreadable/missing at cache build); exact-dup via manifest sha256 still covers them",
+  "EVAL_NEG (222 ids) is a sealed development-side safety set: must not be trained on in waves 3-5",
+  "Actual category counts are lower than the wave-plan estimates (e.g. other_animals 65 vs ~74, dog_fullbody 150 vs 151) because plan counts included non-image entries"
+ ],
+ "conclusion": "Corpus is clean vs phase-2 splits (0 exact, 0 near vs reference; FINAL_HOLDOUT_B pixels never read). Single within-corpus near-dup (scene_064 vs scene_016, h=8) quarantined. All 742 remaining files have provenance (matched by sha256). Manifest + deterministic seed-42 70/30 split (520 TRAIN_NEG / 222 EVAL_NEG) written.",
+ "status": "completed",
+ "timestamp": "2026-08-26T05:57:53Z"
+}

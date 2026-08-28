@@ -1,0 +1,234 @@
+{
+  "deliverable": "audit_report",
+  "generated_by": "agent-099 (final synthesis; consolidates integrity agents 084-090, leakage agent-010, and review board 091-097)",
+  "generated_utc": "2026-08-24T17:50:23Z",
+  "scope": "Integrity, reproducibility, methodology, and production-path audit of the Karuna 100-agent OOS image evaluation of skin_classifier.pt.",
+  "integrity_verdict": {
+    "violations_found": "NONE",
+    "evidence": [
+      "Exact duplicates: 0 (agent-010 sha256 sweep of the repository outside the eval workspace).",
+      "Near-duplicates: 0 pairs at pHash Hamming distance <=10; minimum observed distance 20 of 64 bits (agent-010; verified against adjudicated facts).",
+      "Hash verification: 35/35 manifest entries SHA-256 and byte-size match (agent-084); 5/5 random re-hash sample passed (agent-087).",
+      "Originals immutable: all 35 oos_images files mtime 2026-08-23, zero files modified after extraction (agent-087).",
+      "Model integrity: eval copy, production copy and source .zip byte-identical, sha256 906553718e89...79e970db, matching evidence/freeze.json (agents 084/086/090).",
+      "No training/tuning artifacts anywhere in EVAL; no ultralytics cache/state leakage; derived_images tree disjoint from originals, 660 files = 20x33, naming 100% conformant (agent-087).",
+      "No contamination of the eval manifest: images_official.json 33 unique ids, label-key PNGs correctly excluded, id set identical to predictions.jsonl (agent-087).",
+      "Selection/cherry-picking: all 35 supplied files accounted for (25 + 10 across the two archives); only the 2 documented label-key screenshots excluded; archive byte sizes match manifest (agent-092).",
+      "Cross-agent conclusion copying: none detected (max pairwise 8-word-shingle Jaccard 0.085; shared shingles are identical numeric observations, not prose) (agent-092)."
+    ],
+    "suspected_violations": "NONE confirmed. Notes: (a) 5_6077903856606387784.zip shows a ctime>mtime metadata event (copy/rename) with content hash stable (agent-084); (b) Karuna/Dogs Dog-4 gap exists inside the source zip itself - a source-data gap, not an eval-time exclusion (agent-092); (c) skin_classifier.pt.zip is not actually a ZIP - it is an uncompressed byte copy carrying a .zip suffix (agent-084, harmless)."
+  },
+  "failed_runs": {
+    "failed_evaluation_runs": "NONE. All 20 wave-1 baseline runs, the agent-085 independent rerun, all 660 wave-2 transform predictions, and the 4 live API requests completed; no missing or partial artifacts (20/20 transform artifact sets complete, agent-090).",
+    "recorded_resolved_failures": [
+      "agent-088: first uvicorn boot failed with ModuleNotFoundError: bcrypt (missing backend dependency); resolved by installing backend requirements into the eval venv; retry succeeded. No evaluation data affected.",
+      "agent-075 falsely reported agent-066/071/072 reports missing: agent_results/agent-072.json and calibration_report.json existed BEFORE agent-075 ran (agent-095 C6 adjudication). The claim is retracted; agent-071 robustness_report.json was genuinely later (17:24:23Z vs 17:23:10Z), plausibly a real absence at scan time."
+    ]
+  },
+  "methodological_risks": [
+    "n=33 total, in-dist n=2: all rates descriptive; in-dist 95% CI for accuracy [0, 0.84] - existence failure, not a measured rate (agent-093).",
+    "Zero healthy controls: Healthy-class specificity/false-alarm rate unmeasurable; false-reassurance rate is 1-sensitivity only (agents 093/094).",
+    "Single-rater, non-veterinarian ground truth built from filenames and label-key screenshots; mange->demodicosis is an assumption; pre-registered ~11 min before first prediction and numerically immaterial (both in-dist predictions Healthy, outside every acceptable set) (agent-092).",
+    "All-diseased framing counts Healthy calls on orthopedic/metabolic cases as errors - pessimistic-direction choice that inflates the 30.3% headline; disclosed per agent-092/094.",
+    "Binary reframe metrics (detection/ECE/Brier) credit forced wrong OOD labels as successes; multiclass calibration unmeasurable (2/33 GT) (agents 093/094).",
+    "Robustness: single severity point per transform; 20 arbitrary (transform,severity) points, not family rankings; occlusion-25 occludes ~17% on 3:2 images (agent-096).",
+    "Deterministic single-seed pipeline: reproducibility statements compare across transform types, not repeated samples (agent-061 caveat).",
+    "Latency: uncontended single-request single-worker reference only; contended wave-1 numbers are an upper bound under ~20-way CPU contention; no API contention data exists (agents 070/088/097).",
+    "predictions.jsonl cannot be byte-regenerated from tools alone (undocumented field-rename/GT-join step); spec fields disagreement_score and agent_results absent (agent-090, medium gaps)."
+  ],
+  "review_board_adjudications": [
+    {
+      "agent": "agent-091 (metric falsification)",
+      "verdict": "trustworthy",
+      "summary": "All headline metrics independently recomputed from raw predictions: 10/33 false reassurance, 23/33 detection, 0/2 in-dist, class distribution, Wilson/bootstrap CIs, ECE/MCE/Brier, 21/21 determinism, top-5 flip rates - all match exactly or to 1e-6. Falsification FAILED (the evaluation is not fabricated)."
+    },
+    {
+      "agent": "agent-092 (leakage/cherry-picking)",
+      "verdict": "partially trustworthy",
+      "summary": "Selection clean; GT pre-registered and non-inflating; framing runs pessimistic (disclosed); leakage NOT ruled out - training data absent/undocumented, eval-vs-train overlap untestable; no cross-agent copying."
+    },
+    {
+      "agent": "agent-093 (statistical power)",
+      "verdict": "partially trustworthy",
+      "summary": "Counts/CIs/robustness tests accurate; confidence-inversion narrative non-significant (p~0.35, underpowered); ECE 0.367 is the binary reframe statistic (binning range 0.30-0.40); disease->Healthy bias significant only for the downscale family; Brier 0.306 worse than base-rate 0.211 (skill -0.45)."
+    },
+    {
+      "agent": "agent-094 (methodology fairness)",
+      "verdict": "partially trustworthy",
+      "summary": "30.3% false-reassurance headline ~70% composition artifact (2 visible-skin misses / 1 injury / 7 invisible systemic diseases); 69.7% detection is a did-not-say-Healthy rate; binary ECE is meta-task calibration; the model is genuinely not deployable but the two loudest headlines are attackable."
+    },
+    {
+      "agent": "agent-095 (contradiction hunt)",
+      "verdict": "partially trustworthy (artifact-level errors found)",
+      "summary": "7 contradictions adjudicated; 4 real numeric errors traced to failure_analysis.json (gaussian-noise 0/0 vs 5/0; drift 91/48 vs 96/48; stale /30 OOD rates; 0/42 vs 1/42 in-dist acceptable rate) - ALL CORRECTED by agent-099 in the rewritten failure_analysis.json; metrics.json omitted Brier 0.306142; agent-075 missing-report claim false."
+    },
+    {
+      "agent": "agent-096 (robustness validity)",
+      "verdict": "partially trustworthy",
+      "summary": "Transforms correctly applied and byte-level deterministic (5/5 sha256 regeneration); downscale-32/64 reframed as information-destruction stress tests showing confident-Healthy attractor behavior (verified mean 0.9381), not deployment conditions; bias claim narrowed; occlusion-25 ~17% on non-square."
+    },
+    {
+      "agent": "agent-097 (production readiness)",
+      "verdict": "partially trustworthy",
+      "summary": "offline==API proven only in narrow scope (4 sequential requests, one machine, one endpoint); silent Healthy/0.0 fail-open fallback is a critical deployment hazard; parallel stub service returns fabricated outputs on identical routes (unresolved); auth/rate-limit/upload-validation absent AND untested; latency single-request only."
+    }
+  ],
+  "contradictory_findings_with_adjudications": [
+    {
+      "id": "C1",
+      "topic": "conf>=0.7 threshold (\"0 critical\" vs watch list)",
+      "adjudication": "No numeric contradiction; keep pre-registered 0.7 cutoff but quote exact confidences (0001 @0.6161, 0006 @0.6865) and disclose the 0.6-0.7 band (3 of 10 false-reassurance >=0.7, 6 >0.6). Never a bare \"0 critical\".",
+      "source": "agent-095",
+      "status": "RESOLVED - disclosure added to failure_analysis.json"
+    },
+    {
+      "id": "C2",
+      "topic": "KARUNA-OOS-0032 arm (null in wave-2 fragments)",
+      "adjudication": "No published rate changes; fragments' per_image null labels are stale; repaired OOD n=31 rates from robustness_report.json are canonical.",
+      "source": "agent-095",
+      "status": "RESOLVED - failure_analysis.json restated on /31"
+    },
+    {
+      "id": "C3",
+      "topic": "in-dist correct_after definition (0/42 vs 1/42)",
+      "adjudication": "REAL ERROR in failure_analysis.json: canonical definition is acceptable-class membership; rotate-180 flips 0006->ringworm @0.5640. Correct counts: 1/42 all conditions, 0/40 excluding rotate-180; agent-041's stricter gt-only definition disclosed.",
+      "source": "agent-095",
+      "status": "RESOLVED - corrected by agent-099"
+    },
+    {
+      "id": "C4",
+      "topic": "Wilson vs bootstrap CI for 30.3%",
+      "adjudication": "Point estimates identical; Wilson [17.4%, 47.3%] is PRIMARY; bootstrap [15.2%, 45.5%] footnoted sensitivity only (known anti-conservative at small n).",
+      "source": "agent-095",
+      "status": "RESOLVED - applied in all agent-099 deliverables"
+    },
+    {
+      "id": "C5",
+      "topic": "failure_analysis.json vs robustness_report.json (gaussian-noise 0/0, drift 91/48, stale /30 rates)",
+      "adjudication": "REAL ERRORS (4) in failure_analysis.json; robustness_report.json is canonical everywhere; disease->Healthy total = 96.",
+      "source": "agent-095",
+      "status": "RESOLVED - corrected by agent-099"
+    },
+    {
+      "id": "C6",
+      "topic": "agent-075 \"missing reports\" claim",
+      "adjudication": "FALSE for agent-072/calibration_report.json (pre-existing); metrics.json calibration section must cite calibration_report.json for Brier 0.306142.",
+      "source": "agent-095",
+      "status": "RESOLVED - retracted; noted in audit"
+    },
+    {
+      "id": "C7",
+      "topic": "downscale-32 \"~0.96 conf\" headline",
+      "adjudication": "Unsupported by any artifact; verified mean 0.9381 (min 0.6107, median 0.9824). Publish mean 0.94 with statistic named.",
+      "source": "agents 091/093/095/096",
+      "status": "RESOLVED - 0.938 used in all agent-099 deliverables"
+    },
+    {
+      "id": "C8",
+      "topic": "\"systematic disease->Healthy bias under perturbation\"",
+      "adjudication": "OVERSTATED: significant only for downscale-32/64; blur directional n.s.; center-crop-60 and rotate-15 significantly shift AWAY from Healthy; 8/20 transforms reduce Healthy count.",
+      "source": "agents 091/093/096",
+      "status": "RESOLVED - qualified in failure_analysis.json and adversarial_report.json"
+    },
+    {
+      "id": "C9",
+      "topic": "\"calibration INVERTED\" (errors conf 0.641 vs correct 0.564)",
+      "adjudication": "Descriptively true but NOT significant (Welch p=0.349, MW p=0.357, Cohen d=0.34): report as suggestive/underpowered, not an established effect.",
+      "source": "agent-093",
+      "status": "RESOLVED - labeled suggestive/underpowered"
+    },
+    {
+      "id": "C10",
+      "topic": "ECE 0.367 as \"model calibration\"",
+      "adjudication": "It is the binary reframe's statistic (a constant base-rate forecaster scores ECE 0.0 on it); multiclass calibration unmeasurable; Brier 0.306 vs base-rate 0.211 = negative skill (-0.45).",
+      "source": "agents 093/094",
+      "status": "RESOLVED - retitled binary-reframe statistic"
+    },
+    {
+      "id": "C11",
+      "topic": "metrics.json dataset note \"every Healthy call is a false-reassurance error\"",
+      "adjudication": "Factually wrong for ~7 of 10 cases (invisible systemic disease where Healthy is label-space-correct); 2/1/7 breakdown must accompany the 30.3% headline.",
+      "source": "agent-094",
+      "status": "RESOLVED in agent-099 deliverables; metrics.json itself NOT modified (outside agent-099 write scope) - FLAGGED for owner"
+    },
+    {
+      "id": "C12",
+      "topic": "1e-6 print inconsistencies (MCE 0.726495 vs 0.726496; OOD chi2 p 0.122643 vs 0.122644)",
+      "adjudication": "Same floats rounded differently; publish MCE 0.7265.",
+      "source": "agents 091/095",
+      "status": "RESOLVED - 0.7265 used"
+    }
+  ],
+  "integrity_agents_summary": [
+    {
+      "agent": "agent-084",
+      "focus": "hash re-verification + archives + model copies",
+      "result": "PASS: 35/35 hashes and sizes; model copies byte-identical; freeze.json hash match; archive provenance anchored",
+      "notes": "ctime metadata event on telegram zip (content stable); .pt.zip is not a real zip"
+    },
+    {
+      "agent": "agent-085",
+      "focus": "independent baseline rerun",
+      "result": "PASS: 33/33 identical labels/confidences/prob vectors at zero tolerance; determinism confirmed",
+      "notes": "latency differs (wall clock) only"
+    },
+    {
+      "agent": "agent-086",
+      "focus": "eval-vs-production inference equivalence",
+      "result": "PASS: production .pt hash-identical; 33/33 labels match, max conf diff 4.7e-07",
+      "notes": "production fail-open Healthy/0.0 default identified (not reproduced by eval)"
+    },
+    {
+      "agent": "agent-087",
+      "focus": "contamination audit",
+      "result": "PASS: 5/5 checks (originals immutable, derived tree clean, no training artifacts, no cache leakage, manifest correct)",
+      "notes": "full-manifest re-hash limited to 5-file sample + 084 full re-hash"
+    },
+    {
+      "agent": "agent-088",
+      "focus": "live API validation",
+      "result": "PASS: 4/4 live predictions match offline <=2.1e-07; negative tests recorded (non-image -> 500 w/ internal repr; empty -> 422)",
+      "notes": "one resolved boot failure (bcrypt); DB side-effect on boot noted; n=4 scope"
+    },
+    {
+      "agent": "agent-089",
+      "focus": "static pipeline audit",
+      "result": "FINDINGS: silent None-fallbacks in all 6 pipeline stages; stub ai_service.py fabricated outputs + always-true health; species substring bug; no OOD gate; yolov8n.pt absent",
+      "notes": "static only; serving-path ambiguity flagged"
+    },
+    {
+      "agent": "agent-090",
+      "focus": "artifact reproducibility",
+      "result": "PASS with gaps: freeze.json complete/verified; 20/20 transform artifact sets present",
+      "notes": "medium gaps: missing disagreement_score/agent_results fields; undocumented GT-join step; no requirements.txt"
+    }
+  ],
+  "assumptions": [
+    "\"OOS\" is an ASSUMPTION, not a verified property: images are web-sourced (PHP gd-jpeg re-encode comment, EXIF HostComputer, stock/teaching watermarks per agent-083); the model's training set is undocumented and absent, so train/eval overlap cannot be excluded (agent-092).",
+    "All 33 animals are diseased (per ground_truth.json); used to justify the binary reframe.",
+    "mange -> demodicosis class mapping is an assumption (model has no mange class; sarcoptic mange would not be demodicosis) (agent-092).",
+    "Acceptable-classes mapping ({ringworm, demodicosis} for both in-dist images) mirrors the supplier label key's own ambiguity.",
+    "Dog-5 -> label-item-4 mapping is an inference due to the missing Dog-4; visually supported and robust (items 2/3/4 all OOD).",
+    "offline==API equivalence assumes the tested tiny_karuna/backend/main.py is the serving path (unresolved, see below)."
+  ],
+  "limitations": [
+    "No healthy controls: specificity and Healthy-class false-alarm rate unmeasurable.",
+    "in-dist n=2: existence-level claims only.",
+    "Per-class recall unmeasurable for 4/6 classes (zero positives); max theoretical top-1 accuracy 6.1% by construction (agent-079 via agent-094).",
+    "Single severity per transform; correlated perturbations; no severity sweeps.",
+    "Latency figures are single-request/single-worker/single-machine; no concurrency measurement exists.",
+    "API equivalence verified on 4 images, sequential, one machine; cold-start 1.098s first request vs 0.040-0.058s steady state.",
+    "predictions.jsonl not byte-regenerable from checked-in tools (undocumented join step); two spec fields absent.",
+    "Determinism verified on this software/hardware stack only."
+  ],
+  "unresolved_issues": [
+    "UNRESOLVED (untestable): eval-vs-TRAINING-set overlap - the training archive (\"archive (4)\") is absent and undocumented; leakage vs training data can neither be confirmed nor excluded (agent-092).",
+    "UNRESOLVED: serving-path ambiguity - two services expose identical routes (/predict-skin, /diagnose-image): tiny_karuna/backend/main.py (validated) and backend/fastapi/services/ai_service.py (stub: hardcoded outputs, fabricated 0.89-0.95 confidences, always-true health via `or True`). Which serves production traffic is undetermined; if the stub serves, this evaluation measured a path users never touch (agents 089/097).",
+    "UNTESTED AND ABSENT in code: authentication, rate limiting, request timeouts, upload size/type validation on /predict-skin; CORS allow_origins=[\"*\"] with credentials (agent-097).",
+    "OPEN DEFECT (critical): /predict-skin fail-open - skin_model None -> HTTP 200 skinClass=\"Healthy\", confidence=0.0, message asserts an identification that never occurred; distinguishable only by conf==0.0 exactly; same pattern cascades in /diagnose-image (main.py:1087-1088, :801-802) (agents 086/089/097).",
+    "OPEN DEFECT: non-image input -> HTTP 500 leaking internal object repr (wrong status class; evidences missing input-validation layer; decompression-bomb exposure unmitigated) (agents 088/097).",
+    "OPEN: metrics.json still contains the unqualified \"every Healthy call is a false-reassurance error\" note and omits Brier 0.306142 from its calibration section (agents 094/095) - outside agent-099 write scope; flagged for the metrics owner.",
+    "OPEN (cosmetic): mojibake in dataset_manifest_seed.json rel_path for KARUNA-OOS-0032 (\"GlÃ¤sser's\" double-encoded); path field correct (agent-091)."
+  ],
+  "overall_audit_conclusion": "The evaluation pipeline is integrity-clean (no duplicates, no contamination, verified hashes, bit-exact determinism, honest self-critique) and its core point estimates survive adversarial recomputation. The evaluation is NOT a production-readiness certification: the model fails its only two verifiable in-distribution cases, has no abstain path, collapses to confident Healthy under information destruction, and the serving path fails open toward reassurance. Two validity debts remain open: training-set overlap is untestable, and the serving-path ambiguity (real service vs fabricated-output stub on identical routes) is unresolved."
+}

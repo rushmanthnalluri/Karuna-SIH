@@ -1,0 +1,21 @@
+{
+ "FINAL_HOLDOUT_B_FROZEN": true,
+ "frozen_utc": "2026-08-25T07:09:40.318517+00:00",
+ "n_images": 433,
+ "dataset_hash_sha256": "6597fefc90d1c83324067e7d5a0c0a5712ac0d092ed123cd8abf7c4269f10e5f",
+ "source": "kaggle youssefmohmmed/dogs-skin-diseases-image-dataset test/ split",
+ "class_distribution": {
+  "Dermatitis": 66,
+  "Fungal_infections": 54,
+  "Healthy": 69,
+  "Hypersensitivity": 29,
+  "demodicosis": 100,
+  "ringworm": 115
+ },
+ "rules_after_freeze": [
+  "NO TRAINING",
+  "NO THRESHOLD TUNING",
+  "NO MODEL SELECTION",
+  "NO LABEL EDITING"
+ ]
+}

@@ -1,0 +1,51 @@
+{
+  "agent_id": "agent-016",
+  "objective": "Acquire ~60 OOD-negative images of other (non-dog/non-cat) animals from Wikimedia Commons into datasets/ood_negatives/other_animals/ across 5 groups (birds, rabbits, parrots, chickens, wildlife) with full JSONL provenance.",
+  "inputs": [
+    "Wikimedia Commons API (generator=categorymembers + prop=imageinfo, iiurlwidth=640)",
+    "Commons categories: Passer domesticus, Pica pica, Corvus corax (birds); Rabbits; Psittacula krameri, Melopsittacus undulatus (parrots); Chickens; Wildlife, Sciurus vulgaris",
+    "karuna_phase2/datasets/manifest_seed.json (contamination reference, sha256 only)",
+    "datasets/contamination_check.py (agent-012 gate)"
+  ],
+  "changes": [
+    "Created datasets/ood_negatives/other_animals/fetch_other_animals.py (seed-42 Commons fetcher: category generator API, batched metadata, thumburl downloads, 5s throttle + 429 backoff, resume-safe, title denylist for dog/cat/skin-disease/human keywords)",
+    "Downloaded and QA'd 65 images (13 per group) as RGB JPEGs with per-file provenance",
+    "Manual visual QA via contact sheets: removed 2 eclipse photos, 1 object photo, 1 line-drawing diagram, 1 human-centric processing-plant photo (titles recorded in blocklist.txt so they can never be re-fetched)",
+    "Ran contamination_check.py gate: PASS, zero collisions"
+  ],
+  "artifacts": [
+    "datasets/ood_negatives/other_animals/other_animals_001.jpg ... other_animals_070.jpg (65 files; ids 049/054/058/060/067 retired in QA)",
+    "datasets/ood_negatives/other_animals/provenance.jsonl (65 records: id, source_url, title, license, artist, download_utc, sha256, bytes, width, height, category)",
+    "datasets/ood_negatives/other_animals/fetch_other_animals.py",
+    "datasets/ood_negatives/other_animals/blocklist.txt",
+    "datasets/ood_negatives/other_animals/contamination_report.json"
+  ],
+  "metrics": {
+    "total_images": 65,
+    "per_group": {"birds": 13, "rabbits": 13, "parrots": 13, "chickens": 13, "wildlife": 13},
+    "licenses": {"CC BY-SA 4.0": 20, "CC BY 4.0": 14, "CC BY 2.0": 10, "CC0": 9, "CC BY-SA 2.0": 6, "Public domain": 3, "CC BY-SA 3.0": 2, "CC BY 3.0": 1},
+    "integrity_failures": 0,
+    "qa_removed": 5,
+    "contamination_gate": {
+      "verdict": "PASS",
+      "exact_vs_reference": 0,
+      "exact_within_corpus": 0,
+      "near_vs_reference": 0,
+      "near_within_corpus": 0,
+      "note": "reference near-dup pHash skipped (--skip-reference-phash); full reference near-dup enforcement belongs to agent-024"
+    }
+  },
+  "seed": 42,
+  "dataset_version": "ood_negatives_other_animals_v1.0",
+  "model_version": "n/a (dataset acquisition only)",
+  "evaluation_version": "contamination_check.py v1.0.0 (agent-012)",
+  "risks": [
+    "Wildlife group contains one Tibetan fox (other_animals_059) and one highland cow (other_animals_053): valid non-dog/non-cat animals, kept after visual QA, but the fox is visually dog-like",
+    "Some Commons 'Wildlife' picks were non-animal (eclipse/diagram/object); caught by manual contact-sheet QA, but title-based filtering alone is insufficient for that category",
+    "Near-duplicate check against phase-2 reference images was not run here (skipped by design); relies on agent-024 for final enforcement",
+    "Shared-IP 429 throttling from parallel swarm agents slowed acquisition; mitigated with 5s throttle, long backoff, maxlag, and batched API requests"
+  ],
+  "conclusion": "65 legally licensed (CC/PD) other-animal negatives acquired with complete provenance, balanced 13 per group across birds/rabbits/parrots/chickens/wildlife; all files decode as RGB JPEG >= 20000 px, sha256-verified against provenance; contamination gate vs phase-2 manifest PASS with zero collisions. Target of 55-70 met.",
+  "status": "completed",
+  "timestamp": "2026-08-25T18:19:09Z"
+}

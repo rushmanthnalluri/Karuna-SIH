@@ -1,0 +1,104 @@
+{
+  "generated_utc": "2026-08-25T13:37:04Z",
+  "generated_by": "agent-066",
+  "model": "models/candidates/skin_classifier_v2.pt (EXP-007, yolov8n-cls)",
+  "fit_data": "datasets CALIBRATION split (n=432) via ood/calibration_scores.npz (template snippet, seed 42, CPU)",
+  "score": "MSP (max softmax probability)",
+  "t_low": 0.3,
+  "t_high": 0.8,
+  "semantics": {
+    "below_t_low": "REJECT / low-info: MSP < 0.30 is near-chance territory for 6 classes (uniform = 0.167). No calibration ID sample falls here (min MSP = 0.3128), so this tier is a guardrail for degenerate/OOD inputs, not an ID-traffic cost.",
+    "band": "UNCERTAIN: t_low <= MSP < t_high -> return best-guess top1 with escalate:true",
+    "above_t_high": "AUTO-ACCEPT: MSP >= 0.80, empirical error 5.0%"
+  },
+  "decile_table": [
+    {
+      "decile": 1,
+      "msp_lo": 0.3128,
+      "msp_hi": 0.6784,
+      "n": 44,
+      "error_rate": 0.5
+    },
+    {
+      "decile": 2,
+      "msp_lo": 0.6784,
+      "msp_hi": 0.8403,
+      "n": 43,
+      "error_rate": 0.3488
+    },
+    {
+      "decile": 3,
+      "msp_lo": 0.8403,
+      "msp_hi": 0.9374,
+      "n": 43,
+      "error_rate": 0.1628
+    },
+    {
+      "decile": 4,
+      "msp_lo": 0.9374,
+      "msp_hi": 0.9726,
+      "n": 43,
+      "error_rate": 0.0
+    },
+    {
+      "decile": 5,
+      "msp_lo": 0.9726,
+      "msp_hi": 0.9891,
+      "n": 43,
+      "error_rate": 0.0465
+    },
+    {
+      "decile": 6,
+      "msp_lo": 0.9891,
+      "msp_hi": 0.9962,
+      "n": 43,
+      "error_rate": 0.0698
+    },
+    {
+      "decile": 7,
+      "msp_lo": 0.9962,
+      "msp_hi": 0.9988,
+      "n": 43,
+      "error_rate": 0.0233
+    },
+    {
+      "decile": 8,
+      "msp_lo": 0.9988,
+      "msp_hi": 0.9997,
+      "n": 43,
+      "error_rate": 0.0233
+    },
+    {
+      "decile": 9,
+      "msp_lo": 0.9997,
+      "msp_hi": 0.9999,
+      "n": 43,
+      "error_rate": 0.0
+    },
+    {
+      "decile": 10,
+      "msp_lo": 0.9999,
+      "msp_hi": 1.0,
+      "n": 44,
+      "error_rate": 0.0227
+    }
+  ],
+  "expected_escalation_rate": 0.1736,
+  "expected_reject_rate_id": 0.0,
+  "band_stats": {
+    "n_uncertain": 75,
+    "error_rate_in_band": 0.4533,
+    "error_rate_above_band": 0.0504,
+    "fraction_of_all_errors_captured_in_band": 0.6538,
+    "baseline_error": 0.1204
+  },
+  "tradeoff": "Band escalates 17.4% of ID traffic (target 15-25%) and captures 65.4% of all errors; auto-accept region error drops from 12.0% baseline to 5.0%. Alternative t_high=0.84 escalates 19.9%, captures 69.2% of errors, accept-error 4.6% \u2014 choose 0.84 if reviewer capacity allows ~20% escalation; 0.80 chosen as it maximizes band-vs-accept error separation (45.3% vs 5.0%) while staying comfortably inside the 15-25% target with headroom for distribution shift.",
+  "alternatives": {
+    "t_high_0.84": {
+      "escalation_rate": 0.1991,
+      "error_in_band": 0.4186,
+      "accept_error": 0.0462
+    }
+  },
+  "notes": "Thresholds fit on CALIBRATION only; holdouts untouched. ood/calibration_scores.npz was missing at task start; agent-066 and agent-061 both built it via the same template snippet during a race \u2014 the on-disk file is agent-061's richer-format build (equivalent probs/msp values; superset schema incl. msp, correct, entropy, energy)."
+}

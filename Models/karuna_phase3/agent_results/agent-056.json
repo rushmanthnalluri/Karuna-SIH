@@ -1,0 +1,76 @@
+{
+  "agent_id": "agent-056",
+  "objective": "Wave 6a SEALED VALIDATION: v3 calibration final evaluation on FINAL_HOLDOUT_B (n=433) \u00e2\u20ac\u201d raw vs deployed-T (1.1) 10-bin reliability, ECE/MCE/Brier/NLL, high-confidence error rates; eval-only, nothing fit or tuned on holdout",
+  "inputs": [
+    "karuna_phase2/datasets/manifest_seed.json (role FINAL_HOLDOUT_B, n=433, sealed; per-image sha256 re-verified, 0 mismatches)",
+    "karuna_phase3/models/candidates/skin_classifier_v3.pt (sha256 ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd, verified == deployed)",
+    "karuna_phase3/validation/temperature_ece_agent044.json (deployed T=1.1, ECE-fit on CALIBRATION only)"
+  ],
+  "changes": [
+    "Created validation/_agent056_calib_holdoutB.py (logit extraction via final-nn.Linear hook, agent-043 recipe; metrics + high-confidence analysis)",
+    "Created validation/_agent056_plot_reliability.py (reliability diagram renderer)",
+    "No deployed file, gate, threshold, or sealed data modified"
+  ],
+  "artifacts": [
+    "validation/calibration_holdoutB_v3.json (full reliability tables, metrics, definitions, per-image records)",
+    "validation/reliability_holdoutB_v3.png (EVALUATION ARTIFACT reliability diagram, raw vs T=1.1)",
+    "validation/_agent056_calib_holdoutB.py",
+    "validation/_agent056_plot_reliability.py"
+  ],
+  "metrics": {
+    "n_images": 433,
+    "image_sha256_mismatches": 0,
+    "accuracy": 0.7736720554272517,
+    "raw_T1": {
+      "ece": 0.1579388985035268,
+      "mce": 0.3204577997541152,
+      "brier_multiclass": 0.3937804427997942,
+      "nll": 2.10282023388157,
+      "mean_conf": 0.9271704301466569
+    },
+    "calibrated_T1.1": {
+      "ece": 0.14889638822053905,
+      "mce": 0.3299367141414641,
+      "brier_multiclass": 0.3911791601416116,
+      "nll": 1.931819005715006,
+      "mean_conf": 0.9179965723201954
+    },
+    "delta_ece_cal_minus_raw": -0.009042510282987748,
+    "top_bin_0.9_1.0_T1.1": {
+      "count": 341,
+      "mean_conf": 0.9849449284398442,
+      "accuracy": 0.8299120234604106
+    },
+    "high_confidence_calibrated": {
+      "ge_0.9": {
+        "n_confident": 341,
+        "coverage": 0.7875288683602771,
+        "def_A_confident_error_count": 58,
+        "def_A_confident_error_rate": 0.17008797653958943,
+        "def_B_confident_accept_of_unsupported_worthy": "n/a (0 Unsupported-labeled images in FINAL_HOLDOUT_B)",
+        "over_rejection_count": 50
+      },
+      "ge_0.8": {
+        "n_confident": 364,
+        "coverage": 0.8406466512702079,
+        "def_A_confident_error_count": 62,
+        "def_A_confident_error_rate": 0.17032967032967034,
+        "def_B_confident_accept_of_unsupported_worthy": "n/a (0 Unsupported-labeled images in FINAL_HOLDOUT_B)",
+        "over_rejection_count": 51
+      }
+    }
+  },
+  "seed": 42,
+  "dataset_version": "FINAL_HOLDOUT_B (sealed)",
+  "model_version": "skin_classifier_v3 EXP-E (deployed)",
+  "evaluation_version": "p3_final_v1",
+  "risks": [
+    "Model is markedly overconfident on holdout: top bin (conf>=0.9, 78.8% of images) runs 0.985 mean conf vs 0.830 accuracy; 17.0% of confident (>=0.9) accepts are wrong",
+    "50 of 58 high-confidence (>=0.9) errors are supported-class images predicted as Unsupported (would be false rejects at gate R2), not cross-class confusion \u00e2\u20ac\u201d calibration metrics on the 7-class softmax absorb this mass",
+    "def_B (confident-accept of Unsupported-worthy image) is untestable on FINAL_HOLDOUT_B: it contains zero Unsupported-labeled images, so OOD/reject-side calibration must come from HOLDOUT_A/OOD suites, not this artifact",
+    "T=1.1 improves ECE/Brier/NLL only modestly and slightly worsens MCE (0.3205->0.3299); numbers reported as-is, no refit permitted"
+  ],
+  "conclusion": "On sealed FINAL_HOLDOUT_B (n=433, integrity hash-verified), deployed v3 with T=1.1 achieves ECE 0.1489 (raw 0.1579), MCE 0.3299, multi-class Brier 0.3912 (raw 0.3938), NLL 1.9318 (raw 2.1028), accuracy 0.7737. The deployed temperature improves ECE/Brier/NLL as designed, but calibration remains poor in absolute terms: confidence >=0.9 covers 78.8% of the holdout at only 83.0% accuracy (17.0% high-confidence error rate), driven largely by 50 supported images confidently routed to the Unsupported class. def_B confident-accept-of-Unsupported-worthy is n/a by construction (no Unsupported labels in this holdout). All numbers final, eval-only.",
+  "status": "completed",
+  "timestamp": "2026-08-28T14:49:52Z"
+}

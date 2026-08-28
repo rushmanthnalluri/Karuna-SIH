@@ -1,0 +1,420 @@
+{
+  "agent_id": "agent-069",
+  "task": "Statistical validation: evaluator agreement across 20 independent baseline runs (predictions_agent-011..030.jsonl)",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:22:31Z",
+  "samples_evaluated": 660,
+  "findings": [
+    "All 20 baseline runs produced identical top-1 labels on all 33 images: per-image percent agreement = 100.0% for every image; overall pairwise agreement = 1.000000.",
+    "Fleiss' kappa = 1.000000 (perfect agreement; kappa is computable but degenerate \u2014 see limitations).",
+    "Confidence scores are bit-identical across runs: max per-image confidence spread = 0.0 (observed on None); full per-class probability vectors identical across all runs = True.",
+    "Raw file SHA-256 hashes differ across the 20 files (distinct=20) solely because latency_ms varies run to run; canonicalized prediction content (image_id, top1_label, top1_conf) hashes are identical across all 20 runs (distinct=1).",
+    "Run outputs match canonical predictions.jsonl exactly (0 label mismatches, max |conf diff| = 0.0).",
+    "The system under test is fully deterministic for fixed inputs in this environment: YOLOv8n-cls inference on CPU/GPU with fixed weights and no stochastic preprocessing yields reproducible outputs.",
+    "INTERPRETATION: 'evaluator agreement' is not meaningful here in the psychometric sense. The 20 runs are 20 executions of the SAME software on the SAME inputs, not independent evaluators. Perfect agreement measures run-to-run determinism (software reproducibility), not inter-rater reliability. There is no measurement error, judgment variance, or sampling of evaluators to quantify."
+  ],
+  "metrics": {
+    "n_runs": 20,
+    "n_images": 33,
+    "images_with_any_label_disagreement": 0,
+    "overall_pairwise_percent_agreement": 1.0,
+    "min_per_image_percent_agreement": 1.0,
+    "max_per_image_percent_agreement": 1.0,
+    "fleiss_kappa_top1_labels": 1.0,
+    "fleiss_P_bar_observed": 1.0,
+    "fleiss_P_e_chance": 0.221304,
+    "label_marginal_proportions": {
+      "Dermatitis": 0.272727,
+      "Fungal_infections": 0.090909,
+      "Healthy": 0.30303,
+      "Hypersensitivity": 0.151515,
+      "demodicosis": 0.030303,
+      "ringworm": 0.151515
+    },
+    "max_per_image_confidence_spread": 0.0,
+    "max_conf_spread_image": null,
+    "distinct_sha256_among_20_run_files_raw": 20,
+    "distinct_sha256_among_20_run_files_canonicalized_predictions": 1,
+    "full_probability_vectors_identical_across_runs": true,
+    "canonical_jsonl_label_mismatches_vs_runs": 0,
+    "canonical_jsonl_max_conf_diff_vs_runs": 0.0
+  },
+  "failures": [],
+  "evidence": [
+    "agent_results/predictions_agent-011..030.jsonl (20 files, 33 records each)",
+    "agent_results/agent-069_agreement.py (analysis script)",
+    "predictions.jsonl (canonical baseline, used only as cross-check)"
+  ],
+  "confidence": 0.99,
+  "limitations": [
+    "Fleiss' kappa is formally 1.0 but degenerate/uninformative: with zero observed disagreement, kappa carries no information about evaluator reliability. It certifies determinism, not agreement among genuinely independent evaluators.",
+    "These 20 runs share identical weights, code, environment, and inputs; they cannot reveal human-annotator-style disagreement, labeling ambiguity, or model uncertainty under perturbation (Wave-2 robustness transforms address the latter separately).",
+    "Determinism was verified only for this exact software/hardware/configuration state; different hardware, ultralytics/torch versions, or batched vs single inference could break it.",
+    "n=33 images; agreement estimate is exact (no sampling of runs), but generalization to other images/environments is not established."
+  ],
+  "per_image_detail": [
+    {
+      "image_id": "KARUNA-OOS-0001",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Healthy": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.616097,
+      "conf_max": 0.616097,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0002",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Healthy": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.595961,
+      "conf_max": 0.595961,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0003",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Dermatitis": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.935261,
+      "conf_max": 0.935261,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0004",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Dermatitis": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.812502,
+      "conf_max": 0.812502,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0006",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Healthy": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.686509,
+      "conf_max": 0.686509,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0007",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Dermatitis": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.934253,
+      "conf_max": 0.934253,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0008",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Dermatitis": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.463782,
+      "conf_max": 0.463782,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0009",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Dermatitis": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.507705,
+      "conf_max": 0.507705,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0011",
+      "n_distinct_labels": 1,
+      "labels": {
+        "demodicosis": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.491794,
+      "conf_max": 0.491794,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0012",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Hypersensitivity": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.314215,
+      "conf_max": 0.314215,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0013",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Hypersensitivity": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.389697,
+      "conf_max": 0.389697,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0014",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Healthy": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.835941,
+      "conf_max": 0.835941,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0015",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Healthy": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.891359,
+      "conf_max": 0.891359,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0016",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Healthy": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.643637,
+      "conf_max": 0.643637,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0017",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Dermatitis": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.843274,
+      "conf_max": 0.843274,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0018",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Dermatitis": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.337049,
+      "conf_max": 0.337049,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0019",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Healthy": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.344437,
+      "conf_max": 0.344437,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0020",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Dermatitis": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.380599,
+      "conf_max": 0.380599,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0021",
+      "n_distinct_labels": 1,
+      "labels": {
+        "ringworm": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.729451,
+      "conf_max": 0.729451,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0022",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Healthy": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.560222,
+      "conf_max": 0.560222,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0023",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Hypersensitivity": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.280962,
+      "conf_max": 0.280962,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0024",
+      "n_distinct_labels": 1,
+      "labels": {
+        "ringworm": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.470592,
+      "conf_max": 0.470592,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0025",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Healthy": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.336758,
+      "conf_max": 0.336758,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0026",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Dermatitis": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.902002,
+      "conf_max": 0.902002,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0027",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Hypersensitivity": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.34547,
+      "conf_max": 0.34547,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0028",
+      "n_distinct_labels": 1,
+      "labels": {
+        "ringworm": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.859472,
+      "conf_max": 0.859472,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0029",
+      "n_distinct_labels": 1,
+      "labels": {
+        "ringworm": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.329945,
+      "conf_max": 0.329945,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0030",
+      "n_distinct_labels": 1,
+      "labels": {
+        "ringworm": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.614453,
+      "conf_max": 0.614453,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0031",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Hypersensitivity": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.496056,
+      "conf_max": 0.496056,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0032",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Fungal_infections": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.877573,
+      "conf_max": 0.877573,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0033",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Healthy": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.895564,
+      "conf_max": 0.895564,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0034",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Fungal_infections": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.266047,
+      "conf_max": 0.266047,
+      "conf_spread": 0.0
+    },
+    {
+      "image_id": "KARUNA-OOS-0035",
+      "n_distinct_labels": 1,
+      "labels": {
+        "Fungal_infections": 20
+      },
+      "percent_agreement": 1.0,
+      "conf_min": 0.379278,
+      "conf_max": 0.379278,
+      "conf_spread": 0.0
+    }
+  ]
+}

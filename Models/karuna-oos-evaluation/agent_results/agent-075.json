@@ -1,0 +1,76 @@
+{
+  "agent_id": "agent-075",
+  "task": "Statistical Validation (reconciliation of agent-066..074) + owner of consolidated final deliverable metrics.json",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:23:10Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "Division coverage: 6 of 9 statistics-division reports exist - agent-067, agent-068, agent-069, agent-070, agent-073, agent-074. MISSING: agent-066, agent-071, agent-072 (no files in agent_results/). Whatever those assignments were, they are unreconciled and their numbers appear nowhere; metrics.json covers their likely scope (calibration via agent-057, significance via agent-074) from verified sources.",
+    "False-reassurance rate: all sources agree on the point estimate 10/33 = 0.30303 (agent-067, agent-068, agent-073, agent-057; independently recomputed by agent-075 from predictions.jsonl). CIs differ by method, not by contradiction: Wilson 95% [0.17376, 0.47338] (agent-067, verified) vs bootstrap percentile [0.1515, 0.4545] (agent-068, B=10000 seed 42). OOD arm 8/31 = 0.25806, Wilson [0.13702, 0.43246] (verified).",
+    "Class distribution: every report and my recompute agree exactly - Healthy 10, Dermatitis 9, ringworm 5, Hypersensitivity 5, Fungal_infections 3, demodicosis 1; OOD arm Healthy 8. Chi-square vs uniform: overall chi2=10.8182 p=0.0551, OOD chi2=8.6774 p=0.1226 (agent-073 metrics block reproduced to full float precision; both non-significant, both underpowered).",
+    "Flip rates: agent-068 (bootstrap) and agent-074 (binomial+Wilson) report identical point estimates for downscale-32 (23/33=0.697), downscale-64 (21/33=0.6364), gaussian-blur (19/33=0.5758); CIs differ only by method. Spot-verified against robustness_*.json reports (all 20 transform reports' overall flip rates match agent-074's table exactly).",
+    "ECE: no statistics-division agent reported ECE (066/071/072 missing). The error-analysis division's agent-057 owns calibration: binary (diseased vs called-Healthy) 10-bin ECE=0.367049, MCE=0.726495 - reproduced EXACTLY by agent-075 from predictions.jsonl (a 15-bin variant gives 0.3745). Aggregate calibration is inverted: wrong Healthy calls mean conf 0.6406 > correct disease calls 0.5635.",
+    "Latency: agent-070's pooled contended stats (n=660: mean 472.629, p50 474.596, p90 729.234, p95 794.415, p99 932.829, min 41.605, max 1647.811, std 210.682, per-file means 224.581-575.262) reproduced EXACTLY by agent-075 from predictions_agent-011..030.jsonl using linear-interpolation percentiles. Uncontended smoke (n=33, mean 29.918, p50 23.235) verified from evidence/smoke_predictions.jsonl; smoke predictions also match canonical labels/confs exactly. Contended p50 is ~20.4x uncontended - contention artifact, not model latency.",
+    "Determinism/evaluator agreement: agent-069 (Fleiss kappa=1.0, 100% per-image agreement, conf spread 0.0, P_e=0.221304 - verified) and agent-067 (3-run sample) confirmed. agent-075 independently recompared all 20 wave-1 files PLUS predictions_agent-085-rerun.jsonl vs canonical predictions.jsonl: 0 label mismatches, 0 conf diffs across all 21 files.",
+    "CONTRADICTIONS FOUND (all minor, none affect headline numbers): (1) agent-069 prose claims 'all 20 files have identical SHA-256 hashes' while its own metric says distinct_sha256=20 - file bytes DO differ (latency_ms varies); prediction content is identical, conclusion unaffected. (2) agent-073 findings prose misstates per-class confidence means (Dermatitis '0.699', Healthy '0.615', ringworm '0.591') vs its own metrics block (0.679603, 0.640648, 0.600783) - the metrics block is exact; the prose numbers are stale/rounding errors. (3) agent-068 flagged KARUNA-OOS-0032 eval_arm='OOD' in predictions.jsonl but null/'unknown' in wave-2 robustness per_image blocks - confirmed via robustness_jpeg-q10.json ('unknown_arm': 1 flip); wave-2 OOD flip denominators vary 30-31 as a result.",
+    "metrics.json written: sections official_oos (in-dist n=2 with caveat, binary diseased-detection with dual-method CIs, class distribution), determinism (20/20 identical), latency (contended upper bound vs uncontended deployable reference p50 23.235 / p95 67.737 ms), robustness summary (top transforms + Bonferroni + power caveat), calibration summary (ECE/MCE with n=2 multiclass caveat), evaluator-agreement summary. Every figure carries a named source artifact."
+  ],
+  "metrics": {
+    "reports_expected": 9,
+    "reports_present": ["agent-067", "agent-068", "agent-069", "agent-070", "agent-073", "agent-074"],
+    "reports_missing": ["agent-066", "agent-071", "agent-072"],
+    "recomputed_from_canonical": {
+      "false_reassurance_count": 10,
+      "false_reassurance_rate": 0.30303,
+      "false_reassurance_wilson95": [0.17376, 0.47338],
+      "disease_detection_rate": 0.69697,
+      "disease_detection_wilson95": [0.5266, 0.8262],
+      "ood_false_reassurance": [8, 31, 0.25806],
+      "in_dist_accuracy": 0.0,
+      "top1_distribution": {"Healthy": 10, "Dermatitis": 9, "ringworm": 5, "Hypersensitivity": 5, "Fungal_infections": 3, "demodicosis": 1},
+      "chi2_overall": {"chi2": 10.8182, "p": 0.055106},
+      "chi2_ood": {"chi2": 8.6774, "p": 0.122643},
+      "ece_binary_10bin": 0.367049,
+      "mce_binary_10bin": 0.726495,
+      "ece_binary_15bin": 0.3745,
+      "mean_top1_conf": 0.586907,
+      "contended_latency_mean_ms": 472.629,
+      "uncontended_latency_p50_ms": 23.235,
+      "determinism_files_compared": 21,
+      "determinism_mismatches": 0
+    },
+    "cross_report_agreement": {
+      "false_reassurance_point_estimate": "agree (067/068/073/057/075)",
+      "class_distribution": "agree exactly (all)",
+      "flip_rate_point_estimates": "agree exactly (068 vs 074 vs robustness_*.json)",
+      "latency": "agree exactly (070 vs 075 recompute)",
+      "ece": "agree exactly (057 vs 075 recompute)",
+      "ci_methods_noted": "Wilson (067/074) vs bootstrap percentile (068) - overlapping intervals, no contradiction"
+    },
+    "contradictions": [
+      "agent-069 prose 'identical SHA-256 hashes' vs own metric distinct_sha256=20 (file bytes differ via latency_ms; predictions identical)",
+      "agent-073 prose confidence means (0.699/0.615/0.591) vs its exact metrics block (0.679603/0.640648/0.600783)",
+      "KARUNA-OOS-0032 eval_arm 'OOD' (predictions.jsonl) vs null/'unknown' in wave-2 robustness per_image blocks (agent-068; confirmed)"
+    ],
+    "deliverable": "metrics.json (written, 6 sections, all figures source-attributed)"
+  },
+  "failures": [],
+  "evidence": [
+    "predictions.jsonl (canonical baseline; all reconciliation recomputes)",
+    "metrics.json (final consolidated deliverable written by this agent)",
+    "agent_results/agent-067.json", "agent_results/agent-068.json", "agent_results/agent-069.json",
+    "agent_results/agent-070.json", "agent_results/agent-073.json", "agent_results/agent-074.json",
+    "agent_results/agent-057.json (calibration source)",
+    "agent_results/predictions_agent-011..030.jsonl (20 determinism runs) + predictions_agent-085-rerun.jsonl",
+    "agent_results/robustness_*.json (20 transform reports)",
+    "evidence/smoke_predictions.jsonl (uncontended reference)"
+  ],
+  "confidence": 0.92,
+  "limitations": [
+    "agent-066, agent-071, agent-072 reports are missing; their assigned analyses (if distinct from what 067-074 and 057 covered) could not be reconciled.",
+    "Standard multiclass top-1 ECE is uncomputable: only 2/33 images have skin-class ground truth; calibration is reported on the binary diseased-detection meta-task instead.",
+    "n=33 (in-dist n=2): all CIs are wide and tests underpowered; reconciled numbers describe this fixed 33-image set, not generalization to new OOS populations.",
+    "Reconciliation verified arithmetic and cross-artifact consistency; it did not re-run the model, so a systematic pipeline bug shared by all runs would remain invisible.",
+    "The 20 determinism runs are executions of one fixed stack; determinism under different hardware/versions is not established."
+  ]
+}

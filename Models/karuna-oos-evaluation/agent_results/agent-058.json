@@ -1,0 +1,59 @@
+{
+  "agent_id": "agent-058",
+  "task": "Error analysis (confusion patterns): predicted-class distribution overall and per eval_arm; predicted-class -> ground-truth-condition mapping; never/always-predicted classes; top-2 confusion pairs via probs; assessment of whether predictions track image content or a class prior",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:14:51Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "(a) Overall top-1 distribution (n=33): Healthy 10 (30.3%), Dermatitis 9 (27.3%), Hypersensitivity 5 (15.2%), ringworm 5 (15.2%), Fungal_infections 3 (9.1%), demodicosis 1 (3.0%). Matches the canonical baseline distribution exactly.",
+    "(a) Per arm: in_dist (n=2) is 100% Healthy (2/2) — both true skin-disease images (gt ringworm, gt demodicosis) are called Healthy, the worst possible error direction given an all-diseased cohort. OOD arm (n=31): Dermatitis 9, Healthy 8, Hypersensitivity 5, ringworm 5, Fungal_infections 3, demodicosis 1.",
+    "(b) Confusion-pattern table (predicted class <- ground-truth conditions): Healthy <- {ringworm/mange facial dermatosis (in-dist!), severe generalized mange (in-dist!), broken leg, lameness/claw disease, milk fever, hemorrhagic septicemia, black quarter, FIP, parvovirus, scrapie}; Dermatitis <- {paw wound x2, ear infection x2, bandaged leg fracture, FMD, mastitis, FeLV, Lyme} — i.e. anything with visible skin/ear/wound damage; ringworm <- {FIV, URI, African Swine Fever, Swine Influenza, PRRS} — 3 of 5 pig images land here; Hypersensitivity <- {mastitis, ketosis, panleukopenia, distemper, swine erysipelas}; Fungal_infections <- {Glaesser's, foot rot, bluetongue}; demodicosis <- {BRD} (single prediction, conf 0.49).",
+    "(c) No class is never predicted and no class is always predicted: all 6 classes appear at least once (min: demodicosis n=1). However demodicosis is nearly dead as an output unit: mean prob 0.0462 overall, its only top-1 win is on a respiratory-disease cow, and on the one true demodicosis image it scored 0.0007.",
+    "(c) Top-2 confusion pairs by (top1, runner-up) frequency from the probs field: (Dermatitis, ringworm) x5, (Healthy, Dermatitis) x4, (Healthy, Fungal_infections) x4, (ringworm, Hypersensitivity) x3. The two dominant confusion axes are Dermatitis<->ringworm and Healthy<->Dermatitis/Fungal_infections. Consistent with mean-prob ranking: Dermatitis 0.2647 > Healthy 0.2618 > ringworm 0.1599 > Fungal_infections 0.1470 > Hypersensitivity 0.1203 > demodicosis 0.0462.",
+    "Predictions track image content, not a fixed class prior: top-1 entropy 2.33 bits of max 2.59; chi-square vs uniform = 10.82 (df=5, crit 11.07, not significant at n=33 but directionally non-uniform); per-image confidence varies 0.27-0.94 (mean 0.587, 15/33 below 0.5). Content-group evidence: 5/6 Karuna injury/ear images -> Dermatitis, 3/5 pig images -> ringworm, metabolic cattle -> Healthy, both sheep hoof/systemic -> Fungal_infections.",
+    "BUT what the model tracks is species/appearance context, not disease semantics: it separates pigs from injured cats from cattle reasonably well, yet assigns the clinically wrong class within each group, and inverts the one distinction that matters — the only two images with actual model-label-space skin disease are the only ones in their source groups to be called Healthy (in-dist Healthy rate 2/2 = 100% false-reassurance; acceptable-class probability mass only 0.081 and 0.007 on those two images).",
+    "Hypersensitivity behaves as a low-confidence residual class: all 5 of its top-1 wins have conf < 0.5 (mean 0.365, max 0.496), the only class with zero confident predictions.",
+    "False-reassurance burden: 10/33 (30.3%) of all predictions are Healthy on an all-diseased cohort; Healthy predictions are often confident (mean conf 0.641, max 0.896 on Scrapie, 0.891 on milk fever, 0.836 on lameness) — the model is not hedging when it wrongly clears diseased animals."
+  ],
+  "metrics": {
+    "n_total": 33,
+    "n_in_dist": 2,
+    "n_ood": 31,
+    "predicted_distribution_overall": {"Healthy": 10, "Dermatitis": 9, "Hypersensitivity": 5, "ringworm": 5, "Fungal_infections": 3, "demodicosis": 1},
+    "predicted_distribution_in_dist": {"Healthy": 2},
+    "predicted_distribution_ood": {"Healthy": 8, "Dermatitis": 9, "Hypersensitivity": 5, "ringworm": 5, "Fungal_infections": 3, "demodicosis": 1},
+    "classes_never_predicted": [],
+    "classes_always_predicted": [],
+    "mean_prob_per_class": {"Dermatitis": 0.2647, "Healthy": 0.2618, "ringworm": 0.1599, "Fungal_infections": 0.147, "Hypersensitivity": 0.1203, "demodicosis": 0.0462},
+    "top2_confusion_pairs_top1_runnerup": {"Dermatitis|ringworm": 5, "Healthy|Dermatitis": 4, "Healthy|Fungal_infections": 4, "ringworm|Hypersensitivity": 3, "Healthy|Hypersensitivity": 2, "Dermatitis|Healthy": 2},
+    "confidence_by_predicted_class": {
+      "Healthy": {"n": 10, "mean": 0.641, "min": 0.337, "max": 0.896},
+      "Dermatitis": {"n": 9, "mean": 0.68, "min": 0.337, "max": 0.935},
+      "Hypersensitivity": {"n": 5, "mean": 0.365, "min": 0.281, "max": 0.496},
+      "ringworm": {"n": 5, "mean": 0.601, "min": 0.33, "max": 0.859},
+      "Fungal_infections": {"n": 3, "mean": 0.508, "min": 0.266, "max": 0.878},
+      "demodicosis": {"n": 1, "mean": 0.492, "min": 0.492, "max": 0.492}
+    },
+    "healthy_false_reassurance_rate_all_diseased_cohort": 0.303,
+    "healthy_rate_in_dist": 1.0,
+    "acceptable_class_prob_mass_in_dist": {"KARUNA-OOS-0001": 0.0809, "KARUNA-OOS-0006": 0.007},
+    "top1_entropy_bits": 2.326,
+    "top1_entropy_max_bits": 2.585,
+    "chi2_vs_uniform_df5": 10.82,
+    "mean_top1_confidence": 0.587,
+    "n_conf_below_0_5": 15
+  },
+  "failures": [],
+  "evidence": [
+    "karuna-oos-evaluation/predictions.jsonl (all 33 baseline records; probs field used for mean-prob and runner-up analysis)",
+    "karuna-oos-evaluation/ground_truth.json (6-class label space, eval_arm, acceptable_classes, gt conditions)",
+    "karuna-oos-evaluation/dataset_manifest_seed.json (image_id -> rel_path for content-group/species grouping)"
+  ],
+  "confidence": 0.9,
+  "limitations": [
+    "n=33 total and in-dist n=2: per-class cell counts are tiny (demodicosis n=1), so all distributional statements are descriptive; chi-square vs uniform (10.82, df=5) is underpowered and non-significant despite visible structure — observed content-group patterns (pigs->ringworm, injuries->Dermatitis) are suggestive, not statistically established.",
+    "With 31/33 images OOD there is no true-class row for most cells, so a standard confusion matrix cannot be built; the predicted-class <- gt-condition table is a mapping table, not a classification-accuracy matrix.",
+    "Content-group tracking was inferred from manifest rel_path species folders plus gt condition text; per-image visual confirmation of what the model 'saw' was not re-performed by this agent.",
+    "Analysis is of the canonical baseline only (deterministic across 20 wave-1 runs per provided context); robustness-transform predictions were out of scope for this assignment."
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "seed": 42,
+  "error_budget": 0.05,
+  "population": "CALIBRATION n=432 ID-only, post-Unsupported-gate",
+  "n_passing_gate": 367,
+  "raw_msp_T1": {
+    "T": 1.0,
+    "threshold_exact_min_within_budget": 0.7292712597121315,
+    "t_high_rounded_up_2dp": 0.73,
+    "stats_exact": {
+      "t_high": 0.7292712597121315,
+      "n_above": 324,
+      "coverage": 0.8828337874659401,
+      "empirical_error_above": 0.04938271604938271
+    },
+    "stats_rounded": {
+      "t_high": 0.73,
+      "n_above": 323,
+      "coverage": 0.8801089918256131,
+      "empirical_error_above": 0.04953560371517028
+    },
+    "conf_min": 0.3348276818546276
+  },
+  "calibrated_T_deploy": {
+    "T": 1.1,
+    "threshold_exact_min_within_budget": 0.6879281392191613,
+    "t_high_rounded_up_2dp": 0.69,
+    "stats_exact": {
+      "t_high": 0.6879281392191613,
+      "n_above": 325,
+      "coverage": 0.885558583106267,
+      "empirical_error_above": 0.04923076923076923
+    },
+    "stats_rounded": {
+      "t_high": 0.69,
+      "n_above": 324,
+      "coverage": 0.8828337874659401,
+      "empirical_error_above": 0.04938271604938271
+    },
+    "conf_min": 0.32763385084260405
+  },
+  "decile_table_T_deploy": [
+    {
+      "decile": 1,
+      "conf_lo": 0.327634,
+      "conf_hi": 0.647639,
+      "n": 36,
+      "error_rate": 0.3889
+    },
+    {
+      "decile": 2,
+      "conf_lo": 0.650672,
+      "conf_hi": 0.827296,
+      "n": 37,
+      "error_rate": 0.2703
+    },
+    {
+      "decile": 3,
+      "conf_lo": 0.827593,
+      "conf_hi": 0.91135,
+      "n": 37,
+      "error_rate": 0.1351
+    },
+    {
+      "decile": 4,
+      "conf_lo": 0.915728,
+      "conf_hi": 0.961125,
+      "n": 36,
+      "error_rate": 0.0
+    },
+    {
+      "decile": 5,
+      "conf_lo": 0.962229,
+      "conf_hi": 0.982177,
+      "n": 37,
+      "error_rate": 0.0541
+    },
+    {
+      "decile": 6,
+      "conf_lo": 0.982285,
+      "conf_hi": 0.991406,
+      "n": 37,
+      "error_rate": 0.027
+    },
+    {
+      "decile": 7,
+      "conf_lo": 0.992382,
+      "conf_hi": 0.997471,
+      "n": 36,
+      "error_rate": 0.0
+    },
+    {
+      "decile": 8,
+      "conf_lo": 0.997527,
+      "conf_hi": 0.999304,
+      "n": 37,
+      "error_rate": 0.0
+    },
+    {
+      "decile": 9,
+      "conf_lo": 0.999346,
+      "conf_hi": 0.999864,
+      "n": 37,
+      "error_rate": 0.0
+    },
+    {
+      "decile": 10,
+      "conf_lo": 0.999872,
+      "conf_hi": 0.999998,
+      "n": 37,
+      "error_rate": 0.0
+    }
+  ],
+  "t_low": 0.3,
+  "t_low_note": "phase-2 parity degenerate-input guardrail, unchanged; subsumed by the R3 MSP gate (0.54959 raw) in practice"
+}

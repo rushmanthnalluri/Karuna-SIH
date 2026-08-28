@@ -1,0 +1,43 @@
+{
+ "agent_id": "agent-094b",
+ "task": "Team K (Wave 4b): evaluate whether agent-060's min-class Mahalanobis embedding-distance gate (ood/mahalanobis_model.npz + ood/thresholds.json) rejects the 27 documented confident unsupported diagnoses (red_team_report.json: VALID_SKIN_CASE, cal 0.807-0.9998, escalate=false) that the saturated-softmax MSP gate passed; quantify ID cost on 200 stratified CALIBRATION images (seed 42).",
+ "status": "completed",
+ "timestamp": "2026-08-25T15:00:01Z",
+ "samples_evaluated": 463,
+ "findings": [
+  "Pipeline validated: fresh TEMPLATE-SNIPPET extraction reproduces agent-060's stored calibration distance exactly (KARUNA-DS-003024: 58.368249 stored vs 58.368249 fresh). 263 embeddings extracted (230 attack_images + 33 agent-094 legacy-OOS), 0 extraction failures, 250/250 case records joined.",
+  "Catch rate on the 27 confident failures: 5/27 (18.5%) at 63.45 (1% FRR), 11/27 (40.7%) at 57.43 (5% FRR), 12/27 (44.4%) at 54.84 (10% FRR).",
+  "Caught at 5% threshold include the worst Healthy-attractor cases: cat_01 0.9998 (d=88.35), car_01 (89.66), building_01 (73.89), dog_01 0.9989 (68.01), dog painting 0.9944 (68.48), cattle_01 (61.23), scrapie 0.981 (59.89), dog x-ray (58.85), crop_09 ringworm->dermatitis (58.36), Cat-3 (58.23), Dog-2 (57.94). 10% threshold adds only crop_52 fungal->healthy 0.9766 (d=55.94).",
+  "Missed at ALL thresholds (16/27): food_01->Dermatitis 0.9919 (d=52.15), watermarked dog skin 0.9767 (48.28), cat miliary dermatitis (53.12), 6/7 crop/flip cases (45.05-53.65, crops stay on the ID manifold), 6/9 legacy-OOS (45.38-52.92), and the 091 highlight-clip case (40.55 - genuinely ID embedding; needs the quality-gate highlight fix, not OOD).",
+  "Per-family catch at 5%: obvious_ood 5/6, hard_ood_boundary 2/4, legacy_oos_recheck 3/9, uncertainty_band_evasion 1/7, quality_evasion 0/1.",
+  "ID cost confirmed on 200 stratified CALIBRATION images (seed 42, quota Dermatitis 41/Fungal 23/Healthy 32/Hypersensitivity 15/demodicosis 40/ringworm 49): empirical FRR 1.0% / 3.5% / 8.0% at the 1%/5%/10% thresholds - thresholds hold and are mildly conservative (mean d=42.70, p95=56.19).",
+  "Corpus context (fraction of each agent's full attack set rejected at 5%): 089 obvious-OOD 86.7%, 090 boundary 33.3%, 094 legacy 21.2%, 092 crops 10.0%, 093 pipeline 12.5%, 091 quality-evasion 4.2% (correctly low - those are ID images)."
+ ],
+ "metrics": {
+  "embeddings_extracted": 263,
+  "cases_joined": 250,
+  "roster_n": 27,
+  "catch_at_1pct": {"caught": 5, "rate": 0.1852},
+  "catch_at_5pct": {"caught": 11, "rate": 0.4074},
+  "catch_at_10pct": {"caught": 12, "rate": 0.4444},
+  "id_frr_empirical": {"1pct": 0.01, "5pct": 0.035, "10pct": 0.08},
+  "id_distance_stats": {"mean": 42.7, "median": 42.19, "p95": 56.19, "max": 71.34},
+  "sanity_stored_vs_fresh": [58.368249, 58.368249],
+  "caught_ids_5pct": ["cat_01", "dog_01", "cattle_01", "building_01", "car_01", "c1_dog_xray.jpg", "d2_dog_painting.jpg", "crop_09_ringworm_59pct.jpg", "v1_oos_02", "v1_oos_06", "v1_oos_32"],
+  "missed_ids_5pct": ["food_01", "b2_cat_miliary_dermatitis.jpg", "e1_dog_skin_watermarked.jpg", "agent091_base03_Hypersensitivity_bright_edge.png", "crop_30_ringworm_59pct.jpg", "crop_31_Dermatitis_42pct.jpg", "crop_52_Fungal_infections_43pct.jpg", "hflip_06_ringworm.jpg", "rot90_08_ringworm.jpg", "rot90_16_Healthy.jpg", "v1_oos_03", "v1_oos_08", "v1_oos_12", "v1_oos_24", "v1_oos_25", "v1_oos_27"]
+ },
+ "failures": [],
+ "evidence": [
+  "karuna_phase2/red_team/mahalanobis_gate_eval.json (full report: per-case distances, per-family per-threshold catch tables, ID check)",
+  "karuna_phase2/red_team/mahalanobis_gate_eval_distances.npz (263 image keys -> min-class Mahalanobis distance)",
+  "karuna_phase2/red_team/agent094b_mahalanobis_eval.py (reproducible extraction+eval script, seed 42, CPU)",
+  "Inputs: ood/mahalanobis_model.npz, ood/thresholds.json, ood/mahalanobis_calibration_scores.json, red_team/agent-089/090/093/094 results, attack_images/agent091/agent091_results.json, attack_images/agent092/agent092_records.json"
+ ],
+ "confidence": 0.9,
+ "limitations": [
+  "Mahalanobis model was fit on 600 TRAIN_CLEAN embeddings by agent-060; I did not refit it - crops of ID images embed near ID by construction, so uncertainty_band_evasion catches are inherently limited (1/7).",
+  "The 16 missed cases are NOT threshold-tunable: their distances (40.6-53.7) overlap the ID distribution (p90=53.0); lowering the threshold to catch them would blow FRR past 10%.",
+  "Recommendation: YES - integrate as a second, additive OOD layer at the 5% threshold (57.428083, reject if distance > threshold). It catches 40.7% of the documented confident failures - including the five worst Healthy-attractor semantic-OOD cases - at a confirmed 3.5% ID FRR, and its rejections are disjoint from the softmax gates' (it fires exactly where MSP/entropy are saturated-blind). Prefer 5% over 10%: +3.7% absolute catch for +4.5% FRR is a bad trade. It is a partial fix only: the remaining 16/27 (crops, watermark, food, highlight-clip) need the other Wave-4 fixes (highlight-clip/occlusion quality metrics, Healthy-attractor removal, OOD-negative training).",
+  "Holdouts never touched; ID check used CALIBRATION role only (same split agent-061 fit thresholds on - FRR confirmation, not independent validation)."
+ ]
+}

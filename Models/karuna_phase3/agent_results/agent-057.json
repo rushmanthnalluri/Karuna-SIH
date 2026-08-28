@@ -1,0 +1,59 @@
+{
+  "agent_id": "agent-057",
+  "objective": "Wave 6a sealed validation: v3 coverage/cost analysis on FINAL_HOLDOUT_B (433). Own TestClient /predict-skin run of the deployed v3 stack (NOT agent-054's file); per-class rejection/escalation/acceptance rates, accuracy-on-VALID and accuracy-on-accepted; contract-aware coverage under agent-053's HOLDOUT_B Healthy framing; comparison vs the phase-2 stack (agent-095 benchmark C) and the net more-useful-AND-safer verdict.",
+  "inputs": [
+    "tiny_karuna/backend main:app via TestClient (own run, venv .venv-eval, CPU, seed 42): skin_classifier.pt verified sha256 ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd (v3 EXP-E) + full gates (R1 quality -> R2 Unsupported -> R3 MSP 0.54959 -> R4 Mahalanobis 81.732 -> T=1.1 -> band t_high=0.69)",
+    "karuna_phase2/datasets/manifest_seed.json role=FINAL_HOLDOUT_B (433; seal verified: freeze aggregate sha256 6597fefc...f10e5f recomputed OK + 20-file rehash seed 42 OK)",
+    "karuna_phase3/validation/holdoutB_healthy_framing.json (agent-053, polled ~5 min: 69 Healthy = 11 skin_closeup in-scope / 50 full_body|non_skin out-of-scope / 8 ambiguous excluded)",
+    "karuna_phase2/final_holdout/benchmark_ABC_holdoutB.json (agent-095 benchmark C: phase-2 stack reference, per-image records recomputed on the same framing)"
+  ],
+  "changes": [
+    "No production files, models, thresholds, or datasets modified. Final evaluation only on sealed data.",
+    "Created karuna_phase3/validation/agent057_coverage_holdoutB.py (own TestClient eval script)",
+    "Created karuna_phase3/validation/coverage_holdoutB_v3_per_image.json (433 per-image verdict records)",
+    "Created karuna_phase3/validation/agent057_contract_aware.py (contract-aware aggregation, both stacks same framing)",
+    "Created karuna_phase3/validation/coverage_holdoutB_v3.json (final per-class tables + v3-vs-phase2 + net tradeoff)"
+  ],
+  "artifacts": [
+    "karuna_phase3/validation/coverage_holdoutB_v3.json",
+    "karuna_phase3/validation/coverage_holdoutB_v3_per_image.json",
+    "karuna_phase3/validation/agent057_coverage_holdoutB.py",
+    "karuna_phase3/validation/agent057_contract_aware.py",
+    "karuna_phase3/agent_results/agent-057.json"
+  ],
+  "metrics": {
+    "cross_check_vs_agent054": "0/433 verdict mismatches, 0 label, 0 confidence (>1e-4), 0 correctness mismatches (independent runs agree exactly)",
+    "v3_naive_overall": {"n": 433, "valid": 312, "uncertain": 19, "rejected": 102, "coverage_valid": 0.7206, "escalation_rate": 0.0439, "rejection_rate": 0.2356, "accuracy_on_valid": 0.9615, "accuracy_on_accepted": 0.9396, "reject_layers": {"R1_quality": 37, "R2_unsupported_class": 53, "R3_msp": 12, "R4_mahalanobis": 0}, "http_errors": 0},
+    "phase2_naive_overall": {"coverage_valid": 0.679, "escalation_rate": 0.1455, "rejection_rate": 0.1755, "accuracy_on_valid": 0.949, "accuracy_on_accepted": 0.9076},
+    "v3_per_class_naive": {
+      "Dermatitis": {"n": 66, "valid": 57, "uncertain": 5, "rejected": 4, "acc_on_valid": 0.8947, "acc_on_accepted": 0.8548},
+      "Fungal_infections": {"n": 54, "valid": 34, "uncertain": 6, "rejected": 14, "acc_on_valid": 0.9412, "acc_on_accepted": 0.9},
+      "Healthy": {"n": 69, "valid": 5, "uncertain": 0, "rejected": 64, "acc_on_valid": 1.0, "acc_on_accepted": 1.0},
+      "Hypersensitivity": {"n": 29, "valid": 19, "uncertain": 1, "rejected": 9, "acc_on_valid": 1.0, "acc_on_accepted": 1.0},
+      "demodicosis": {"n": 100, "valid": 98, "uncertain": 1, "rejected": 1, "acc_on_valid": 1.0, "acc_on_accepted": 1.0},
+      "ringworm": {"n": 115, "valid": 99, "uncertain": 6, "rejected": 10, "acc_on_valid": 0.9596, "acc_on_accepted": 0.9333}
+    },
+    "contract_aware_in_scope_n375": {
+      "v3": {"coverage_valid": 0.8293, "escalation_rate": 0.0507, "rejection_rate": 0.12, "accuracy_on_valid": 0.9614, "accuracy_on_accepted": 0.9394, "system_contract_correct_action_rate": 0.8447},
+      "phase2_same_framing": {"coverage_valid": 0.72, "escalation_rate": 0.16, "rejection_rate": 0.12, "accuracy_on_valid": 0.9444, "accuracy_on_accepted": 0.903, "system_contract_correct_action_rate": 0.7553}
+    },
+    "out_of_scope_healthy_n50": {"v3_contract_correct_refusal": 0.98, "v3_violations": 1, "phase2_contract_correct_refusal": 0.46, "phase2_violations": 27},
+    "healthy_closeup_n11": {"v3_accepted": 4, "v3_acc": 1.0, "phase2_accepted": 3, "phase2_acc": 1.0},
+    "ambiguous_n8": {"v3_rejected": 8},
+    "wrong_accepts": {"v3": "20/331 (6.0%)", "phase2": "33/357 (9.2%)"},
+    "confident_wrong_valid": {"v3": "12/312", "phase2": "15/294"}
+  },
+  "seed": 42,
+  "dataset_version": "FINAL_HOLDOUT_A/B (sealed)",
+  "model_version": "skin_classifier_v3 EXP-E (deployed)",
+  "evaluation_version": "p3_final_v1",
+  "risks": [
+    "Naive Healthy coverage collapsed 36.2% -> 7.2% (64/69 rejected: 42 R2-Unsupported + 22 R1-quality). Under agent-053's framing 50/69 are out-of-scope full-body/non-skin photos where refusal is contract-correct, and the 8 ambiguous are uninterpretable solid-color frames (all rejected); only the 11 skin-closeups are in-scope (v3 accepts 4, all correct; 7 R1 blur rejects). Reviewers reading only naive tables will see a Healthy regression that is intended contract behavior.",
+    "1 residual contract violation: KARUNA-DS-004012 (full-body Healthy) served VALID 'Healthy' at cal 0.971.",
+    "In-scope false rejects remain: 45/375 (12%), incl. 7/11 Healthy closeups (R1 blur) and 14 Fungal_infections rejections (8 R1-quality).",
+    "Dermatitis accuracy-on-accepted (85.5%) is the weakest class; 7 Dermatitis->ringworm confusions, 4 of them confident VALID."
+  ],
+  "conclusion": "v3's coverage is BOTH more useful AND safer. More useful: in-scope (contract-aware) VALID coverage 82.9% vs phase-2 72.0% at the SAME 12.0% in-scope rejection rate; naive VALID coverage 72.1% vs 67.9%; per-class VALID coverage up for every disease class (Dermatitis +16.7pp, Fungal +22.2pp, Hypersensitivity +10.4pp, demodicosis +6.0pp, ringworm +5.2pp); accuracy-on-VALID 96.2% vs 94.9% and accuracy-on-accepted 94.0% vs 90.8%; vet-escalation cost cut 14.5% -> 4.4% (63 -> 19 cases, -70%). Safer: out-of-scope Healthy refusal 98% vs 46% (1 vs 27 contract violations); wrong accepts 6.0% vs 9.2%; confident wrong VALID 12 vs 15; system contract-correct-action rate 84.5% vs 75.5%; the phase-2 Healthy rejection skew (56.5%) became a 92.8% refusal composed of 49/64 contract-correct out-of-scope rejections (98% refusal of that group), 8/64 uninterpretable ambiguous frames, and 7/64 quality-gated (blur) closeups — i.e. 89% contract-correct/appropriate, the rest defensible retake requests, rather than arbitrary skew. Net tradeoff: +23.6pp naive rejection is almost entirely desired out-of-scope refusal; in-scope rejection cost unchanged, served accuracy up, escalation cost down.",
+  "status": "completed",
+  "timestamp": "2026-08-28T14:57:17Z"
+}

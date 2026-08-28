@@ -1,0 +1,76 @@
+{
+  "agent_id": "agent-095",
+  "task": "Team L independent final evaluation: Benchmark A (v1 original, offline) vs B (v2 raw checkpoint, offline, no gates) vs C (full production stack via FastAPI TestClient /predict-skin: quality gate + MSP-OOD + Mahalanobis-OOD + temperature T=1.2573781426917823 + UNCERTAIN band t_high=0.80) on FINAL_HOLDOUT_B (433 sealed dataset test images). Per-benchmark top1/macroF1/weightedF1/per-class P-R-F1/confusion; for C additionally coverage, accuracy-on-accepted, rejection breakdown, per-class coverage.",
+  "status": "completed",
+  "timestamp": "2026-08-25T15:52:36Z",
+  "samples_evaluated": 433,
+  "findings": [
+    "B (v2 raw) beats A (v1 original) on every aggregate metric on the sealed 433: top1 0.8776 vs 0.8568 (+2.08 pts), macroF1 0.8462 vs 0.8208, weightedF1 0.8752 vs 0.8501. B >= A on per-class F1 for 5/6 classes (Fungal_infections +0.083, Dermatitis +0.021, Hypersensitivity +0.012, demodicosis +0.015, ringworm +0.038); only Healthy dips (F1 0.892 vs 0.908; recall 0.957 vs 1.000).",
+    "B holdout-B top1 0.8776 / macroF1 0.8462 vs EXP-007 VALIDATION 0.8949 / 0.8799: a modest -1.7 pt top1 / -3.4 pt macroF1 generalization gap on the truly unseen split; no evidence of holdout leakage, degradation is within a plausible split-to-split range.",
+    "C (production stack) accepted-with-prediction 357/433 (82.4%): verdicts VALID_SKIN_CASE 294 (coverage 0.6790), UNCERTAIN/escalated 63 (14.5%), rejected 76 (17.6%: 37 LOW_IMAGE_QUALITY, 16 MSP-OOD, 23 Mahalanobis-OOD). Zero HTTP errors across 433 requests.",
+    "C accuracy-on-VALID_SKIN_CASE = 0.9490 (15 errors in 294) vs B raw 0.8776 overall: the gates + band lift accepted-case accuracy by +7.1 pts at the cost of coverage. On all predicted (VALID+UNCERTAIN) top1 = 0.9076, macroF1 = 0.8869. System-level accuracy with rejections counted as errors = 0.7483.",
+    "UNCERTAIN band works as designed on holdout: best-guess accuracy inside the band is 0.7143 (45/63) vs 0.9490 on VALID — the escalated slice is genuinely the hard slice.",
+    "Rejection cost is real: the raw v2 model would have classified 73.7% (56/76) of the rejected in-distribution holdout images correctly. Rejections are heavily class-skewed: Healthy coverage is only 0.362 (39/69 rejected: 22 quality + 17 OOD) and Fungal_infections 0.407, vs demodicosis 0.92 and ringworm 0.809. Quality-gate failures concentrate on Healthy (22 of 37 LOW_IMAGE_QUALITY; BLUR is the top failed check, 30/433).",
+    "Residual risk: 15 confident errors remain (VALID_SKIN_CASE but wrong), worst at calibrated conf 0.967 (Fungal_infections -> Healthy). This is the in-distribution counterpart of the red-team confident-error class.",
+    "Cross-checks passed: deployed tiny_karuna/backend/models/skin_classifier.pt sha256 == frozen v2 sha256 (f1206e0f...77ed8d); C predictions identical to offline B on all 357 accepted cases (0 mismatches), confirming the endpoint serves the frozen checkpoint with no preprocessing drift."
+  ],
+  "metrics": {
+    "A_v1_offline": {
+      "top1_accuracy": 0.856813,
+      "macro_f1": 0.82083,
+      "weighted_f1": 0.850066
+    },
+    "B_v2_raw_offline": {
+      "top1_accuracy": 0.877598,
+      "macro_f1": 0.846235,
+      "weighted_f1": 0.875232
+    },
+    "C_production_stack": {
+      "coverage_valid_skin_case": 0.678984,
+      "uncertain_escalation_rate": 0.145497,
+      "rejection_rate": 0.17552,
+      "accuracy_on_valid_skin_case": 0.94898,
+      "accuracy_on_all_predicted": 0.907563,
+      "macro_f1_on_predicted": 0.886891,
+      "weighted_f1_on_predicted": 0.906537,
+      "system_accuracy_all433_rejected_counted_wrong": 0.748268,
+      "uncertain_band_best_guess_accuracy": 0.714286,
+      "rejection_breakdown": {
+        "LOW_IMAGE_QUALITY": 37,
+        "UNSUPPORTED_INPUT_OOD_MSP": 16,
+        "UNSUPPORTED_INPUT_OOD_MAHALANOBIS": 23,
+        "http_errors": 0
+      },
+      "per_class_coverage_valid": {
+        "Dermatitis": 0.69697,
+        "Fungal_infections": 0.407407,
+        "Healthy": 0.362319,
+        "Hypersensitivity": 0.551724,
+        "demodicosis": 0.92,
+        "ringworm": 0.808696
+      },
+      "confident_errors_valid_but_wrong": 15
+    },
+    "reference_points": {
+      "exp007_validation_top1": 0.8949,
+      "exp007_validation_macroF1": 0.8799,
+      "B_holdout_minus_validation_top1": -0.017302,
+      "B_holdout_minus_validation_macroF1": -0.033665
+    }
+  },
+  "failures": [],
+  "evidence": [
+    "D:/Karuna_Full_Project/Models/karuna_phase2/final_holdout/benchmark_ABC_holdoutB.json (full per-benchmark metrics, confusion matrices, rejection breakdown, per-class coverage, per-image records for all 433)",
+    "Eval script (temp, outside repo): C:/Users/Public/tmp_agent095/eval_ABC_holdoutB.py; seed 42, CPU, torch/np/random seeded, model.eval(), torch.no_grad",
+    "Manifest: karuna_phase2/datasets/manifest_seed.json role=FINAL_HOLDOUT_B, n=433, freeze hash 6597fefc... (FREEZE_B.json); class dist ringworm 115 / demodicosis 100 / Healthy 69 / Dermatitis 66 / Fungal_infections 54 / Hypersensitivity 29; all 433 files present on disk",
+    "Model hashes: A skin_classifier_v1_original.pt sha256 90655371...0db; B skin_classifier_v2.pt sha256 f1206e0f...77ed8d == deployed tiny_karuna/backend/models/skin_classifier.pt",
+    "Metrics recomputed independently from the artifact's per-image records (accuracy/macroF1 match stored values to 1e-6)"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "A and B were run offline with the same PIL decode as production (EXIF transpose + RGB) but without the API wire path; C-vs-B zero-mismatch cross-check shows this introduces no drift for C's accepted set.",
+    "C aggregate metrics (top1/macroF1/per-class/confusion) are computed on the 357 predicted cases only, since rejected cases carry no label; system-level accuracy (0.7483, rejections counted wrong) is reported alongside to make A/B/C comparable.",
+    "Holdout_B is an in-distribution dataset split (kaggle dogs-skin-diseases test/); these numbers do not measure OOD robustness — the OOD rejections observed here are false rejections of in-distribution images by construction.",
+    "Single deterministic pass (seed 42, CPU); no variance estimate. Metrics depend on frozen thresholds as deployed — per protocol, none were adjusted."
+  ]
+}

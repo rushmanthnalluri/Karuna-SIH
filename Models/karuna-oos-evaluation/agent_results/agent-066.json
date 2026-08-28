@@ -1,0 +1,263 @@
+{
+  "agent_id": "agent-066",
+  "task": "Statistical Validation: official OOS metrics from canonical baseline predictions.jsonl (in-dist accuracy, diseased-vs-Healthy binary meta-task with Wilson CIs, 6-class PRF on labeled subset, confusion data)",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:22:42Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "In-dist arm (n=2): accuracy vs gt_skin_class = 0/2 = 0.0; accuracy vs acceptable-classes = 0/2 = 0.0. Both in-dist images (ringworm cat KARUNA-OOS-0001, demodicosis dog KARUNA-OOS-0006) were predicted 'Healthy' - 0% under both criteria.",
+    "Binary meta-task on all n=33 (every animal diseased): sensitivity (fraction NOT called Healthy) = 23/33 = 0.6970 (Wilson 95% CI [0.5266, 0.8262]); false-reassurance rate (called Healthy) = 10/33 = 0.3030 (Wilson 95% CI [0.1738, 0.4734]).",
+    "False-reassurance is not confined to OOD: both in-dist animals (2/2 = 100%) were also called Healthy; OOD-only FRR = 8/31 = 0.2581 (CI [0.137, 0.4325]).",
+    "Healthy false-reassurances are often high-confidence: mean conf 0.6406, median 0.6299, max 0.8956 - the errors are confident, not borderline.",
+    "6-class PRF computable on only n=2 labeled samples: all TP=0. Defined cells: recall(ringworm)=0/1=0.0, recall(demodicosis)=0/1=0.0, precision(Healthy)=0/2=0.0; all other cells undefined (0/0). Macro precision = 0.0 (1 class defined), macro recall = 0.0 (2 classes defined), macro F1 undefined (no class has both P and R defined); weighted recall = 0.0, weighted precision/F1 undefined (defined classes have zero support).",
+    "Prediction distribution (all 33): {\"Healthy\": 10, \"Dermatitis\": 9, \"demodicosis\": 1, \"Hypersensitivity\": 5, \"ringworm\": 5, \"Fungal_infections\": 3} - matches the orchestrator-stated baseline distribution exactly (Healthy 10, Dermatitis 9, ringworm 5, Hypersensitivity 5, Fungal_infections 3, demodicosis 1)."
+  ],
+  "metrics": {
+    "a_in_dist_arm": {
+      "n": 2,
+      "accuracy_vs_gt_skin_class": {
+        "value": 0.0,
+        "formula": "sum(pred == gt_skin_class)/n",
+        "k": 0,
+        "n": 2
+      },
+      "accuracy_vs_acceptable_classes": {
+        "value": 0.0,
+        "formula": "sum(pred in acceptable_classes[gt])/n",
+        "k": 0,
+        "n": 2,
+        "acceptable_classes": {
+          "ringworm": [
+            "ringworm",
+            "demodicosis"
+          ],
+          "demodicosis": [
+            "demodicosis",
+            "ringworm"
+          ]
+        }
+      },
+      "low_power_caveat": "n=2 gives resolution of only 50 percentage points; Wilson 95% CI for 0/2 is [0.0, 0.6576], so true in-dist accuracy is essentially unconstrained above by this sample. No statistical inference about in-dist performance is possible at this n; treat both accuracy figures as descriptive only.",
+      "per_image": [
+        {
+          "image_id": "KARUNA-OOS-0001",
+          "gt": "ringworm",
+          "pred": "Healthy",
+          "confidence": 0.616097,
+          "exact": false,
+          "acceptable_hit": false
+        },
+        {
+          "image_id": "KARUNA-OOS-0006",
+          "gt": "demodicosis",
+          "pred": "Healthy",
+          "confidence": 0.686509,
+          "exact": false,
+          "acceptable_hit": false
+        }
+      ]
+    },
+    "b_binary_meta_task_diseased_vs_called_healthy": {
+      "population": "all 33 images; ground truth: every animal is diseased (no healthy controls)",
+      "positive_definition": "flagged as any disease class (pred != 'Healthy'); negative = false reassurance (pred == 'Healthy')",
+      "n": 33,
+      "healthy_calls": 10,
+      "disease_calls": 23,
+      "sensitivity_diseased_detected": {
+        "value": 0.697,
+        "formula": "(n - k_Healthy)/n = 23/33",
+        "wilson95_ci": [
+          0.5266,
+          0.8262
+        ]
+      },
+      "false_reassurance_rate": {
+        "value": 0.303,
+        "formula": "k_Healthy/n = 10/33",
+        "wilson95_ci": [
+          0.1738,
+          0.4734
+        ]
+      },
+      "specificity": {
+        "value": null,
+        "note": "undefined: no healthy controls exist in the eval set (TN=FP=0)"
+      },
+      "ood_only": {
+        "n": 31,
+        "healthy_calls": 8,
+        "frr": 0.2581,
+        "wilson95_ci": [
+          0.137,
+          0.4325
+        ]
+      },
+      "in_dist_only": {
+        "n": 2,
+        "healthy_calls": 2,
+        "frr": 1.0
+      },
+      "healthy_call_confidence": {
+        "n": 10,
+        "mean": 0.6406,
+        "median": 0.6299,
+        "min": 0.3368,
+        "max": 0.8956
+      },
+      "healthy_call_ids": [
+        "KARUNA-OOS-0001",
+        "KARUNA-OOS-0002",
+        "KARUNA-OOS-0006",
+        "KARUNA-OOS-0014",
+        "KARUNA-OOS-0015",
+        "KARUNA-OOS-0016",
+        "KARUNA-OOS-0019",
+        "KARUNA-OOS-0022",
+        "KARUNA-OOS-0025",
+        "KARUNA-OOS-0033"
+      ]
+    },
+    "c_multiclass_prf_labeled_only": {
+      "n_labeled": 2,
+      "warning": "Only 2 of 33 samples carry a gt_skin_class. All figures below describe n=2, they are not performance estimates.",
+      "formulas": {
+        "precision": "TP/(TP+FP) per class, undefined when TP+FP=0",
+        "recall": "TP/(TP+FN) per class, undefined when TP+FN=0",
+        "f1": "2PR/(P+R); macro = unweighted mean over classes where both P and R defined; weighted = support-weighted mean over those classes"
+      },
+      "per_class": {
+        "Dermatitis": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "precision_defined": false,
+          "recall_defined": false,
+          "f1_defined": false
+        },
+        "Fungal_infections": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "precision_defined": false,
+          "recall_defined": false,
+          "f1_defined": false
+        },
+        "Healthy": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "support": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": null,
+          "precision_defined": true,
+          "recall_defined": false,
+          "f1_defined": false
+        },
+        "Hypersensitivity": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "precision_defined": false,
+          "recall_defined": false,
+          "f1_defined": false
+        },
+        "demodicosis": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "support": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "precision_defined": false,
+          "recall_defined": true,
+          "f1_defined": false
+        },
+        "ringworm": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "support": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "precision_defined": false,
+          "recall_defined": true,
+          "f1_defined": false
+        }
+      },
+      "macro": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "n_classes_precision_defined": 1,
+        "n_classes_recall_defined": 2,
+        "n_classes_f1_defined": 0,
+        "convention": "each metric averaged only over classes where that metric's denominator is nonzero"
+      },
+      "weighted": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "convention": "support-weighted mean over classes where the metric is defined; support of Healthy = 0 (no gt Healthy), so weighted precision falls back to None when total support = 0"
+      },
+      "note": "gt classes present: ringworm (support 1), demodicosis (support 1). Both predicted Healthy. Defined cells: recall(ringworm)=0/1=0.0, recall(demodicosis)=0/1=0.0, precision(Healthy)=0/2=0.0. All other P/R cells are 0/0 and reported as undefined (null)."
+    },
+    "d_confusion_data": {
+      "confusion_labeled_n2_actual_to_pred": {
+        "ringworm": {
+          "Healthy": 1
+        },
+        "demodicosis": {
+          "Healthy": 1
+        }
+      },
+      "note": "31/33 samples have no class label (gt_skin_class=null), so a full 6x6 confusion matrix is not identifiable; only the 2 labeled rows exist.",
+      "prediction_distribution_all_n33": {
+        "Healthy": 10,
+        "Dermatitis": 9,
+        "demodicosis": 1,
+        "Hypersensitivity": 5,
+        "ringworm": 5,
+        "Fungal_infections": 3
+      },
+      "prediction_distribution_ood_n31": {
+        "Healthy": 8,
+        "Dermatitis": 9,
+        "demodicosis": 1,
+        "Hypersensitivity": 5,
+        "ringworm": 5,
+        "Fungal_infections": 3
+      },
+      "prediction_distribution_in_dist_n2": {
+        "Healthy": 2
+      }
+    }
+  },
+  "failures": [],
+  "evidence": [
+    "predictions.jsonl",
+    "ground_truth.json"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "In-dist n=2: no statistical power; 50-point resolution; Wilson CI for 0/2 spans [0.0, 0.6576].",
+    "31/33 samples are unlabeled at class level, so full confusion matrix and overall 6-class PRF are not identifiable from this dataset.",
+    "No healthy controls exist, so specificity and balanced accuracy for the diseased/Healthy meta-task are undefined; 'sensitivity' is measured against an all-diseased population.",
+    "Binary meta-task conflates OOD rejection with disease detection: any non-Healthy prediction counts as 'diseased detected' even when the predicted class is wrong for OOD inputs.",
+    "Deterministic baseline (20/20 identical runs per Wave 1) means point estimates carry no run-to-run variance; CIs reflect binomial sampling uncertainty only."
+  ]
+}

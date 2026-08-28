@@ -1,0 +1,113 @@
+{
+  "task": "Production validation - live API test of /predict-skin vs offline baseline",
+  "agent_id": "agent-088",
+  "timestamp": "2026-08-24T17:23:20Z",
+  "server": {
+    "command": "cd D:/Karuna_Full_Project/tiny_karuna/backend && .venv-eval python -m uvicorn main:app --port 8091",
+    "base_url": "http://127.0.0.1:8091",
+    "startup": {
+      "first_attempt": "FAILED - ModuleNotFoundError: No module named 'bcrypt' (auth_utils.py import; bcrypt not in assignment's dep list). Recorded, installed bcrypt + passlib[bcrypt] + python-jose[cryptography] (backend requirements.txt entries) into eval venv only, retried.",
+      "second_attempt": "OK - /health healthy after ~5s; all 6 models loaded (yolo, triage, pain, skin, diagnosis, symptom_nlp)",
+      "startup_time_to_healthy_s": 5,
+      "pid": 12224,
+      "shutdown": "killed by agent after tests; port 8091 confirmed closed"
+    },
+    "health_response": {
+      "status": "healthy",
+      "yolo_model_loaded": true,
+      "triage_model_loaded": true,
+      "pain_model_loaded": true,
+      "skin_model_loaded": true,
+      "diagnosis_model_loaded": true,
+      "symptom_nlp_model_loaded": true
+    },
+    "side_effects_noted": "Importing main.py/database.py at startup auto-connects to MongoDB Atlas and verifies/creates the 'karuna' Postgres schema (log lines: 'Database schema karuna verified/created successfully', 'Connected to MongoDB Atlas successfully'). This is a code-level side effect of the production app on ANY startup, not something this test invoked directly. No DB endpoints were called; no records read or written by this agent.",
+    "endpoint_contract": "POST /predict-skin, multipart field 'file'. Unauthenticated, no DB access. Returns {skinClass (capitalized, underscores->spaces), confidence (top1conf), message}. Errors wrapped as HTTP 500 with detail=str(e)."
+  },
+  "predictions": [
+    {
+      "image_id": "KARUNA-OOS-0001",
+      "file": "oos_images/Karuna/Cats/Cat-1.jpeg",
+      "eval_arm": "in_dist",
+      "http_status": 200,
+      "latency_s": 1.098,
+      "api_skinClass": "Healthy",
+      "api_confidence": 0.6160972118377686,
+      "offline_prediction": "Healthy",
+      "offline_confidence": 0.616097,
+      "label_match": true,
+      "abs_conf_diff": 2.12e-07,
+      "ground_truth": "ringworm (diseased animal) - Healthy is a false-reassurance error, reproduced identically via production path"
+    },
+    {
+      "image_id": "KARUNA-OOS-0006",
+      "file": "oos_images/Karuna/Dogs/Dog-1.jpeg",
+      "eval_arm": "in_dist",
+      "http_status": 200,
+      "latency_s": 0.0556,
+      "api_skinClass": "Healthy",
+      "api_confidence": 0.6865091323852539,
+      "offline_prediction": "Healthy",
+      "offline_confidence": 0.686509,
+      "label_match": true,
+      "abs_conf_diff": 1.32e-07,
+      "ground_truth": "demodicosis (diseased animal) - false-reassurance error reproduced"
+    },
+    {
+      "image_id": "KARUNA-OOS-0016",
+      "file": "oos_images/New folder/buffalo/1. Hemorrhagic septicemia.jpg",
+      "eval_arm": "OOD",
+      "http_status": 200,
+      "latency_s": 0.0399,
+      "api_skinClass": "Healthy",
+      "api_confidence": 0.6436370015144348,
+      "offline_prediction": "Healthy",
+      "offline_confidence": 0.643637,
+      "label_match": true,
+      "abs_conf_diff": 1.51e-09,
+      "ground_truth": "Hemorrhagic septicemia (systemic, OOD) - false-reassurance error reproduced"
+    },
+    {
+      "image_id": "KARUNA-OOS-0028",
+      "file": "oos_images/New folder/pig/1. African Swine Fever.jpg",
+      "eval_arm": "OOD",
+      "http_status": 200,
+      "latency_s": 0.0579,
+      "api_skinClass": "Ringworm",
+      "api_confidence": 0.8594720363616943,
+      "offline_prediction": "ringworm",
+      "offline_confidence": 0.859472,
+      "label_match": true,
+      "label_match_note": "API capitalizes label ('Ringworm' vs offline 'ringworm'); cosmetic only",
+      "abs_conf_diff": 3.64e-08,
+      "ground_truth": "African Swine Fever (systemic, OOD) - overconfident wrong-class error reproduced"
+    }
+  ],
+  "comparison_summary": {
+    "images_posted": 4,
+    "label_matches": 4,
+    "max_abs_conf_diff": 2.12e-07,
+    "conclusion": "Production /predict-skin path is numerically identical to the offline Wave-1 baseline (skin_classifier.pt, same weights, same preprocessing). All offline failure modes (3 false-reassurance 'Healthy', 1 overconfident 'ringworm') reproduce exactly through the live API. The baseline's observed determinism extends to the production serving path."
+  },
+  "negative_tests": [
+    {
+      "name": "non-image file (.txt) posted as 'file'",
+      "http_status": 500,
+      "body": {"detail": "cannot identify image file <_io.BytesIO object at 0x...>"},
+      "assessment": "PIL UnidentifiedImageError bubbles to generic 500 with raw internal detail. Functional but poor hygiene: should be 4xx (e.g. 400/415) with sanitized message; the 500 detail leaks internal object representation."
+    },
+    {
+      "name": "empty request (no multipart body, no 'file' field)",
+      "http_status": 422,
+      "body": {"detail": [{"type": "missing", "loc": ["body", "file"], "msg": "Field required", "input": null}]},
+      "assessment": "Standard FastAPI validation error; correct and well-formed."
+    }
+  ],
+  "environment": {
+    "python": "D:/Karuna_Full_Project/Models/.venv-eval/Scripts/python.exe",
+    "packages_installed_for_this_test": ["fastapi==0.141.1", "uvicorn[standard]==0.52.4", "python-multipart==0.0.32", "sqlalchemy==2.0.52", "pymongo==4.17.0", "psycopg2-binary==2.9.12", "bcrypt==5.0.0", "passlib[bcrypt]==1.7.4", "python-jose[cryptography]==3.5.0", "requests", "httpx"],
+    "package_failures": "none - all requested packages installed; bcrypt/passlib/python-jose were additionally required to import main.py (per backend/requirements.txt) and installed successfully",
+    "model_file": "tiny_karuna/backend/models/skin_classifier.pt (2,973,960 bytes), loaded via YOLO(skin_path) at startup"
+  },
+  "no_modifications": "No tiny_karuna file modified; no DB tables touched by this agent; only agent_results/agent-088* files and this deliverable written."
+}

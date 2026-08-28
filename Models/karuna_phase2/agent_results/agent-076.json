@@ -1,0 +1,76 @@
+{
+  "agent_id": "agent-076",
+  "task": "Team I calibration evaluation: before/after temperature-scaling metrics (10-bin reliability table, ECE, MCE, multi-class Brier) on the held-out CAL_EVAL half (216 images) of the CALIBRATION split, plus reliability diagram at calibration/reliability_v2.png",
+  "status": "completed",
+  "timestamp": "2026-08-25T13:38:47Z",
+  "samples_evaluated": 216,
+  "findings": [
+    "Evaluated on agent-075's canonical CAL_EVAL half (216 of 432 CALIBRATION images; stratified-by-class 50/50 split, seed 42, per calibration/fit_temperature_agent075.py). Split reproduction verified: recomputed fit_split_hash matches calibration/temperature.json (df83a619f439d1aa9f82b5d6e23d245d6c0811b22274dc5bc4bd042c18ddb137) exactly, and fit-half NLL before/after matches agent-075's values (0.36090559/0.34854698).",
+    "Temperature T=1.2573781426917823 taken from calibration/temperature.json (fitted by agent-075 on the disjoint CAL_FIT half only).",
+    "Temperature scaling improved calibration on held-out CAL_EVAL across every metric: ECE 0.0570 -> 0.0321 (-0.0249, ~44% reduction), MCE 0.3531 -> 0.2935 (-0.0596), multi-class Brier 0.1925 -> 0.1889 (-0.0035), NLL 0.3967 -> 0.3782 (-0.0185). Top-1 accuracy unchanged at 0.8704, as expected for monotone logit scaling.",
+    "Pre-scaling the model is overconfident at the top of the range: bin 0.9-1.0 holds 165/216 samples with mean confidence 0.9844 vs accuracy 0.9576; after scaling mean confidence drops to 0.9801 vs accuracy 0.9655 (gap 0.0268 -> 0.0146).",
+    "Mid-range bins (0.3-0.8) are sparse (3-15 samples/bin) and noisy; the residual MCE of 0.2935 after scaling is set by a single-sample bin (one wrong prediction at confidence 0.2935) and should not be over-interpreted.",
+    "Race note: calibration/temperature.json did not exist when this task started, so a prerequisite version was provisionally built (own seed-42 permutation split, T=1.2808). agent-075's canonical artifact (stratified split, T=1.2574) superseded it mid-run; ALL numbers reported here were recomputed against the canonical split and T, and calibration/reliability_v2.png was regenerated accordingly."
+  ],
+  "metrics": {
+    "model": "models/candidates/skin_classifier_v2.pt",
+    "model_sha256": "f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d",
+    "temperature": 1.2573781426917823,
+    "temperature_source": "calibration/temperature.json (agent-075), fit on CAL_FIT half (216) only",
+    "split": "agent-075 stratified-by-class 50/50 of CALIBRATION (432), seed 42; fit_split_hash verified df83a619f439d1aa9f82b5d6e23d245d6c0811b22274dc5bc4bd042c18ddb137",
+    "eval_split": "CAL_EVAL (216 images, disjoint from fit half)",
+    "accuracy_before": 0.8703703703703703,
+    "accuracy_after": 0.8703703703703703,
+    "ece_before": 0.05699277515868484,
+    "ece_after": 0.03211723489666039,
+    "mce_before": 0.35312780485748335,
+    "mce_after": 0.2934696996949774,
+    "brier_before": 0.19248014565483118,
+    "brier_after": 0.188934847941658,
+    "brier_definition": "multi-class Brier: mean over samples of sum over 6 classes of (p_k - y_k)^2, range [0,2]",
+    "nll_before": 0.3967176157135527,
+    "nll_after": 0.37823231252585726,
+    "ece_bins": 10,
+    "temperature_improved_calibration_on_held_out_cal_eval": true,
+    "reliability_table_before": [
+      {"bin": 0, "range": [0.0, 0.1], "count": 0, "mean_conf": null, "accuracy": null},
+      {"bin": 1, "range": [0.1, 0.2], "count": 0, "mean_conf": null, "accuracy": null},
+      {"bin": 2, "range": [0.2, 0.3], "count": 0, "mean_conf": null, "accuracy": null},
+      {"bin": 3, "range": [0.3, 0.4], "count": 3, "mean_conf": 0.3531, "accuracy": 0.0},
+      {"bin": 4, "range": [0.4, 0.5], "count": 7, "mean_conf": 0.4656, "accuracy": 0.7143},
+      {"bin": 5, "range": [0.5, 0.6], "count": 8, "mean_conf": 0.5507, "accuracy": 0.5},
+      {"bin": 6, "range": [0.6, 0.7], "count": 8, "mean_conf": 0.6685, "accuracy": 0.5},
+      {"bin": 7, "range": [0.7, 0.8], "count": 11, "mean_conf": 0.7524, "accuracy": 0.4545},
+      {"bin": 8, "range": [0.8, 0.9], "count": 14, "mean_conf": 0.8616, "accuracy": 0.8571},
+      {"bin": 9, "range": [0.9, 1.0], "count": 165, "mean_conf": 0.9844, "accuracy": 0.9576}
+    ],
+    "reliability_table_after": [
+      {"bin": 0, "range": [0.0, 0.1], "count": 0, "mean_conf": null, "accuracy": null},
+      {"bin": 1, "range": [0.1, 0.2], "count": 0, "mean_conf": null, "accuracy": null},
+      {"bin": 2, "range": [0.2, 0.3], "count": 1, "mean_conf": 0.2935, "accuracy": 0.0},
+      {"bin": 3, "range": [0.3, 0.4], "count": 4, "mean_conf": 0.3708, "accuracy": 0.25},
+      {"bin": 4, "range": [0.4, 0.5], "count": 10, "mean_conf": 0.4561, "accuracy": 0.6},
+      {"bin": 5, "range": [0.5, 0.6], "count": 7, "mean_conf": 0.5457, "accuracy": 0.5714},
+      {"bin": 6, "range": [0.6, 0.7], "count": 11, "mean_conf": 0.6383, "accuracy": 0.5455},
+      {"bin": 7, "range": [0.7, 0.8], "count": 15, "mean_conf": 0.7564, "accuracy": 0.8},
+      {"bin": 8, "range": [0.8, 0.9], "count": 23, "mean_conf": 0.8586, "accuracy": 0.8261},
+      {"bin": 9, "range": [0.9, 1.0], "count": 145, "mean_conf": 0.9801, "accuracy": 0.9655}
+    ]
+  },
+  "failures": [],
+  "evidence": [
+    "calibration/reliability_v2.png",
+    "calibration/temperature.json",
+    "calibration/fit_temperature_agent075.py",
+    "datasets/calibration_manifest.json",
+    "agent_results/agent-076.json"
+  ],
+  "confidence": 0.85,
+  "limitations": [
+    "CAL_EVAL is only 216 samples; 76% of predictions sit in the top confidence bin, so ECE is dominated by that bin and mid-range bin estimates are noisy (3-15 samples each).",
+    "Residual MCE after scaling (0.2935) comes from a single-sample bin; MCE on this dataset is an unstable statistic.",
+    "Results are specific to the v2 model and agent-075's stratified split; a different split (e.g. agent-078's 215/217 variant) yields slightly different numbers.",
+    "Confidence in low-confidence regions cannot be assessed: almost no predictions fall below 0.4, so calibration of potential abstention thresholds below ~0.5 is extrapolation.",
+    "No holdout data was touched; all fitting was done by agent-075 on CAL_FIT only, and this evaluation used CAL_EVAL only."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "agent_id": "agent-048",
+  "task": "robustness_low-light",
+  "status": "completed",
+  "timestamp": "2026-08-24T16:59:54Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "Low-light (severity 1.0) flipped top-1 on 11/33 images (33.3%): in_dist arm 1/2 (50%), OOD arm 9/30 (30%), unlabeled KARUNA-OOS-0032 also flipped.",
+    "Mean confidence delta -0.0396; degradation concentrates on borderline predictions (e.g. KARUNA-OOS-0013 Hypersensitivity 0.35 -> Fungal_infections 0.30) and on KARUNA-OOS-0032, the single highest-confidence baseline (Fungal_infections 0.878 -> demodicosis, conf delta -0.404).",
+    "Healthy/disease boundary is unstable: 3 Healthy->disease flips (0001->Hypersensitivity, 0019->Dermatitis, 0025->Dermatitis) vs 1 disease->Healthy (0008 Dermatitis->Healthy).",
+    "Fungal_infections was the least stable baseline class (3 of 4 baseline Fungal_infections predictions flipped: 0032->demodicosis, 0034->demodicosis, 0035->ringworm).",
+    "No correct prediction was broken and none was fixed: baseline in_dist accuracy was already 0/2, and both in_dist images remained incorrect after the transform."
+  ],
+  "metrics": {
+    "transform": "low-light",
+    "severity": 1.0,
+    "n_processed": 33,
+    "n_errors": 0,
+    "top1_flip_rate": 0.3333,
+    "top1_flip_rate_in_dist": 0.5,
+    "top1_flip_rate_OOD": 0.3,
+    "mean_conf_delta": -0.03955,
+    "healthy_before_to_disease_after": 3,
+    "disease_before_to_healthy_after": 1,
+    "correct_to_incorrect": 0,
+    "incorrect_to_correct": 0,
+    "most_affected_images": [
+      {"image_id": "KARUNA-OOS-0032", "delta": "Fungal_infections->demodicosis", "conf_delta": -0.40356},
+      {"image_id": "KARUNA-OOS-0015", "delta": "conf only", "conf_delta": -0.396739},
+      {"image_id": "KARUNA-OOS-0014", "delta": "conf only", "conf_delta": -0.366214},
+      {"image_id": "KARUNA-OOS-0001", "delta": "Healthy->Hypersensitivity", "conf_delta": -0.296794},
+      {"image_id": "KARUNA-OOS-0025", "delta": "Healthy->Dermatitis", "conf_delta": 0.260835}
+    ]
+  },
+  "failures": [],
+  "evidence": [
+    "agent_results/derived_low-light.json",
+    "agent_results/derived_low-light_images.json",
+    "agent_results/predictions_low-light.jsonl",
+    "agent_results/robustness_low-light.json",
+    "derived_images/low-light/ (33 PNGs)"
+  ],
+  "confidence": 0.9,
+  "limitations": [
+    "Single severity (1.0) tested; no severity sweep.",
+    "in_dist arm has only 2 images, so arm-level flip rates are noisy.",
+    "KARUNA-OOS-0032 has null eval_arm/ground_truth in the baseline predictions.jsonl (pre-existing); it counts toward the overall rate but not either arm rate.",
+    "Latency recorded in predictions file is not meaningful (~20-way process contention)."
+  ]
+}

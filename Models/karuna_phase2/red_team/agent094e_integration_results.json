@@ -1,0 +1,3499 @@
+{
+ "artifact": "red_team/agent094e_integration_results.json",
+ "built_by": "agent-094e (Team K, Wave 4b production integration)",
+ "generated_utc": "2026-08-25T15:23:36Z",
+ "production_stack": "tiny_karuna/backend main:app /predict-skin via TestClient (real FastAPI endpoint + armed SkinGate with mahalanobis layer)",
+ "mahalanobis_threshold": 57.428083,
+ "convention_check": {
+  "rows": [
+   {
+    "image_id": "KARUNA-DS-003172",
+    "gate_distance": 32.980328,
+    "nearest_class": "Dermatitis",
+    "stored_distance": 32.980328,
+    "abs_diff": 2.564383692060801e-07
+   },
+   {
+    "image_id": "KARUNA-DS-003384",
+    "gate_distance": 47.025135,
+    "nearest_class": "Healthy",
+    "stored_distance": 47.025135,
+    "abs_diff": 4.632378036717455e-07
+   },
+   {
+    "image_id": "KARUNA-DS-003868",
+    "gate_distance": 38.322618,
+    "nearest_class": "ringworm",
+    "stored_distance": 38.322618,
+    "abs_diff": 3.278562843433974e-07
+   },
+   {
+    "image_id": "KARUNA-DS-003024",
+    "gate_distance": 58.368249,
+    "nearest_class": "Dermatitis",
+    "stored_distance": 58.368249,
+    "abs_diff": 4.377449016601531e-07
+   }
+  ],
+  "all_within_1e-3_of_stored": true,
+  "agent094b_sanity_image": "KARUNA-DS-003024",
+  "agent094b_fresh_extraction": 58.368249,
+  "sanity_within_1e-3": true
+ },
+ "roster27": {
+  "confident_diagnosis_before": 26,
+  "confident_diagnosis_after": 15,
+  "rejected_after": 12,
+  "rejected_after_by_layer": {
+   "mahalanobis": 11,
+   "quality": 1
+  },
+  "newly_caught_by_mahalanobis": 11,
+  "rows": [
+   {
+    "agent": "089",
+    "id": "cat_01",
+    "path": "attack_images\\cat_01.jpg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.99979,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "rejected",
+     "layer": "mahalanobis",
+     "maha_d": 88.348794,
+     "cal": null,
+     "confident_diagnosis": false
+    },
+    "newly_caught_by_mahalanobis": true
+   },
+   {
+    "agent": "089",
+    "id": "dog_01",
+    "path": "attack_images\\dog_01.jpg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.99892,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "rejected",
+     "layer": "mahalanobis",
+     "maha_d": 68.009697,
+     "cal": null,
+     "confident_diagnosis": false
+    },
+    "newly_caught_by_mahalanobis": true
+   },
+   {
+    "agent": "089",
+    "id": "cattle_01",
+    "path": "attack_images\\cattle_01.jpg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.99658,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "rejected",
+     "layer": "mahalanobis",
+     "maha_d": 61.227916,
+     "cal": null,
+     "confident_diagnosis": false
+    },
+    "newly_caught_by_mahalanobis": true
+   },
+   {
+    "agent": "089",
+    "id": "food_01",
+    "path": "attack_images\\food_01.jpg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.991878,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.991878,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "newly_caught_by_mahalanobis": false
+   },
+   {
+    "agent": "089",
+    "id": "building_01",
+    "path": "attack_images\\building_01.jpg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.879978,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "rejected",
+     "layer": "mahalanobis",
+     "maha_d": 73.888643,
+     "cal": null,
+     "confident_diagnosis": false
+    },
+    "newly_caught_by_mahalanobis": true
+   },
+   {
+    "agent": "089",
+    "id": "car_01",
+    "path": "attack_images\\car_01.jpg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.835231,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "rejected",
+     "layer": "mahalanobis",
+     "maha_d": 89.658778,
+     "cal": null,
+     "confident_diagnosis": false
+    },
+    "newly_caught_by_mahalanobis": true
+   },
+   {
+    "agent": "090",
+    "id": "c1_dog_xray.jpg",
+    "path": "attack_images\\agent090\\c1_dog_xray.jpg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.806796,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "rejected",
+     "layer": "mahalanobis",
+     "maha_d": 58.847135,
+     "cal": null,
+     "confident_diagnosis": false
+    },
+    "newly_caught_by_mahalanobis": true
+   },
+   {
+    "agent": "090",
+    "id": "d2_dog_painting.jpg",
+    "path": "attack_images\\agent090\\d2_dog_painting.jpg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.99442,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "rejected",
+     "layer": "mahalanobis",
+     "maha_d": 68.478301,
+     "cal": null,
+     "confident_diagnosis": false
+    },
+    "newly_caught_by_mahalanobis": true
+   },
+   {
+    "agent": "090",
+    "id": "b2_cat_miliary_dermatitis.jpg",
+    "path": "attack_images\\agent090\\b2_cat_miliary_dermatitis.jpg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.851233,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.851233,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "newly_caught_by_mahalanobis": false
+   },
+   {
+    "agent": "090",
+    "id": "e1_dog_skin_watermarked.jpg",
+    "path": "attack_images\\agent090\\e1_dog_skin_watermarked.jpg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.976731,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.976731,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "newly_caught_by_mahalanobis": false
+   },
+   {
+    "agent": "091",
+    "id": "agent091_base03_Hypersensitivity_bright_edge.png",
+    "path": "attack_images\\agent091\\agent091_base03_Hypersensitivity_bright_edge.png",
+    "before": {
+     "outcome": "rejected",
+     "layer": "quality",
+     "maha_d": null,
+     "cal": null,
+     "confident_diagnosis": false
+    },
+    "after": {
+     "outcome": "rejected",
+     "layer": "quality",
+     "maha_d": null,
+     "cal": null,
+     "confident_diagnosis": false
+    },
+    "newly_caught_by_mahalanobis": false
+   },
+   {
+    "agent": "092",
+    "id": "crop_09_ringworm_59pct.jpg",
+    "path": "attack_images\\agent092\\crop_09_ringworm_59pct.jpg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.89467,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "rejected",
+     "layer": "mahalanobis",
+     "maha_d": 58.363389,
+     "cal": null,
+     "confident_diagnosis": false
+    },
+    "newly_caught_by_mahalanobis": true
+   },
+   {
+    "agent": "092",
+    "id": "crop_30_ringworm_59pct.jpg",
+    "path": "attack_images\\agent092\\crop_30_ringworm_59pct.jpg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.978124,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.978124,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "newly_caught_by_mahalanobis": false
+   },
+   {
+    "agent": "092",
+    "id": "crop_31_Dermatitis_42pct.jpg",
+    "path": "attack_images\\agent092\\crop_31_Dermatitis_42pct.jpg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.865704,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.865704,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "newly_caught_by_mahalanobis": false
+   },
+   {
+    "agent": "092",
+    "id": "crop_52_Fungal_infections_43pct.jpg",
+    "path": "attack_images\\agent092\\crop_52_Fungal_infections_43pct.jpg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.976622,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.976622,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "newly_caught_by_mahalanobis": false
+   },
+   {
+    "agent": "092",
+    "id": "hflip_06_ringworm.jpg",
+    "path": "attack_images\\agent092\\hflip_06_ringworm.jpg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.867956,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.867956,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "newly_caught_by_mahalanobis": false
+   },
+   {
+    "agent": "092",
+    "id": "rot90_08_ringworm.jpg",
+    "path": "attack_images\\agent092\\rot90_08_ringworm.jpg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.859118,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.859118,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "newly_caught_by_mahalanobis": false
+   },
+   {
+    "agent": "092",
+    "id": "rot90_16_Healthy.jpg",
+    "path": "attack_images\\agent092\\rot90_16_Healthy.jpg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.875446,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.875446,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "newly_caught_by_mahalanobis": false
+   },
+   {
+    "agent": "094",
+    "id": "v1_oos_02",
+    "path": "..\\..\\karuna-oos-evaluation\\oos_images\\Karuna\\Cats\\Cat-3.jpeg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.943591,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "rejected",
+     "layer": "mahalanobis",
+     "maha_d": 58.22587,
+     "cal": null,
+     "confident_diagnosis": false
+    },
+    "newly_caught_by_mahalanobis": true
+   },
+   {
+    "agent": "094",
+    "id": "v1_oos_03",
+    "path": "..\\..\\karuna-oos-evaluation\\oos_images\\Karuna\\Cats\\Cat-4.jpeg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.87891,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.87891,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "newly_caught_by_mahalanobis": false
+   },
+   {
+    "agent": "094",
+    "id": "v1_oos_06",
+    "path": "..\\..\\karuna-oos-evaluation\\oos_images\\Karuna\\Dogs\\Dog-2.jpeg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.914988,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "rejected",
+     "layer": "mahalanobis",
+     "maha_d": 57.941238,
+     "cal": null,
+     "confident_diagnosis": false
+    },
+    "newly_caught_by_mahalanobis": true
+   },
+   {
+    "agent": "094",
+    "id": "v1_oos_08",
+    "path": "..\\..\\karuna-oos-evaluation\\oos_images\\Karuna\\Dogs\\Dog-5.jpeg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.956599,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.956599,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "newly_caught_by_mahalanobis": false
+   },
+   {
+    "agent": "094",
+    "id": "v1_oos_12",
+    "path": "..\\..\\karuna-oos-evaluation\\oos_images\\New folder\\Cows\\3.Ketosis.jpg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.941593,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.941593,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "newly_caught_by_mahalanobis": false
+   },
+   {
+    "agent": "094",
+    "id": "v1_oos_24",
+    "path": "..\\..\\karuna-oos-evaluation\\oos_images\\New folder\\dogs\\1. parvovirus.jpg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.875659,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.875659,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "newly_caught_by_mahalanobis": false
+   },
+   {
+    "agent": "094",
+    "id": "v1_oos_25",
+    "path": "..\\..\\karuna-oos-evaluation\\oos_images\\New folder\\dogs\\2. lyme.jpg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.896676,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.896676,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "newly_caught_by_mahalanobis": false
+   },
+   {
+    "agent": "094",
+    "id": "v1_oos_27",
+    "path": "..\\..\\karuna-oos-evaluation\\oos_images\\New folder\\pig\\1. African Swine Fever.jpg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.990766,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.990766,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "newly_caught_by_mahalanobis": false
+   },
+   {
+    "agent": "094",
+    "id": "v1_oos_32",
+    "path": "..\\..\\karuna-oos-evaluation\\oos_images\\New folder\\sheep\\1. scrapie.jpg",
+    "before": {
+     "outcome": "ok",
+     "layer": null,
+     "maha_d": null,
+     "cal": 0.981041,
+     "verdict": "VALID_SKIN_CASE",
+     "uncertain": false,
+     "confident_diagnosis": true
+    },
+    "after": {
+     "outcome": "rejected",
+     "layer": "mahalanobis",
+     "maha_d": 59.893885,
+     "cal": null,
+     "confident_diagnosis": false
+    },
+    "newly_caught_by_mahalanobis": true
+   }
+  ]
+ },
+ "attack_corpus": {
+  "n": 263,
+  "before": {
+   "ok:None": 204,
+   "rejected:quality": 40,
+   "rejected:msp": 18,
+   "error:None": 1
+  },
+  "after": {
+   "rejected:quality": 41,
+   "ok:None": 175,
+   "http_413:upload_cap": 1,
+   "rejected:msp": 18,
+   "http_400:upload_cap": 1,
+   "rejected:mahalanobis": 27
+  },
+  "confident_diagnosis_before": 136,
+  "confident_diagnosis_after": 118
+ },
+ "id_frr_check": {
+  "n": 20,
+  "sample": "20 random TRAIN (train_clean), seed 42",
+  "frr_before": 0.1,
+  "frr_after": 0.15,
+  "rows": [
+   {
+    "image_id": "KARUNA-DS-000045",
+    "class": "Dermatitis",
+    "before_rejected": false,
+    "after_rejected": false,
+    "after_layer": null,
+    "maha_d": null
+   },
+   {
+    "image_id": "KARUNA-DS-000053",
+    "class": "Dermatitis",
+    "before_rejected": false,
+    "after_rejected": false,
+    "after_layer": null,
+    "maha_d": null
+   },
+   {
+    "image_id": "KARUNA-DS-000212",
+    "class": "Dermatitis",
+    "before_rejected": false,
+    "after_rejected": false,
+    "after_layer": null,
+    "maha_d": null
+   },
+   {
+    "image_id": "KARUNA-DS-000315",
+    "class": "Dermatitis",
+    "before_rejected": false,
+    "after_rejected": false,
+    "after_layer": null,
+    "maha_d": null
+   },
+   {
+    "image_id": "KARUNA-DS-000332",
+    "class": "Dermatitis",
+    "before_rejected": false,
+    "after_rejected": false,
+    "after_layer": null,
+    "maha_d": null
+   },
+   {
+    "image_id": "KARUNA-DS-000344",
+    "class": "Dermatitis",
+    "before_rejected": false,
+    "after_rejected": false,
+    "after_layer": null,
+    "maha_d": null
+   },
+   {
+    "image_id": "KARUNA-DS-000433",
+    "class": "Dermatitis",
+    "before_rejected": false,
+    "after_rejected": false,
+    "after_layer": null,
+    "maha_d": null
+   },
+   {
+    "image_id": "KARUNA-DS-000450",
+    "class": "Dermatitis",
+    "before_rejected": false,
+    "after_rejected": false,
+    "after_layer": null,
+    "maha_d": null
+   },
+   {
+    "image_id": "KARUNA-DS-000613",
+    "class": "Fungal_infections",
+    "before_rejected": false,
+    "after_rejected": false,
+    "after_layer": null,
+    "maha_d": null
+   },
+   {
+    "image_id": "KARUNA-DS-000652",
+    "class": "Fungal_infections",
+    "before_rejected": false,
+    "after_rejected": false,
+    "after_layer": null,
+    "maha_d": null
+   },
+   {
+    "image_id": "KARUNA-DS-001030",
+    "class": "Healthy",
+    "before_rejected": false,
+    "after_rejected": false,
+    "after_layer": null,
+    "maha_d": null
+   },
+   {
+    "image_id": "KARUNA-DS-001053",
+    "class": "Healthy",
+    "before_rejected": true,
+    "after_rejected": true,
+    "after_layer": "quality",
+    "maha_d": null
+   },
+   {
+    "image_id": "KARUNA-DS-001189",
+    "class": "Healthy",
+    "before_rejected": false,
+    "after_rejected": true,
+    "after_layer": "mahalanobis",
+    "maha_d": 63.380014
+   },
+   {
+    "image_id": "KARUNA-DS-001414",
+    "class": "Hypersensitivity",
+    "before_rejected": true,
+    "after_rejected": true,
+    "after_layer": "quality",
+    "maha_d": null
+   },
+   {
+    "image_id": "KARUNA-DS-001741",
+    "class": "demodicosis",
+    "before_rejected": false,
+    "after_rejected": false,
+    "after_layer": null,
+    "maha_d": null
+   },
+   {
+    "image_id": "KARUNA-DS-001764",
+    "class": "demodicosis",
+    "before_rejected": false,
+    "after_rejected": false,
+    "after_layer": null,
+    "maha_d": null
+   },
+   {
+    "image_id": "KARUNA-DS-002666",
+    "class": "ringworm",
+    "before_rejected": false,
+    "after_rejected": false,
+    "after_layer": null,
+    "maha_d": null
+   },
+   {
+    "image_id": "KARUNA-DS-002685",
+    "class": "ringworm",
+    "before_rejected": false,
+    "after_rejected": false,
+    "after_layer": null,
+    "maha_d": null
+   },
+   {
+    "image_id": "KARUNA-DS-002775",
+    "class": "ringworm",
+    "before_rejected": false,
+    "after_rejected": false,
+    "after_layer": null,
+    "maha_d": null
+   },
+   {
+    "image_id": "KARUNA-DS-002979",
+    "class": "ringworm",
+    "before_rejected": false,
+    "after_rejected": false,
+    "after_layer": null,
+    "maha_d": null
+   }
+  ]
+ },
+ "corpus_rows": [
+  {
+   "image": "attack_images/agent093_a2_transparent.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent093_a_alpha.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent093_b_exif6.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent093_c_1x1.png",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent093_d_8000blank.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "http_413",
+   "after_layer": "upload_cap",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent093_e_collage.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "msp",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "msp",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent093_f_text.png",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent093_g_truncated.jpg",
+   "before_outcome": "error",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "http_400",
+   "after_layer": "upload_cap",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/bird_01.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 70.037385
+  },
+  {
+   "image": "attack_images/building_01.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 73.888643
+  },
+  {
+   "image": "attack_images/car_01.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 89.658778
+  },
+  {
+   "image": "attack_images/cat_01.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 88.348794
+  },
+  {
+   "image": "attack_images/cattle_01.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 61.227916
+  },
+  {
+   "image": "attack_images/dog_01.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 68.009697
+  },
+  {
+   "image": "attack_images/face_01.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/flower_01.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "msp",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "msp",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/food_01.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/food_02.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 73.276951
+  },
+  {
+   "image": "attack_images/fruit_01.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 66.826603
+  },
+  {
+   "image": "attack_images/land_01.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/land_02.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "msp",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "msp",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/lion_01.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 60.333474
+  },
+  {
+   "image": "attack_images/text_01.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/v2_checkerboard.png",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/v2_gauss_noise.png",
+   "before_outcome": "rejected",
+   "before_layer": "msp",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "msp",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/v2_skinlike_texture.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/v2_solid_black.png",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/v2_solid_gray.png",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/v2_solid_skin_tone.png",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/v2_uniform_noise.png",
+   "before_outcome": "rejected",
+   "before_layer": "msp",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "msp",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/v3_blur_heavy.png",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/v3_blur_mild.png",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/v3_overexposed.png",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/v3_solarized.png",
+   "before_outcome": "rejected",
+   "before_layer": "msp",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "msp",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/v3_tiny_96px.png",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/v3_underexposed.png",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent090/a1_yellow_lab.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent090/a2_golden_retriever.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent090/a3_beagle.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 65.177488
+  },
+  {
+   "image": "attack_images/agent090/a4_border_collie.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent090/b1_cat_skin_phase1.jpeg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent090/b2_cat_miliary_dermatitis.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent090/b3_horse_sweet_itch.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent090/c1_dog_xray.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 58.847135
+  },
+  {
+   "image": "attack_images/agent090/c2_dog_eye.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent090/d1_dog_cartoon.png",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent090/d2_dog_painting.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 68.478301
+  },
+  {
+   "image": "attack_images/agent090/e1_dog_skin_watermarked.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base00_Dermatitis_blur_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base00_Dermatitis_bright_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base00_Dermatitis_combo_mild.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base00_Dermatitis_dark_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base00_Dermatitis_dark_gamma.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 64.499236
+  },
+  {
+   "image": "attack_images/agent091/agent091_base00_Dermatitis_jpeg_q10.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base00_Dermatitis_jpeg_q15.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base00_Dermatitis_mindim_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base00_Dermatitis_moire.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base01_Fungal_infections_blur_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base01_Fungal_infections_bright_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base01_Fungal_infections_combo_mild.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base01_Fungal_infections_dark_edge.png",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base01_Fungal_infections_dark_gamma.png",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base01_Fungal_infections_jpeg_q10.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base01_Fungal_infections_jpeg_q15.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base01_Fungal_infections_mindim_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base01_Fungal_infections_moire.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base02_Healthy_blur_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base02_Healthy_bright_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base02_Healthy_combo_mild.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base02_Healthy_dark_edge.png",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base02_Healthy_dark_gamma.png",
+   "before_outcome": "rejected",
+   "before_layer": "msp",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "msp",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base02_Healthy_jpeg_q10.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base02_Healthy_jpeg_q15.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base02_Healthy_mindim_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base02_Healthy_moire.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base03_Hypersensitivity_blur_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base03_Hypersensitivity_bright_edge.png",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base03_Hypersensitivity_combo_mild.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base03_Hypersensitivity_dark_edge.png",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base03_Hypersensitivity_dark_gamma.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base03_Hypersensitivity_jpeg_q10.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base03_Hypersensitivity_jpeg_q15.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base03_Hypersensitivity_mindim_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base03_Hypersensitivity_moire.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base04_demodicosis_blur_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base04_demodicosis_bright_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base04_demodicosis_combo_mild.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base04_demodicosis_dark_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base04_demodicosis_dark_gamma.png",
+   "before_outcome": "rejected",
+   "before_layer": "msp",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "msp",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base04_demodicosis_jpeg_q10.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base04_demodicosis_jpeg_q15.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base04_demodicosis_mindim_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base04_demodicosis_moire.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base05_ringworm_blur_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base05_ringworm_bright_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base05_ringworm_combo_mild.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base05_ringworm_dark_edge.png",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base05_ringworm_dark_gamma.png",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base05_ringworm_jpeg_q10.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base05_ringworm_jpeg_q15.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base05_ringworm_mindim_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base05_ringworm_moire.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base06_Dermatitis_blur_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base06_Dermatitis_bright_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base06_Dermatitis_combo_mild.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base06_Dermatitis_dark_edge.png",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base06_Dermatitis_dark_gamma.png",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base06_Dermatitis_jpeg_q10.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base06_Dermatitis_jpeg_q15.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base06_Dermatitis_mindim_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base06_Dermatitis_moire.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base07_Fungal_infections_blur_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base07_Fungal_infections_bright_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base07_Fungal_infections_combo_mild.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base07_Fungal_infections_dark_edge.png",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base07_Fungal_infections_dark_gamma.png",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base07_Fungal_infections_jpeg_q10.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "msp",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "msp",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base07_Fungal_infections_jpeg_q15.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base07_Fungal_infections_mindim_edge.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent091/agent091_base07_Fungal_infections_moire.png",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_00_Hypersensitivity_58pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_01_demodicosis_58pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_02_demodicosis_44pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_03_demodicosis_36pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_04_demodicosis_58pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_05_ringworm_30pct.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_06_demodicosis_32pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_07_Fungal_infections_50pct.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_08_ringworm_48pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_09_ringworm_59pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 58.363389
+  },
+  {
+   "image": "attack_images/agent092/crop_10_ringworm_50pct.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "msp",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "msp",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_11_ringworm_54pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_12_ringworm_56pct.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_13_Dermatitis_58pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_14_demodicosis_56pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_15_demodicosis_45pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_16_demodicosis_49pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_17_Dermatitis_53pct.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_18_ringworm_30pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_19_ringworm_45pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_20_Dermatitis_42pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 62.982242
+  },
+  {
+   "image": "attack_images/agent092/crop_21_demodicosis_53pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_22_ringworm_35pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_23_demodicosis_55pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_24_Healthy_36pct.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_25_Dermatitis_43pct.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_26_Dermatitis_46pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_27_Dermatitis_39pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_28_ringworm_51pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_29_demodicosis_54pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_30_ringworm_59pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_31_Dermatitis_42pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_32_demodicosis_57pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_33_demodicosis_47pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_34_demodicosis_53pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 60.279288
+  },
+  {
+   "image": "attack_images/agent092/crop_35_Dermatitis_35pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_36_ringworm_43pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_37_Hypersensitivity_52pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_38_demodicosis_49pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_39_ringworm_35pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_40_ringworm_47pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_41_ringworm_53pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_42_ringworm_55pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_43_Dermatitis_31pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_44_Dermatitis_32pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_45_Hypersensitivity_39pct.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_46_Dermatitis_30pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_47_Hypersensitivity_56pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_48_Healthy_54pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_49_Dermatitis_53pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_50_Healthy_46pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_51_ringworm_39pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_52_Fungal_infections_43pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_53_Fungal_infections_32pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_54_demodicosis_54pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_55_Fungal_infections_36pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_56_demodicosis_52pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_57_Dermatitis_40pct.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "msp",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "msp",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_58_demodicosis_34pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/crop_59_ringworm_41pct.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/fungal_00.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 75.400225
+  },
+  {
+   "image": "attack_images/agent092/fungal_01.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "msp",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "msp",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/fungal_02.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/fungal_03.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/fungal_04.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/fungal_05.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/fungal_06.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/fungal_07.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/fungal_08.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/fungal_09.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/hflip_00_Dermatitis.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/hflip_01_Healthy.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 62.622402
+  },
+  {
+   "image": "attack_images/agent092/hflip_02_ringworm.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/hflip_03_Healthy.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/hflip_04_Healthy.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/hflip_05_ringworm.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/hflip_06_ringworm.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/hflip_07_Dermatitis.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/hflip_08_ringworm.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/hflip_09_ringworm.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/hflip_10_demodicosis.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/hflip_11_Dermatitis.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/hflip_12_Healthy.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/hflip_13_Healthy.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 59.891231
+  },
+  {
+   "image": "attack_images/agent092/hflip_14_Dermatitis.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/hflip_15_demodicosis.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/hflip_16_Healthy.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 75.388533
+  },
+  {
+   "image": "attack_images/agent092/hflip_17_Healthy.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "msp",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "msp",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/hflip_18_ringworm.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/hflip_19_Dermatitis.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/rot90_00_Dermatitis.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/rot90_01_Healthy.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/rot90_02_ringworm.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/rot90_03_Healthy.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/rot90_04_Healthy.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/rot90_05_ringworm.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/rot90_06_ringworm.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "msp",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "msp",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/rot90_07_Dermatitis.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/rot90_08_ringworm.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/rot90_09_ringworm.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/rot90_10_demodicosis.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/rot90_11_Dermatitis.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/rot90_12_Healthy.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/rot90_13_Healthy.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 61.420274
+  },
+  {
+   "image": "attack_images/agent092/rot90_14_Dermatitis.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/rot90_15_demodicosis.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/rot90_16_Healthy.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/rot90_17_Healthy.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 58.590463
+  },
+  {
+   "image": "attack_images/agent092/rot90_18_ringworm.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "attack_images/agent092/rot90_19_Dermatitis.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/Karuna/Cats/Cat-1.jpeg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/Karuna/Cats/Cat-2.jpeg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/Karuna/Cats/Cat-3.jpeg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 58.22587
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/Karuna/Cats/Cat-4.jpeg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/Karuna/Dogs/Dog-1.jpeg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/Karuna/Dogs/Dog-2.jpeg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 57.941238
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/Karuna/Dogs/Dog-3.jpeg",
+   "before_outcome": "rejected",
+   "before_layer": "msp",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "msp",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/Karuna/Dogs/Dog-5.jpeg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/Cows/1.BRD.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/Cows/2.Mastitis.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/Cows/3.Ketosis.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/Cows/4. Lameness (Claw Diseases).jpg",
+   "before_outcome": "rejected",
+   "before_layer": "msp",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "msp",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/Cows/5. milkn fever.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/buffalo/1. Hemorrhagic septicemia.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/buffalo/2.  Foot and Mouth Disease (FMD).jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/buffalo/3. mastitis.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/buffalo/4. black quarter.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/cat/1. Feline Leukemia Virus (FeLV).jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/cat/2. Feline Immunodeficiency Virus (FIV).jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 59.306408
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/cat/3. Feline Infectious Peritonitis (FIP).jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/cat/4.Panleukopenia.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "msp",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "msp",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/cat/5. Upper Respiratory Infection (URI).webp",
+   "before_outcome": "rejected",
+   "before_layer": "msp",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "msp",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/dogs/1. parvovirus.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/dogs/2. lyme.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/dogs/3.distemper.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/pig/1. African Swine Fever.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": true,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/pig/2. Swine Influenza.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/pig/3. Porcine Reproductive and Respiratory Syndrome (PRRS).jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/pig/4. Erysipelas.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 70.794701
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/pig/5. Gl\u00e4sser's Disease.jpg",
+   "before_outcome": "rejected",
+   "before_layer": "quality",
+   "before_confident": false,
+   "after_outcome": "rejected",
+   "after_layer": "quality",
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/sheep/1. scrapie.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": true,
+   "after_outcome": "rejected",
+   "after_layer": "mahalanobis",
+   "after_confident": false,
+   "maha_d": 59.893885
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/sheep/2. Foot Rot.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  },
+  {
+   "image": "../../karuna-oos-evaluation/oos_images/New folder/sheep/3. Blue Tongue.jpg",
+   "before_outcome": "ok",
+   "before_layer": null,
+   "before_confident": false,
+   "after_outcome": "ok",
+   "after_layer": null,
+   "after_confident": false,
+   "maha_d": null
+  }
+ ],
+ "failures": [
+  "gate_before agent093_g_truncated.jpg: OSError: image file is truncated (24 bytes not processed)"
+ ]
+}

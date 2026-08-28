@@ -1,0 +1,197 @@
+{
+  "seed": 42,
+  "population": "CALIBRATION n=432 ID-only; post-Unsupported-gate n=367",
+  "deployed": {
+    "msp": 0.54959,
+    "mahalanobis": 81.732
+  },
+  "msp_curve": [
+    {
+      "threshold": 0.54959,
+      "id_frr_post_gate": 0.051771,
+      "n_id_rejected": 19
+    },
+    {
+      "threshold": 0.55,
+      "id_frr_post_gate": 0.051771,
+      "n_id_rejected": 19
+    },
+    {
+      "threshold": 0.6,
+      "id_frr_post_gate": 0.070845,
+      "n_id_rejected": 26
+    },
+    {
+      "threshold": 0.65,
+      "id_frr_post_gate": 0.084469,
+      "n_id_rejected": 31
+    },
+    {
+      "threshold": 0.682629,
+      "id_frr_post_gate": 0.098093,
+      "n_id_rejected": 36
+    },
+    {
+      "threshold": 0.7,
+      "id_frr_post_gate": 0.106267,
+      "n_id_rejected": 39
+    },
+    {
+      "threshold": 0.75,
+      "id_frr_post_gate": 0.125341,
+      "n_id_rejected": 46
+    },
+    {
+      "threshold": 0.8,
+      "id_frr_post_gate": 0.160763,
+      "n_id_rejected": 59
+    },
+    {
+      "threshold": 0.85,
+      "id_frr_post_gate": 0.185286,
+      "n_id_rejected": 68
+    },
+    {
+      "threshold": 0.9,
+      "id_frr_post_gate": 0.247956,
+      "n_id_rejected": 91
+    },
+    {
+      "threshold": 0.92,
+      "id_frr_post_gate": 0.27248,
+      "n_id_rejected": 100
+    },
+    {
+      "threshold": 0.95,
+      "id_frr_post_gate": 0.3297,
+      "n_id_rejected": 121
+    },
+    {
+      "threshold": 0.97,
+      "id_frr_post_gate": 0.373297,
+      "n_id_rejected": 137
+    },
+    {
+      "threshold": 0.99,
+      "id_frr_post_gate": 0.514986,
+      "n_id_rejected": 189
+    }
+  ],
+  "mahalanobis_curve": [
+    {
+      "threshold": 81.732,
+      "id_frr_post_gate": 0.0,
+      "n_id_rejected": 0
+    },
+    {
+      "threshold": 80,
+      "id_frr_post_gate": 0.0,
+      "n_id_rejected": 0
+    },
+    {
+      "threshold": 75,
+      "id_frr_post_gate": 0.0,
+      "n_id_rejected": 0
+    },
+    {
+      "threshold": 70,
+      "id_frr_post_gate": 0.002725,
+      "n_id_rejected": 1
+    },
+    {
+      "threshold": 63.439205,
+      "id_frr_post_gate": 0.002725,
+      "n_id_rejected": 1
+    },
+    {
+      "threshold": 60,
+      "id_frr_post_gate": 0.008174,
+      "n_id_rejected": 3
+    },
+    {
+      "threshold": 55,
+      "id_frr_post_gate": 0.049046,
+      "n_id_rejected": 18
+    },
+    {
+      "threshold": 50,
+      "id_frr_post_gate": 0.147139,
+      "n_id_rejected": 54
+    },
+    {
+      "threshold": 45,
+      "id_frr_post_gate": 0.313351,
+      "n_id_rejected": 115
+    },
+    {
+      "threshold": 40,
+      "id_frr_post_gate": 0.53951,
+      "n_id_rejected": 198
+    },
+    {
+      "threshold": 35,
+      "id_frr_post_gate": 0.820163,
+      "n_id_rejected": 301
+    },
+    {
+      "threshold": 30,
+      "id_frr_post_gate": 0.950954,
+      "n_id_rejected": 349
+    },
+    {
+      "threshold": 25,
+      "id_frr_post_gate": 0.983651,
+      "n_id_rejected": 361
+    }
+  ],
+  "joint_sequential": [
+    {
+      "msp_t": 0.54959,
+      "frr_maha_81.732": 0.051771,
+      "frr_maha_63.439205": 0.054496,
+      "frr_maha_50": 0.196185,
+      "frr_maha_40": 0.561308
+    },
+    {
+      "msp_t": 0.6,
+      "frr_maha_81.732": 0.070845,
+      "frr_maha_63.439205": 0.073569,
+      "frr_maha_50": 0.215259,
+      "frr_maha_40": 0.572207
+    },
+    {
+      "msp_t": 0.7,
+      "frr_maha_81.732": 0.106267,
+      "frr_maha_63.439205": 0.108992,
+      "frr_maha_50": 0.245232,
+      "frr_maha_40": 0.588556
+    },
+    {
+      "msp_t": 0.8,
+      "frr_maha_81.732": 0.160763,
+      "frr_maha_63.439205": 0.163488,
+      "frr_maha_50": 0.294278,
+      "frr_maha_40": 0.618529
+    },
+    {
+      "msp_t": 0.9,
+      "frr_maha_81.732": 0.247956,
+      "frr_maha_63.439205": 0.250681,
+      "frr_maha_50": 0.356948,
+      "frr_maha_40": 0.648501
+    }
+  ],
+  "mahalanobis_calibration_check": {
+    "mean": 41.72845574395899,
+    "p95": 54.14466260537252,
+    "note": "cross-check vs agent-042 calibration_min_dist_stats"
+  },
+  "maha_classes": [
+    "Dermatitis",
+    "Fungal_infections",
+    "Healthy",
+    "Hypersensitivity",
+    "demodicosis",
+    "ringworm"
+  ]
+}

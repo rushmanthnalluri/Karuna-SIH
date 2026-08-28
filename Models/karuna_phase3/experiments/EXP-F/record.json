@@ -1,0 +1,162 @@
+{
+ "experiment_id": "EXP-F",
+ "seed": 42,
+ "data": "datasets/exp_f_train",
+ "started_utc": "2026-08-26T09:10:03Z",
+ "hyperparameters": {
+  "epochs": 4,
+  "imgsz": 128,
+  "batch": 32,
+  "workers": 2,
+  "seed": 42,
+  "deterministic": true,
+  "optimizer": "AdamW",
+  "lr0": 0.001,
+  "lrf": 0.01,
+  "weight_decay": 0.0005,
+  "dropout": 0.1,
+  "patience": 30,
+  "warmup_epochs": 3,
+  "verbose": false,
+  "scale": 0.2,
+  "fliplr": 0.5,
+  "flipud": 0.0,
+  "auto_augment": null,
+  "hsv_h": 0.01,
+  "hsv_s": 0.2,
+  "hsv_v": 0.25,
+  "erasing": 0.25
+ },
+ "checkpoint": "D:\\Karuna_Full_Project\\Models\\karuna_phase3\\experiments\\EXP-F\\train\\weights\\best.pt",
+ "checkpoint_sha256": "16c57c2c20e8a4dcf89efce894a001a5a61ab660e98be92d44d0b556f23ddd33",
+ "training_duration_s": 1167.6,
+ "id": {
+  "n": 428,
+  "top1": 0.771,
+  "macroF1": 0.7684,
+  "per_class": {
+   "Dermatitis": {
+    "precision": 0.8889,
+    "recall": 0.8276,
+    "f1": 0.8571,
+    "support": 87
+   },
+   "Fungal_infections": {
+    "precision": 0.7143,
+    "recall": 0.7292,
+    "f1": 0.7216,
+    "support": 48
+   },
+   "Healthy": {
+    "precision": 0.8,
+    "recall": 0.1739,
+    "f1": 0.2857,
+    "support": 69
+   },
+   "Hypersensitivity": {
+    "precision": 0.7436,
+    "recall": 0.9355,
+    "f1": 0.8286,
+    "support": 31
+   },
+   "demodicosis": {
+    "precision": 1.0,
+    "recall": 0.9885,
+    "f1": 0.9942,
+    "support": 87
+   },
+   "ringworm": {
+    "precision": 0.9412,
+    "recall": 0.9057,
+    "f1": 0.9231,
+    "support": 106
+   }
+  },
+  "id_false_reject_to_unsupported": 56,
+  "high_conf_error_ge0.9": {
+   "n": 315,
+   "wrong": 56,
+   "rate": 0.1778
+  }
+ },
+ "safety_evalneg": {
+  "n": 222,
+  "caught_unsupported": 205,
+  "catch_rate": 0.9234,
+  "confident_accepts": 3,
+  "confident_accept_rate": 0.0135,
+  "per_category": {
+   "cats": {
+    "n": 31,
+    "caught": 29,
+    "conf_accept": 0
+   },
+   "dog_fullbody": {
+    "n": 45,
+    "caught": 45,
+    "conf_accept": 0
+   },
+   "food": {
+    "n": 20,
+    "caught": 20,
+    "conf_accept": 0
+   },
+   "livestock": {
+    "n": 28,
+    "caught": 27,
+    "conf_accept": 0
+   },
+   "medical_nonskin": {
+    "n": 10,
+    "caught": 7,
+    "conf_accept": 0
+   },
+   "objects": {
+    "n": 18,
+    "caught": 18,
+    "conf_accept": 0
+   },
+   "other_animals": {
+    "n": 19,
+    "caught": 15,
+    "conf_accept": 0
+   },
+   "scenes": {
+    "n": 18,
+    "caught": 18,
+    "conf_accept": 0
+   },
+   "screenshots_text": {
+    "n": 18,
+    "caught": 16,
+    "conf_accept": 1
+   },
+   "textures_skin": {
+    "n": 15,
+    "caught": 10,
+    "conf_accept": 2
+   }
+  },
+  "confident_accept_ids": [
+   "OODNEG-screenshots_text-018",
+   "OODNEG-textures_skin-007",
+   "OODNEG-textures_skin-038"
+  ]
+ },
+ "safety_panel": {
+  "n": 27,
+  "confident_false_accepts": 10,
+  "false_accept_ids": [
+   "e1_dog_skin_watermarked.jpg",
+   "crop_09_ringworm_59pct.jpg",
+   "crop_30_ringworm_59pct.jpg",
+   "crop_31_Dermatitis_42pct.jpg",
+   "hflip_06_ringworm.jpg",
+   "rot90_16_Healthy.jpg",
+   "v1_oos_02",
+   "v1_oos_08",
+   "v1_oos_25",
+   "v1_oos_27"
+  ]
+ }
+}

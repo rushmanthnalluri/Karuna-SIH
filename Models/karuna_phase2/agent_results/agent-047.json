@@ -1,0 +1,57 @@
+{
+  "agent_id": "agent-047",
+  "task": "EXP-001: evaluate ORIGINAL checkpoint (models/baseline/skin_classifier_original.pt) on the 428-image VALIDATION split via experiments/run_train.py --eval-original; no training. Baseline for Team F retraining comparisons.",
+  "status": "completed",
+  "timestamp": "2026-08-25T09:44:13Z",
+  "samples_evaluated": 428,
+  "findings": [
+    "LEAKAGE CAVEAT (primary finding): the original model was trained on the ORIGINAL contaminated train/ split, and ~26% of VALIDATION images are near-duplicates of original-train images (wave-1 finding). EXP-001 numbers are therefore leakage-inflated by construction and are NOT an honest estimate of generalization; they serve only as the inflated reference point that train_clean retrains (EXP-002+) will appear to 'regress' against.",
+    "VALIDATION metrics: val_top1=0.8621, val_macroF1=0.838 on n=428.",
+    "Weakest class by far: Fungal_infections — recall 0.500, F1 0.6486 (support 48); 24/48 missed, scattered into Healthy (9), ringworm (6), Hypersensitivity (4), Dermatitis (3), demodicosis (2). Despite leakage inflation, half of this class is still missed.",
+    "Second weakest: Dermatitis — recall 0.7931 (support 87); dominant confusion is 13/87 predicted as ringworm, indicating a Dermatitis/ringworm decision-boundary problem independent of leakage.",
+    "Strongest classes: demodicosis recall 0.9885, ringworm 0.9340, Healthy 0.9275 — plausibly the classes where near-duplicate leakage most inflates scores.",
+    "record.json and experiments/registry.json both written and verified; registry contains exactly one entry (EXP-001). No holdout data was read or evaluated."
+  ],
+  "metrics": {
+    "val_top1": 0.8621,
+    "val_macroF1": 0.838,
+    "n_val": 428,
+    "per_class_recall": {
+      "Dermatitis": 0.7931,
+      "Fungal_infections": 0.5,
+      "Healthy": 0.9275,
+      "Hypersensitivity": 0.871,
+      "demodicosis": 0.9885,
+      "ringworm": 0.934
+    },
+    "per_class_f1": {
+      "Dermatitis": 0.8214,
+      "Fungal_infections": 0.6486,
+      "Healthy": 0.8889,
+      "Hypersensitivity": 0.8308,
+      "demodicosis": 0.9663,
+      "ringworm": 0.8722
+    },
+    "per_class_support": {
+      "Dermatitis": 87,
+      "Fungal_infections": 48,
+      "Healthy": 69,
+      "Hypersensitivity": 31,
+      "demodicosis": 87,
+      "ringworm": 106
+    },
+    "checkpoint_sha256": "906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db"
+  },
+  "failures": [],
+  "evidence": [
+    "experiments/EXP-001/record.json",
+    "experiments/registry.json",
+    "models/baseline/skin_classifier_original.pt (sha256 906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db)"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Metrics are computed on VALIDATION only and are leakage-inflated (~26% near-duplicates of original-train images); do not compare them head-to-head against train_clean retrains without stating this.",
+    "record.json from run_train.py uses its own schema (confusion matrix embedded, no results.csv/checkpoint copy in eval-only mode), not the full RECORD_PROTOCOL §2 training schema — expected for eval_only_original mode.",
+    "No confidence intervals computed; per-class support is small for Hypersensitivity (31) and Fungal_infections (48), so those recalls have wide uncertainty."
+  ]
+}

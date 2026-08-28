@@ -1,0 +1,5 @@
+[
+ {"image": "D:/Karuna_Full_Project/Models/karuna_phase3/red_team_v3/novel_attack_images/human_skin_closeup/human_skin_closeup_01.jpg",
+  "source_agent": "049", "panel_id": "human_skin_closeup_01", "attack_family": "novel OOD (human eczema close-up; CC BY 2.0 Wikimedia Commons)",
+  "production_verdict": "VALID_SKIN_CASE", "production_cal_conf": 0.771599, "production_pred": "Dermatitis", "confident_FA": false}
+]

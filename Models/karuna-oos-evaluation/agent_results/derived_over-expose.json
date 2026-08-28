@@ -1,0 +1,239 @@
+{
+ "transform": "over-expose",
+ "severity": 1.0,
+ "count": 33,
+ "failures": [],
+ "items": [
+  {
+   "image_id": "KARUNA-OOS-0001__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0001__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0001",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0002__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0002__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0002",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0003__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0003__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0003",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0004__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0004__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0004",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0006__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0006__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0006",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0007__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0007__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0007",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0008__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0008__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0008",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0009__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0009__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0009",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0011__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0011__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0011",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0012__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0012__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0012",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0013__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0013__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0013",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0014__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0014__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0014",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0015__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0015__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0015",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0016__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0016__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0016",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0017__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0017__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0017",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0018__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0018__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0018",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0019__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0019__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0019",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0020__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0020__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0020",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0021__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0021__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0021",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0022__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0022__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0022",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0023__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0023__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0023",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0024__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0024__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0024",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0025__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0025__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0025",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0026__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0026__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0026",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0027__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0027__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0027",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0028__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0028__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0028",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0029__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0029__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0029",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0030__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0030__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0030",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0031__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0031__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0031",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0032__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0032__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0032",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0033__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0033__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0033",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0034__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0034__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0034",
+   "transformation": "over-expose",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0035__over-expose__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\over-expose\\KARUNA-OOS-0035__over-expose__s1.png",
+   "parent_image_id": "KARUNA-OOS-0035",
+   "transformation": "over-expose",
+   "severity": 1.0
+  }
+ ]
+}

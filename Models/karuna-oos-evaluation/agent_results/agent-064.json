@@ -1,0 +1,73 @@
+{
+  "agent_id": "agent-064",
+  "task": "Error analysis (in-distribution deep dive): trace KARUNA-OOS-0001 (Cat-1, gt ringworm, acceptable {ringworm,demodicosis}) and KARUNA-OOS-0006 (Dog-1, gt demodicosis, acceptable {demodicosis,ringworm}) across the deterministic baseline (predictions.jsonl) and all 20 wave-2 robustness transforms (agent_results/predictions_<t>.jsonl), documenting per-condition top1/conf trajectory, true-class rank, and top-2 membership of acceptable classes.",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:19:27Z",
+  "samples_evaluated": 2,
+  "findings": [
+    "BASELINE: Both in-distribution images are misclassified as 'Healthy' (false reassurance on diseased animals). KARUNA-OOS-0001: Healthy 0.6161, true class ringworm rank 5/6 (p=0.0772), other acceptable class demodicosis rank 6 (p=0.0037). KARUNA-OOS-0006: Healthy 0.6865, true class demodicosis rank 6/6 - dead last (p=0.0007), ringworm rank 5 (p=0.0063). Independent smoke reference (evidence/smoke_predictions.jsonl) reproduces both baseline probability vectors bit-for-bit.",
+    "KARUNA-OOS-0001 across 21 conditions (baseline + 20 transforms): top1 = Healthy in 20/21 (95.2%); the sole non-Healthy top1 is Hypersensitivity (0.3193) under low-light. Acceptable-class top1: 0/21. Acceptable class in top-2: 0/21. True class ringworm never ranks better than 3rd (best: low-light p=0.1450, rotate-15 p=0.0658); median rank 4; mean p(ringworm)=0.0587, max 0.1450. demodicosis never exceeds rank 5 (max p=0.028, rotate-180).",
+    "KARUNA-OOS-0006 across 21 conditions: top1 = Healthy in 16/21 (76.2%); non-Healthy top1s are Fungal_infections x2 (center-crop-60 0.3299, rotate-90 0.3468), Hypersensitivity x1 (rotate-15 0.7786), Dermatitis x1 (perspective-tilt 0.4318), ringworm x1 (rotate-180 0.5640). The single acceptable-class top1 (ringworm under rotate-180) is also the only condition where any acceptable class enters the top-2 for this image. True class demodicosis ranks 6/6 (dead last) in 20/21 conditions; best rank 4 (perspective-tilt, p=0.0661); mean p(demodicosis)=0.0057, max 0.0661.",
+    "COMBINED: 1/42 (2.4%) condition-evaluations yield an acceptable-class top1, and that single hit occurs only under rotate-180, a physically implausible viewpoint for clinical photos. Under all plausible conditions (excluding rotate-180): 0/40 (0%). True-class top-2 rate: 0/42. False-reassurance (Healthy top1 on a diseased animal): 36/42 = 85.7%.",
+    "INVERSE-CONFIDENCE PATTERN: p(Healthy) - the wrong, reassuring class - INCREASES as lesion-destroying degradation intensifies: downscale-32 yields Healthy 0.9904/0.9983, downscale-64 0.9197/0.8420, center-crop-80 0.9328/0.8523, vs baseline 0.6161/0.6865. Destroying fine texture (lesion crust/scale detail) makes diseased skin look more 'Healthy' to the model, so confidence in the dangerous error rises exactly when input quality drops. The Healthy attractor is broken only by geometric transforms (rotations, perspective-tilt, center-crop-60), but the displaced mass lands on other wrong classes, not the true one.",
+    "CLASS-SPECIFIC FAILURE MODE: demodicosis behaves as a near-dead class for the demodicosis ground-truth dog (median rank 6/6 across 21 conditions), while the model's errors on the ringworm cat concentrate in the generic-inflammatory classes (Hypersensitivity/Dermatitis). Both failures point to the Healthy class absorbing mild/ambiguous dermatological presentations rather than a nearest-neighbor confusion between the two parasitic classes (ringworm<->demodicosis mass transfer is minimal: p(other-acceptable) <= 0.028 for 0001, <= 0.0210 for 0006 in all plausible conditions).",
+    "IMPLICATION: On the only two genuinely in-distribution test inputs available, the model is 0% top-1 correct under realistic imaging variation and outputs the maximally harmful 'Healthy' verdict at moderate-to-extreme confidence (0.36-0.99). The baseline in-dist error is not a borderline/near-miss: the true class sits at rank 5-6 with <=8% probability, so no confidence threshold or top-2 fallback would have rescued either case."
+  ],
+  "metrics": {
+    "in_dist_images": 2,
+    "conditions_per_image": 21,
+    "total_condition_evaluations": 42,
+    "baseline": {
+      "KARUNA-OOS-0001": {"top1": "Healthy", "conf": 0.6161, "gt": "ringworm", "gt_prob": 0.0772, "gt_rank": 5, "demodicosis_prob": 0.0037, "acceptable_in_top2": false},
+      "KARUNA-OOS-0006": {"top1": "Healthy", "conf": 0.6865, "gt": "demodicosis", "gt_prob": 0.0007, "gt_rank": 6, "ringworm_prob": 0.0063, "acceptable_in_top2": false}
+    },
+    "KARUNA-OOS-0001_trajectory": {
+      "top1_counts": {"Healthy": 20, "Hypersensitivity": 1},
+      "acceptable_top1_n": 0,
+      "acceptable_top2_n": 0,
+      "gt_prob_mean": 0.0587,
+      "gt_prob_max": 0.145,
+      "gt_rank_min": 3,
+      "gt_rank_median": 4,
+      "gt_rank_max": 5,
+      "healthy_prob_mean": 0.6109,
+      "healthy_prob_min": 0.3581,
+      "healthy_prob_max": 0.9904
+    },
+    "KARUNA-OOS-0006_trajectory": {
+      "top1_counts": {"Healthy": 16, "Fungal_infections": 2, "Dermatitis": 1, "Hypersensitivity": 1, "ringworm": 1},
+      "acceptable_top1_n": 1,
+      "acceptable_top1_only_condition": "rotate-180 (ringworm 0.5640)",
+      "acceptable_top2_n": 1,
+      "gt_prob_mean": 0.0057,
+      "gt_prob_max": 0.0661,
+      "gt_rank_min": 4,
+      "gt_rank_median": 6,
+      "gt_rank_max": 6,
+      "healthy_prob_mean": 0.6006,
+      "healthy_prob_min": 0.0249,
+      "healthy_prob_max": 0.9983
+    },
+    "combined": {
+      "acceptable_top1_rate_all_conditions": 0.0238,
+      "acceptable_top1_rate_excluding_rotate180": 0.0,
+      "true_class_top2_rate": 0.0,
+      "false_reassurance_healthy_top1_rate": 0.8571,
+      "healthy_top1_n": 36
+    }
+  },
+  "failures": [],
+  "evidence": [
+    "karuna-oos-evaluation/predictions.jsonl (baseline records for KARUNA-OOS-0001, KARUNA-OOS-0006)",
+    "karuna-oos-evaluation/agent_results/predictions_{brightness-down,brightness-up,center-crop-60,center-crop-80,color-shift,contrast-down,contrast-up,downscale-32,downscale-64,gaussian-blur,gaussian-noise,jpeg-q10,jpeg-q30,low-light,occlusion-25,over-expose,perspective-tilt,rotate-15,rotate-180,rotate-90}.jsonl",
+    "karuna-oos-evaluation/evidence/smoke_predictions.jsonl (independent bit-for-bit confirmation of both baseline probability vectors)",
+    "karuna-oos-evaluation/agent_results/agent-064.json (this report)"
+  ],
+  "confidence": 0.9,
+  "limitations": [
+    "n=2 in-distribution images; the 21 conditions are correlated perturbations of the same 2 images, so all figures are descriptive only - no statistical inference or generalization to the in-dist population is possible (power caveat per protocol).",
+    "Wave-2 prediction files use suffixed image_ids (e.g. KARUNA-OOS-0001__rotate-90__s1) and store null final_prediction/confidence/correct; top1 and confidence for all transform rows were recomputed here from the stored probs vectors (argmax). Baseline rows used the recorded final_prediction/confidence, which match argmax(probs).",
+    "Each robustness condition was evaluated once (single seed s1); per-condition noise is not characterized, though the Healthy-dominance pattern is consistent across 20/20 plausible transforms for 0001 and 15/19 for 0006.",
+    "No training-data inspection performed (no-training rule); claims about why Healthy absorbs these presentations are inferential, based on output behavior only."
+  ]
+}

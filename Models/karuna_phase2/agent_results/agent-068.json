@@ -1,0 +1,40 @@
+{
+  "agent_id": "agent-068",
+  "task": "Team G report owner: consolidate agents 059-066 into ood/ood_report.json — score types, CALIBRATION distributions, ID-only error-detection AUROCs, 1/5/10% FRR threshold table, primary selection adjudication (msp vs entropy), ID sanity, per-class fairness, uncertainty band, mahalanobis verdict, limitations.",
+  "status": "completed",
+  "timestamp": "2026-08-25T13:58:49Z",
+  "samples_evaluated": 432,
+  "findings": [
+    "Wrote ood/ood_report.json consolidating all 8 Team G agent reports (059-066); every headline number cross-verified by recompute from ood/calibration_scores.npz.",
+    "AUROCs recomputed from npz match thresholds.json exactly: margin 0.8531, msp 0.8528, entropy 0.8500, energy 0.8012; mahalanobis 0.4922 confirmed from agent-060's artifact. Thresholds at all 3 FRR targets match agent-061's inverted_cdf convention.",
+    "PRIMARY=msp@0.531761 (5% FRR), ALTERNATE=entropy@1.087085: adjudicated agent-061 (msp, AUROC ranking) vs agent-064 (entropy, reject composition 13/21 vs 11/21). AUROCs tied within noise (<0.005 over 52 errors); msp kept as primary (standard + matches shipped ood_gate.py); red team must test both on true OOD.",
+    "Number reconciliation: agent-064's composition (21 rejects/score) uses strict inequality at the float32-exact quantile. thresholds.json's 6-dp rounded thresholds sweep in one boundary score exactly on the quantile (msp 0.5317608, entropy 1.0870851), giving 22/432 rejects (FRR 5.09%, msp 12 errors, entropy 13). Both conventions rank entropy > msp; documented in the report's rounding_note.",
+    "agent-065 ID sanity (TRAIN_CLEAN 97.33%, VALIDATION first-100 96.0%, no class <90%) used the linear-quantile threshold 0.536061 (pre-thresholds.json replication) — a conservative bound vs canonical 0.531761; noted in report.",
+    "Uncertainty band [0.30, 0.80] verified: 17.4% escalation, 45.3% band error vs 5.0% above-band, 65.4% of errors captured.",
+    "Per-class fairness verified from npz: Fungal FRR msp 12.2% / entropy 14.3% / energy 16.3%, tracking its 32.7% error rate; energy has the worst harmful-reject profile (Fungal harmful FRR 8.2%) — flagged avoid.",
+    "Mahalanobis verdict recorded: zero ID error signal (AUROC 0.49), retained only as future true-OOD candidate."
+  ],
+  "metrics": {
+    "auroc": {"margin": 0.8531, "msp": 0.8528, "entropy": 0.85, "energy": 0.8012, "mahalanobis": 0.4922},
+    "primary": "msp@0.531761 (5% FRR, achieved 0.0486)",
+    "alternate": "entropy@1.087085",
+    "reject_composition_exact_quantile": {"msp": "11/21 errors", "entropy": "13/21 errors"},
+    "reject_composition_rounded_threshold": {"msp": "12/22", "entropy": "13/22", "frr": 0.0509},
+    "id_sanity": {"train_clean_acceptance": 0.9733, "validation_acceptance": 0.96, "classes_below_90pct": 0},
+    "uncertainty_band": {"t_low": 0.3, "t_high": 0.8, "escalation": 0.1736, "errors_captured": 0.6538, "band_error": 0.4533, "accept_error": 0.0504},
+    "fungal_frr": {"msp": 0.1224, "entropy": 0.1429, "energy": 0.1633}
+  },
+  "failures": [],
+  "evidence": [
+    "ood/ood_report.json (written by this agent)",
+    "agent_results/agent-059.json .. agent_results/agent-066.json (all read)",
+    "recompute from ood/calibration_scores.npz: AUROCs, inverted_cdf thresholds, reject compositions, band stats, Fungal FRRs — all match cited values",
+    "ood/thresholds.json, ood/uncertainty_band.json (read, unmodified)"
+  ],
+  "confidence": 0.92,
+  "limitations": [
+    "Report consolidates ID-only results; OOD-side validation remains deferred to red team (wave 4) and Team L holdouts by design.",
+    "agent-065's sanity numbers predate the canonical thresholds.json (used 0.536061 vs 0.531761); flagged as conservative bound, not re-run.",
+    "Uncertainty band is on uncalibrated MSP; Team I temperature scaling (T=1.2574) may require band re-derivation on calibrated probabilities."
+  ]
+}

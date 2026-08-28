@@ -1,0 +1,42 @@
+{
+ "agent_id": "agent-033",
+ "task": "robustness_contrast-down",
+ "status": "completed",
+ "timestamp": "2026-08-24T16:54:11Z",
+ "samples_evaluated": 33,
+ "findings": [
+  "contrast-down at severity 1.0 flipped top-1 on 13/33 images (39.4%): 12/30 OOD (40.0%), 0/2 in_dist, 1/1 null-arm (KARUNA-OOS-0032).",
+  "All 13 flips occurred on non-in-dist images; both in_dist images kept top-1=Healthy (both were already incorrect vs gt ringworm/demodicosis), so in_dist accuracy unchanged.",
+  "Mean confidence delta +0.0194 overall: contrast reduction slightly increased mean top-1 confidence despite destabilizing predictions.",
+  "Healthy<->disease boundary movement both ways: 4 disease->Healthy flips (KARUNA-OOS-0008, -0012, -0018, -0029) and 2 Healthy->disease flips (KARUNA-OOS-0019, -0025, both to Dermatitis).",
+  "Low-confidence baseline predictions (<0.5) were disproportionately unstable; 11/13 flips had conf_before < 0.51.",
+  "Several flips came with large confidence gains on the new class, e.g. KARUNA-OOS-0027 Hypersensitivity->demodicosis (0.345->0.807), KARUNA-OOS-0025 Healthy->Dermatitis (0.337->0.678), KARUNA-OOS-0018 Dermatitis->Healthy (0.337->0.624)."
+ ],
+ "metrics": {
+  "transform": "contrast-down",
+  "severity": 1.0,
+  "n_processed": 33,
+  "n_errors": 0,
+  "top1_flip_rate": 0.3939,
+  "top1_flip_rate_in_dist": 0.0,
+  "top1_flip_rate_OOD": 0.4,
+  "mean_conf_delta": 0.019388,
+  "healthy_to_disease_flips": 2,
+  "disease_to_healthy_flips": 4,
+  "in_dist_accuracy_delta": 0.0
+ },
+ "failures": [],
+ "evidence": [
+  "agent_results/derived_contrast-down.json",
+  "agent_results/derived_contrast-down_images.json",
+  "agent_results/predictions_contrast-down.jsonl",
+  "agent_results/robustness_contrast-down.json",
+  "derived_images/contrast-down/ (33 PNGs)"
+ ],
+ "confidence": 0.95,
+ "limitations": [
+  "KARUNA-OOS-0032 has eval_arm=null in the canonical baseline predictions.jsonl; its flip (Fungal_infections->demodicosis, 0.878->0.896) is counted in the overall rate but in no per-arm rate.",
+  "in_dist arm has only 2 samples, so the 0.0 in_dist flip rate carries little statistical weight.",
+  "Latency was recorded by the tool but is not reported as meaningful due to ~20-way process contention."
+ ]
+}

@@ -1,0 +1,49 @@
+{
+  "agent_id": "agent-013",
+  "task": "Team B label audit: visual inspection of 60 seed-42 random TRAIN Healthy images (from 492 total) to verify actually healthy skin/coat, absence of visible lesions, and non-clinical photo character",
+  "status": "completed",
+  "timestamp": "2026-08-25T07:18:47Z",
+  "samples_evaluated": 60,
+  "findings": [
+    "54/60 (90.0%) sampled TRAIN Healthy images confirmed as healthy dogs with intact coat/skin and no visible lesions, wounds, or bandages.",
+    "3/60 (5.0%) are non-informative blank/solid-color frames with NO discernible dog content at all (pic33: near-black dark-blue frame; pic19 and pic9: solid magenta frames). Label 'Healthy' is unverifiable and the images carry no useful signal - recommend removal.",
+    "0/60 images look clinical: no wounds, bandages, medical settings, syringes, or treatment context observed. Photos are pet/street/studio shots, appropriate for a healthy class.",
+    "0/60 images show an unambiguous skin lesion. One borderline case (KARUNA-DS-000944): close-up of sparsely-furred pink belly skin with brown macule-like spots - consistent with normal belly pigmentation but visually similar to hyperpigmentation lesions; recommend expert review.",
+    "KARUNA-DS-000969 appears to be an African wild dog (painted dog), not a domestic dog - content mismatch worth review though the animal looks healthy.",
+    "4 near-duplicate pairs observed within the 60-sample (same source photo, different Roboflow augmentation hash): dogs_112 (KARUNA-DS-001223/001224), dogs_152 (KARUNA-DS-001279/001281), HEALTHY_038 (KARUNA-DS-001032/001033), HEALTHY_039 (KARUNA-DS-001034/001036). Augmentation-driven duplication should be cross-checked by the dataset-forensics team.",
+    "5/60 are extreme fur-only close-up texture crops with no animal context (HEALTHY_050, HEALTHY_051, HEALTHY_041, HEALTHY_016, HEALTHY_039) - label plausible but unverifiable and low-value for learning 'healthy dog' vs 'healthy fur texture'.",
+    "Widespread salt-and-pepper noise augmentation on the dogs_* subset (approx. 20 of 60 sampled) - not a label problem but notable for quality-gate agents.",
+    "Watermark/text overlays present in a few images (shutterstock x2, ANI x1, 'Roki' name caption x1) - provenance/licensing note, not a label error.",
+    "One composite side-by-side collage (Image_18, KARUNA-DS-001094) and one image where the dog is a tiny fraction of a busy street scene (dogs_231, KARUNA-DS-001310) - usable but weak examples."
+  ],
+  "metrics": {
+    "sample_size": 60,
+    "population_train_healthy": 492,
+    "sampling_seed": 42,
+    "confirmed_healthy": 54,
+    "flagged_remove": 3,
+    "flagged_review": 3,
+    "hard_flag_rate": 0.05,
+    "total_flag_rate_incl_review": 0.10,
+    "visible_lesions": 0,
+    "clinical_photos_with_wounds_or_bandages": 0,
+    "non_informative_blank_frames": 3,
+    "near_duplicate_pairs_in_sample": 4,
+    "extreme_closeup_unverifiable": 5,
+    "watermarked_images": 4
+  },
+  "failures": [],
+  "evidence": [
+    "karuna_phase2/datasets/manifest_seed.json (role=TRAIN, class=Healthy, n=492; seed-42 random.sample of 60, sorted by image_id)",
+    "Visual inspection via ReadMediaFile of all 60 sampled images (read-only)",
+    "FLAGS: [{\"image_id\":\"KARUNA-DS-001378\",\"file\":\"pic33_jpg.rf.0026e67bed848e81f345fe916ddca2ae.jpg\",\"current_label\":\"Healthy\",\"recommended_action\":\"remove\",\"reason\":\"Near-black solid dark-blue frame; no dog or any semantic content visible; label unverifiable, no training value\",\"confidence\":0.95},{\"image_id\":\"KARUNA-DS-001367\",\"file\":\"pic19_jpg.rf.1b33cc506aada56b69d650d45ffa4dcc.jpg\",\"current_label\":\"Healthy\",\"recommended_action\":\"remove\",\"reason\":\"Solid magenta/red frame; no dog content discernible; label unverifiable\",\"confidence\":0.95},{\"image_id\":\"KARUNA-DS-001412\",\"file\":\"pic9_jpg.rf.44015a5a309a2c7b010a144dc378e986.jpg\",\"current_label\":\"Healthy\",\"recommended_action\":\"remove\",\"reason\":\"Solid magenta/red frame with faint artifacts; no dog content discernible; label unverifiable\",\"confidence\":0.95},{\"image_id\":\"KARUNA-DS-000944\",\"file\":\"1-1-_png_jpg.rf.2de5c412768a6dab5343d3d3d903224a.jpg\",\"current_label\":\"Healthy\",\"recommended_action\":\"review\",\"reason\":\"Close-up of sparsely-furred pink skin with brown macule-like spots; likely normal belly pigmentation but visually overlaps with hyperpigmentation/lesion appearance; needs expert confirmation\",\"confidence\":0.45},{\"image_id\":\"KARUNA-DS-000966\",\"file\":\"HEALTHY_002_jpg.rf.d776e87db93e768d05c1aff53f074f97.jpg\",\"current_label\":\"Healthy\",\"recommended_action\":\"review\",\"reason\":\"Extreme fur close-up with pinkish area at edge; possibly parted fur over normal skin but health status unverifiable from crop\",\"confidence\":0.40},{\"image_id\":\"KARUNA-DS-000969\",\"file\":\"HEALTHY_004_jpg.rf.07052a32ccfc3bed830ce478e83cb8ef.jpg\",\"current_label\":\"Healthy\",\"recommended_action\":\"review\",\"reason\":\"Subject appears to be an African wild dog (painted dog), not a domestic dog; mottled coat is natural but class/domain fit is questionable for a domestic-dog skin model\",\"confidence\":0.55}]"
+  ],
+  "confidence": 0.85,
+  "limitations": [
+    "Single-annotator visual inspection by an AI agent, not a veterinarian; borderline pigmentation vs lesion calls are inherently uncertain (hence review flags, not removals).",
+    "60/492 = 12.2% sample; flag rates are estimates for the full TRAIN Healthy set (95% Wilson CI for the 5% hard-flag rate is roughly 1.7%-13.7%).",
+    "Many source images carry heavy salt-and-pepper augmentation noise, which can obscure mild dermatological signs; assessment was made on the augmented pixels as stored.",
+    "Blank-frame flags (pic9/pic19/pic33) are based on the stored 640x640 JPEGs; underlying originals may differ, but as stored they are content-free.",
+    "No pixel-level forensic analysis (hash/duplicate detection) performed here - near-duplicate observations are visual only and should be confirmed by Team A forensics."
+  ]
+}

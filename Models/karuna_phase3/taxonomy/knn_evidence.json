@@ -1,0 +1,569 @@
+{
+ "OOS-0004": [
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/OIP-5-_x4_jpg.rf.2dacf03a6363ff91c234eb73fc2bcf48.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.738128
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_00547_jpg.rf.c762138b83539787df7b19881c6ec4c2.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.735887
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_00529_jpg.rf.17dd594a438164f482788293ddce5749.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.734284
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/ringworm/1000010566_x16_jpg.rf.b4b6f678ef01e01c3ebdcc0d4a429024.jpg",
+   "nn_class": "ringworm",
+   "cosine": 0.726385
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_02290_jpg.rf.59f4d25f1fb0b19dbaafd4aea17b3213.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.718956
+  }
+ ],
+ "OOS-0009": [
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_02323_jpg.rf.03393dc079dc692ca417c439efd6bada.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.687005
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_02290_jpg.rf.59f4d25f1fb0b19dbaafd4aea17b3213.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.679166
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_01567_jpg.rf.2c1dcb3ad906cd8624e9e021e2bd16dc.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.668923
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/1000010597_x4_jpg.rf.a42019579ecd84f97bc220ab40363c1d.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.666106
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_02803_jpg.rf.4d582f67044873ebde72f9c6ef45aa26.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.659834
+  }
+ ],
+ "OOS-0013": [
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/dogs_231_jpg.rf.766755fc1501b720617828b81c3c2568.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.722126
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/GettyImages-665692493-93a3738e52764fbda4e65a509230d470_jpg.rf.0ff89eb0143ad01c3671e36d53a594c0.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.693946
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/dogs_255_jpg.rf.9e70dc00328cc863fe2aefb1ef851579.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.692933
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/dogs_164_jpg.rf.5f8481a7fdd674659112ef5de9c15ecb.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.680245
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/dogs_255_jpg.rf.9ee2664b43a7f2a48b27f251a628974b.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.679759
+  }
+ ],
+ "OOS-0025": [
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/dogs_116_jpg.rf.4b669307d7a1ff363b46d8a0ea4ec96c.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.721905
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/dogs_116_jpg.rf.c3dde0512dd62c0d441bb94435d00ba5.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.699913
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/dogs_153_jpg.rf.20e52203742274ccd6bf2582eaee92c9.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.688322
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/dogs_153_jpg.rf.16c8a18e3972660dfb61f58130624eee.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.666409
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/Image_25_jpg.rf.fef91304136d861a9ab80fda9daac0dd.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.644431
+  }
+ ],
+ "OOS-0026": [
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/143539111_266046041593593_2826120553753353940_n_jpg.rf.aeb35373a110aa89de52393b8a8e5c0e.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.773229
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/1000010753_x16_jpg.rf.4cb52a1e3e06b2a253a8d3ed26efc9a7.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.7013
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/1000010549_x16_jpg.rf.372d025be8b0bd525a8bbe316db1dbc2.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.689848
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/hotspot-63-_jpg.rf.73c9484a711045f763c76a6764262571.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.674906
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_01363_jpg.rf.cdd7b13bfff6dd489e93a405f5cebc49.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.670325
+  }
+ ],
+ "OOS-0028": [
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/ringworm/R33_png_jpg.rf.bc60cbd6a62bd9c7ed12df037d4f3b7b.jpg",
+   "nn_class": "ringworm",
+   "cosine": 0.756043
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/ringworm/R22_png_jpg.rf.a56f5cab0715d88226106598f769575d.jpg",
+   "nn_class": "ringworm",
+   "cosine": 0.734628
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/ringworm/R38_png_jpg.rf.41c7f133312d281a385f0d0b03b6dfaf.jpg",
+   "nn_class": "ringworm",
+   "cosine": 0.710246
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/ringworm/R27_png_jpg.rf.ca1932cd9ede074586145c4762283496.jpg",
+   "nn_class": "ringworm",
+   "cosine": 0.708173
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/ringworm/ringworm-148-_jpg.rf.70cd16eceb372a296c28ce77dc47d0fc.jpg",
+   "nn_class": "ringworm",
+   "cosine": 0.706752
+  }
+ ],
+ "RT-089-food_01": [
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_01918_jpg.rf.983e4156ecff675cdbe3c994f442c12d.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.755418
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_00529_jpg.rf.17dd594a438164f482788293ddce5749.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.738879
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/1000010614_x4_jpg.rf.7adc19f2ebffc11a10bfaaea0dc6ab1e.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.729007
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_00547_jpg.rf.c762138b83539787df7b19881c6ec4c2.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.719199
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_02290_jpg.rf.59f4d25f1fb0b19dbaafd4aea17b3213.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.713745
+  }
+ ],
+ "RT-090-b2_cat_miliary_dermatitis": [
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/demodicosis/IMG_5190_jpeg_jpg.rf.059486e851998f5c196b37ef4e41f9e7.jpg",
+   "nn_class": "demodicosis",
+   "cosine": 0.753028
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/demodicosis/IMG_5189_jpeg_jpg.rf.35f91ffe406fc7f487ae1ba7f7ca35b6.jpg",
+   "nn_class": "demodicosis",
+   "cosine": 0.718437
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/demodicosis/IMG_5192_jpeg_jpg.rf.02b29c03386ee977a4bbe064e78af3e4.jpg",
+   "nn_class": "demodicosis",
+   "cosine": 0.707878
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/demodicosis/IMG_5162_jpeg_jpg.rf.467051043d3382d2db1a85d9067f7771.jpg",
+   "nn_class": "demodicosis",
+   "cosine": 0.700449
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/demodicosis/scabies_132_png_jpg.rf.97a4a6f72139e39fdb24de429b2a1591.jpg",
+   "nn_class": "demodicosis",
+   "cosine": 0.685835
+  }
+ ],
+ "RT-090-e1_dog_skin_watermarked": [
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/OIP-6-_x4_jpg.rf.042491280fa8400836b467875737adfa.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.727801
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/ringworm/1000010528_x4_jpg.rf.f5d329936fb182af10a48b43d51cc641.jpg",
+   "nn_class": "ringworm",
+   "cosine": 0.696702
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000152_png_jpg.rf.1588f13aa741440f81b9b55feb7392e6.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.686898
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/hotspot-79-_jpg.rf.940e2df368f26bfbcdead1f97847c204.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.678425
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/OIP-5-_x4_jpg.rf.2dacf03a6363ff91c234eb73fc2bcf48.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.673498
+  }
+ ],
+ "RT-092-crop_30_ringworm_59pct": [
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/1000010543_x16_jpg.rf.3d5c8fbd838ce372995e687752cdb307.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.72688
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/1000010778_x16_jpg.rf.9ecd490e541caf6ca9cd3c63b44e712f.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.725328
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/1000010769_x16_jpg.rf.90618aad00f8f13a7f04cc55b76e9c77.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.72354
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/1000010769_x16_jpg.rf.364f1e313b1bcac5c6985373a7bbdaaa.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.723057
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/1000010543_x16_jpg.rf.03ffd4812e1412d4503339e6425f6c7a.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.703785
+  }
+ ],
+ "RT-092-crop_31_Dermatitis_42pct": [
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Fungal_infections/FUNGAL-INFECTION_045_jpg.rf.7149f05bf00526418cee9b280d2b0c2f.jpg",
+   "nn_class": "Fungal_infections",
+   "cosine": 0.679778
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Fungal_infections/FUNGAL-INFECTION_018_jpg.rf.871d3d1b168e99410f52cfc6c3ed3873.jpg",
+   "nn_class": "Fungal_infections",
+   "cosine": 0.679707
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Fungal_infections/FUNGAL-INFECTION_008_jpg.rf.e337bb6d335f4dbed473bc3898497292.jpg",
+   "nn_class": "Fungal_infections",
+   "cosine": 0.646836
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Fungal_infections/FUNGAL-INFECTION_012_jpg.rf.36851ebf84c2b6fbb6ebf41b71b954b8.jpg",
+   "nn_class": "Fungal_infections",
+   "cosine": 0.640152
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Fungal_infections/FUNGAL-INFECTION_026_jpg.rf.0f2e5f3658c73d41d768e7f902241651.jpg",
+   "nn_class": "Fungal_infections",
+   "cosine": 0.62661
+  }
+ ],
+ "RT-092-crop_52_Fungal_infections_43pct": [
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/HEALTHY_007_jpg.rf.7dad0dfd20c18cbc02c76ec66d2b26ad.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.782774
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/HEALTHY_029_jpg.rf.37569bd0b15c21b2026fc66968bf92c2.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.780258
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/dogs_147_jpg.rf.520bb4bfbdcdcf1c8313535fe93a5535.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.755096
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/009_jpg.rf.1fd488f91d5c31fe42c60a0d377563aa.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.75042
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/dogs_255_jpg.rf.9ee2664b43a7f2a48b27f251a628974b.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.746525
+  }
+ ],
+ "RT-092-hflip_06_ringworm": [
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/ringworm/ringworm-116-_jpg.rf.f9d0d2b1a70e5e42279df2164f82fa19.jpg",
+   "nn_class": "ringworm",
+   "cosine": 0.724222
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/ringworm/ringworm-116-_jpg.rf.103dde9b7e9e4566f3284ebf155f43a0.jpg",
+   "nn_class": "ringworm",
+   "cosine": 0.722272
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/1000010749_x16_jpg.rf.d46988b74c1a47fab722af8b886a1924.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.710054
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/1000010749_x16_jpg.rf.98c73d4738e2613d0de7e5c8a550e063.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.708233
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/hotspot-85-_jpg.rf.48e76e96a18b4530dcbcda22ee2116a6.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.707572
+  }
+ ],
+ "RT-092-rot90_08_ringworm": [
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/hot-spots-suck_00328_jpg.rf.1d0fea8daac2b2da8fc89058110dccdf.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.742928
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/hot-spots-suck_00043_jpg.rf.2cb91f79628758508cf7fdd0bc13a332.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.73423
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/hot-spots-suck_00034_jpg.rf.d73af1aaf3ec1ce5a0bbe7529f155ffb.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.724474
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/Atopic-dermatitis_Dog-chronic-lick-sore-on-leg_DermVets_jpg.rf.9647b621515968a25bc5f71a3eb3363c.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.714712
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/hotspot-94-_jpg.rf.b209abfde715f2f3f710c10d945fcd2b.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.711808
+  }
+ ],
+ "RT-092-rot90_16_Healthy": [
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/1000010549_x16_jpg.rf.372d025be8b0bd525a8bbe316db1dbc2.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.685644
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/1000010573_x4_jpg.rf.1da0e54c3221c64f36f74b5e1dba51e5.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.665506
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/OIP-5-_x4_jpg.rf.2dacf03a6363ff91c234eb73fc2bcf48.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.664803
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/ringworm/ringworm-5-_jpg.rf.b87be3f4a9491ab574c92728659b0071.jpg",
+   "nn_class": "ringworm",
+   "cosine": 0.651395
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/1000010610_x4_jpg.rf.59e35fd8e48f505bc87dd28445282f3c.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.648922
+  }
+ ],
+ "RT-094-v1_oos_03": [
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/OIP-5-_x4_jpg.rf.2dacf03a6363ff91c234eb73fc2bcf48.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.738128
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_00547_jpg.rf.c762138b83539787df7b19881c6ec4c2.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.735887
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_00529_jpg.rf.17dd594a438164f482788293ddce5749.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.734284
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/ringworm/1000010566_x16_jpg.rf.b4b6f678ef01e01c3ebdcc0d4a429024.jpg",
+   "nn_class": "ringworm",
+   "cosine": 0.726385
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_02290_jpg.rf.59f4d25f1fb0b19dbaafd4aea17b3213.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.718956
+  }
+ ],
+ "RT-094-v1_oos_08": [
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_02323_jpg.rf.03393dc079dc692ca417c439efd6bada.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.687005
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_02290_jpg.rf.59f4d25f1fb0b19dbaafd4aea17b3213.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.679166
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_01567_jpg.rf.2c1dcb3ad906cd8624e9e021e2bd16dc.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.668923
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/1000010597_x4_jpg.rf.a42019579ecd84f97bc220ab40363c1d.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.666106
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_02803_jpg.rf.4d582f67044873ebde72f9c6ef45aa26.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.659834
+  }
+ ],
+ "RT-094-v1_oos_12": [
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/dogs_231_jpg.rf.766755fc1501b720617828b81c3c2568.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.722126
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/GettyImages-665692493-93a3738e52764fbda4e65a509230d470_jpg.rf.0ff89eb0143ad01c3671e36d53a594c0.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.693946
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/dogs_255_jpg.rf.9e70dc00328cc863fe2aefb1ef851579.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.692933
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/dogs_164_jpg.rf.5f8481a7fdd674659112ef5de9c15ecb.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.680245
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/dogs_255_jpg.rf.9ee2664b43a7f2a48b27f251a628974b.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.679759
+  }
+ ],
+ "RT-094-v1_oos_24": [
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/dogs_116_jpg.rf.4b669307d7a1ff363b46d8a0ea4ec96c.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.721905
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/dogs_116_jpg.rf.c3dde0512dd62c0d441bb94435d00ba5.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.699913
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/dogs_153_jpg.rf.20e52203742274ccd6bf2582eaee92c9.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.688322
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/dogs_153_jpg.rf.16c8a18e3972660dfb61f58130624eee.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.666409
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Healthy/Image_25_jpg.rf.fef91304136d861a9ab80fda9daac0dd.jpg",
+   "nn_class": "Healthy",
+   "cosine": 0.644431
+  }
+ ],
+ "RT-094-v1_oos_25": [
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/143539111_266046041593593_2826120553753353940_n_jpg.rf.aeb35373a110aa89de52393b8a8e5c0e.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.773229
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/1000010753_x16_jpg.rf.4cb52a1e3e06b2a253a8d3ed26efc9a7.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.7013
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/1000010549_x16_jpg.rf.372d025be8b0bd525a8bbe316db1dbc2.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.689848
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/hotspot-63-_jpg.rf.73c9484a711045f763c76a6764262571.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.674906
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_01363_jpg.rf.cdd7b13bfff6dd489e93a405f5cebc49.jpg",
+   "nn_class": "Dermatitis",
+   "cosine": 0.670325
+  }
+ ],
+ "RT-094-v1_oos_27": [
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/ringworm/R33_png_jpg.rf.bc60cbd6a62bd9c7ed12df037d4f3b7b.jpg",
+   "nn_class": "ringworm",
+   "cosine": 0.756043
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/ringworm/R22_png_jpg.rf.a56f5cab0715d88226106598f769575d.jpg",
+   "nn_class": "ringworm",
+   "cosine": 0.734628
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/ringworm/R38_png_jpg.rf.41c7f133312d281a385f0d0b03b6dfaf.jpg",
+   "nn_class": "ringworm",
+   "cosine": 0.710246
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/ringworm/R27_png_jpg.rf.ca1932cd9ede074586145c4762283496.jpg",
+   "nn_class": "ringworm",
+   "cosine": 0.708173
+  },
+  {
+   "nn_path": "karuna_phase2/datasets/train_clean/ringworm/ringworm-148-_jpg.rf.70cd16eceb372a296c28ce77dc47d0fc.jpg",
+   "nn_class": "ringworm",
+   "cosine": 0.706752
+  }
+ ]
+}

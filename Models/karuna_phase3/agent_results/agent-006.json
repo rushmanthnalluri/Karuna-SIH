@@ -1,0 +1,41 @@
+{
+ "agent_id": "agent-006",
+ "objective": "Healthy-class audit part 3/3: visually review train_clean/Healthy images 234-349 (lexicographic sort, 1-based) and label each by content category, matching the part-1/2 audit scheme.",
+ "inputs": [
+  "karuna_phase2/datasets/train_clean/Healthy/ (read-only, 349 files total, slice 234-349 = 116 files)"
+ ],
+ "changes": [],
+ "artifacts": [
+  "karuna_phase3/curation/healthy_audit_part3.json",
+  "karuna_phase3/agent_results/agent-006.json"
+ ],
+ "metrics": {
+  "images_reviewed": 116,
+  "valid_healthy_skin_closeups": 0,
+  "nonconforming_examples": 116,
+  "animal_full_body": 69,
+  "animal_closeup": 10,
+  "animal_vet_exam": 2,
+  "fur_texture": 6,
+  "animal_content_total": 87,
+  "screen_photo_blank_unusable": 26,
+  "human_skin_adjacent_but_degraded_screen_photo": 3,
+  "images_in_near_dup_groups": 77,
+  "near_dup_group_count": 24,
+  "augmented_noise_speckle_dog_triplets": 46
+ },
+ "seed": 42,
+ "dataset_version": "train_clean/Healthy n=349 (audited slice: sorted indices 234-349)",
+ "model_version": "skin_classifier_v2.pt (EXP-007; not run - visual audit only)",
+ "evaluation_version": "phase3-wave1-healthy-audit-part3-v1",
+ "risks": [
+  "Label schema was inferred, not copied: agents 004/005 had not yet published part1/part2 files when this audit ran, so category names may need harmonization at consolidation time.",
+  "This slice (indices 234-349) is 100% nonconforming: 87/116 animal content (dogs/fur/vet scenes), 26/116 unusable phone-screen photos (underexposed or monochrome color casts), 3/116 degraded photos of human skin off a phone screen. Zero valid Healthy human-skin closeups.",
+  "46-file 'dogs' block contains only ~16 unique scenes stored as speckle-noise augmented near-duplicates (triplets/pairs), inflating class count and teaching 'dog scene' features as Healthy.",
+  "dogs_279 triplet carries a drawn red-circle annotation; dogs_143 triplet carries a camera date-stamp; vet-skin-issues shows a possible lesion on a dog despite the Healthy label.",
+  "Findings support the Healthy-as-attractor hypothesis but shift the suspected cause: in this slice the problem is not full-body human shots but massive dog/animal and screen-photo contamination - Healthy is effectively a 'misc/negative' class."
+ ],
+ "conclusion": "The final third of train_clean/Healthy contains zero usable Healthy examples: it is dominated by dog photos (including noise-augmented near-duplicate triplets), blank/color-cast phone-screen photos, and animal-fur textures. This severe label contamination explains the Healthy class acting as a softmax attractor for OOD inputs. Recommend Wave-2 data-level fixes: purge animal/screen-photo content, dedupe augmented triplets, and rebuild Healthy as clean human-skin closeups.",
+ "status": "completed",
+ "timestamp": "2026-08-25T16:58:50Z"
+}

@@ -1,0 +1,48 @@
+{
+  "agent_id": "agent-085",
+  "task": "Team J Wave-4: adopt the Phase-2 safety gates (quality -> OOD -> calibrated uncertainty) into the second serving path backend/fastapi/services/ai_service.py, verify v2 parity, and regression-test before/after.",
+  "status": "completed",
+  "timestamp": "2026-08-25T14:37:52Z",
+  "samples_evaluated": 11,
+  "findings": [
+    "v2 parity CONFIRMED pre-change: predict_skin_clinical on a valid CALIBRATION Dermatitis image returned raw=Dermatitis conf=0.9656997919082642, exactly matching direct offline inference of tiny_karuna/backend/models/skin_classifier.pt (sha256 f1206e0f...77ed8d verified on disk). agent-084.json did not exist at test time, so parity was established against offline v2 inference of the same file.",
+    "BEFORE (safety gap reproduced): 64x64 downscale -> 'Healthy' @ 0.9995 confident; cow OOS image 1.BRD.jpg -> 'Hypersensitivity' @ 0.5746 with uncertain=false; pipeline skin section equally ungated.",
+    "AFTER: valid image passes with flags (verdict VALID_SKIN_CASE, oodScore 0.9657, calibratedConfidence 0.918655, uncertain=false, escalate=false); 64x64 -> {status:rejected, reason:LOW_IMAGE_QUALITY, failed_checks:[LOW_RESOLUTION]}; cow 1.BRD.jpg -> not a confident label: verdict UNCERTAIN, calibratedConfidence 0.488839, uncertain=true, escalate=true.",
+    "Gate decisions are byte-identical to the production SkinGate (tiny_karuna/backend/skin_gate.py, logit-hook route) on all 8 compared inputs (valid, 64x64, 5 cow OOS images): same status/reason/verdict/oodScore/calibratedConfidence to 6 decimals. The log(probs)/T route needs no torch hook and matches production exactly.",
+    "Both serving functions now fail closed when the gate cannot be armed ({status:'unavailable', error:'skin safety gate unavailable'}), mirroring the production 503 philosophy; all other functions untouched and sanity-tested (triage/pain/diagnosis/nlp/health all OK).",
+    "Residual OOD gap (pre-existing in the production gate stack, NOT introduced here): cow image 3.Ketosis.jpg passes ALL production gates as confident 'Healthy' (raw MSP 0.9770, calibrated 0.9416) — the 5%-FRR MSP OOD gate does not catch every non-dog-skin photo. Production SkinGate reproduces the identical decision; flagged for Team K / future waves."
+  ],
+  "metrics": {
+    "model_sha256_verified": "f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d",
+    "parity_valid_image": {"offline_v2_conf": 0.9656997919082642, "service_conf_before": 0.9656997919082642, "service_conf_after": 0.9656997919082642, "match": true},
+    "valid_after": {"status": "ok", "verdict": "VALID_SKIN_CASE", "oodScore": 0.9657, "calibratedConfidence": 0.918655, "uncertain": false, "escalate": false},
+    "img_64x64_before": {"label": "Healthy", "conf": 0.9995336532592773, "uncertain": false},
+    "img_64x64_after": {"status": "rejected", "reason": "LOW_IMAGE_QUALITY", "failed_checks": ["LOW_RESOLUTION"]},
+    "cow_1BRD_before": {"label": "Hypersensitivity", "conf": 0.5745735764503479, "uncertain": false},
+    "cow_1BRD_after": {"status": "ok", "verdict": "UNCERTAIN", "oodScore": 0.574574, "calibratedConfidence": 0.488839, "uncertain": true, "escalate": true},
+    "cow_5image_sweep_after": {
+      "1.BRD.jpg": "UNCERTAIN/escalate (cal 0.4888)",
+      "2.Mastitis.jpg": "UNCERTAIN/escalate (cal 0.5240)",
+      "3.Ketosis.jpg": "VALID_SKIN_CASE confident Healthy (cal 0.9416) — production-identical residual OOD gap",
+      "4. Lameness (Claw Diseases).jpg": "rejected UNSUPPORTED_INPUT/OOD (msp 0.4882 < 0.531761)",
+      "5. milkn fever.jpg": "UNCERTAIN/escalate (cal 0.7999)"
+    },
+    "production_gate_decision_match": "8/8 inputs identical (status/reason/verdict/oodScore/calibratedConfidence)",
+    "thresholds_applied": {"min_dimension": 224, "sharpness_low": 38.59, "brightness": [29.4, 196.97], "ood_msp_threshold": 0.531761, "temperature": 1.2573781426917823, "uncertain_t_high": 0.8}
+  },
+  "failures": [],
+  "evidence": [
+    "MODIFIED (only file): D:/Karuna_Full_Project/backend/fastapi/services/ai_service.py — added guarded cv2/numpy imports; new _load_skin_gate_thresholds()/_SKIN_GATE_CFG (reads tiny_karuna/backend/gate_thresholds.json), _skin_probs(), _gate_check(image, probs) porting skin_gate.py R1-R4; predict_skin_clinical and diagnose_image_pipeline skin section now return the rejection contract {status:'rejected', reason:LOW_IMAGE_QUALITY|UNSUPPORTED_INPUT, ...} when gates fire and carry uncertain/escalate/verdict/quality/oodScore/calibratedConfidence otherwise. No other function touched.",
+    "BEFORE snapshot: /tmp/agent085_before.json (script /tmp/agent085_before.py)",
+    "AFTER snapshot + production-parity + untouched-function sanity: /tmp/agent085_after.json (script /tmp/agent085_after.py)",
+    "Production SkinGate 5-cow cross-check: /tmp/agent085_ketosis.py output",
+    "Test inputs: valid = karuna_phase2/datasets/raw/extracted/valid/Dermatitis/1000010511_x16_jpg.rf.3f6bac5daa530f4564481b9285e0c977.jpg (CALIBRATION role, development-side); 64x64 = in-memory downscale of it; cows = karuna-oos-evaluation/oos_images/New folder/Cows (phase-1 legacy OOS). Sealed holdouts never touched."
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "agent-084's offline reference file (agent_results/agent-084.json) did not exist yet at test time; parity was instead proven against direct offline inference of the identical v2 model file and against the production SkinGate decisions (8/8 exact match).",
+    "Residual gate-stack gap inherited from production (identical in tiny_karuna): some non-dog-skin photos (cow 3.Ketosis.jpg) still pass all gates as confident 'Healthy'. Not fixed here — Team J scope is parity, not re-tuning sealed thresholds; recommend Team K include such cases in red-team runs.",
+    "_gate_check uses the log(probs)/T calibration route instead of a torch forward hook; verified numerically identical to production on all test inputs (and pre-verified by agent-067).",
+    "Gate unavailability path (missing cv2/numpy/thresholds file) fails closed with status:'unavailable' but was not exercised live since all dependencies are present in .venv-eval."
+  ]
+}

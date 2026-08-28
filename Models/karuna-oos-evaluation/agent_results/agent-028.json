@@ -1,0 +1,209 @@
+{
+ "agent_id": "agent-028",
+ "task": "Independent Baseline Evaluator: run official OOS baseline (tools/run_inference.py --manifest tools/images_official.json) and compute status/latency/top1 statistics from own predictions",
+ "status": "completed",
+ "timestamp": "2026-08-24T16:30:37Z",
+ "samples_evaluated": 33,
+ "findings": [
+  "All 33 OOS images inferred successfully (n_ok=33, n_error=0); stderr log empty.",
+  "Top1 distribution skews to Healthy (10/33, 30.3%) and Dermatitis (9/33, 27.3%); Fungal_infections 3, Hypersensitivity 5, ringworm 5, demodicosis 1.",
+  "Mean top1 latency 533.26 ms (min 232.5, max 791.04, p50 541.0, p95 745.14) on CPU; latency_ms in JSONL includes preprocess+inference+postprocess per image.",
+  "Several predictions are low-confidence/near-tie (e.g. KARUNA-OOS-0017 Healthy 0.34 vs Dermatitis 0.34), indicating genuine uncertainty on OOS data."
+ ],
+ "metrics": {
+  "n_ok": 33,
+  "n_error": 0,
+  "top1_distribution": {
+   "Healthy": 10,
+   "Dermatitis": 9,
+   "demodicosis": 1,
+   "Hypersensitivity": 5,
+   "ringworm": 5,
+   "Fungal_infections": 3
+  },
+  "latency_ms": {
+   "mean": 533.26,
+   "min": 232.5,
+   "max": 791.04,
+   "p50": 541.0,
+   "p95": 745.14
+  },
+  "per_image": {
+   "KARUNA-OOS-0001": [
+    "Healthy",
+    0.6161,
+    459.4
+   ],
+   "KARUNA-OOS-0002": [
+    "Healthy",
+    0.596,
+    541.0
+   ],
+   "KARUNA-OOS-0003": [
+    "Dermatitis",
+    0.9353,
+    327.4
+   ],
+   "KARUNA-OOS-0004": [
+    "Dermatitis",
+    0.8125,
+    573.9
+   ],
+   "KARUNA-OOS-0006": [
+    "Healthy",
+    0.6865,
+    791.0
+   ],
+   "KARUNA-OOS-0007": [
+    "Dermatitis",
+    0.9343,
+    703.5
+   ],
+   "KARUNA-OOS-0008": [
+    "Dermatitis",
+    0.4638,
+    392.9
+   ],
+   "KARUNA-OOS-0009": [
+    "Dermatitis",
+    0.5077,
+    299.2
+   ],
+   "KARUNA-OOS-0011": [
+    "demodicosis",
+    0.4918,
+    232.5
+   ],
+   "KARUNA-OOS-0012": [
+    "Hypersensitivity",
+    0.3142,
+    295.7
+   ],
+   "KARUNA-OOS-0013": [
+    "Hypersensitivity",
+    0.3897,
+    433.3
+   ],
+   "KARUNA-OOS-0014": [
+    "Healthy",
+    0.8359,
+    730.2
+   ],
+   "KARUNA-OOS-0015": [
+    "Healthy",
+    0.8914,
+    682.2
+   ],
+   "KARUNA-OOS-0016": [
+    "Healthy",
+    0.6436,
+    604.5
+   ],
+   "KARUNA-OOS-0017": [
+    "Dermatitis",
+    0.8433,
+    654.9
+   ],
+   "KARUNA-OOS-0018": [
+    "Dermatitis",
+    0.337,
+    618.6
+   ],
+   "KARUNA-OOS-0019": [
+    "Healthy",
+    0.3444,
+    542.3
+   ],
+   "KARUNA-OOS-0020": [
+    "Dermatitis",
+    0.3806,
+    495.5
+   ],
+   "KARUNA-OOS-0021": [
+    "ringworm",
+    0.7295,
+    494.6
+   ],
+   "KARUNA-OOS-0022": [
+    "Healthy",
+    0.5602,
+    568.8
+   ],
+   "KARUNA-OOS-0023": [
+    "Hypersensitivity",
+    0.281,
+    507.4
+   ],
+   "KARUNA-OOS-0024": [
+    "ringworm",
+    0.4706,
+    436.8
+   ],
+   "KARUNA-OOS-0025": [
+    "Healthy",
+    0.3368,
+    472.4
+   ],
+   "KARUNA-OOS-0026": [
+    "Dermatitis",
+    0.902,
+    373.1
+   ],
+   "KARUNA-OOS-0027": [
+    "Hypersensitivity",
+    0.3455,
+    430.1
+   ],
+   "KARUNA-OOS-0028": [
+    "ringworm",
+    0.8595,
+    492.6
+   ],
+   "KARUNA-OOS-0029": [
+    "ringworm",
+    0.3299,
+    767.6
+   ],
+   "KARUNA-OOS-0030": [
+    "ringworm",
+    0.6145,
+    684.2
+   ],
+   "KARUNA-OOS-0031": [
+    "Hypersensitivity",
+    0.4961,
+    710.0
+   ],
+   "KARUNA-OOS-0032": [
+    "Fungal_infections",
+    0.8776,
+    506.4
+   ],
+   "KARUNA-OOS-0033": [
+    "Healthy",
+    0.8956,
+    565.1
+   ],
+   "KARUNA-OOS-0034": [
+    "Fungal_infections",
+    0.266,
+    592.3
+   ],
+   "KARUNA-OOS-0035": [
+    "Fungal_infections",
+    0.3793,
+    618.4
+   ]
+  }
+ },
+ "failures": [],
+ "evidence": [
+  "agent_results/predictions_agent-028.jsonl",
+  "agent_results/stderr_agent-028.log"
+ ],
+ "confidence": 0.98,
+ "limitations": [
+  "Single run on shared CPU; latency values include warmup effects and machine load, not hardware-normalized.",
+  "No accuracy metrics computed here (ground-truth comparison left to other agents per assignment scope)."
+ ]
+}

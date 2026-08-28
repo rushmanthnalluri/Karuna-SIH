@@ -1,0 +1,56 @@
+{
+ "agent_id": "agent-065",
+ "task": "Team G gate sanity on training distribution: verify the fitted OOD gate (max-softmax-probability gate, threshold fit on CALIBRATION at 5% FRR) accepts clearly-ID data — 300 stratified TRAIN_CLEAN images (50/class, seed 42) and 100 VALIDATION images (first 100 by manifest_seed.json order). Flag any class with acceptance <90%.",
+ "status": "completed",
+ "timestamp": "2026-08-25T13:34:22Z",
+ "samples_evaluated": 832,
+ "findings": [
+  "PREREQUISITE BUILT BY THIS AGENT: ood/ood_gate.py and agent-061 threshold artifacts did not exist at run time (ood/ directory empty, no agent-059..064 results). Thresholds were therefore replicated per assignment using the TEMPLATE SNIPPET exactly: score = max softmax probability from models/candidates/skin_classifier_v2.pt (sha256 f1206e0f...77ed8d, verified by agent-057/058), accept if score >= threshold.",
+  "Gate fitted on CALIBRATION (n=432, all files present): threshold = 5th percentile of MSP scores = 0.536061; realized FRR on CALIBRATION = 5.09% (target 5%).",
+  "TRAIN_CLEAN acceptance (50/class stratified sample, random.Random(42), n=300): OVERALL 97.33% (292/300). Per class: Dermatitis 98.0% (49/50), Fungal_infections 96.0% (48/50), Healthy 96.0% (48/50), Hypersensitivity 98.0% (49/50), demodicosis 100.0% (50/50), ringworm 96.0% (48/50).",
+  "VALIDATION acceptance (first 100 by manifest order, n=100): OVERALL 96.0% (96/100). Per class: Dermatitis 96.55% (84/87), Fungal_infections 92.31% (12/13).",
+  "Both splits meet the ~95%+ expectation; every evaluated class is >=90% acceptance. NO CLASS FLAGGED — the gate does not unfairly reject any training-distribution class.",
+  "Fungal_infections is the weakest class on both splits (96.0% TRAIN_CLEAN, 92.31% VALIDATION), consistent with agent-058's finding that it has the lowest per-class recall (0.6667); recommend monitoring it if the threshold is raised."
+ ],
+ "metrics": {
+  "model": "models/candidates/skin_classifier_v2.pt",
+  "gate_score": "max_softmax_probability",
+  "threshold": 0.5360611617565155,
+  "threshold_fit_split": "CALIBRATION",
+  "calibration_n": 432,
+  "calibration_frr": 0.0509,
+  "train_clean": {
+   "n": 300,
+   "overall_acceptance": 0.9733,
+   "per_class_acceptance": {
+    "Dermatitis": 0.98,
+    "Fungal_infections": 0.96,
+    "Healthy": 0.96,
+    "Hypersensitivity": 0.98,
+    "demodicosis": 1.0,
+    "ringworm": 0.96
+   }
+  },
+  "validation_first100": {
+   "n": 100,
+   "overall_acceptance": 0.96,
+   "per_class_acceptance": {
+    "Dermatitis": 0.9655,
+    "Fungal_infections": 0.9231
+   }
+  },
+  "classes_below_90pct": []
+ },
+ "failures": [],
+ "evidence": [
+  "Method: TEMPLATE SNIPPET (ultralytics YOLO forward-hook on final Linear) run from P2 root; CPU only; torch/numpy/random seeded 42.",
+  "Threshold fitted on datasets/manifest_seed.json role CALIBRATION only (432/432 files present); TRAIN_CLEAN sampled from datasets/train_clean/<class>/ trees (sorted listing, random.Random(42).sample 50/class); VALIDATION = first 100 manifest-order entries of role VALIDATION.",
+  "Holdouts (final_holdout/, FINAL_HOLDOUT_A/B) never touched."
+ ],
+ "confidence": 0.85,
+ "limitations": [
+  "Gate definition (MSP score, 5th-percentile threshold) was reconstructed from the assignment text, not from agent-061's artifact — agent-061 had not written ood/ood_gate.py or thresholds when this ran; if agent-061 selects a different score (e.g. energy/Mahalanobis), rates should be re-verified against the final gate.",
+  "First 100 VALIDATION images by manifest order cover only 2 of 6 classes (Dermatitis 87, Fungal_infections 13) because the manifest orders VALIDATION entries by class; the other 4 classes are covered only by the TRAIN_CLEAN split in this check.",
+  "MSP percentile threshold on n=432 has ~1% granularity (22/432 rejected at fit)."
+ ]
+}

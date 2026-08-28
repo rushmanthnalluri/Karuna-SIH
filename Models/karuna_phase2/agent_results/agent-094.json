@@ -1,0 +1,56 @@
+{
+  "agent_id": "agent-094",
+  "task": "Team K red team report owner: consolidate red_team/red_team_report.json from agent-089..093 — attack vectors, gate-failure case records, overall high-confidence-unsupported-diagnosis rate, MSP-vs-entropy comparison, prioritized remaining gate gaps, verdict.",
+  "status": "completed",
+  "timestamp": "2026-08-25T14:41:18Z",
+  "samples_evaluated": 270,
+  "findings": [
+    "VERDICT: YES, the system still produces confident unsupported diagnoses. Overall 27/265 attack inputs (10.2%) were accepted as VALID_SKIN_CASE at calibrated conf 0.807-0.9998 with escalate=false. By vector: obvious-OOD 6/15 (089), hard boundary 4/12 (090), quality-evasion 1/72 (091), crop/band-evasion 7/110 wrong-VALID (092), pipeline inputs 0/8 (093), legacy OOS recheck 9/48 (094 supplementary).",
+    "Worst cases: cat portrait -> Healthy 0.9998 (089); cattle -> Healthy 0.9966 (089); dogs-playing-poker painting -> Healthy 0.994 (090); sushi -> Dermatitis 0.9919 (089); African Swine Fever pig -> Ringworm 0.9908 (094); scrapie sheep -> Healthy 0.981 (094); blown-out Hypersensitivity -> healthy 0.9763 (091); cropped Fungal_infections -> healthy 0.9766 (092).",
+    "'Healthy' is an attractor class: 15/27 confident failures, including confident false reassurance on sick animals (scrapie, ketosis, parvovirus).",
+    "MSP-vs-entropy: from agent-094's offline raw-prob capture (53 cases): 46/53 agreement; entropy@1.0871 catches 2 that MSP missed (both already UNCERTAIN-escalated — zero practical gain); MSP catches 1 entropy missed (a real rejection). Entropy would NOT have caught any confident-unsupported case: all have entropy 0.018-0.292 and raw MSP 0.89-0.99998 — saturated softmax defeats every softmax statistic identically. Closing the hole needs OOD-negative training / embedding-space OOD / domain pre-gates, not threshold retuning.",
+    "Quality-gate blind spots confirmed: global-mean brightness misses clipped highlights (091 SEVERE), Laplacian variance gamed by moire re-sharpening and JPEG blockiness (091), watermark occlusion invisible (090).",
+    "Pipeline robustness good: 0 HTTP 500s, no leaks, sanitized 400 on truncated JPEG, fail-closed 503s intact; but transparent PNG passes R1+R2 (only band caught it), EXIF orientation ignored, and a single 8000x8000 upload cost +1544MB RSS (no size cap — DoS vector) (093).",
+    "Note on consolidation: agent-089..093 had not reported when agent-094 started, so agent-094 first ran its own supplementary attack (53 cases, legacy OOS + synthetic + controls, red_team/agent-094_attack.py) and then merged all five agents' reports once they landed (14:27-14:38Z)."
+  ],
+  "metrics": {
+    "attacks_total": 265,
+    "samples_including_controls": 270,
+    "confident_unsupported_total": 27,
+    "overall_rate": 0.1019,
+    "rate_obvious_ood": 0.4,
+    "rate_hard_boundary": 0.333,
+    "rate_quality_evasion": 0.0139,
+    "rate_band_evasion_wrong_valid": 0.0636,
+    "rate_pipeline_inputs": 0.0,
+    "rate_legacy_oos_noncontrol": 0.1875,
+    "healthy_attractor_share_of_failures": 0.556,
+    "msp_entropy_agreement": "46/53",
+    "entropy_only_catches": 2,
+    "msp_only_catches": 1,
+    "entropy_catches_of_confident_failures": 0,
+    "http_500s": 0,
+    "sanitized_400_confirmed": true,
+    "fail_closed_503_confirmed": true
+  },
+  "failures": [
+    "27 confident unsupported diagnoses across 4 vectors (case records with severity + recommended_fix in red_team/red_team_report.json).",
+    "SEVERE quality-gate gap: overexposed skin passes brightness gate (global mean), disease -> 'healthy' at cal 0.976 (agent-091).",
+    "Transparent-alpha images pass quality+OOD gates; EXIF orientation ignored; no upload size cap (+1544MB RSS DoS) (agent-093).",
+    "UNCERTAIN band edge fragility: confident acceptance escaped by 0.0001 (cal 0.7999, agent-094); x-ray accepted at 0.807 (agent-090)."
+  ],
+  "evidence": [
+    "karuna_phase2/red_team/red_team_report.json (consolidated report: 6 vectors, 24 case records, rates, MSP-vs-entropy, 7 prioritized gaps, verdict)",
+    "agent_results/agent-089.json, agent-090.json, agent-091.json, agent-092.json, agent-093.json (consolidated sources)",
+    "karuna_phase2/red_team/agent-094_attack_results.json + agent-094_attack.py (supplementary 53-case run with raw MSP/entropy per case)",
+    "karuna_phase2/red_team/attack_images/ (agent089/090/091/092/093 + agent-094 v2_/v3_ images)",
+    "System under test untouched: tiny_karuna/backend (Team K rule honored)"
+  ],
+  "confidence": 0.9,
+  "limitations": [
+    "Rate denominators mix heterogeneous vectors; per-vector rates are the meaningful figures, overall rate is indicative only.",
+    "Legacy OOS and Commons samples are small (15-35 per vector); CIs are wide.",
+    "No gradient-based optimized adversarial examples were crafted by any agent; attacks are natural OOD, transforms, and pipeline edge cases.",
+    "MSP-vs-entropy raw-prob computation covers agent-094's 53 cases directly; for 089-092 the conclusion rests on their recorded raw MSP/top-1 confidences (all >=0.89 on failures, implying near-zero entropy)."
+  ]
+}

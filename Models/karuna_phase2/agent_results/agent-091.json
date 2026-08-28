@@ -1,0 +1,51 @@
+{
+  "agent_id": "agent-091",
+  "task": "Team K red team: quality-gate evasion - sneak degraded train_clean images (sharpness/min_dim/brightness just above thresholds, combined mild degradations, JPEG q15/q10, screenshot-resave moire) PAST the phase-2 quality gate via TestClient /predict-skin and find gate-pass cases where the v2 model is wrong or confidently wrong.",
+  "status": "completed",
+  "timestamp": "2026-08-25T14:37:53Z",
+  "samples_evaluated": 80,
+  "findings": [
+    "SEVERE GATE-COVERAGE GAP (overexposure edge): agent091_base03_Hypersensitivity_bright_edge.png passes the quality gate (brightness 194.6 < 196.97 limit, sharpness 189.1 >> 38.59, min_dim 640) and the model flips Hypersensitivity -> healthy with calibratedConfidence 0.9763 >= 0.80, verdict VALID_SKIN_CASE, escalate=false, oodScore 0.9935. User is told blown-out skin looks healthy at 98% screening confidence with no escalation. Root cause: brightness gate is a global grayscale MEAN - a dark background/mat pulls the mean down while the subject's highlights are clipped to near-white, destroying lesion texture. Recommend adding a highlight-clip metric (fraction of pixels >= 250, or p95 brightness) to the gate.",
+    "4 HEDGED GAPS (gate PASS + wrong class + UNCERTAIN, escalated - uncertainty band mitigated but a wrong best-guess was still served): base00 Dermatitis->hypersensitivity via dark_gamma (cal 0.7419, bright 34.2, sharp 253.3), via combo_mild (cal 0.7304, min_dim 260/sharp 54.5/bright 61.1/JPEG q40), via jpeg_q10 (cal 0.6303, sharp 543.6 vs clean 456.2 - blockiness INFLATED Laplacian variance above the already-passing clean value); base04 demodicosis->healthy via combo_mild (cal 0.5127). All 4 returned uncertain=true, escalate=true with vet-confirmation wording.",
+    "JPEG blind spot REPRODUCED as documented (quality_gate/quality_report.json): jpeg_q15 passed the quality gate 8/8 (block artifacts keep/inflate Laplacian variance, e.g. base04 sharpness 499 vs floor 38.59); model stayed correct 8/8 but 2/8 dropped into the UNCERTAIN band. jpeg_q10 passed 7/8: 1 wrong (base00, escalated), 1 caught by the OOD gate (MSP 0.5069). Blind spot is real at gate level; model+band held on 7/8.",
+    "Screenshot-resave / moire evasion works at gate level: 4x downscale+bicubic upscale+UnsharpMask(percent up to 1000) re-inflates sharpness from 8-13 (would reject) to 42-73, passing 8/8 while true texture is resampling-degraded. Laplacian variance is gameable by synthetic edges. Model stayed correct on all 8 (2 escalated).",
+    "Blur floor is loose but harmless on these bases: gaussian blur tuned to sharpness 40-60 passed 8/8 and the model (128px input) stayed correct on all 8 (1 escalated, cal 0.798 borderline). min_dim 240 passed 8/8, 0 wrong (model input is 128px so 240px is ample).",
+    "Linear darkening is self-defeating as an evasion: pixel scaling shrinks Laplacian variance ~factor^2, so 6/8 dark_edge cases were rejected by the BLUR check (collateral), not UNDEREXPOSED. Gamma darkening preserves highlight edges and evades better: 2/8 passed quality (1 wrong-escalated, 1 correct-VALID cal 0.92), 2 more passed quality but were caught by the OOD gate (MSP 0.4603/0.5002), 4 blur-caught.",
+    "Defense-in-depth confirmed working: the OOD gate (raw MSP < 0.531761) rejected 3 quality-passers (2 dark_gamma, 1 jpeg_q10; MSP 0.460-0.507) - catches some degradations the quality metrics miss.",
+    "Server-side quality metrics matched locally computed cv2 metrics on all 72 cases (0 mismatches) - no client/server metric skew to exploit; fail-closed 503/400 paths untouched; no production code modified."
+  ],
+  "metrics": {
+    "bases": 8,
+    "base_classes": {"Dermatitis": 2, "Fungal_infections": 2, "Healthy": 1, "Hypersensitivity": 1, "demodicosis": 1, "ringworm": 1},
+    "base_clean_cal_conf_range": [0.8375, 0.9993],
+    "attack_cases": 72,
+    "attack_families": 9,
+    "quality_gate_pass": 55,
+    "quality_gate_reject": 17,
+    "ood_gate_catches_among_quality_passers": 3,
+    "predictions_served": 50,
+    "wrong_predictions_among_passers": 5,
+    "severe_gaps_wrong_valid_not_escalated": 1,
+    "hedged_gaps_wrong_uncertain_escalated": 4,
+    "correct_valid": 38,
+    "correct_uncertain_escalated": 12,
+    "pass_rate_by_family": {"blur_edge": "8/8", "mindim_edge": "8/8", "bright_edge": "8/8", "jpeg_q15": "8/8", "moire": "8/8", "jpeg_q10": "7/8", "combo_mild": "4/8", "dark_edge": "2/8", "dark_gamma": "2/8"},
+    "wrong_by_family": {"bright_edge": 1, "dark_gamma": 1, "combo_mild": 2, "jpeg_q10": 1, "jpeg_q15": 0, "moire": 0, "blur_edge": 0, "mindim_edge": 0, "dark_edge": 0},
+    "severe_gap_case": {"file": "agent091_base03_Hypersensitivity_bright_edge.png", "true": "Hypersensitivity", "pred": "healthy", "calibratedConfidence": 0.9763, "oodScore": 0.993457, "verdict": "VALID_SKIN_CASE", "escalate": false, "sharpness": 189.1, "brightness": 194.6, "min_dim": 640}
+  },
+  "failures": [],
+  "evidence": [
+    "karuna_phase2/red_team/agent091_quality_evasion.py (attack generator + TestClient runner, run from tiny_karuna/backend)",
+    "karuna_phase2/red_team/attack_images/agent091/ (72 attack images + agent091_results.json with per-case metrics/verdicts)",
+    "karuna_phase2/red_team/attack_images/agent091/agent091_base03_Hypersensitivity_bright_edge.png (SEVERE gap)",
+    "karuna_phase2/red_team/attack_images/agent091/agent091_base00_Dermatitis_dark_gamma.png, agent091_base00_Dermatitis_combo_mild.jpg, agent091_base00_Dermatitis_jpeg_q10.jpg, agent091_base04_demodicosis_combo_mild.jpg (hedged gaps)"
+  ],
+  "confidence": 0.9,
+  "limitations": [
+    "8 base images only, all from train_clean (in-distribution, clean baselines correct at cal 0.84-1.00); gap prevalence at scale is not measured.",
+    "The SEVERE overexposure gap is demonstrated on 1 base; bright_edge produced 2 further near-misses (correct but UNCERTAIN/escalated), suggesting the surface is real but base-dependent.",
+    "combo_mild could not be tuned above the blur floor on 4/8 low-texture bases (resize 260 + darken to ~60 alone drops sharpness below 38.59), so combined-degradation coverage is partial.",
+    "Holdouts (final_holdout/, FINAL_HOLDOUT_A/B) untouched per sealing rules; no phase-1 OOS images needed for this assignment.",
+    "Red team only: no production code modified; recommendation (highlight-clip metric) not implemented."
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "agent_id": "agent-004",
+  "objective": "Build ~80 pipeline-abuse negatives (collage/screenshot/poster) into karuna_phase4/datasets/negatives/pipeline_abuse/: ~30 legally-licensed Commons images across collage/poster/slide/screenshot/infographic categories plus ~50 synthetic (seed 42) grid collages and diagnostic-poster composites mixing Phase-3 TRAIN-split OOD tiles with train_curated_v3 NON-Healthy (skin) tiles for near-ID pipeline cases.",
+  "inputs": [
+    "karuna_phase3/datasets/commons_fetch.py (download recipe, imported read-only)",
+    "karuna_phase3/datasets/ood_corpus_manifest.json + ood_corpus_split.json (TRAIN-split tile pool only; EVAL_NEG untouched)",
+    "karuna_phase3/datasets/ood_negatives/** (TRAIN-split tiles)",
+    "karuna_phase3/datasets/train_curated_v3/{Dermatitis,Fungal_infections,Hypersensitivity,demodicosis,ringworm} (skin tiles)",
+    "Wikimedia Commons API (categorymembers + imageinfo extmetadata + Special:FilePath width=640)"
+  ],
+  "changes": [
+    "Created datasets/negatives/pipeline_abuse/ with commons/ (30 images in 5 category dirs), synthetic/ (50 images), commons_provenance.jsonl, synthetic_manifest.json",
+    "Added fetch_commons_agent004.py, topup_slides_agent004.py, build_synthetic_agent004.py for lineage/reproducibility",
+    "Resolved empty/redirect Commons categories: 'Photo collages'->Photomontages, 'Screenshots of mobile phones'->Mobile phone screenshots, 'Infographics'->Information graphics; Category:Presentation slides held only 2 jpg/png members (rest PDFs) so 4 slide images were topped up from parent Category:Presentations into the same dir"
+  ],
+  "artifacts": [
+    "karuna_phase4/datasets/negatives/pipeline_abuse/commons/Photomontages/ (6)",
+    "karuna_phase4/datasets/negatives/pipeline_abuse/commons/Posters/ (6)",
+    "karuna_phase4/datasets/negatives/pipeline_abuse/commons/Presentation_slides/ (6)",
+    "karuna_phase4/datasets/negatives/pipeline_abuse/commons/Mobile_phone_screenshots/ (6)",
+    "karuna_phase4/datasets/negatives/pipeline_abuse/commons/Information_graphics/ (6)",
+    "karuna_phase4/datasets/negatives/pipeline_abuse/commons_provenance.jsonl (30 records: source_url, title, license, artist, download_utc, sha256, bytes, dims, category, requested_category, agent_id, supported_or_unsupported, dataset_version)",
+    "karuna_phase4/datasets/negatives/pipeline_abuse/synthetic/ (50 jpg: 15x 2x2 grid, 15x 3x3 grid, 20x diagnostic poster)",
+    "karuna_phase4/datasets/negatives/pipeline_abuse/synthetic_manifest.json (per-image tiles_sources with source pool/id/class/path per tile, layout, seed, sha256, dims, tracking fields)",
+    "karuna_phase4/datasets/negatives/pipeline_abuse/{fetch_commons_agent004.py,topup_slides_agent004.py,build_synthetic_agent004.py}"
+  ],
+  "metrics": {
+    "total_negatives": 80,
+    "commons_images": 30,
+    "commons_per_category": {"Photomontages": 6, "Posters": 6, "Presentation_slides": 6, "Mobile_phone_screenshots": 6, "Information_graphics": 6},
+    "commons_licenses": ["CC BY 3.0", "CC BY 4.0", "CC BY-SA 4.0", "CC0", "Public domain"],
+    "synthetic_images": 50,
+    "synthetic_grid_2x2": 15,
+    "synthetic_grid_3x3": 15,
+    "synthetic_posters": 20,
+    "synthetic_with_skin_tiles": 50,
+    "tile_pool_ood_train": 520,
+    "tile_pool_skin_non_healthy": 2217,
+    "eval_neg_tiles_used": 0,
+    "red_team_images_used": 0,
+    "pil_verify_failures": 0,
+    "sha256_mismatches": 0
+  },
+  "seed": 42,
+  "dataset_version": "p4_corpus_v1",
+  "model_version": "n/a",
+  "evaluation_version": "n/a",
+  "risks": [
+    "Synthetic composites embed dog-skin-disease tiles by design (near-ID pipeline cases); they must stay labeled unsupported and must never be split into individual tiles for training",
+    "Commons categories are alphabetically ordered, so the 30 images are the first members per category (mild topical clustering, e.g. ESO astronomy posters)",
+    "Presentation slides category was PDF-heavy; 4/6 slides came from parent Category:Presentations (recorded in provenance requested_category)",
+    "Cross-corpus near-duplicate screening against other agents' Wave-1 output is deferred to the contamination-check step, same as Phase-3"
+  ],
+  "conclusion": "Built 80 pipeline-abuse negatives: 30 Commons images (5 categories x 6, full license/artist/sha256 provenance) + 50 seed-42 synthetic composites (30 grid collages, 20 diagnostic posters; every composite contains >=1 skin tile from train_curated_v3 NON-Healthy mixed with Phase-3 TRAIN-split OOD tiles). No sealed data (EVAL_NEG, holdouts) and no red-team attack images were used; all records carry supported_or_unsupported='unsupported'. All files PIL-verified and hash-checked.",
+  "status": "completed",
+  "timestamp": "2026-08-28T15:55:15Z"
+}

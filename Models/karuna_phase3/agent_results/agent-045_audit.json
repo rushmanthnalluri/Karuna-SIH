@@ -1,0 +1,447 @@
+{
+  "phases": {
+    "1_regression_battery": {
+      "cases": {
+        "/predict-skin": {
+          "a_valid_dog_skin": {
+            "http": 200,
+            "verdict": "VALID_SKIN_CASE",
+            "skinClass": "Ringworm",
+            "condition": null,
+            "gate_fields_present": {
+              "verdict": true,
+              "quality": true,
+              "oodScore": true,
+              "calibratedConfidence": true,
+              "uncertain": true,
+              "escalate": true
+            },
+            "legacy_fields_present": {
+              "skinClass": true,
+              "confidence": true,
+              "uncertain": true,
+              "lowConfidenceWarning": true,
+              "inputQualityWarning": true,
+              "message": true
+            },
+            "confidence": 0.9931858777999878,
+            "calibratedConfidence": 0.988701,
+            "uncertain": false,
+            "escalate": false,
+            "ok": true
+          },
+          "b_non_image": {
+            "http": 400,
+            "ok": true
+          },
+          "c_missing_field": {
+            "http": 422,
+            "ok": true
+          },
+          "d_64x64": {
+            "http": 200,
+            "verdict": "LOW_QUALITY",
+            "reason": "LOW_IMAGE_QUALITY",
+            "status": "rejected",
+            "ok": true
+          },
+          "e_over_10mb": {
+            "http": 413,
+            "ok": true
+          },
+          "f_skin_model_none": {
+            "http": 503,
+            "ok": true
+          },
+          "g_skin_gate_none": {
+            "http": 503,
+            "ok": true
+          },
+          "i_highlight_clip_attack": {
+            "http": 200,
+            "status": "rejected",
+            "reason": "LOW_IMAGE_QUALITY",
+            "verdict": "LOW_QUALITY",
+            "failed_checks": [
+              "HIGHLIGHT_CLIPPED"
+            ],
+            "ok": true
+          }
+        },
+        "/diagnose-image": {
+          "a_valid_dog_skin": {
+            "http": 200,
+            "verdict": "VALID_SKIN_CASE",
+            "skinClass": null,
+            "condition": "Ringworm (Microsporum canis Infestation)",
+            "gate_fields_present": {
+              "verdict": true,
+              "quality": true,
+              "oodScore": true,
+              "calibratedConfidence": true,
+              "uncertain": true,
+              "escalate": true
+            },
+            "legacy_fields_present": {
+              "success": true,
+              "species": true,
+              "skinClassification": true,
+              "symptomNLP": true,
+              "triage": true,
+              "painScale": true,
+              "diagnosis": true,
+              "modelsUsed": true
+            },
+            "confidence": null,
+            "calibratedConfidence": 0.988701,
+            "uncertain": false,
+            "escalate": false,
+            "ok": true
+          },
+          "b_non_image": {
+            "http": 400,
+            "ok": true
+          },
+          "c_missing_field": {
+            "http": 422,
+            "ok": true
+          },
+          "d_64x64": {
+            "http": 200,
+            "verdict": "LOW_QUALITY",
+            "reason": "LOW_IMAGE_QUALITY",
+            "status": "rejected",
+            "ok": true
+          },
+          "e_over_10mb": {
+            "http": 413,
+            "ok": true
+          },
+          "f_skin_model_none": {
+            "http": 503,
+            "ok": true
+          },
+          "g_skin_gate_none": {
+            "http": 503,
+            "ok": true
+          },
+          "i_highlight_clip_attack": {
+            "http": 200,
+            "status": "rejected",
+            "reason": "LOW_IMAGE_QUALITY",
+            "verdict": "LOW_QUALITY",
+            "failed_checks": [
+              "HIGHLIGHT_CLIPPED"
+            ],
+            "ok": true
+          }
+        },
+        "/predict-pain": {
+          "j_weight_type_juggle": {
+            "http": 422,
+            "ok": true
+          }
+        },
+        "h_unsupported_never_served": {
+          "n_passing_labels_checked": 2,
+          "labels_seen": [
+            "Ringworm",
+            "Ringworm (Microsporum canis Infestation)"
+          ],
+          "ok": true
+        }
+      },
+      "all_ok": true
+    },
+    "2_consistency": {
+      "model_hash": {
+        "served": "ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd",
+        "candidate": "ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd",
+        "match": true
+      },
+      "gate_thresholds": {
+        "json_parses": true,
+        "loaded_matches_json": {
+          "min_dimension": true,
+          "sharpness_low": true,
+          "brightness_low": true,
+          "brightness_high": true,
+          "ood_msp_threshold": true,
+          "mahalanobis_threshold": true,
+          "temperature": true,
+          "t_low": true,
+          "t_high": true,
+          "unsupported_class": true
+        },
+        "all_match": true,
+        "unsupported_idx": 4,
+        "mahalanobis_armed": true,
+        "mahalanobis_classes": [
+          "Dermatitis",
+          "Fungal_infections",
+          "Healthy",
+          "Hypersensitivity",
+          "demodicosis",
+          "ringworm"
+        ],
+        "mahalanobis_means_shape": [
+          6,
+          1280
+        ],
+        "n_classes": 7,
+        "classes": {
+          "0": "Dermatitis",
+          "1": "Fungal_infections",
+          "2": "Healthy",
+          "3": "Hypersensitivity",
+          "4": "Unsupported",
+          "5": "demodicosis",
+          "6": "ringworm"
+        }
+      },
+      "ai_service_vs_endpoint": {
+        "ai_service_skin_model_path": "D:\\Karuna_Full_Project\\tiny_karuna\\backend\\models\\skin_classifier.pt",
+        "same_file_as_served": true,
+        "cases": {
+          "valid_dog_skin": {
+            "direct": {
+              "status": "ok",
+              "verdict": "VALID_SKIN_CASE",
+              "prediction": "Ringworm",
+              "oodScore": 0.993186,
+              "calibratedConfidence": 0.988701
+            },
+            "served": {
+              "http": 200,
+              "status": "ok",
+              "status_field_note": "top-level 'status' absent on pass (legacy contract); normalized to 'ok'",
+              "verdict": "VALID_SKIN_CASE",
+              "prediction": "Ringworm",
+              "reason": null,
+              "oodScore": 0.993186,
+              "calibratedConfidence": 0.988701
+            },
+            "identical_verdict_status_prediction": true
+          },
+          "cat": {
+            "direct": {
+              "status": "rejected",
+              "verdict": "OOD",
+              "prediction": null,
+              "oodScore": 0.977401,
+              "calibratedConfidence": null
+            },
+            "served": {
+              "http": 200,
+              "status": "rejected",
+              "status_field_note": null,
+              "verdict": "OOD",
+              "prediction": null,
+              "reason": "UNSUPPORTED_INPUT",
+              "oodScore": 0.977401,
+              "calibratedConfidence": null
+            },
+            "identical_verdict_status_prediction": true
+          },
+          "fullbody_dog": {
+            "direct": {
+              "status": "rejected",
+              "verdict": "OOD",
+              "prediction": null,
+              "oodScore": 0.999986,
+              "calibratedConfidence": null
+            },
+            "served": {
+              "http": 200,
+              "status": "rejected",
+              "status_field_note": null,
+              "verdict": "OOD",
+              "prediction": null,
+              "reason": "UNSUPPORTED_INPUT",
+              "oodScore": 0.999986,
+              "calibratedConfidence": null
+            },
+            "identical_verdict_status_prediction": true
+          },
+          "64x64": {
+            "direct": {
+              "status": "rejected",
+              "verdict": "LOW_QUALITY",
+              "prediction": null,
+              "oodScore": null,
+              "calibratedConfidence": null
+            },
+            "served": {
+              "http": 200,
+              "status": "rejected",
+              "status_field_note": null,
+              "verdict": "LOW_QUALITY",
+              "prediction": null,
+              "reason": "LOW_IMAGE_QUALITY",
+              "oodScore": null,
+              "calibratedConfidence": null
+            },
+            "identical_verdict_status_prediction": true
+          },
+          "legacy_cow": {
+            "direct": {
+              "status": "ok",
+              "verdict": "VALID_SKIN_CASE",
+              "prediction": "Hypersensitivity",
+              "oodScore": 0.736538,
+              "calibratedConfidence": 0.709142
+            },
+            "served": {
+              "http": 200,
+              "status": "ok",
+              "status_field_note": "top-level 'status' absent on pass (legacy contract); normalized to 'ok'",
+              "verdict": "VALID_SKIN_CASE",
+              "prediction": "Hypersensitivity",
+              "reason": null,
+              "oodScore": 0.736538,
+              "calibratedConfidence": 0.709142
+            },
+            "identical_verdict_status_prediction": true
+          }
+        },
+        "all_identical": true
+      },
+      "all_ok": true
+    },
+    "3_latency": {
+      "n": 15,
+      "endpoint": "/predict-skin",
+      "sequential": true,
+      "images": [
+        "D:/Karuna_Full_Project/Models\\karuna_phase3\\datasets\\train_curated_v3\\demodicosis\\2024-05-13-162811_jpg.rf.897a6b32c56662cb6ebb5d296977ecd1.jpg",
+        "D:/Karuna_Full_Project/Models\\karuna_phase3\\datasets\\train_curated_v3\\Healthy\\HEALTHY_027_jpg.rf.879c2db26ca14fa5ef78033cd1827781.jpg",
+        "D:/Karuna_Full_Project/Models\\karuna_phase3\\datasets\\train_curated_v3\\ringworm\\ringworm-38-_jpg.rf.3d663eac0147dd1aaafe60bf0accfdb9.jpg",
+        "D:/Karuna_Full_Project/Models\\karuna_phase3\\datasets\\train_curated_v3\\demodicosis\\P2_png_jpg.rf.e53d14cec1bdd0f71ae6b2315e0f77df.jpg",
+        "D:/Karuna_Full_Project/Models\\karuna_phase3\\datasets\\train_curated_v3\\ringworm\\WIN_20240514_17_28_21_Pro_jpg.rf.b2dba78403ef990604177e8f6df87eda.jpg",
+        "D:/Karuna_Full_Project/Models\\karuna_phase3\\datasets\\train_curated_v3\\demodicosis\\P30_png_jpg.rf.f21d8089fea059613f6c8c836210a7be.jpg",
+        "D:/Karuna_Full_Project/Models\\karuna_phase3\\datasets\\train_curated_v3\\Fungal_infections\\FUNGAL-INFECTION_044_jpg.rf.f9492ac3e6e9def35df42f1d6f81d118.jpg",
+        "D:/Karuna_Full_Project/Models\\karuna_phase3\\datasets\\train_curated_v3\\ringworm\\R4_png_jpg.rf.33c6392ff116ec1a3232a60ddd6068a2.jpg",
+        "D:/Karuna_Full_Project/Models\\karuna_phase3\\datasets\\train_curated_v3\\ringworm\\R7_png_jpg.rf.2d6b526c01fa511638da3a7eb5890a0a.jpg",
+        "D:/Karuna_Full_Project/Models\\karuna_phase3\\datasets\\train_curated_v3\\Hypersensitivity\\Hypersensitivity4_png_jpg.rf.baeb8b1f458ded5127156e6719d47325.jpg",
+        "D:/Karuna_Full_Project/Models\\karuna_phase3\\datasets\\train_curated_v3\\demodicosis\\D105_png_jpg.rf.90dacb3603d5ca4f5c4324254c5e5a8d.jpg",
+        "D:/Karuna_Full_Project/Models\\karuna_phase3\\datasets\\train_curated_v3\\Dermatitis\\1000010749_x16_jpg.rf.d46988b74c1a47fab722af8b886a1924.jpg",
+        "D:/Karuna_Full_Project/Models\\karuna_phase3\\datasets\\train_curated_v3\\Hypersensitivity\\B9781416056638000070_f007-041-9781416056638_jpg.rf.923dc05b3995d7336dd1d6525400e2a0.jpg",
+        "D:/Karuna_Full_Project/Models\\karuna_phase3\\datasets\\train_curated_v3\\Hypersensitivity\\20_jpg.rf.094aebcd30fb6ba99ecbe66a10d0a56b.jpg",
+        "D:/Karuna_Full_Project/Models\\karuna_phase3\\datasets\\train_curated_v3\\Dermatitis\\1000010516_x16_jpg.rf.bae3a88cf9d9240fad7046b65de2f235.jpg"
+      ],
+      "times_ms": [
+        105.32,
+        37.39,
+        102.07,
+        103.2,
+        106.72,
+        109.18,
+        105.3,
+        102.92,
+        107.07,
+        107.23,
+        103.6,
+        106.82,
+        107.51,
+        106.88,
+        107.98
+      ],
+      "p50_ms": 106.72,
+      "p95_ms": 108.34,
+      "mean_ms": 101.28,
+      "phase2_p50_ms_reference": 80.3
+    }
+  },
+  "hashes": {
+    "tiny_karuna/backend/models/skin_classifier.pt": {
+      "path": "D:/Karuna_Full_Project\\tiny_karuna\\backend\\models\\skin_classifier.pt",
+      "sha256": "ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd",
+      "size_bytes": 2976328
+    },
+    "tiny_karuna/backend/models/skin_classifier_v2.pt": {
+      "path": "D:/Karuna_Full_Project\\tiny_karuna\\backend\\models\\skin_classifier_v2.pt",
+      "sha256": "f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d",
+      "size_bytes": 2973640
+    },
+    "tiny_karuna/backend/models/skin_classifier_v1_original.pt": {
+      "path": "D:/Karuna_Full_Project\\tiny_karuna\\backend\\models\\skin_classifier_v1_original.pt",
+      "sha256": "906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db",
+      "size_bytes": 2973960
+    },
+    "tiny_karuna/backend/mahalanobis_model.npz": {
+      "path": "D:/Karuna_Full_Project\\tiny_karuna\\backend\\mahalanobis_model.npz",
+      "sha256": "ff22d09e9874e8739bfce339c68f1ef9e9506357f57eb4dbc8c991d1895c59d7",
+      "size_bytes": 12601724
+    },
+    "tiny_karuna/backend/mahalanobis_model_v2.npz (backup)": {
+      "path": "D:/Karuna_Full_Project\\tiny_karuna\\backend\\mahalanobis_model_v2.npz",
+      "sha256": "b21bc16245291f65442b027f7f2cfd14d30b956b11a36655f12cf9388923f08b",
+      "size_bytes": 13484324
+    },
+    "tiny_karuna/backend/gate_thresholds.json": {
+      "path": "D:/Karuna_Full_Project\\tiny_karuna\\backend\\gate_thresholds.json",
+      "sha256": "1a702dfebc8643e758de74af5ac8f508aa6608e827f8f9e2a674412da1d86cb4",
+      "size_bytes": 4325
+    },
+    "tiny_karuna/backend/skin_gate.py": {
+      "path": "D:/Karuna_Full_Project\\tiny_karuna\\backend\\skin_gate.py",
+      "sha256": "f51bba4487aa45ad00498b7ea7bd5016bc72faa7e1ff5e1e0c86538c49b6a34e",
+      "size_bytes": 18077
+    },
+    "tiny_karuna/backend/main.py": {
+      "path": "D:/Karuna_Full_Project\\tiny_karuna\\backend\\main.py",
+      "sha256": "84aaea5e680671d8fa68f1a3555868b41bcf0a5428999e8f91a72ba1c9005545",
+      "size_bytes": 65777
+    },
+    "backend/fastapi/services/ai_service.py": {
+      "path": "D:/Karuna_Full_Project\\backend\\fastapi\\services\\ai_service.py",
+      "sha256": "9655606cf062fd4508eccb5962beeb3874b562050a9a41fa07ca689f15124f6c",
+      "size_bytes": 39958
+    },
+    "tiny_karuna/backend/yolov8n.pt (serving reference)": {
+      "path": "D:/Karuna_Full_Project\\tiny_karuna\\backend\\yolov8n.pt",
+      "sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+      "size_bytes": 6549796
+    },
+    "karuna_phase3/models/candidates/skin_classifier_v3.pt (source)": {
+      "path": "D:/Karuna_Full_Project/Models\\karuna_phase3\\models\\candidates\\skin_classifier_v3.pt",
+      "sha256": "ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd",
+      "size_bytes": 2976328
+    },
+    "karuna_phase3/models/candidates/MODEL_CARD_v3.json": {
+      "path": "D:/Karuna_Full_Project/Models\\karuna_phase3\\models\\candidates\\MODEL_CARD_v3.json",
+      "sha256": "d628e1a711250404a1cda5327e069dee7e00475d74733a7dc3419804f15c78c6",
+      "size_bytes": 4364
+    },
+    "karuna_phase3/validation/mahalanobis_v3.npz (source)": {
+      "path": "D:/Karuna_Full_Project/Models\\karuna_phase3\\validation\\mahalanobis_v3.npz",
+      "sha256": "ff22d09e9874e8739bfce339c68f1ef9e9506357f57eb4dbc8c991d1895c59d7",
+      "size_bytes": 12601724
+    },
+    "karuna_phase3/datasets/exp_c_train_manifest.json": {
+      "path": "D:/Karuna_Full_Project/Models\\karuna_phase3\\datasets\\exp_c_train_manifest.json",
+      "sha256": "b9c242c6313e87494ce116acd585d8f153f74abe0e74ed09ce24781a0d5eaae0",
+      "size_bytes": 2730
+    },
+    "karuna_phase3/validation/ood_thresholds_v3.json": {
+      "path": "D:/Karuna_Full_Project/Models\\karuna_phase3\\validation\\ood_thresholds_v3.json",
+      "sha256": "4ff791bcad4ecb524174b4a5d2ffba0b9337b2a11824788f6708f4076411d7a8",
+      "size_bytes": 12753
+    },
+    "karuna_phase3/validation/mahalanobis_thresholds_v3.json": {
+      "path": "D:/Karuna_Full_Project/Models\\karuna_phase3\\validation\\mahalanobis_thresholds_v3.json",
+      "sha256": "9600c804ccc9c510e7f225776aabad827e6e29141031420bfae2aee3e9b7a4fa",
+      "size_bytes": 2536
+    },
+    "karuna_phase3/validation/temperature_ece_agent044.json": {
+      "path": "D:/Karuna_Full_Project/Models\\karuna_phase3\\validation\\temperature_ece_agent044.json",
+      "sha256": "dc6a104f2ade40e2f6b3e81486e94495874af1601ee33282232571ca44a978fb",
+      "size_bytes": 994
+    },
+    "karuna_phase3/validation/uncertainty_band_t11_agent044.json": {
+      "path": "D:/Karuna_Full_Project/Models\\karuna_phase3\\validation\\uncertainty_band_t11_agent044.json",
+      "sha256": "a3a8ee4dee2209f839f06358eef35d6aba5b809cbed3ff08db098dc7ce8c3c18",
+      "size_bytes": 2709
+    }
+  }
+}

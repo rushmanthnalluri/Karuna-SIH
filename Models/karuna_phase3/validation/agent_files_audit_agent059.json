@@ -1,0 +1,432 @@
+{
+ "artifact": "validation/agent_files_audit_agent059.json",
+ "built_by": "agent-059 (Wave 6a)",
+ "snapshot_utc": "2026-08-28T15:07Z",
+ "contract_keys": [
+  "agent_id",
+  "objective",
+  "inputs",
+  "changes",
+  "artifacts",
+  "metrics",
+  "seed",
+  "dataset_version",
+  "model_version",
+  "evaluation_version",
+  "risks",
+  "conclusion",
+  "status",
+  "timestamp"
+ ],
+ "n_json": 61,
+ "invalid": [],
+ "partial": [
+  "agent-044_smoke.json",
+  "agent-045_audit.json"
+ ],
+ "missing_base_001_061": [
+  "agent-015",
+  "agent-017",
+  "agent-019",
+  "agent-022",
+  "agent-024",
+  "agent-061"
+ ],
+ "files": {
+  "agent-001.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-001",
+   "status": "completed"
+  },
+  "agent-002.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-002",
+   "status": "completed"
+  },
+  "agent-003.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-003",
+   "status": "completed"
+  },
+  "agent-004.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-004",
+   "status": "completed"
+  },
+  "agent-005.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-005",
+   "status": "completed"
+  },
+  "agent-006.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-006",
+   "status": "completed"
+  },
+  "agent-007.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-007",
+   "status": "completed"
+  },
+  "agent-008.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-008",
+   "status": "completed"
+  },
+  "agent-009.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-009",
+   "status": "completed"
+  },
+  "agent-010.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-010",
+   "status": "completed"
+  },
+  "agent-011.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-011",
+   "status": "completed"
+  },
+  "agent-012.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-012",
+   "status": "completed"
+  },
+  "agent-013.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-013",
+   "status": "completed"
+  },
+  "agent-014.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-014",
+   "status": "completed"
+  },
+  "agent-014b.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-014b",
+   "status": "completed"
+  },
+  "agent-015b.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-015b",
+   "status": "completed"
+  },
+  "agent-016.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-016",
+   "status": "completed"
+  },
+  "agent-018.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-018",
+   "status": "completed"
+  },
+  "agent-019b.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-019b",
+   "status": "completed"
+  },
+  "agent-020.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-020",
+   "status": "completed"
+  },
+  "agent-021.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-021",
+   "status": "completed"
+  },
+  "agent-023.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-023",
+   "status": "completed"
+  },
+  "agent-024b.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-024b",
+   "status": "completed"
+  },
+  "agent-025.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-025",
+   "status": "completed"
+  },
+  "agent-026.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-026",
+   "status": "completed"
+  },
+  "agent-027.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-027",
+   "status": "completed"
+  },
+  "agent-028.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-028",
+   "status": "completed"
+  },
+  "agent-029.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-029",
+   "status": "completed"
+  },
+  "agent-030.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-030",
+   "status": "completed"
+  },
+  "agent-031.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-031",
+   "status": "completed"
+  },
+  "agent-032.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-032",
+   "status": "completed"
+  },
+  "agent-033.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-033",
+   "status": "completed"
+  },
+  "agent-034.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-034",
+   "status": "completed"
+  },
+  "agent-035.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-035",
+   "status": "completed"
+  },
+  "agent-036.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-036",
+   "status": "completed"
+  },
+  "agent-037.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-037",
+   "status": "completed"
+  },
+  "agent-038.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-038",
+   "status": "completed"
+  },
+  "agent-039.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-039",
+   "status": "completed"
+  },
+  "agent-040.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-040",
+   "status": "completed"
+  },
+  "agent-041.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-041",
+   "status": "completed"
+  },
+  "agent-042.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-042",
+   "status": "completed"
+  },
+  "agent-043.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-043",
+   "status": "completed"
+  },
+  "agent-044.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-044",
+   "status": "completed"
+  },
+  "agent-044_smoke.json": {
+   "valid_json": true,
+   "missing_contract_keys": [
+    "agent_id",
+    "objective",
+    "inputs",
+    "changes",
+    "artifacts",
+    "metrics",
+    "dataset_version",
+    "model_version",
+    "evaluation_version",
+    "risks",
+    "conclusion",
+    "status",
+    "timestamp"
+   ],
+   "agent_id": null,
+   "status": null
+  },
+  "agent-045.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-045",
+   "status": "completed"
+  },
+  "agent-045_audit.json": {
+   "valid_json": true,
+   "missing_contract_keys": [
+    "agent_id",
+    "objective",
+    "inputs",
+    "changes",
+    "artifacts",
+    "metrics",
+    "seed",
+    "dataset_version",
+    "model_version",
+    "evaluation_version",
+    "risks",
+    "conclusion",
+    "status",
+    "timestamp"
+   ],
+   "agent_id": null,
+   "status": null
+  },
+  "agent-046.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-046",
+   "status": "completed"
+  },
+  "agent-047.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-047",
+   "status": "completed"
+  },
+  "agent-048.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-048",
+   "status": "completed"
+  },
+  "agent-049.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-049",
+   "status": "completed"
+  },
+  "agent-050.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-050",
+   "status": "completed"
+  },
+  "agent-051.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-051",
+   "status": "completed"
+  },
+  "agent-052.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-052",
+   "status": "completed"
+  },
+  "agent-053.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-053",
+   "status": "completed"
+  },
+  "agent-054.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-054",
+   "status": "completed"
+  },
+  "agent-055.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-055",
+   "status": "completed"
+  },
+  "agent-056.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-056",
+   "status": "completed"
+  },
+  "agent-057.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-057",
+   "status": "completed"
+  },
+  "agent-058.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-058",
+   "status": "completed"
+  },
+  "agent-059.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-059",
+   "status": "completed"
+  },
+  "agent-060.json": {
+   "valid_json": true,
+   "missing_contract_keys": [],
+   "agent_id": "agent-060",
+   "status": "completed"
+  }
+ }
+}

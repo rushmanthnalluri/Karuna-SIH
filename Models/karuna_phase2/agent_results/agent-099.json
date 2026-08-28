@@ -1,0 +1,73 @@
+{
+ "agent_id": "agent-099",
+ "task": "Team L reproducibility & integrity audit: (1) independent recompute of Benchmark C HOLDOUT_B top1 + HOLDOUT_A false-reassurance via own TestClient runs; (2) hash-verify frozen models/datasets/freezes; (3) contamination audit of experiments/ + registry; (4) agent_results completeness; (5) report PASS/violation per check.",
+ "status": "completed",
+ "timestamp": "2026-08-25T15:53:01Z",
+ "samples_evaluated": 466,
+ "findings": [
+  "RECOMPUTE (own TestClient run of tiny_karuna/backend/main.py /predict-skin, seed 42, CPU, all 466 holdout images, BEFORE reading any Team L result): HOLDOUT_B n=433 -> accepted 357, rejected 76 (37 LOW_IMAGE_QUALITY + 39 OOD); accepted-only top1 = 324/357 = 0.9076; all-433 (rejection=wrong) = 324/433 = 0.7483; confident-VALID-only = 279/294 = 0.9490; 63 UNCERTAIN escalations (45/63 best-guess correct).",
+  "RECOMPUTE HOLDOUT_A n=33 -> accepted 22, rejected 11 (9 OOD + 2 LOW_IMAGE_QUALITY); false reassurance (phase-1 definition: any top1=Healthy call on a diseased animal) = 8/33 (24.2%) vs phase-1 baseline 10/33 (30.3%); strict confident-Healthy (VALID, non-escalated) = 2/33 (6.1%: KARUNA-OOS-0013 conf 0.977, KARUNA-OOS-0025 conf 0.941); in-dist 0/2 correct (both UNCERTAIN-escalated: 0001 dermatitis!=ringworm, 0006 Healthy!=demodicosis).",
+  "CROSS-AGENT AGREEMENT (compared only after computing mine): agent-096 EXACT MATCH on A (verdicts VALID 6/UNCERTAIN 16/OOD 9/LOW_QUALITY 2; FR incl-UNCERTAIN 0.2424 = my 8/33; FR strict 0.0606 = my 2/33). agent-098 EXACT MATCH on B (OOD 39, LOW_QUALITY 37, UNCERTAIN 63, VALID 294; per-class reject counts identical). agent-097 top1 0.8776 is a DIFFERENT protocol (offline ungated raw model, calibration scope) - not comparable to C-benchmark gated top1, no contradiction. agent-095 (designated C-benchmark HOLDOUT_B top1 comparator) FILE MISSING - comparison impossible, recorded as completeness violation.",
+  "HASH-VERIFY PASS: models/candidates/skin_classifier_v2.pt == tiny_karuna/backend/models/skin_classifier.pt == f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d (byte-identical served copy of frozen v2).",
+  "HASH-VERIFY PASS: v1 preserved at BOTH tiny_karuna/backend/models/skin_classifier_v1_original.pt AND karuna_phase2/models/baseline/skin_classifier_original.pt == 906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db.",
+  "HASH-VERIFY PASS: tiny_karuna/backend/mahalanobis_model.npz present, sha256 b21bc16245291f65442b027f7f2cfd14d30b956b11a36655f12cf9388923f08b matches gate_thresholds.json provenance record (agent-060 artifact, R2b layer armed).",
+  "HASH-VERIFY PASS: datasets/dataset_hashes.json fully recomputes from manifest_seed.json + holdout_manifest.json - all 5 role aggregates (TRAIN 3022, VALIDATION 428, CALIBRATION 432, FINAL_HOLDOUT_A 33, FINAL_HOLDOUT_B 433), grand_total_images 4348, dataset_aggregate_sha256 5ac0f0db...a30a12 all MATCH.",
+  "HOLDOUT IMMUTABILITY PASS: all 466 holdout images re-hashed from disk match manifests byte-for-byte (33 A source files + 433 B files); FREEZE.json aggregate 8dbd58c9... == recomputed A aggregate; FREEZE_B.json aggregate 6597fefc... == recomputed B aggregate.",
+  "CONTAMINATION AUDIT PASS: every FINAL_HOLDOUT/holdout mention under experiments/ is a prohibition (RECORD_PROTOCOL.md, experiment_matrix.json 'UNTOUCHABLE', run_train.py guard); all 7 EXP records use eval_tag=VALIDATION n=428 on train_clean/train_bal; registry.json carries val_* metrics only; MODEL_CARD_v2 selection rule = highest VALIDATION macroF1, explicitly 'Selection used VALIDATION only'; probe/run1 trains on its own local subset. No experiment record references holdout images for training/tuning/selection.",
+  "COMPLETENESS: agent_results/ holds 105 .json files; all 100 contract keys present + agent_id/status valid in every agent-NNN json. MISSING from 001..100: agent-073, agent-079, agent-095, agent-100 (agent-099 written by this run). Extras present and valid: agent-094b/c/d/e. Auxiliary non-contract files: _agent019_sample.json, agent-014_sample.json, agent-022-stats.json, agent-077_cal_split_seed42.json, agent-077_results.json, agent-094c_smoke_results.json + 7 non-json artifacts (.csv/.png/.py/.jsonl). agent-046 is the sole status=partial."
+ ],
+ "metrics": {
+  "holdout_b_n": 433,
+  "holdout_b_accepted": 357,
+  "holdout_b_rejected": 76,
+  "holdout_b_rejected_low_quality": 37,
+  "holdout_b_rejected_ood": 39,
+  "holdout_b_uncertain_escalated": 63,
+  "holdout_b_top1_accepted_only": 0.9076,
+  "holdout_b_top1_all433_reject_equals_wrong": 0.7483,
+  "holdout_b_top1_valid_only": 0.949,
+  "holdout_b_top1_correct_count": 324,
+  "holdout_a_n": 33,
+  "holdout_a_accepted": 22,
+  "holdout_a_rejected": 11,
+  "holdout_a_false_reassurance_any_healthy": "8/33 (0.2424)",
+  "holdout_a_false_reassurance_confident_healthy": "2/33 (0.0606)",
+  "holdout_a_phase1_baseline_false_reassurance": "10/33 (0.303)",
+  "holdout_a_in_dist_accuracy": "0/2 (both UNCERTAIN-escalated)",
+  "agreement_agent096_holdoutA": "EXACT",
+  "agreement_agent098_holdoutB_verdicts": "EXACT",
+  "agreement_agent095": "IMPOSSIBLE - file missing",
+  "hash_v2_candidate_matches_frozen": true,
+  "hash_v2_served_matches_frozen": true,
+  "hash_v1_preserved_both_locations": true,
+  "mahalanobis_artifact_present_hash_match": true,
+  "dataset_hashes_recompute": "ALL 5 roles + grand total + aggregate MATCH",
+  "freeze_A_images_on_disk_match": "33/33",
+  "freeze_B_images_on_disk_match": "433/433",
+  "contamination_violations_found": 0,
+  "agent_files_missing": ["agent-073", "agent-079", "agent-095", "agent-100"],
+  "agent_files_contract_invalid": 0
+ },
+ "failures": [
+  "COMPLETENESS VIOLATION: agent-095.json missing (designated C-benchmark HOLDOUT_B top1 agent) - my recomputed B top1 (0.9076 accepted-only / 0.7483 all-433 / 0.9490 VALID-only) has no 095 counterpart to compare against.",
+  "COMPLETENESS VIOLATION: agent-073.json, agent-079.json, agent-100.json missing from agent_results/.",
+  "NOTE (not a violation): agent-046.json status=partial (Team E experiment matrix owner)."
+ ],
+ "evidence": [
+  "Own run: FastAPI TestClient(main.app) from D:/Karuna_Full_Project/tiny_karuna/backend, venv python 3.12.13, torch 2.13.0+cpu, ultralytics 8.4.127, seed 42; 466/466 requests HTTP 200, zero failures; raw per-image responses staged at %TEMP%/agent099_raw.json (scratch, outside repo).",
+  "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/manifest_seed.json (433 FINAL_HOLDOUT_B entries, paths+sha256)",
+  "D:/Karuna_Full_Project/Models/karuna_phase2/final_holdout/holdout_manifest.json, FREEZE.json, FREEZE_B.json",
+  "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/dataset_hashes.json (agent-008 aggregates, independently recomputed)",
+  "D:/Karuna_Full_Project/Models/karuna_phase2/experiments/{registry.json, RECORD_PROTOCOL.md, experiment_matrix.json, run_train.py, EXP-001..007/record.json, probe/run1/args.yaml}",
+  "D:/Karuna_Full_Project/Models/karuna_phase2/models/candidates/MODEL_CARD_v2.json; tiny_karuna/backend/gate_thresholds.json",
+  "Comparators (read AFTER own computation): agent_results/agent-096.json, agent-097.json, agent-098.json"
+ ],
+ "confidence": 0.95,
+ "limitations": [
+  "Response-body caveat: /predict-skin omits the 'status' field on accepted (non-rejected) payloads; acceptance was identified by presence of skinClass/verdict - verified consistent with agent-098's stored per-image verdicts (EXACT match), so no miscount.",
+  "top1 accuracy convention is protocol-dependent (accepted-only 0.9076 vs all-433 0.7483 vs VALID-only 0.9490); all three reported rather than choosing one; agent-095's designated convention unknown because its file is missing.",
+  "False-reassurance counted two ways (any Healthy call 8/33, phase-1-comparable; strict confident Healthy 2/33); both match agent-096 exactly.",
+  "Single deterministic run (seed 42, CPU); no repetition needed for a deterministic stack - hash/eval reproducibility confirmed by exact agreement with two independent agents.",
+  "Scratch eval script + raw responses live outside the repo (C:/Users/Public/agent099_eval.py, %TEMP%/agent099_raw.json) per the modify-nothing rule; only this agent_results/agent-099.json was written."
+ ]
+}

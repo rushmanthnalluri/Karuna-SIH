@@ -1,0 +1,104 @@
+{
+ "model_id": "skin_classifier_v3",
+ "model_version": "v3",
+ "artifact": "models/candidates/skin_classifier_v3.pt",
+ "checkpoint_sha256": "ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd",
+ "source_experiment": "EXP-E",
+ "source_checkpoint": "experiments/EXP-E/train/weights/best.pt",
+ "seed": 42,
+ "architecture": {
+  "family": "yolov8n-cls",
+  "n_classes": 7,
+  "classes": ["Dermatitis", "Fungal_infections", "Healthy", "Hypersensitivity", "demodicosis", "ringworm", "Unsupported"],
+  "note": "6 in-distribution classes + explicit Unsupported rejection class"
+ },
+ "training_data": {
+  "dataset": "datasets/exp_c_train",
+  "dataset_version": "TRAIN_CURATED_v3 + unsupported_pool (n=777)",
+  "description": "Phase-3 curated training set (label-noise curated) augmented with an Unsupported-class pool of 777 out-of-distribution images"
+ },
+ "hyperparameters": {
+  "epochs": 6,
+  "imgsz": 128,
+  "batch": 32,
+  "workers": 2,
+  "seed": 42,
+  "deterministic": true,
+  "optimizer": "AdamW",
+  "lr0": 0.001,
+  "lrf": 0.01,
+  "weight_decay": 0.001,
+  "dropout": 0.2,
+  "patience": 30,
+  "warmup_epochs": 3,
+  "augmentation_policy": {
+   "scale": 0.2,
+   "fliplr": 0.5,
+   "flipud": 0.0,
+   "auto_augment": null,
+   "hsv_h": 0.01,
+   "hsv_s": 0.2,
+   "hsv_v": 0.25,
+   "erasing": 0.25
+  }
+ },
+ "training_duration_s": 1725.9,
+ "validation": {
+  "evaluation_version": "p3_dev_v1",
+  "dataset": "karuna_phase2/datasets/manifest_seed.json role=VALIDATION n=428 (contract-scored n=424, 4 ambiguous Healthy excluded)",
+  "strict": {
+   "n": 428,
+   "top1": 0.785,
+   "macroF1": 0.7806,
+   "id_false_reject_to_unsupported": 58
+  },
+  "contract_aware": {
+   "n_scored": 424,
+   "contract_top1": 0.9175,
+   "contract_macroF1": 0.8851,
+   "Healthy_skin_closeup_recall": 0.9091,
+   "Healthy_skin_closeup_n": 11,
+   "non_Healthy_false_reject_rate": 0.0111,
+   "non_Healthy_false_rejects": 4,
+   "non_Healthy_n": 359
+  },
+  "high_conf_error_ge0.9": {"n": 338, "wrong": 57, "rate": 0.1686},
+  "comparison_to_phase2_v2": {
+   "phase2_v2_contract_top1": 0.8962,
+   "phase2_v2_contract_macroF1": 0.8817,
+   "delta_contract_top1": 0.0213,
+   "delta_contract_macroF1": 0.0034,
+   "note": "v3 beats phase-2 v2 on contract-aware metrics and, unlike v2 (6-class), can reject unsupported inputs"
+  }
+ },
+ "safety": {
+  "evalneg": {
+   "n": 222,
+   "catch_rate": 0.9414,
+   "confident_accepts": 6,
+   "confident_accept_rate": 0.027,
+   "weakest_category": "textures_skin (4 of 6 confident accepts; catch 10/15)"
+  },
+  "safety_panel": {
+   "n": 27,
+   "confident_false_accepts": 9,
+   "note": "hard OOD gate (panel FA=0) NOT met by any phase-3 experiment; residual FA handled by downstream safety-gate stack"
+  }
+ },
+ "selection": {
+  "rule": "mission section 22: (1) hard OOD gate panel FA=0 (failed by all candidates, documented honestly); (2) rank by safety (evalneg conf_accept_rate asc, panel FA asc, evalneg catch desc); (3) contract-aware macroF1 desc; (4) seed stability (multi-seed pending agents 038/039)",
+  "decision": "EXP-E selected as final candidate; EXP-D runner-up",
+  "justification": "Orchestrator adjudication (recorded, not re-derived): EXP-E has best contract ID metrics (0.9175/0.8851, beating phase-2 v2's 0.8962/0.8817) and best evalneg catch rate 0.9414; its panel FA 9 vs EXP-D's 7 is within noise at n=27 (binomial overlap), while the +4pt contract-top1 difference at n=424 is meaningful.",
+  "see": "experiments/selection_decision.json"
+ },
+ "limitations": [
+  "Residual label noise in source data despite phase-3 curation",
+  "Dog-only skin-condition scope; not validated on other species",
+  "Single-seed result (seed=42); multi-seed robustness pending (agents 038/039)",
+  "Safety panel residual: 9/27 confident false accepts on adversarial OOD panel",
+  "textures_skin OOD category weakest (catch 10/15, 4 confident accepts)",
+  "Strict Healthy recall low (0.1594) — full-body/non-skin-framing Healthy images rejected as Unsupported by design (contract-correct)"
+ ],
+ "intended_use": "Candidate 7-class skin classifier for canine skin conditions, intended to run ONLY behind the full safety-gate stack (pre-filters + OOD rejection + confidence gating). Not for standalone diagnosis; final deployment decision subject to multi-seed robustness (038/039), sealed final-holdout evaluation, and sign-off.",
+ "timestamp": "2026-08-26T09:51:33Z"
+}

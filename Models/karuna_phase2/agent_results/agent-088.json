@@ -1,0 +1,57 @@
+{
+  "agent_id": "agent-088",
+  "task": "Team J regression report owner: consolidate agent-081..087 into regression/regression_report.json — endpoint test matrices, pass/fail per case, severity-ranked regressions, ai_service gate adoption, parity proof, latency verdict, and the overall statement (phase-1 fixes intact + gate stack works end-to-end). Recompute/re-run anything suspicious via TestClient.",
+  "status": "completed",
+  "timestamp": "2026-08-25T14:43:40Z",
+  "samples_evaluated": 146,
+  "findings": [
+    "CONSOLIDATION COMPLETE: regression/regression_report.json written from all seven Team J inputs (agent-081..087, all status=completed) plus three independent agent-088 re-runs. Per-endpoint matrix covers 10 endpoint groups incl. aliases; every case marked PASS/FAIL with source agent.",
+    "ZERO wave-4 regressions found. All FAILs are pre-existing and severity-ranked: P1 MEDIUM 7 unhandled (sanitized) 500s on numeric type-juggling in /predict-pain and /predict-diagnosis (coercions before try, main.py:1085-1091/1205-1217); P2 MEDIUM confident 200s on impossible vitals (weight=NaN/-50 -> MILD/0.73; age=-5 -> Gastroenteritis); P3 MEDIUM residual OOD gap (cow 3.Ketosis.jpg passes all gates as confident Healthy, cal 0.9416 — production-identical in both serving paths; handed to Team K); P4 LOW NaN->502 inconsistency; P5 LOW redundant second YOLO forward (~22.4ms/request, ~34% of median); P6 LOW species-YOLO false positives on skin close-ups. P7-P9 informational.",
+    "Phase-1 fixes ALL INTACT, independently re-verified: fail-closed 503s (incl. new skin_gate=None guard on both image endpoints + 4 JSON endpoints + ai_service gate-config-missing); sanitized errors (exact 400 text, 422 validation, ZERO traceback/repr/path leaks across 50+ probes); no fabricated model-down responses (old 0.5-conf default pattern GONE); word-boundary species (regex isolation: 'cattle'/'cataract'/'catalog' no match; endpoint override_fired=false — my initial D4 FAIL was disambiguated to a YOLO box conf 0.7075 false positive, NOT an override misfire, matching agent-082's bird@0.287 observation).",
+    "Gate stack works END-TO-END: R1 quality rejections (tiny/blur/dark/bright, both image endpoints, HTTP 200 status:rejected contract); R2 OOD raw-MSP reject (4.Lameness MSP 0.4882 < 0.531761); R3 calibrated UNCERTAIN band escalates OOS cat/cow and mid-confidence inputs with vet wording; R4 VALID_SKIN_CASE on ID images, deterministic, additive fields everywhere, legacy shape preserved.",
+    "PARITY PROVEN: served model sha256 = v2 f1206e0f...77ed8d (byte-identical to phase-2 candidate), v1 preserved 90655371...; raw conf parity |d|=0.0 (agent-084, 5 images); calibratedConfidence follows T=1.2574 relation to 3.9e-07; my fresh-offline-load MSP 0.9657 == endpoint oodScore (|d|=2.1e-07); loaded gate thresholds == gate_thresholds.json.",
+    "ai_service GATE ADOPTION VERIFIED (owner agent-085): minimal SkinGate port reading the same thresholds file, 8/8 byte-identical decisions vs production; my independent offline re-run confirmed v2 model resolution, threshold parity, valid/tiny/cow/invalid/gate-missing behavior all correct, fail-closed.",
+    "LATENCY ACCEPTABLE: gate overhead ~9.0ms added median (agent-087); endpoint P50 ~64ms; v2 model not slower than v1 offline (14.1ms vs 18.4ms mean, agent-088 bench); /diagnose-image full pipeline ~308ms mean.",
+    "One environment observation: seed login citizen@karuna.com/citizen123 -> 401 (local Postgres predates seed data; auth code untouched by integration)."
+  ],
+  "metrics": {
+    "team_j_inputs_consolidated": 7,
+    "endpoints_in_matrix": 10,
+    "regressions_found": 0,
+    "issues_open_pre_existing": 6,
+    "issues_informational": 3,
+    "agent088_checks_run": 41,
+    "agent088_checks_pass": 40,
+    "agent088_checks_pass_after_disambiguation": 41,
+    "agent088_ai_service_checks": "9/9 pass (v2 resolution, sha, gate armed, threshold parity, valid, tiny-reject, cow-gated, invalid-sanitized, gate-missing-fail-closed)",
+    "sha256_v2_served": "f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d",
+    "sha256_v1_preserved": "906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db",
+    "raw_conf_parity_max_abs_diff": 0.0,
+    "calibrated_T_relation_max_abs_diff": 3.917e-07,
+    "fresh_load_msp_vs_endpoint_abs_diff": 2.08e-07,
+    "gate_overhead_added_median_ms": 9.0,
+    "predict_skin_p50_ms": 63.5,
+    "diagnose_image_mean_ms_agent088": 308.4,
+    "offline_forward_v1_mean_ms": 18.4,
+    "offline_forward_v2_mean_ms": 14.1,
+    "ai_service_gate_decision_match": "8/8 (agent-085), independently re-verified",
+    "holdouts_touched": 0
+  },
+  "failures": [],
+  "evidence": [
+    "karuna_phase2/regression/regression_report.json (consolidated report: matrices, issues P1-P9, adoption, parity, latency, overall statement)",
+    "karuna_phase2/regression/agent-088_regression_check.py + agent-088_recheck_output.json (41-check TestClient battery, run from tiny_karuna/backend, .venv-eval python)",
+    "karuna_phase2/regression/agent-088_wordboundary_check.py (D4 disambiguation: regex isolation + override_fired flag)",
+    "karuna_phase2/regression/agent-088_ai_service_check.py (offline verification of backend/fastapi/services/ai_service.py gate port)",
+    "Inputs: karuna_phase2/agent_results/agent-081.json .. agent-087.json",
+    "No production code modified by agent-088; sealed holdouts (final_holdout/, FINAL_HOLDOUT_A/B) never touched; test inputs limited to CALIBRATION/train_clean/phase-1 legacy OOS images."
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "TestClient is process-local (no network/uvicorn worker overhead); absolute latency differs in deployed serving.",
+    "My 41-check battery used one representative input per case; statistical gate behavior is owned by quality/OOD/calibration teams, not this regression matrix.",
+    "DB-backed routes were spot-checked for reachability/status only (Postgres-dependent); full auth/case CRUD matrices were not Team J's assigned scope beyond sanity.",
+    "Pre-existing issues P1-P5 were documented, not fixed, per wave rules (no tiny_karuna modifications; ai_service.py owned solely by agent-085).",
+    "D4 initial FAIL trace: my battery's 'cattle' case returned species=Cat and was fully investigated before consolidation — resolved as YOLO false positive (conf 0.7075), word-boundary fix intact."
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "agent_id": "agent-090",
+  "task": "Reproducibility & Integrity audit: verify the OOS evaluation can be reproduced from artifacts alone (freeze.json, dataset manifest, ground truth, tools, predictions.jsonl schema vs spec, wave-2 derived manifests)",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:12:20Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "freeze.json is complete and verified: seed=42, frozen_utc timestamp, python 3.12.13, platform, 10 pinned package versions (torch 2.13.0+cpu, ultralytics 8.4.127, etc.), model path + sha256, 6 model classes, and inference-reference path. Model hash re-computed and matches: 906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db (also matches evidence/model_hashes.txt).",
+    "dataset_manifest_seed.json has exactly 35 entries, all with sha256 + bytes + eligible_for_inference; arms = 2 in_dist / 31 OOD / 2 with eval_arm=null (the two label-key screenshots KARUNA-OOS-0005 and KARUNA-OOS-0010, correctly marked eligible_for_inference=false). 33 eligible images = 2 in-dist + 31 OOD, consistent with the evaluation design.",
+    "ground_truth.json documents label sources (karuna_zip label-key screenshots read visually by orchestrator + per-image visual verification; new_folder_zip filename labels), a mapping_policy, per-entry mapping_rationale, acceptable_classes, and 2 excluded_files with reasons. Label provenance is documented, though single-annotator.",
+    "Canonical tools present: tools/run_inference.py (deterministic runner: seeds 42, CPU, torch.use_deterministic_algorithms, no retries) and tools/transform.py; tools/images_official.json (33 items) referenced by freeze.json exists.",
+    "All 20 wave-2 transforms have complete artifact sets: derived_images/<t>/ directory, agent_results/derived_<t>.json, agent_results/derived_<t>_images.json, agent_results/robustness_<t>.json, and agent_results/predictions_<t>.jsonl (20/20 present for every transform).",
+    "predictions.jsonl has 33 records with a uniform schema across all records. Present fields: image_id, file_hash, evaluation_type, eval_arm, ground_truth, gt_skin_class, final_prediction, confidence, probs, correct, latency_ms, status, failure_type.",
+    "GAP (medium): spec field 'disagreement_score' is absent from all 33 predictions.jsonl records; cross-run/cross-agent disagreement cannot be computed from the canonical file alone (only from external wave-1 comparison).",
+    "GAP (medium): spec field 'agent_results' is absent from all 33 predictions.jsonl records.",
+    "GAP (medium): schema mismatch between the canonical runner output and predictions.jsonl with no checked-in join/transform script. tools/run_inference.py emits {image_id,path,status,top1_idx,top1_label,top1_conf,probs,latency_ms,error} (as seen in evidence/smoke_predictions.jsonl), while predictions.jsonl uses renamed/derived fields (final_prediction, confidence, ground_truth, gt_skin_class, correct, failure_type, evaluation_type). The step that renames fields, joins ground truth, and computes 'correct' exists only as an undocumented manual/orchestrator step, so predictions.jsonl cannot be byte-regenerated from the tools alone.",
+    "GAP (low): ground_truth.json created_utc is date-only ('2026-08-24'), not a full ISO timestamp; ground_truth entries carry no per-image file hash (join to manifest is by rel_path/filename only).",
+    "GAP (low/informational): ground-truth labels for the Karuna arm rest on a single annotator (orchestrator) visually reading label-key screenshots; no second-annotator or adjudication record. Documented honestly in label_sources, so this is a provenance limitation, not a hidden flaw.",
+    "GAP (low): no requirements.txt / pip-freeze export; environment is pinned only inside freeze.json prose. Sufficient to rebuild manually but not machine-installable in one step.",
+    "NOTE: latency_ms values in predictions.jsonl are inherently non-reproducible (wall-clock), and freeze.json does not pin CPU thread counts; determinism claim covers labels/probs, not latency.",
+    "NOTE: wave-1 baseline glob finds 21 prediction files (agent-011..030 plus predictions_agent-085-rerun.jsonl); the extra rerun file is another agent's artifact, not a gap, but consumers filtering by glob should be aware."
+  ],
+  "metrics": {
+    "manifest_entries": 35,
+    "manifest_entries_with_sha256": 35,
+    "manifest_arms": {"in_dist": 2, "OOD": 31, "null_label_keys": 2},
+    "predictions_records": 33,
+    "predictions_schema_uniform": true,
+    "spec_fields_present": ["image_id", "file_hash", "evaluation_type", "final_prediction", "ground_truth", "confidence", "correct", "latency_ms", "failure_type"],
+    "spec_fields_missing": ["agent_results", "disagreement_score"],
+    "extra_fields_beyond_spec": ["eval_arm", "gt_skin_class", "probs", "status"],
+    "freeze_fields_present": ["frozen_utc", "seed", "device", "python", "platform", "packages", "model_file", "model_sha256", "model_classes", "inference_reference", "images_manifest", "originals_readonly"],
+    "model_hash_verified": true,
+    "model_sha256": "906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db",
+    "transforms_with_full_artifacts": 20,
+    "transforms_total": 20,
+    "robustness_reports": 20,
+    "wave1_baseline_files": 21,
+    "canonical_tools_present": ["tools/run_inference.py", "tools/transform.py", "tools/images_official.json"],
+    "reproducibility_gaps": [
+      {"gap": "predictions.jsonl missing spec field 'disagreement_score'", "severity": "medium"},
+      {"gap": "predictions.jsonl missing spec field 'agent_results'", "severity": "medium"},
+      {"gap": "no script/documentation for runner-output -> predictions.jsonl field-renaming + ground-truth join + 'correct' computation", "severity": "medium"},
+      {"gap": "ground_truth.json date-only created_utc; no per-image hashes in ground_truth entries", "severity": "low"},
+      {"gap": "single-annotator ground truth (orchestrator visual read), no adjudication record", "severity": "low"},
+      {"gap": "no machine-installable requirements.txt (versions only in freeze.json)", "severity": "low"},
+      {"gap": "latency_ms inherently non-reproducible; thread count unpinned", "severity": "informational"}
+    ]
+  },
+  "failures": [],
+  "evidence": [
+    "evidence/freeze.json",
+    "evidence/model_hashes.txt",
+    "evidence/smoke_predictions.jsonl",
+    "dataset_manifest_seed.json",
+    "ground_truth.json",
+    "tools/run_inference.py",
+    "tools/transform.py",
+    "tools/images_official.json",
+    "predictions.jsonl",
+    "agent_results/derived_*.json + derived_*_images.json + robustness_*.json + predictions_*.jsonl (20/20 transforms)",
+    "sha256sum models_eval/skin_classifier.pt -> 906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db (matches freeze.json and model_hashes.txt)"
+  ],
+  "confidence": 0.9,
+  "limitations": [
+    "Audit is artifact-level: I verified presence, counts, schema, and hashes, but did not re-run the full pipeline to byte-reproduce predictions.jsonl (would require running inference, which is outside a read-only audit scope).",
+    "Label-source verification for the Karuna arm is limited to reading the documented label_sources; I did not independently re-adjudicate the label-key screenshots.",
+    "Reproducibility of latency_ms cannot be assessed from artifacts and is inherently non-deterministic."
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "artifact": "calibration_report",
+  "version": "1.0",
+  "generated_utc": "2026-08-25T13:56:45Z",
+  "generated_by": "agent-080 (Team I consolidation)",
+  "model": {
+    "path": "models/candidates/skin_classifier_v2.pt",
+    "sha256": "f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d",
+    "validation_top1": 0.8949
+  },
+  "canonical_temperature_scaling": {
+    "status": "ADOPTED",
+    "method": "single global temperature scaling (1 parameter, monotone, preserves argmax)",
+    "T": 1.2573781426917823,
+    "artifact": "calibration/temperature.json",
+    "fit_script": "calibration/fit_temperature_agent075.py",
+    "fit_data": "CAL_FIT: stratified-by-class 216/216 split of CALIBRATION (432 images), seed 42; fit_split_hash df83a619f439d1aa9f82b5d6e23d245d6c0811b22274dc5bc4bd042c18ddb137",
+    "evaluation_data": "CAL_EVAL (held-out 216, disjoint from fit half); split reproduction and T verified by agent-076",
+    "held_out_cal_eval_metrics": {
+      "ece": {"before": 0.0570, "after": 0.0321, "delta": -0.0249},
+      "mce": {"before": 0.3531, "after": 0.2935, "delta": -0.0596, "note": "residual MCE set by a single-sample bin; unstable statistic at n=216"},
+      "brier_multiclass": {"before": 0.1925, "after": 0.1889, "delta": -0.0035},
+      "nll": {"before": 0.3967, "after": 0.3782, "delta_pct": -4.66},
+      "top1_accuracy": {"before": 0.8704, "after": 0.8704, "note": "unchanged, as expected for monotone logit scaling"}
+    },
+    "reliability_diagram": "calibration/reliability_v2.png",
+    "interpretation": "Model is mildly overconfident in-distribution (T > 1); temperature scaling improves every held-out calibration metric. 76% of CAL_EVAL predictions sit in the 0.9-1.0 confidence bin, so ECE is dominated by that bin; mid-range bins are sparse (3-15 samples) and noisy.",
+    "sources": ["agent_results/agent-075.json", "agent_results/agent-076.json"]
+  },
+  "method_comparison_disagreement": {
+    "description": "agent-077 compared calibration methods on its own stratified 216/216 split (built with sklearn train_test_split, random_state=42, because agent-075's split artifact was absent at its run time). Results diverge from the canonical split.",
+    "agent077_cal_eval_results": {
+      "baseline_uncalibrated": {"ece": 0.0673, "brier": 0.1971, "nll": 0.4048, "acc": 0.8657},
+      "temperature_scaling_T_0.7981": {"ece": 0.0861, "brier": 0.2049, "nll": 0.4489, "acc": 0.8657, "verdict": "HARMFUL on agent-077's split (T<1 sharpening overfits fit-half accuracy gap)"},
+      "isotonic_ovr": {"ece": 0.0361, "brier": 0.1975, "nll": 0.5679, "acc": 0.8611, "verdict": "OVERFITS at n=216: fit NLL 0.2563 -> eval NLL 0.5679 (worst of all methods); its low ECE is misleading"},
+      "vector_scaling": {"ece": 0.0224, "brier": 0.1811, "nll": 0.3504, "acc": 0.8750, "verdict": "best on every held-out metric on agent-077's split; no overfit signature (fit->eval NLL 0.3045 -> 0.3504)"}
+    },
+    "agent077_recommendation": "adopt vector scaling",
+    "source": "agent_results/agent-077.json"
+  },
+  "orchestrator_adjudication": {
+    "decision": "ADOPT temperature scaling (T=1.2574) as the production calibrator",
+    "rationale": [
+      "Temperature is 1 parameter, monotone, cannot change ranking or top-1 accuracy, and is verified on the CANONICAL agent-075 split (fit_split_hash-reproducible) to improve ALL held-out metrics (ECE, MCE, Brier, NLL).",
+      "agent-077's vector-scaling gain is split-sensitive: on the canonical split, temperature T>1 helps (model overconfident), while on agent-077's split T=0.798 was fit and hurt — a sign that a single 216-sample fit half cannot stably determine even 1 parameter's direction, let alone 12.",
+      "Vector scaling (12 params) at n=216 needs repeated-split variance estimates or more calibration data before it can be trusted; its ~0.045 ECE margin is credible but its magnitude carries split/binning noise.",
+      "Per-class isotonic regression is REJECTED at this calibration-set size (fit->eval NLL 0.256 -> 0.568, 40% worse than baseline)."
+    ],
+    "future_candidates": [
+      {"method": "vector_scaling", "status": "future candidate", "requirement": "re-verify on the canonical split and/or with more calibration data and repeated-split variance estimates before adoption"}
+    ]
+  },
+  "confidence_communication_policy": {
+    "artifact": "calibration/confidence_policy.json (agent-078)",
+    "calibrated_confidence_semantics": "Top-1 softmax score after temperature scaling; a model self-consistency score, explicitly NOT a medical probability, NOT disease risk, NOT calibrated on OOD/low-quality inputs. Any numeric display must carry the disclaimer 'model score after temperature scaling; NOT a medical probability'.",
+    "bands_empirical_correctness": [
+      {"band": "high", "rule": "calibrated_confidence >= 0.75", "cal_eval_correctness": 0.9489, "cal_eval_n": 176, "api_behavior": "may be shown with band label; wording must attribute to the model, never a diagnosis"},
+      {"band": "medium", "rule": "0.30 <= calibrated_confidence < 0.75", "cal_eval_correctness": 0.525, "cal_eval_n": 40, "api_behavior": "suggestion only; veterinary-confirmation wording MANDATORY"},
+      {"band": "low", "rule": "calibrated_confidence < 0.30", "cal_eval_n": 1, "api_behavior": "do NOT present a class prediction as actionable; return 'uncertain' and route to abstention handling"}
+    ],
+    "vet_confirmation_rule": "required whenever calibrated_confidence < 0.75",
+    "uncertainty_flags_for_abstention": {"low_confidence": "< 0.30", "low_margin": "top1-top2 calibrated margin < 0.10 (57.1% correctness, n=7, directional)"},
+    "source": "agent_results/agent-078.json"
+  },
+  "open_items": [
+    "Confidence bands in confidence_policy.json were grounded on agent-078's own T=1.25 / 215-217 split because canonical artifacts were absent at its run time; bands should be re-grounded on the canonical T=1.2574 calibrated values (score shifts are small but band membership near 0.75/0.30 edges can move).",
+    "OOD-side calibration is unknown: calibration is in-distribution only; OOD/poor-quality inputs will be overconfident relative to true accuracy. Interaction between OOD gate (ood/thresholds.json, MSP @ 0.5318) and calibrated confidence is not yet characterized.",
+    "Low band (< 0.30) is essentially unobserved in-distribution (n=1 on CAL_EVAL); its correctness is unknown, not 0%.",
+    "Residual MCE after scaling (0.2935) is driven by a single-sample bin; MCE is unstable at n=216.",
+    "Calibration below confidence ~0.5 is extrapolation: almost no in-distribution predictions fall below 0.4.",
+    "Nothing validated on sealed holdouts (FINAL_HOLDOUT_A/B) per protocol; final confirmation must wait for holdout phase."
+  ],
+  "evidence": [
+    "calibration/temperature.json",
+    "calibration/fit_temperature_agent075.py",
+    "calibration/reliability_v2.png",
+    "calibration/confidence_policy.json",
+    "agent_results/agent-075.json",
+    "agent_results/agent-076.json",
+    "agent_results/agent-077.json",
+    "agent_results/agent-077_results.json",
+    "agent_results/agent-078.json"
+  ]
+}

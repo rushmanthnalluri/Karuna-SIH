@@ -1,0 +1,65 @@
+{
+  "agent_id": "agent-097",
+  "task": "review_board_production_readiness_challenge",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:34:46Z",
+  "samples_evaluated": 0,
+  "findings": [
+    "SCOPE OF EQUIVALENCE CLAIM (challenge a): offline==API was proven on 4 images posted sequentially to a single uvicorn worker on the same machine, with hash-identical weights (agent-086 sha256 match, 33/33 offline re-run). That is sufficient for the narrow claim 'same code+weights produce same numbers on this host' (max diff 2.12e-07). It is NOT evidence of production readiness: 4 sequential requests exercise no concurrency, no warmup behavior (first request 1.098s vs 0.040-0.058s steady-state, a ~20x cold-start effect visible in agent-088's own data), no failure injection, no auth path. The conclusion sentence in production_validation.json ('determinism extends to the production serving path') is defensible only if 'production serving path' is read as 'this one endpoint, single-threaded, on this machine'.",
+    "SILENT HEALTHY FALLBACK (challenge b) - independently re-verified at tiny_karuna/backend/main.py:1087-1090: skin_condition='Healthy'/skin_conf=0.0 are set BEFORE the `if skin_model is not None:` guard, so a model-load failure returns HTTP 200 with skinClass='Healthy', confidence=0.0, and message='Identified skin condition: Healthy (Physiologically Normal Profile).' - the message asserts an identification that never occurred. This fails OPEN toward reassurance, the exact failure direction the eval already measured at 30.3% (10/33) with mean conf 0.64. Downstream distinguishability: only the exact value 0.0 separates fallback from real inference (a 6-class softmax top1conf is >=1/6), but no error flag, no model_loaded field, no schema difference exists, and this contract is documented nowhere; in /diagnose-image the same default silently cascades (has_lesions=False -> diagnosis/triage defaults). In deployment this converts every infrastructure failure (missing file, OOM at load, version mismatch) into a false 'Healthy' at scale - worst-case failure mode for a triage tool.",
+    "NON-IMAGE 500 (challenge c): more than cosmetic, less than critical. agent-088 observed HTTP 500 with detail='cannot identify image file <_io.BytesIO object at 0x...>' - wrong status class (should be 400/415), raw internal object repr leaked to clients, and it proves there is NO input-validation layer: no MIME/size check, so decompression-bomb and oversized-upload exposure are unmitigated (main.py:1085-1086 reads the whole upload into memory then PIL-opens it).",
+    "STUB SERVICE (challenge d) - independently verified, not just agent-089's word: D:/Karuna_Full_Project/backend/fastapi/services/ai_service.py loads the real models (init_ml_models, lines 43-97) but predict_skin_clinical (lines 375-380) IGNORES the image bytes and returns hardcoded 'Traumatic Laceration & Dermatitis'/0.89; diagnose_image_pipeline (lines 287-331) returns fixed 'Traumatic Laceration & Inflammation'/0.91 with fabricated confidences 0.91-0.95; get_health_status (lines 100-109) reports every model loaded via `model is not None or True` - always True, an outright false health signal. backend/fastapi/routers/ai.py:88-91 mounts these stubs on the IDENTICAL route path '/predict-skin' (and '/diagnose-image'), and backend/fastapi/main.py:50,54 includes that router. So two services expose the same routes; the eval validated tiny_karuna/backend/main.py only. Which one serves real users is undetermined (tiny_karuna flutter_client takes a configurable baseUrl). If production traffic hits backend/fastapi, this entire eval measured a path users never touch and live users receive fabricated outputs with fabricated confidence.",
+    "AUTH/RATE-LIMIT/TIMEOUT (challenge e): never tested by any wave, and absent in code. Verified by grep of tiny_karuna/backend/main.py: the only middleware is CORSMiddleware (lines 118-124, allow_origins=['*'] with credentials); /predict-skin (line 1081) has no Depends(get_current_user) - it is unauthenticated, as agent-088's contract note states; no rate limiter, no request-size cap, no inference timeout exists. The final report must not contain any implied claim about abuse resistance, and should list these as untested-and-absent.",
+    "LATENCY (challenge f): no API-level contention data exists anywhere in the eval. agent-070's contended/uncontended numbers are inference-only harness timings (contended P50 474.6ms under ~20-way CPU contention; deployable reference P50 23.2ms / P95 67.7ms single-process). agent-088's API latencies are n=4 sequential calls. tiny_karuna main.py runs synchronous torch inference inside async endpoints with a single worker - under concurrent load the event loop blocks; nothing in the eval bounds this. Any latency figure quoted for 'production' must be labeled single-request, single-worker, single-machine.",
+    "MINOR CORROBORATION: yolov8n.pt absent from deploy dir (agent-089); species detection silently defaults to 'dog' if download fails - another fail-open default in the same pattern as (b)."
+  ],
+  "metrics": {
+    "api_equivalence_sample_size": 4,
+    "api_equivalence_max_abs_conf_diff": 2.12e-07,
+    "api_requests_concurrency_tested": 1,
+    "cold_first_request_latency_s": 1.098,
+    "steady_state_latency_s": "0.040-0.058",
+    "auth_on_predict_skin": false,
+    "rate_limiting_present": false,
+    "upload_size_or_type_validation": false,
+    "stub_service_health_always_true": true,
+    "stub_routes_collide_with_real_routes": true,
+    "production_risks_ranked": [
+      "R1 silent Healthy/0.0 fail-open fallback (main.py:1087-1088) - masks all model-load failures as reassurance, the measured worst error direction",
+      "R2 parallel stub service (backend/fastapi ai_service.py) serving fabricated outputs on identical route names with always-true health - eval relevance conditional on which app is deployed; unresolved",
+      "R3 eval scope overstated if called 'production validation': 4 sequential requests, no concurrency/failure/auth testing; cold-start 1.1s first request",
+      "R4 no auth, no rate limit, no upload size/type validation, CORS '*' - abuse and decompression-bomb exposure, untested and absent in code",
+      "R5 non-image input -> 500 with internal repr - wrong status class + info leak; symptom of missing validation layer",
+      "R6 no API latency data under contention; single-worker sync-in-async blocking unbounded"
+    ]
+  },
+  "failures": [],
+  "evidence": [
+    "karuna-oos-evaluation/production_validation.json (agent-088: 4-image equivalence, negative tests, latency)",
+    "agent_results/agent-086.json (hash identity, 33/33 equivalence, fallback divergence noted)",
+    "agent_results/agent-089.json (static audit; stub claims independently re-verified by this agent)",
+    "agent_results/agent-070.json (inference-only latency; contention ratios)",
+    "tiny_karuna/backend/main.py:1081-1110 (read directly: Healthy/0.0 defaults at 1087-1088, 500 detail=str(e) at 1109-1110)",
+    "tiny_karuna/backend/main.py:118-124 (CORSMiddleware only), :1081 (no auth dependency on /predict-skin) - grep-verified no rate-limit/timeout middleware",
+    "backend/fastapi/services/ai_service.py:100-109 (`or True` health), :287-331 and :375-380 (hardcoded outputs) - read directly",
+    "backend/fastapi/routers/ai.py:54-91 and backend/fastapi/main.py:46-55 (stub routes mounted on /predict-skin and /diagnose-image)"
+  ],
+  "confidence": 0.93,
+  "limitations": [
+    "Did not boot either server myself; runtime claims about backend/fastapi are from code reading plus agent-088's live test of tiny_karuna only.",
+    "Which service serves production traffic could not be determined from the repository; flagged as an open question rather than resolved.",
+    "No load testing performed (read-only mandate); concurrency blocking is inferred from sync-in-async code structure, not measured."
+  ],
+  "review_verdict": {
+    "trustworthy": "partially",
+    "reasoning": "The numerical-equivalence and determinism claims are trustworthy within their narrow scope (same weights, same host, 4 live + 33 offline requests). Any broader 'production-ready' conclusion is NOT supported: the serving path fails open toward 'Healthy' on any model-load failure, a second never-evaluated service returns fabricated outputs on the same route names with a lying health endpoint, and auth/rate-limit/timeout/input-validation are simultaneously untested and absent in code. The eval answers 'does the API reproduce the model' - yes; it does not answer 'is the deployment safe' - evidence says no.",
+    "must_fix_before_publish": [
+      "Strike any 'production-ready' phrasing; state validated scope explicitly: one endpoint, 4 sequential requests, one machine, no concurrency/auth/failure testing.",
+      "Report the silent Healthy/0.0 fallback (main.py:1087-1088) as a critical deployment hazard: fail-open toward reassurance with no error flag; require health-gated serving or an explicit error response before any real deployment.",
+      "Disclose the parallel stub service (backend/fastapi ai_service.py) returning hardcoded outputs with fabricated confidences on identical route names and an always-true health status; state that the eval's relevance is conditional on tiny_karuna/backend/main.py being the actual serving path, and that this is unresolved.",
+      "State plainly that authentication, rate limiting, request timeouts, and upload validation were out of scope AND are absent in the code (unauthenticated endpoint, CORS '*', no size cap).",
+      "Quote latency only as single-request/single-worker numbers; disclose the 1.1s cold first request and the absence of any API contention measurement.",
+      "List the non-image 500-with-internal-repr as a defect (wrong status class, information leak) evidencing the missing input-validation layer."
+    ]
+  }
+}

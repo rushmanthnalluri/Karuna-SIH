@@ -1,0 +1,411 @@
+📖 Loading environment from: D:\Karuna_Full_Project\backend\springboot\.env
+🎨 Database schema 'karuna' verified/created successfully!
+🍃 Connected to MongoDB Atlas successfully!
+🏠 PostgreSQL tables verified/created successfully!
+🐾 Loaded Standard YOLOv8 model successfully!
+🐾 Loaded Triage Model successfully!
+🐾 Loaded Pain Model successfully!
+🐾 Loaded YOLOv8 Skin Disease model successfully!
+🛡️ Skin safety gate armed (quality -> OOD -> calibrated uncertainty).
+🐾 Loaded Animal Diagnosis Model successfully!
+🐾 Loaded Pet Symptom NLP Model successfully!
+
+0: 128x128 Dermatitis 0.97, ringworm 0.02, Healthy 0.01, Fungal_infections 0.00, demodicosis 0.00, 17.8ms
+Speed: 11.4ms preprocess, 17.8ms inference, 2.6ms postprocess per image at shape (1, 3, 128, 128)
+
+0: 128x128 Dermatitis 0.97, ringworm 0.02, Healthy 0.01, Fungal_infections 0.00, demodicosis 0.00, 7.2ms
+Speed: 4.7ms preprocess, 7.2ms inference, 0.6ms postprocess per image at shape (1, 3, 128, 128)
+
+0: 128x128 Dermatitis 0.62, Healthy 0.26, ringworm 0.09, Hypersensitivity 0.03, demodicosis 0.00, 5.2ms
+Speed: 3.0ms preprocess, 5.2ms inference, 0.2ms postprocess per image at shape (1, 3, 128, 128)
+
+0: 128x128 Hypersensitivity 0.57, Healthy 0.20, demodicosis 0.11, Fungal_infections 0.05, Dermatitis 0.05, 6.3ms
+Speed: 1.7ms preprocess, 6.3ms inference, 0.3ms postprocess per image at shape (1, 3, 128, 128)
+
+0: 640x640 1 cat, 1 dog, 113.2ms
+Speed: 2.6ms preprocess, 113.2ms inference, 2.4ms postprocess per image at shape (1, 3, 640, 640)
+
+0: 128x128 Dermatitis 0.97, ringworm 0.02, Healthy 0.01, Fungal_infections 0.00, demodicosis 0.00, 6.6ms
+Speed: 5.2ms preprocess, 6.6ms inference, 0.2ms postprocess per image at shape (1, 3, 128, 128)
+
+0: 640x640 1 cat, 1 dog, 86.8ms
+Speed: 3.6ms preprocess, 86.8ms inference, 1.7ms postprocess per image at shape (1, 3, 640, 640)
+
+0: 128x128 Dermatitis 0.97, ringworm 0.02, Healthy 0.01, Fungal_infections 0.00, demodicosis 0.00, 6.6ms
+Speed: 5.3ms preprocess, 6.6ms inference, 0.2ms postprocess per image at shape (1, 3, 128, 128)
+
+0: 640x640 1 cat, 1 dog, 75.7ms
+Speed: 2.7ms preprocess, 75.7ms inference, 1.7ms postprocess per image at shape (1, 3, 640, 640)
+
+0: 128x128 Dermatitis 0.97, ringworm 0.02, Healthy 0.01, Fungal_infections 0.00, demodicosis 0.00, 6.4ms
+Speed: 5.0ms preprocess, 6.4ms inference, 0.2ms postprocess per image at shape (1, 3, 128, 128)
+
+0: 640x640 1 cat, 1 dog, 82.6ms
+Speed: 2.6ms preprocess, 82.6ms inference, 1.7ms postprocess per image at shape (1, 3, 640, 640)
+
+0: 128x128 Dermatitis 0.97, ringworm 0.02, Healthy 0.01, Fungal_infections 0.00, demodicosis 0.00, 6.2ms
+Speed: 5.1ms preprocess, 6.2ms inference, 0.2ms postprocess per image at shape (1, 3, 128, 128)
+
+0: 544x640 1 cat, 100.6ms
+Speed: 4.4ms preprocess, 100.6ms inference, 0.9ms postprocess per image at shape (1, 3, 544, 640)
+
+0: 128x128 Dermatitis 0.62, Healthy 0.26, ringworm 0.09, Hypersensitivity 0.03, demodicosis 0.00, 3.8ms
+Speed: 2.8ms preprocess, 3.8ms inference, 0.0ms postprocess per image at shape (1, 3, 128, 128)
+
+0: 128x128 Dermatitis 0.97, ringworm 0.02, Healthy 0.01, Fungal_infections 0.00, demodicosis 0.00, 8.8ms
+Speed: 5.6ms preprocess, 8.8ms inference, 0.5ms postprocess per image at shape (1, 3, 128, 128)
+
+0: 128x128 Dermatitis 0.97, ringworm 0.02, Healthy 0.01, Fungal_infections 0.00, demodicosis 0.00, 16.7ms
+Speed: 11.8ms preprocess, 16.7ms inference, 0.5ms postprocess per image at shape (1, 3, 128, 128)
+
+0: 128x128 Dermatitis 0.97, ringworm 0.02, Healthy 0.01, Fungal_infections 0.00, demodicosis 0.00, 3.3ms
+Speed: 3.2ms preprocess, 3.3ms inference, 0.2ms postprocess per image at shape (1, 3, 128, 128)
+
+0: 128x128 Dermatitis 0.97, ringworm 0.02, Healthy 0.01, Fungal_infections 0.00, demodicosis 0.00, 6.4ms
+Speed: 5.2ms preprocess, 6.4ms inference, 0.2ms postprocess per image at shape (1, 3, 128, 128)
+
+0: 640x640 1 cat, 1 dog, 77.3ms
+Speed: 2.5ms preprocess, 77.3ms inference, 1.5ms postprocess per image at shape (1, 3, 640, 640)
+
+0: 128x128 Dermatitis 0.97, ringworm 0.02, Healthy 0.01, Fungal_infections 0.00, demodicosis 0.00, 6.4ms
+Speed: 5.0ms preprocess, 6.4ms inference, 0.2ms postprocess per image at shape (1, 3, 128, 128)
+
+0: 640x640 1 cat, 1 dog, 83.0ms
+Speed: 2.3ms preprocess, 83.0ms inference, 1.7ms postprocess per image at shape (1, 3, 640, 640)
+
+0: 128x128 Dermatitis 0.97, ringworm 0.02, Healthy 0.01, Fungal_infections 0.00, demodicosis 0.00, 7.3ms
+Speed: 5.1ms preprocess, 7.3ms inference, 0.2ms postprocess per image at shape (1, 3, 128, 128)
+
+0: 128x128 Dermatitis 0.97, ringworm 0.02, Healthy 0.01, Fungal_infections 0.00, demodicosis 0.00, 9.7ms
+Speed: 5.5ms preprocess, 9.7ms inference, 0.2ms postprocess per image at shape (1, 3, 128, 128)
+{
+  "generated_by": "agent-088 independent re-verification",
+  "n_checks": 41,
+  "n_pass": 40,
+  "n_fail": 1,
+  "checks": [
+    {
+      "case": "H1",
+      "endpoint": "GET /health",
+      "check": "200 + all models loaded",
+      "pass": true,
+      "detail": "status=200 body={'status': 'healthy', 'yolo_model_loaded': True, 'triage_model_loaded': True, 'pain_model_loaded': True, 'skin_model_loaded': True, 'diagnosis_model_loaded': True, 'symptom_nlp_model_loaded': True}"
+    },
+    {
+      "case": "H2",
+      "endpoint": "GET /",
+      "check": "root alias works",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "case": "S1",
+      "endpoint": "POST /predict-skin",
+      "check": "valid ID image -> 200 + additive fields",
+      "pass": true,
+      "detail": "verdict=VALID_SKIN_CASE calConf=0.918655 ood=0.9657"
+    },
+    {
+      "case": "S2",
+      "endpoint": "POST /predict-skin",
+      "check": "legacy fields intact (skinClass/confidence/message)",
+      "pass": true,
+      "detail": "skinClass=Dermatitis conf=0.9656997919082642"
+    },
+    {
+      "case": "S3",
+      "endpoint": "POST /predict-skin",
+      "check": "verdict is a gate verdict",
+      "pass": true,
+      "detail": "verdict=VALID_SKIN_CASE uncertain=False escalate=False"
+    },
+    {
+      "case": "S4",
+      "endpoint": "POST /predict-skin",
+      "check": "deterministic across repeat calls",
+      "pass": true,
+      "detail": "run1 calConf=0.918655 run2 calConf=0.918655"
+    },
+    {
+      "case": "S5",
+      "endpoint": "POST /predict-skin",
+      "check": "64x64 -> HTTP 200 rejected LOW_QUALITY [LOW_RESOLUTION]",
+      "pass": true,
+      "detail": "verdict=LOW_QUALITY checks=['LOW_RESOLUTION', 'BLUR']"
+    },
+    {
+      "case": "S6",
+      "endpoint": "POST /predict-skin",
+      "check": "heavy blur -> rejected LOW_QUALITY [BLUR]",
+      "pass": true,
+      "detail": "checks=['BLUR'] sharp=0.36"
+    },
+    {
+      "case": "S7",
+      "endpoint": "POST /predict-skin",
+      "check": "dark image -> rejected LOW_QUALITY [UNDEREXPOSED]",
+      "pass": true,
+      "detail": "checks=['BLUR', 'UNDEREXPOSED']"
+    },
+    {
+      "case": "S8",
+      "endpoint": "POST /predict-skin",
+      "check": "bright image -> rejected LOW_QUALITY [OVEREXPOSED]",
+      "pass": true,
+      "detail": "checks=['BLUR', 'OVEREXPOSED']"
+    },
+    {
+      "case": "S9",
+      "endpoint": "POST /predict-skin",
+      "check": "OOS cat image gated (OOD-reject or UNCERTAIN+escalate)",
+      "pass": true,
+      "detail": "verdict=UNCERTAIN ood=0.623122 calConf=0.552013 escalate=True"
+    },
+    {
+      "case": "S9",
+      "endpoint": "POST /predict-skin",
+      "check": "OOS cow image gated (OOD-reject or UNCERTAIN+escalate)",
+      "pass": true,
+      "detail": "verdict=UNCERTAIN ood=0.574574 calConf=0.488839 escalate=True"
+    },
+    {
+      "case": "S10",
+      "endpoint": "POST /predict-skin",
+      "check": "non-image -> 400 sanitized detail",
+      "pass": true,
+      "detail": "status=400 detail='Uploaded file is not a valid or supported image.'"
+    },
+    {
+      "case": "S11",
+      "endpoint": "POST /predict-skin",
+      "check": "skin_model=None -> 503 (fail closed, no fabricated Healthy)",
+      "pass": true,
+      "detail": "status=503 detail='Skin classification model is unavailable.'"
+    },
+    {
+      "case": "S12",
+      "endpoint": "POST /predict-skin",
+      "check": "skin_gate=None -> 503 (never ungated)",
+      "pass": true,
+      "detail": "status=503 detail='Skin safety gate is unavailable. Image screening is temporarily disabled.'"
+    },
+    {
+      "case": "D1",
+      "endpoint": "POST /diagnose-image",
+      "check": "valid ID image -> 200 + legacy keys + additive fields",
+      "pass": true,
+      "detail": "verdict=VALID_SKIN_CASE species=Dog (Canis lupus familiaris)"
+    },
+    {
+      "case": "D2",
+      "endpoint": "POST /diagnose-image",
+      "check": "modelsUsed all True (no silent fabrication)",
+      "pass": true,
+      "detail": "modelsUsed={'species_yolo': True, 'skin_classifier': True, 'symptom_nlp': True, 'triage': True, 'pain': True, 'diagnosis': True}"
+    },
+    {
+      "case": "D3",
+      "endpoint": "POST /api/ai/analyze-photo",
+      "check": "alias endpoint parity with /diagnose-image",
+      "pass": true,
+      "detail": "status=200 verdict=VALID_SKIN_CASE"
+    },
+    {
+      "case": "D4",
+      "endpoint": "POST /diagnose-image",
+      "check": "'cattle' must NOT trigger 'cat' (word boundary)",
+      "pass": false,
+      "detail": "species='Cat (Felis catus)'"
+    },
+    {
+      "case": "D5",
+      "endpoint": "POST /diagnose-image",
+      "check": "'cat' alone DOES override to Cat",
+      "pass": true,
+      "detail": "species='Cat (Felis catus)'"
+    },
+    {
+      "case": "D6",
+      "endpoint": "POST /diagnose-image",
+      "check": "OOS cat image gated before pipeline",
+      "pass": true,
+      "detail": "verdict=UNCERTAIN status=None escalate=True"
+    },
+    {
+      "case": "D7",
+      "endpoint": "POST /diagnose-image",
+      "check": "non-image -> 400 sanitized",
+      "pass": true,
+      "detail": "status=400 detail='Uploaded file is not a valid or supported image.'"
+    },
+    {
+      "case": "D8",
+      "endpoint": "POST /diagnose-image",
+      "check": "skin_model=None -> 503 fail closed",
+      "pass": true,
+      "detail": "status=503"
+    },
+    {
+      "case": "D9",
+      "endpoint": "POST /diagnose-image",
+      "check": "skin_gate=None -> 503 fail closed",
+      "pass": true,
+      "detail": "status=503"
+    },
+    {
+      "case": "T1",
+      "endpoint": "POST /predict-triage",
+      "check": "valid -> 200 severity/confidence",
+      "pass": true,
+      "detail": "sev=URGENT conf=0.870"
+    },
+    {
+      "case": "T2",
+      "endpoint": "POST /api/ai/analyze",
+      "check": "triage alias works",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "case": "T3",
+      "endpoint": "POST /predict-triage",
+      "check": "model=None -> 503 fail closed",
+      "pass": true,
+      "detail": "status=503"
+    },
+    {
+      "case": "P1",
+      "endpoint": "POST /predict-pain",
+      "check": "valid -> 200 painLevel/confidence",
+      "pass": true,
+      "detail": "level=MODERATE"
+    },
+    {
+      "case": "P2",
+      "endpoint": "POST /predict-pain",
+      "check": "model=None -> 503 fail closed",
+      "pass": true,
+      "detail": "status=503"
+    },
+    {
+      "case": "G1",
+      "endpoint": "POST /predict-diagnosis",
+      "check": "valid -> 200 disease/confidence/firstAid",
+      "pass": true,
+      "detail": "disease=Parvovirus"
+    },
+    {
+      "case": "G2",
+      "endpoint": "POST /predict-diagnosis",
+      "check": "model=None -> 503 fail closed",
+      "pass": true,
+      "detail": "status=503"
+    },
+    {
+      "case": "N1",
+      "endpoint": "POST /predict-symptom-nlp",
+      "check": "valid -> 200 condition/confidence",
+      "pass": true,
+      "detail": "cond=Digestive issues"
+    },
+    {
+      "case": "N2",
+      "endpoint": "POST /predict-symptom-nlp",
+      "check": "model=None -> 503 fail closed",
+      "pass": true,
+      "detail": "status=503"
+    },
+    {
+      "case": "F1",
+      "endpoint": "POST /api/ai/firstaid",
+      "check": "returns structured steps (fallback offline OK)",
+      "pass": true,
+      "detail": "source=fallback"
+    },
+    {
+      "case": "U1",
+      "endpoint": "POST /api/upload/image",
+      "check": "non-image content-type -> 400",
+      "pass": true,
+      "detail": "status=400"
+    },
+    {
+      "case": "U2",
+      "endpoint": "POST /api/upload/image",
+      "check": "image upload -> 200 imageUrl",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "case": "B1",
+      "endpoint": "DB endpoints",
+      "check": "DB-backed endpoints reachable/statuses recorded",
+      "pass": true,
+      "detail": "statuses={'login': 401, 'ngos': 200, 'volunteers': 200, 'summary_missing_case': 404}"
+    },
+    {
+      "case": "X1",
+      "endpoint": "parity",
+      "check": "served model sha256 == v2 artifact sha256",
+      "pass": true,
+      "detail": "f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d"
+    },
+    {
+      "case": "X2",
+      "endpoint": "parity",
+      "check": "v1 preserved with original sha256",
+      "pass": true,
+      "detail": "906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db"
+    },
+    {
+      "case": "X3",
+      "endpoint": "parity",
+      "check": "loaded gate thresholds == gate_thresholds.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "case": "X4",
+      "endpoint": "parity",
+      "check": "fresh offline load MSP == endpoint oodScore (<1e-3)",
+      "pass": true,
+      "detail": "fresh=0.9657 endpoint=0.9657"
+    }
+  ],
+  "latency": {
+    "predict_skin": {
+      "n": 5,
+      "mean_ms": 83.0,
+      "p95_ms": 136.5
+    },
+    "diagnose_image": {
+      "n": 3,
+      "mean_ms": 308.4,
+      "p95_ms": 378.4
+    },
+    "offline_v1": {
+      "mean_ms": 18.4,
+      "p95_ms": 20.8
+    },
+    "offline_v2": {
+      "mean_ms": 14.1,
+      "p95_ms": 18.9
+    }
+  },
+  "parity": {
+    "served_model_sha256": "f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d",
+    "v1_backup_sha256": "906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db",
+    "served_is_v2": true,
+    "v1_preserved": true,
+    "threshold_parity": true,
+    "fresh_load_msp": 0.9657,
+    "endpoint_oodScore": 0.9657,
+    "msp_parity_abs_diff": 2.0809173584268592e-07
+  },
+  "db_statuses": {
+    "login": 401,
+    "ngos": 200,
+    "volunteers": 200,
+    "summary_missing_case": 404
+  }
+}

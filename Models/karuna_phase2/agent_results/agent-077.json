@@ -1,0 +1,47 @@
+{
+  "agent_id": "agent-077",
+  "task": "Compare calibration methods (temperature scaling vs per-class OvR isotonic regression vs vector scaling) on a shared CAL_FIT/CAL_EVAL split of the 432-image CALIBRATION set using skin_classifier_v2 logits",
+  "status": "completed",
+  "timestamp": "2026-08-25T13:35:21Z",
+  "samples_evaluated": 432,
+  "findings": [
+    "Protocol: agent-075 had not produced its split artifact at run time, so agent-077 built the CAL_FIT/CAL_EVAL split itself with the stated method: sklearn train_test_split, test_size=0.5 (216/216), stratified by class, random_state=42 over the 432 CALIBRATION entries of datasets/manifest_seed.json. Split saved to agent_results/agent-077_cal_split_seed42.json for reuse by Team I.",
+    "Logits extracted with the exact TEMPLATE SNIPPET (final nn.Linear hook, CPU, seed 42) for all 432 CALIBRATION images; all fits use CAL_FIT only, all reported comparisons use held-out CAL_EVAL only. No holdout data touched.",
+    "Baseline (uncalibrated) CAL_EVAL: ECE 0.0673, Brier 0.1971, NLL 0.4048, acc 0.8657 — the v2 model is already moderately calibrated.",
+    "Temperature scaling fit T=0.7981 (<1, sharpening) on CAL_FIT; on CAL_EVAL it made everything WORSE: ECE 0.0861 (vs 0.0673 baseline), NLL 0.4489 (vs 0.4048). T<1 reflects CAL_FIT accuracy (0.8935) being higher than CAL_EVAL (0.8657); a single global T fit on n=216 overfits the fit-set accuracy gap and gives no held-out gain.",
+    "Per-class OvR isotonic (IsotonicRegression on each class logit vs binary label, renormalized) shows the predicted overfitting at n=216: CAL_FIT Brier 0.1345 / NLL 0.2563 / acc 0.9352 vs CAL_EVAL Brier 0.1975 / NLL 0.5679 / acc 0.8611. Its CAL_EVAL ECE (0.0361) looks good but NLL 0.5679 is the worst of all methods — isotonic emits extreme probabilities that are punished hard on its errors; ECE alone is misleading here.",
+    "Vector scaling (diag W + bias, 12 params) is the best method on every held-out metric: CAL_EVAL ECE 0.0224, Brier 0.1811, NLL 0.3504, acc 0.8750, and its fit-vs-eval gap (NLL 0.3045 -> 0.3504) is modest, i.e. no overfit signature at n=216.",
+    "RECOMMENDATION: adopt vector scaling as the production calibrator (best held-out ECE, Brier AND NLL; only 12 parameters; deterministic convex fit). Temperature scaling is simpler but gave negative held-out benefit here, so if a 1-parameter calibrator were mandated, shipping the uncalibrated model would be better than temperature. Do NOT deploy per-class isotonic at this calibration-set size — it overfits n=216 (NLL 0.568, 40% worse than baseline)."
+  ],
+  "metrics": {
+    "split": {"n_cal_fit": 216, "n_cal_eval": 216, "method": "stratified train_test_split test_size=0.5 random_state=42", "ece_bins": 15, "brier": "multiclass sum-of-squares"},
+    "temperature_T": 0.7981,
+    "comparison_cal_eval": {
+      "baseline_uncalibrated": {"ece": 0.0673, "brier": 0.1971, "nll": 0.4048, "acc": 0.8657},
+      "temperature_scaling":  {"ece": 0.0861, "brier": 0.2049, "nll": 0.4489, "acc": 0.8657},
+      "isotonic_ovr":          {"ece": 0.0361, "brier": 0.1975, "nll": 0.5679, "acc": 0.8611},
+      "vector_scaling":        {"ece": 0.0224, "brier": 0.1811, "nll": 0.3504, "acc": 0.8750}
+    },
+    "comparison_cal_fit": {
+      "baseline_uncalibrated": {"ece": 0.0563, "brier": 0.1645, "nll": 0.3528, "acc": 0.8935},
+      "temperature_scaling":  {"ece": 0.0624, "brier": 0.1696, "nll": 0.3881, "acc": 0.8935},
+      "isotonic_ovr":          {"ece": 0.0703, "brier": 0.1345, "nll": 0.2563, "acc": 0.9352},
+      "vector_scaling":        {"ece": 0.0592, "brier": 0.1533, "nll": 0.3045, "acc": 0.9074}
+    },
+    "overfit_gap_fit_minus_eval_nll": {"isotonic_ovr": -0.3116, "vector_scaling": -0.0459, "temperature_scaling": -0.0608},
+    "recommendation": "vector_scaling"
+  },
+  "failures": [],
+  "evidence": [
+    "agent_results/agent-077_run.py (full reproducible script)",
+    "agent_results/agent-077_results.json (full-precision metrics incl. vector W/B)",
+    "agent_results/agent-077_cal_split_seed42.json (CAL_FIT/CAL_EVAL image_id lists, built by agent-077 because agent-075's split artifact was absent)"
+  ],
+  "confidence": 0.82,
+  "limitations": [
+    "Single 216/216 split; no repeated-split variance estimate — ECE differences of ~0.01 are within noise at n=216 (vector scaling's margin over baseline is ~0.045 ECE and consistent across Brier/NLL, so the ranking is credible, but magnitudes carry binning/split noise).",
+    "If agent-075 later publishes a differently-seeded split, absolute numbers may shift slightly; ranking is expected to hold but should be re-verified on that split.",
+    "Isotonic input was the raw class logit (per assignment); using softmax prob as input may change its numbers marginally but not the overfitting conclusion.",
+    "ECE is top-label ECE with 15 equal-width bins; classwise calibration error not computed."
+  ]
+}

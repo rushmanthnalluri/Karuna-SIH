@@ -1,0 +1,1377 @@
+{
+ "manifest_id": "karuna-oos-dataset-manifest-final",
+ "generated_utc": "2026-08-24T17:47:42Z",
+ "generated_by": "agent-098 (final synthesis)",
+ "source_seed": "dataset_manifest_seed.json (sha256/bytes/eligibility fields preserved verbatim)",
+ "enrichment_sources": [
+  "agent_results/agent-009.json (per-file format/mode/dims, PIL verify, hash re-verification)",
+  "agent_results/agent-010.json + agent-010_phash.json (phash near-dup scan, EXIF/metadata, naming anomalies, repo leakage sweep)",
+  "agent_results/agent-084.json (hash re-verification, model-copy equivalence)",
+  "agent_results/agent-087.json (immutability: pre-eval mtimes, contamination audit)",
+  "agent_results/agent-092.json (review board: train-overlap untestable, 'OOS' is an assumption)"
+ ],
+ "totals": {
+  "entries": 35,
+  "eligible_for_inference": 33,
+  "excluded_label_key_pngs": 2,
+  "eval_arms": {
+   "OOD": 31,
+   "in_dist": 2
+  },
+  "exact_duplicates": 0,
+  "near_duplicates_le10": 0,
+  "phash_min_distance": 20,
+  "formats": {
+   "JPEG": 32,
+   "PNG": 2,
+   "WEBP": 1
+  },
+  "color_modes": {
+   "RGB": 33,
+   "RGBA": 2
+  }
+ },
+ "caveats": [
+  "Train-set overlap is UNTESTABLE: training archive 'archive (4)' is absent (agent-092); 'OOS' is an assumption for these web-sourced images.",
+  "Ground truth is single-rater, non-veterinarian, pre-registered (agent-092).",
+  "Karuna/Dogs sequence gap: Dog-4 absent on disk and in manifest, reason unknown (agent-010).",
+  "Mixed-case folder naming across trees ('Karuna/Cats' vs 'New folder/cat'; 'Cows' vs lowercase siblings) (agent-010)."
+ ],
+ "entries": [
+  {
+   "image_id": "KARUNA-OOS-0001",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Cats\\Cat-1.jpeg",
+   "rel_path": "Karuna/Cats/Cat-1.jpeg",
+   "sha256": "104c4a5d4f9cdb9e51971e5d09bf19c5931b41f4212d3ac3b282c445f5677068",
+   "bytes": 37032,
+   "eligible_for_inference": true,
+   "eval_arm": "in_dist",
+   "gt_condition": "Skin disease / ringworm or mange (facial dermatosis, crusting, periocular alopecia)",
+   "gt_skin_class": "ringworm",
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 600,
+    "height": 490,
+    "aspect_ratio": 1.22449,
+    "megapixels": 0.294,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "c61346ca6e2dade1",
+    "flagged_le10": false,
+    "min_hamming_distance": 24,
+    "nearest_image_id": "KARUNA-OOS-0017",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": false,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0002",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Cats\\Cat-2.jpeg",
+   "rel_path": "Karuna/Cats/Cat-2.jpeg",
+   "sha256": "fa52557fc3e0f1869bf75eacf4612cabe5dbcbdb4662da187a00dfe652ae02e6",
+   "bytes": 35441,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Broken/injured leg (bandaging in progress)",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 624,
+    "height": 400,
+    "aspect_ratio": 1.56,
+    "megapixels": 0.2496,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": "CREATOR: gd-jpeg v1.0 (using IJG JPEG v62), quality = 75"
+   },
+   "near_duplicate": {
+    "phash": "fd854058b467cd1b",
+    "flagged_le10": false,
+    "min_hamming_distance": 26,
+    "nearest_image_id": "KARUNA-OOS-0026",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": false,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0003",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Cats\\Cat-3.jpeg",
+   "rel_path": "Karuna/Cats/Cat-3.jpeg",
+   "sha256": "aa120c873a7ee9f2377550a7b43c03e1767e1c14325db30cb99402fb6035fcb2",
+   "bytes": 88769,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Paw wound/infection",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 1024,
+    "height": 765,
+    "aspect_ratio": 1.338562,
+    "megapixels": 0.7834,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "a5d396d861dce074",
+    "flagged_le10": false,
+    "min_hamming_distance": 24,
+    "nearest_image_id": "KARUNA-OOS-0019",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": false,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0004",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Cats\\Cat-4.jpeg",
+   "rel_path": "Karuna/Cats/Cat-4.jpeg",
+   "sha256": "b3f6a20078120a1b296d75eaaa9ccbc8e871af03e7013fcb7d2b07fb7177c3bc",
+   "bytes": 90103,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Ear infection (otitis externa)",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 1200,
+    "height": 800,
+    "aspect_ratio": 1.5,
+    "megapixels": 0.96,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "d569aac2872e3273",
+    "flagged_le10": false,
+    "min_hamming_distance": 22,
+    "nearest_image_id": "KARUNA-OOS-0015",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": false,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0005",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Cats\\Their disease names.png",
+   "rel_path": "Karuna/Cats/Their disease names.png",
+   "sha256": "2cccc5c36d34a2ae8c117f57c2f0c9830c110bd8c722bc4a7981c3ff18192956",
+   "bytes": 13043,
+   "eligible_for_inference": false,
+   "eval_arm": null,
+   "gt_condition": null,
+   "gt_skin_class": null,
+   "image": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "width": 333,
+    "height": 120,
+    "aspect_ratio": 2.775,
+    "megapixels": 0.04,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": null,
+    "flagged_le10": false,
+    "min_hamming_distance": null,
+    "nearest_image_id": null,
+    "note": "label-key PNG; excluded from the 33-image phash scan"
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": false,
+    "pre_evaluation_mtime": true
+   },
+   "exclusion_reason": "label-key screenshot ('Their disease names.png'), not an animal photo"
+  },
+  {
+   "image_id": "KARUNA-OOS-0006",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Dogs\\Dog-1.jpeg",
+   "rel_path": "Karuna/Dogs/Dog-1.jpeg",
+   "sha256": "d922baf5ddad84ac1317dc5faf6e8a9a52d9bf675613e3e1daf3919b1f272748",
+   "bytes": 43321,
+   "eligible_for_inference": true,
+   "eval_arm": "in_dist",
+   "gt_condition": "Skin disease / mange (severe generalized dermatitis with alopecia, crusting, erythema)",
+   "gt_skin_class": "demodicosis",
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 600,
+    "height": 450,
+    "aspect_ratio": 1.333333,
+    "megapixels": 0.27,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "f290b11b1b6f1e64",
+    "flagged_le10": false,
+    "min_hamming_distance": 26,
+    "nearest_image_id": "KARUNA-OOS-0029",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": false,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0007",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Dogs\\Dog-2.jpeg",
+   "rel_path": "Karuna/Dogs/Dog-2.jpeg",
+   "sha256": "2d0a18a969ba2189891a6ffe90794bf3cec8cb2a3c2ed1a4007774dd79b8d463",
+   "bytes": 56485,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Leg injury / fracture (bandaged leg)",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 800,
+    "height": 534,
+    "aspect_ratio": 1.498127,
+    "megapixels": 0.4272,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "e3e6cce8c31664c9",
+    "flagged_le10": false,
+    "min_hamming_distance": 20,
+    "nearest_image_id": "KARUNA-OOS-0032",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": false,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0008",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Dogs\\Dog-3.jpeg",
+   "rel_path": "Karuna/Dogs/Dog-3.jpeg",
+   "sha256": "cdf6b9032c2cc67bdedae4195e05cd74f4adaf7517d3715da34c90f94d7e74ab",
+   "bytes": 176500,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Paw infection / wound (pad laceration)",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 2048,
+    "height": 1366,
+    "aspect_ratio": 1.499268,
+    "megapixels": 2.7976,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "edc0cb13b958c369",
+    "flagged_le10": false,
+    "min_hamming_distance": 24,
+    "nearest_image_id": "KARUNA-OOS-0031",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": false,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0009",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Dogs\\Dog-5.jpeg",
+   "rel_path": "Karuna/Dogs/Dog-5.jpeg",
+   "sha256": "538dd380797ca16e3de06791630c37a20de2c21353beef64aea6b505693ec7fb",
+   "bytes": 134759,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Ear infection (severe otitis, inflamed canal)",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 750,
+    "height": 1000,
+    "aspect_ratio": 0.75,
+    "megapixels": 0.75,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "a69e9d006a64f64f",
+    "flagged_le10": false,
+    "min_hamming_distance": 20,
+    "nearest_image_id": "KARUNA-OOS-0022",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": false,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0010",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Dogs\\Their disease names.png",
+   "rel_path": "Karuna/Dogs/Their disease names.png",
+   "sha256": "822477890b3d4819d2f8adb143f4ff01f8b1207d5b3217bf55a847b3b2b6b212",
+   "bytes": 24438,
+   "eligible_for_inference": false,
+   "eval_arm": null,
+   "gt_condition": null,
+   "gt_skin_class": null,
+   "image": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "width": 485,
+    "height": 121,
+    "aspect_ratio": 4.008264,
+    "megapixels": 0.0587,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": null,
+    "flagged_le10": false,
+    "min_hamming_distance": null,
+    "nearest_image_id": null,
+    "note": "label-key PNG; excluded from the 33-image phash scan"
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": false,
+    "pre_evaluation_mtime": true
+   },
+   "exclusion_reason": "label-key screenshot ('Their disease names.png'), not an animal photo"
+  },
+  {
+   "image_id": "KARUNA-OOS-0011",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\Cows\\1.BRD.jpg",
+   "rel_path": "New folder/Cows/1.BRD.jpg",
+   "sha256": "3c846afe5e2fa36372f88c308a8979e2f45bbbda3ecbedbbc19a757db49fe95f",
+   "bytes": 17466,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Bovine Respiratory Disease",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 270,
+    "height": 270,
+    "aspect_ratio": 1.0,
+    "megapixels": 0.0729,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "d640f97067d8dc34",
+    "flagged_le10": false,
+    "min_hamming_distance": 24,
+    "nearest_image_id": "KARUNA-OOS-0024",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0012",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\Cows\\2.Mastitis.jpg",
+   "rel_path": "New folder/Cows/2.Mastitis.jpg",
+   "sha256": "5c5c705de8a5a348cbad423e6e7dcf715d0db694a7cf4bf45e1022924928238b",
+   "bytes": 36744,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Mastitis",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 736,
+    "height": 416,
+    "aspect_ratio": 1.769231,
+    "megapixels": 0.3062,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "dc1d1d3078e231bd",
+    "flagged_le10": false,
+    "min_hamming_distance": 24,
+    "nearest_image_id": "KARUNA-OOS-0027",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0013",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\Cows\\3.Ketosis.jpg",
+   "rel_path": "New folder/Cows/3.Ketosis.jpg",
+   "sha256": "44f3fbdbbbff4d8b3f4c0a7a5913b37df86c25dd2185accfd78f3fa65ee69621",
+   "bytes": 18100,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Ketosis",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 282,
+    "height": 266,
+    "aspect_ratio": 1.06015,
+    "megapixels": 0.075,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "aa3a95cdf2d28692",
+    "flagged_le10": false,
+    "min_hamming_distance": 24,
+    "nearest_image_id": "KARUNA-OOS-0022",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0014",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\Cows\\4. Lameness (Claw Diseases).jpg",
+   "rel_path": "New folder/Cows/4. Lameness (Claw Diseases).jpg",
+   "sha256": "947813738ec1d673d62160ed64d2bb8bccd093f82aa0516d47bd597154e80e9a",
+   "bytes": 33272,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Lameness / claw disease",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 360,
+    "height": 480,
+    "aspect_ratio": 0.75,
+    "megapixels": 0.1728,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "b82eca610e5bb45e",
+    "flagged_le10": false,
+    "min_hamming_distance": 24,
+    "nearest_image_id": "KARUNA-OOS-0018",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0015",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\Cows\\5. milkn fever.jpg",
+   "rel_path": "New folder/Cows/5. milkn fever.jpg",
+   "sha256": "452b497c626070af2586469d1f8acb14d0e24ac217c2dce092a6392d3c57e9a4",
+   "bytes": 42777,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Milk fever",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 518,
+    "height": 345,
+    "aspect_ratio": 1.501449,
+    "megapixels": 0.1787,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "d069e985960f67e4",
+    "flagged_le10": false,
+    "min_hamming_distance": 22,
+    "nearest_image_id": "KARUNA-OOS-0004",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   },
+   "naming_anomaly": "filename typo 'milkn fever' for 'milk fever'"
+  },
+  {
+   "image_id": "KARUNA-OOS-0016",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\buffalo\\1. Hemorrhagic septicemia.jpg",
+   "rel_path": "New folder/buffalo/1. Hemorrhagic septicemia.jpg",
+   "sha256": "e3321582887947c002f857aa2cf617404e563e81cb4ad028e2ab82e76085d2fe",
+   "bytes": 8325,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Hemorrhagic septicemia",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 245,
+    "height": 184,
+    "aspect_ratio": 1.331522,
+    "megapixels": 0.0451,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "fa7f85c228689b07",
+    "flagged_le10": false,
+    "min_hamming_distance": 24,
+    "nearest_image_id": "KARUNA-OOS-0009",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0017",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\buffalo\\2.  Foot and Mouth Disease (FMD).jpg",
+   "rel_path": "New folder/buffalo/2.  Foot and Mouth Disease (FMD).jpg",
+   "sha256": "c2b3037abe8e259ee66fc48ede27cc13dff9e0ab789052cf10e106731a95381d",
+   "bytes": 35173,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Foot and Mouth Disease",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 549,
+    "height": 364,
+    "aspect_ratio": 1.508242,
+    "megapixels": 0.1998,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "c0f47e5e0c68ed85",
+    "flagged_le10": false,
+    "min_hamming_distance": 22,
+    "nearest_image_id": "KARUNA-OOS-0027",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   },
+   "naming_anomaly": "double space after '2.' in filename"
+  },
+  {
+   "image_id": "KARUNA-OOS-0018",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\buffalo\\3. mastitis.jpg",
+   "rel_path": "New folder/buffalo/3. mastitis.jpg",
+   "sha256": "8eb3e0a54084c24dbb1f58f8fc7556dcaf8717b71d965161973de67d55243c30",
+   "bytes": 19490,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Mastitis",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 524,
+    "height": 381,
+    "aspect_ratio": 1.375328,
+    "megapixels": 0.1996,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "8d8506221f5f3edc",
+    "flagged_le10": false,
+    "min_hamming_distance": 24,
+    "nearest_image_id": "KARUNA-OOS-0014",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0019",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\buffalo\\4. black quarter.jpg",
+   "rel_path": "New folder/buffalo/4. black quarter.jpg",
+   "sha256": "005c1ee4eec2b519e8efe1218092eff5ab9fd6aebe4a07f9453627e02890adc5",
+   "bytes": 29307,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Black quarter",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 518,
+    "height": 386,
+    "aspect_ratio": 1.341969,
+    "megapixels": 0.1999,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "c88594cbe749e3e4",
+    "flagged_le10": false,
+    "min_hamming_distance": 24,
+    "nearest_image_id": "KARUNA-OOS-0001",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0020",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\cat\\1. Feline Leukemia Virus (FeLV).jpg",
+   "rel_path": "New folder/cat/1. Feline Leukemia Virus (FeLV).jpg",
+   "sha256": "e44d31761b09f7c03a1ab7d67e260dc8d20b59dd59f8a179f6e45660feae1a98",
+   "bytes": 28637,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Feline Leukemia Virus",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 515,
+    "height": 388,
+    "aspect_ratio": 1.32732,
+    "megapixels": 0.1998,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "aae1cb251744ce37",
+    "flagged_le10": false,
+    "min_hamming_distance": 26,
+    "nearest_image_id": "KARUNA-OOS-0008",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0021",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\cat\\2. Feline Immunodeficiency Virus (FIV).jpg",
+   "rel_path": "New folder/cat/2. Feline Immunodeficiency Virus (FIV).jpg",
+   "sha256": "19fa1896f6868f64f58b9db9f66e2e387bb7357c72394eb58c691641481e8241",
+   "bytes": 44615,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Feline Immunodeficiency Virus",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 547,
+    "height": 365,
+    "aspect_ratio": 1.49863,
+    "megapixels": 0.1997,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "907e2652ad9ca5b9",
+    "flagged_le10": false,
+    "min_hamming_distance": 24,
+    "nearest_image_id": "KARUNA-OOS-0017",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0022",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\cat\\3. Feline Infectious Peritonitis (FIP).jpg",
+   "rel_path": "New folder/cat/3. Feline Infectious Peritonitis (FIP).jpg",
+   "sha256": "73469bad7c19d9a5c6752f9702a2ca5c8c179e8844c056d5736eab5cdb6e5c65",
+   "bytes": 25109,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Feline Infectious Peritonitis",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 390,
+    "height": 512,
+    "aspect_ratio": 0.761719,
+    "megapixels": 0.1997,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "fe1e8c6572cc3648",
+    "flagged_le10": false,
+    "min_hamming_distance": 20,
+    "nearest_image_id": "KARUNA-OOS-0009",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0023",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\cat\\4.Panleukopenia.jpg",
+   "rel_path": "New folder/cat/4.Panleukopenia.jpg",
+   "sha256": "110366833dd9b770dffb09668ed10c5933d5c9696d50b6a01691ce9a328da212",
+   "bytes": 38160,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Panleukopenia",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 614,
+    "height": 499,
+    "aspect_ratio": 1.230461,
+    "megapixels": 0.3064,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "a383f1605cf830fb",
+    "flagged_le10": false,
+    "min_hamming_distance": 26,
+    "nearest_image_id": "KARUNA-OOS-0028",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0024",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\cat\\5. Upper Respiratory Infection (URI).webp",
+   "rel_path": "New folder/cat/5. Upper Respiratory Infection (URI).webp",
+   "sha256": "65e7dd42383ac2b1646a898cf893e1301b776a62314403a807f5accf99746687",
+   "bytes": 37658,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Upper Respiratory Infection",
+   "gt_skin_class": null,
+   "image": {
+    "format": "WEBP",
+    "mode": "RGB",
+    "width": 480,
+    "height": 480,
+    "aspect_ratio": 1.0,
+    "megapixels": 0.2304,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": true,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "d5336861632b9d2e",
+    "flagged_le10": false,
+    "min_hamming_distance": 24,
+    "nearest_image_id": "KARUNA-OOS-0011",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0025",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\dogs\\1. parvovirus.jpg",
+   "rel_path": "New folder/dogs/1. parvovirus.jpg",
+   "sha256": "c08c62633da202498bc51b503f0e74a6c0d6574817b2b2dbae4ed822c7618699",
+   "bytes": 11929,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Canine parvovirus",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 300,
+    "height": 265,
+    "aspect_ratio": 1.132075,
+    "megapixels": 0.0795,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "cf7990864b313c3e",
+    "flagged_le10": false,
+    "min_hamming_distance": 26,
+    "nearest_image_id": "KARUNA-OOS-0004",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0026",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\dogs\\2. lyme.jpg",
+   "rel_path": "New folder/dogs/2. lyme.jpg",
+   "sha256": "e38aa958dd2be33cda330c2638ededda2456fd3ee55a848578d20166e135df82",
+   "bytes": 20565,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Lyme disease",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 547,
+    "height": 365,
+    "aspect_ratio": 1.49863,
+    "megapixels": 0.1997,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "87ad415dab538876",
+    "flagged_le10": false,
+    "min_hamming_distance": 26,
+    "nearest_image_id": "KARUNA-OOS-0002",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0027",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\dogs\\3.distemper.jpg",
+   "rel_path": "New folder/dogs/3.distemper.jpg",
+   "sha256": "89e286d114996939cbeca557d223d90a33ee941ab6c28be4d22b4884918ce997",
+   "bytes": 12033,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Canine distemper",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 399,
+    "height": 240,
+    "aspect_ratio": 1.6625,
+    "megapixels": 0.0958,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "f0793e38dc2189e5",
+    "flagged_le10": false,
+    "min_hamming_distance": 22,
+    "nearest_image_id": "KARUNA-OOS-0017",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0028",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\pig\\1. African Swine Fever.jpg",
+   "rel_path": "New folder/pig/1. African Swine Fever.jpg",
+   "sha256": "59c62270136788ef267a3b43e651b6de9b6d9bc7d90f5fdec3821510ea4b0740",
+   "bytes": 53468,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "African Swine Fever",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 674,
+    "height": 455,
+    "aspect_ratio": 1.481319,
+    "megapixels": 0.3067,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "92994732567aac57",
+    "flagged_le10": false,
+    "min_hamming_distance": 24,
+    "nearest_image_id": "KARUNA-OOS-0018",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0029",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\pig\\2. Swine Influenza.jpg",
+   "rel_path": "New folder/pig/2. Swine Influenza.jpg",
+   "sha256": "2953f00b58ec3a7bcb2c02e9afc8609b0cd4d3715dd57b57d0a20685dfc12cba",
+   "bytes": 43126,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Swine Influenza",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 554,
+    "height": 554,
+    "aspect_ratio": 1.0,
+    "megapixels": 0.3069,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "ff4ea0441f2358e5",
+    "flagged_le10": false,
+    "min_hamming_distance": 26,
+    "nearest_image_id": "KARUNA-OOS-0004",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0030",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\pig\\3. Porcine Reproductive and Respiratory Syndrome (PRRS).jpg",
+   "rel_path": "New folder/pig/3. Porcine Reproductive and Respiratory Syndrome (PRRS).jpg",
+   "sha256": "d80a1e8629e651e6a6cce24a871a474118fc78d39680d15f859a1778b5889c14",
+   "bytes": 21914,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "PRRS",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 482,
+    "height": 400,
+    "aspect_ratio": 1.205,
+    "megapixels": 0.1928,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "819a3ad033e77347",
+    "flagged_le10": false,
+    "min_hamming_distance": 24,
+    "nearest_image_id": "KARUNA-OOS-0009",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0031",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\pig\\4. Erysipelas.jpg",
+   "rel_path": "New folder/pig/4. Erysipelas.jpg",
+   "sha256": "0adbeda41351b82eb5ea85bb032927d3f6069f221abf8856cf05d771e96fc411",
+   "bytes": 18802,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Swine erysipelas",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 534,
+    "height": 374,
+    "aspect_ratio": 1.427807,
+    "megapixels": 0.1997,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "c0c23b95df6be061",
+    "flagged_le10": false,
+    "min_hamming_distance": 24,
+    "nearest_image_id": "KARUNA-OOS-0008",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0032",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\pig\\5. Glässer's Disease.jpg",
+   "rel_path": "New folder/pig/5. GlÃ¤sser's Disease.jpg",
+   "sha256": "cd41520672f972529ea52bff84b135c59a96a9674295dfccabe8afab6e3a256c",
+   "bytes": 11144,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "GlÃ¤sser's Disease",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 349,
+    "height": 200,
+    "aspect_ratio": 1.745,
+    "megapixels": 0.0698,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "ebd644b14f12385d",
+    "flagged_le10": false,
+    "min_hamming_distance": 20,
+    "nearest_image_id": "KARUNA-OOS-0007",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   },
+   "naming_anomaly": "non-ASCII + apostrophe in filename ('Glaesser's Disease')"
+  },
+  {
+   "image_id": "KARUNA-OOS-0033",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\sheep\\1. scrapie.jpg",
+   "rel_path": "New folder/sheep/1. scrapie.jpg",
+   "sha256": "6489664afc07540ab082ebfe8d5b9e4b59bd30fe7d7334e37c0b0ad861f54383",
+   "bytes": 33876,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Scrapie",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 554,
+    "height": 361,
+    "aspect_ratio": 1.534626,
+    "megapixels": 0.2,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "84da2d79a63c5aa6",
+    "flagged_le10": false,
+    "min_hamming_distance": 26,
+    "nearest_image_id": "KARUNA-OOS-0011",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0034",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\sheep\\2. Foot Rot.jpg",
+   "rel_path": "New folder/sheep/2. Foot Rot.jpg",
+   "sha256": "9844bfa9f8635281a45bbdc36f4fbe26444589d053e09e13b473cf0fda948dcc",
+   "bytes": 14159,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Foot rot",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 235,
+    "height": 245,
+    "aspect_ratio": 0.959184,
+    "megapixels": 0.0576,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "d89eaeddd6688814",
+    "flagged_le10": false,
+    "min_hamming_distance": 24,
+    "nearest_image_id": "KARUNA-OOS-0017",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   }
+  },
+  {
+   "image_id": "KARUNA-OOS-0035",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\sheep\\3. Blue Tongue.jpg",
+   "rel_path": "New folder/sheep/3. Blue Tongue.jpg",
+   "sha256": "94cc20ad043a395037ece61b913f7ad08d0a0488423999ba6b796de93292b553",
+   "bytes": 57546,
+   "eligible_for_inference": true,
+   "eval_arm": "OOD",
+   "gt_condition": "Bluetongue",
+   "gt_skin_class": null,
+   "image": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "width": 638,
+    "height": 480,
+    "aspect_ratio": 1.329167,
+    "megapixels": 0.3062,
+    "pil_verify_ok": true,
+    "pil_load_ok": true,
+    "exif_present": false,
+    "jpeg_comment": null
+   },
+   "near_duplicate": {
+    "phash": "f0e39e4686f31619",
+    "flagged_le10": false,
+    "min_hamming_distance": 24,
+    "nearest_image_id": "KARUNA-OOS-0004",
+    "note": null
+   },
+   "integrity": {
+    "sha256_reverified": true,
+    "exact_duplicate_of_eval_file": false,
+    "repo_byte_match_elsewhere": false,
+    "train_overlap_testable": false,
+    "label_in_filename_leakage_hazard": true,
+    "pre_evaluation_mtime": true
+   }
+  }
+ ]
+}

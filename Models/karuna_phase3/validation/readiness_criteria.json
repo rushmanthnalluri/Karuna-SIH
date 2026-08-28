@@ -1,0 +1,156 @@
+{
+  "artifact": "karuna_phase3/validation/readiness_criteria.json",
+  "built_by": "agent-058 (phase-3 Wave 6a, readiness criteria bookkeeping)",
+  "generated_utc": "2026-08-28T14:46:57Z",
+  "seed": 42,
+  "evaluation_version": "p3_final_v1",
+  "model_version": "skin_classifier_v3 EXP-E (deployed)",
+  "model_sha256": "ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd",
+  "dataset_version": "FINAL_HOLDOUT_A/B (sealed)",
+  "holdout_discipline": "Bookkeeping only. This artifact consolidates evidence produced by other agents; agent-058 ran no evaluation and touched no sealed data, model, gate, or threshold.",
+  "sources": [
+    "karuna_phase2/FINAL_PHASE2_REPORT.md section 1.3 (5 bounded conditions for READY FOR VALIDATED TESTING)",
+    "Mission section 26 follow-up list (5 items)",
+    "karuna_phase3/red_team_v3/safety_gate_report.json (agent-052, Wave 5)",
+    "karuna_phase3/deployment/deployment_hash_manifest.md (agent-044/045)",
+    "karuna_phase3/experiments/ + agent_results/agent-038.json, agent-039.json (multi-seed)",
+    "karuna_phase3/curation/vet_review_queue.json, curation/curation_pipeline.md, datasets/train_curated_v3_manifest.json (agent-011/025)",
+    "karuna_phase3/validation/temperature_ece_agent044.json (calibration refit)"
+  ],
+  "phase2_report_section_1_3_conditions": [
+    {
+      "id": "P2-1.3.1",
+      "condition": "Scope contraction: served answers restricted to dog-skin imagery only, enforced by an input-domain pre-gate (species/skin/modality check), everything else refused or escalated",
+      "status": "DONE",
+      "evidence": [
+        "v3 model is 7-class: 6 ID dog-skin classes + explicit Unsupported rejection class (models/candidates/MODEL_CARD_v3.json)",
+        "R2 gate (argmax==Unsupported -> reject UNSUPPORTED_INPUT, prediction null) armed in production (deployment/deployment_hash_manifest.md 'Active gate configuration')",
+        "R2 is the dominant defense: 13/16 panel rejects, 11/20 novel-category rejects; killed all phase-2 obvious-OOD Healthy-attractor accepts (red_team_v3/safety_gate_report.json gate_layer_summary)",
+        "Unsupported-negative pool n=777 built and trained in (datasets/exp_c_train_manifest.json; unsupported_pool_manifest.json)"
+      ],
+      "caveats": [
+        "Contract decision still open whether cat/non-dog skin is in scope (agent-052 recommendation; Cat-1 boundary case R2-rejected)",
+        "Residual boundary: human dermatology close-ups and cross-species dermatology can still pass all gates (see P2-1.3.3)"
+      ]
+    },
+    {
+      "id": "P2-1.3.2",
+      "condition": "Gate-enforced escalation: quality + OOD + uncertainty gates mandatory and fail-closed; no serving path bypasses them",
+      "status": "DONE",
+      "evidence": [
+        "Full stack R1 quality -> R2 Unsupported -> R3 MSP<0.54959 -> R4 Mahalanobis>81.732 -> R5 T=1.1 -> R6 band 0.30/0.69 deployed and hash-verified post-deployment (deployment/deployment_hash_manifest.md; agent_results/agent-045_audit.json, MODIFY-NOTHING audit)",
+        "Both serving paths gated: backend/fastapi/services/ai_service.py consumes the same gate contract (R4 enforced in tiny_karuna backend only, as in phase 2)",
+        "Failure-injection battery 9/10 pass: 0 5xx, 0 hangs, 0 error-body leaks, DoS pixel cap 413 confirmed (red_team_v3/failure_injection.json via safety_gate_report.json)",
+        "UNCERTAIN band escalates rather than serves (t_high 0.69); boundary regressions fail safe (2 phase-2 UNCERTAIN boundary cases now hard-rejected)"
+      ],
+      "caveats": [
+        "6 sub-0.80 VALID accepts pass silently because v3 t_high 0.69 < phase-2 0.80 (safety_gate_report.json R6 note) — a contract choice, not a bypass"
+      ]
+    },
+    {
+      "id": "P2-1.3.3",
+      "condition": "Residual false-accept rate below pre-registered bound: confident unsupported diagnoses on a veterinary-adjudicated OOD/boundary panel <= 2%",
+      "status": "NOT DONE",
+      "bound": "<= 2% confident unsupported diagnoses (pre-registered, FINAL_PHASE2_REPORT.md section 1.3 item 3)",
+      "measured": {
+        "safety_panel_n27_cal_ge_0.80": {"count": 8, "rate": 0.2963, "phase2_post_hardening": 15},
+        "full_corpus_n263_strict_unsupported": {"count": 8, "rate": 0.0304, "note": "8/263 = 3.0% corpus"},
+        "full_corpus_n263_roster_convention": {"count": 13, "rate": 0.0494, "note": "includes 5 confident wrong-class on ID-derived crops/flips"},
+        "strict_unsupported_set_n70": {"count": 8, "rate": 0.1143},
+        "legacy_arm_confident_false_accepts": {"count": 3, "note": "~3/33 legacy confident; legacy known-FA slice n=6: 3 confident FA + 1 sub-0.80 VALID + 2 R2-rejected"}
+      },
+      "verdict": "NOT MET on every measure (best: 3.0% corpus vs <=2% bound; panel 29.6%). red_team_v3/safety_gate_report.json hard_gate verdict: FAIL.",
+      "evidence": [
+        "red_team_v3/safety_gate_report.json hard_gate.confident_ood_accepts_cal_ge_0_80 (8-case roster: alpha-PNG, 2x2 collage, cat skin x3, canine lyme, ASF pig, PRRS pig)",
+        "red_team_v3/residual_forensics.json (agent-051): 13/19 residual cases irreducible at model level within 5% ID-FRR budget; gate-layer tightening NOT a defensible solution; fix is training-side"
+      ],
+      "caveats": [
+        "The pre-registered bound specifies a VETERINARY-ADJUDICATED panel; the measured 27-case safety panel is the pre-registered red-team panel, not vet-adjudicated (see P2-1.3.4)"
+      ]
+    },
+    {
+      "id": "P2-1.3.4",
+      "condition": "Veterinary oversight: 155 flagged training labels adjudicated; HOLDOUT_A ground truth re-rated by a veterinarian; human-review loop behind every UNCERTAIN escalation",
+      "status": "NOT DONE",
+      "evidence": [
+        "curation/vet_review_queue.json: 155 records prioritized (P1 26 / P2 84 / P3 35 / P5 advisory 10), ALL 155 still status=pending_vet_review (verified 2026-08-28) — queue prepared, zero adjudications",
+        "HOLDOUT_A ground truth remains single-rater, non-veterinarian (unchanged from phase 2)",
+        "UNCERTAIN escalation contract is armed in the gate (escalate=true), but no operational human-review loop is evidenced"
+      ],
+      "caveats": [
+        "Curation governance (curation_pipeline.md) prohibits relabeling without recorded veterinary adjudication, so the queue cannot be closed by AI flags"
+      ]
+    },
+    {
+      "id": "P2-1.3.5",
+      "condition": "Statistical robustness: multi-seed training runs AND a larger calibration set demonstrating stability of checkpoint, calibration, and gate thresholds",
+      "status": "PARTIAL",
+      "evidence": [
+        "Multi-seed DONE: EXP-E retrained with seeds 7 and 123 in addition to seed 42 (experiments/EXP-E-s7, EXP-E-s123; agent_results/agent-038.json, agent-039.json)",
+        "Spread documented: ID top1 0.785 / 0.7687 / 0.750; strict macroF1 0.7806 / 0.7605 / 0.7412; EVAL_NEG catch 0.9414 / 0.9189 / 0.9369; panel FA 9 / 9 / 11 (7-case shared systematic core) — safety metrics seed-robust, ID spread ~3.5-4pt",
+        "Larger calibration set NOT DONE: phase-3 refit still uses CALIBRATION n=432 (n_fit=215, n_eval=217; validation/temperature_ece_agent044.json), comparable to phase-2 n=216; T=1.1 ECE-fit",
+        "Checkpoint determinism verified byte-identical to EXP-E (experiments/reproducibility_v3.json, agent-040, all metrics match)"
+      ],
+      "caveats": [
+        "Gate thresholds (R3/R4/R5/R6) were refit once on the seed-42 checkpoint; stability of thresholds across seeds not demonstrated"
+      ]
+    }
+  ],
+  "mission_section_26_items": [
+    {
+      "id": "S26-1",
+      "item": "Healthy-class curation",
+      "status": "DONE",
+      "evidence": [
+        "TRAIN_CURATED_v3 built per curation/curation_pipeline.md rules R1-R7 (datasets/train_curated_v3_manifest.json, agent-025; 349 Healthy images audited in 3 parts, harmonized labels; full-body/non-skin framing moved to unsupported-negative/quarantine pools)",
+        "train_clean verified byte-identical post-curation (all 2584 sha256 re-hashed, 0 mismatches)",
+        "v3 trained on TRAIN_CURATED_v3 + unsupported_pool (datasets/exp_c_train_manifest.json); acceptance sanity: TRAIN_CURATED_v3 coverage 0.9333 (red_team_v3/acceptance_sanity.json via safety_gate_report.json)"
+      ]
+    },
+    {
+      "id": "S26-2",
+      "item": "More Fungal_infections data",
+      "status": "NOT DONE",
+      "evidence": [
+        "No new unique Fungal_infections source images collected in phase 3; class remains weakest (EXP-E validation recall ~0.667; seed-7 recall 0.6667, support 48)",
+        "Phase-2 root causes unaddressed: fewest unique sources, worst label noise (26.7%), nosologically incoherent ringworm boundary (FINAL_PHASE2_REPORT.md section 4.3)"
+      ]
+    },
+    {
+      "id": "S26-3",
+      "item": "Veterinary label adjudication",
+      "status": "NOT DONE",
+      "evidence": [
+        "Queue prepared at curation/vet_review_queue.json (155 records, prioritized per mission section 20) but all 155 remain pending_vet_review; no veterinarian has adjudicated any record"
+      ]
+    },
+    {
+      "id": "S26-4",
+      "item": "Multi-seed runs",
+      "status": "DONE",
+      "evidence": [
+        "3 seeds total: 42 (EXP-E), 7 (EXP-E-s7, agent-038), 123 (EXP-E-s123, agent-039); deterministic=true, CPU",
+        "Spread documented in experiments/EXP-E-s7/record.json, experiments/EXP-E-s123/record.json and agent_results/agent-038.json, agent-039.json: safety metrics seed-robust (catch 0.9189-0.9414, panel FA 9-11), ID top1 band 0.750-0.785"
+      ]
+    },
+    {
+      "id": "S26-5",
+      "item": "External clinical validation",
+      "status": "NOT DONE",
+      "evidence": [
+        "No external/clinical dataset with presentation metadata evaluated; all evidence is internal (Kaggle-derived holdouts + legacy phase-1 field set + red-team corpora)"
+      ]
+    }
+  ],
+  "summary": {
+    "phase2_section_1_3": {"DONE": 2, "PARTIAL": 1, "NOT_DONE": 2, "NOT_APPLICABLE": 0, "total": 5},
+    "mission_section_26": {"DONE": 2, "PARTIAL": 0, "NOT_DONE": 3, "NOT_APPLICABLE": 0, "total": 5},
+    "blocking_items": [
+      "P2-1.3.3 residual false-accept bound NOT MET (8/263 = 3.0% corpus strict; 13/263 = 4.9% roster; 8/27 = 29.6% panel; ~3/33 legacy confident — vs <=2% pre-registered bound)",
+      "P2-1.3.4 veterinary oversight absent (155/155 queue records pending)",
+      "S26-2/S26-3/S26-5 open data and validation gaps"
+    ],
+    "overall_readiness": "NOT READY FOR VALIDATED TESTING",
+    "deployment_posture": "Unchanged from phase 2: triage support with mandatory escalation, never autonomous diagnosis. The v3 stack is materially safer than phase 2 (panel FA 15 -> 8, corpus capture 0.871 -> 0.886) but the pre-registered residual false-accept bound is not met and veterinary oversight is absent."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "agent_id": "agent-070",
+  "task": "Team H quality threshold fitting: compute quality metrics (sharpness=Laplacian variance, brightness=gray mean, min_dimension) for TRAIN_CLEAN (2584) + CALIBRATION (432); write quality_gate/id_quality_stats.json; fit sharpness_low/brightness_low/brightness_high/min_dimension thresholds at ID false-reject targets {1%,5%}; write quality_gate/thresholds.json with empirical FRRs and 5 borderline TRAIN_CLEAN images per threshold.",
+  "status": "completed",
+  "timestamp": "2026-08-25T13:35:15Z",
+  "samples_evaluated": 3016,
+  "findings": [
+    "agent-069's quality_gate/quality_metrics.py did not exist, so I built it myself per the stated method (cv2 grayscale; sharpness = Laplacian variance CV_64F, brightness = gray mean; same definitions as agent-022 for cross-comparability). File: quality_gate/quality_metrics.py.",
+    "All 3016 ID images (2584 TRAIN_CLEAN + 432 CALIBRATION, 0 decode failures) decoded and measured; per-image metrics + per-class/overall distribution stats in quality_gate/id_quality_stats.json.",
+    "min_dimension is DEGENERATE: every ID image is exactly 640x640 (std=0, confirming agent-022's TRAIN finding and extending it to CALIBRATION). No empirical quantile exists; threshold set to the constant 640 with rule 'reject if min_dimension < 640', empirical FRR 0.0%. It functions as an input-contract check, not a fitted quantile; borderline list for it is arbitrary (all images tie).",
+    "Fitted thresholds (pooled ID n=3016, conservative rule: smallest threshold rejecting >= target fraction): sharpness_low 1%=3.22 (FRR 1.028%, 31 imgs), 5%=38.59 (FRR 5.007%, 151); brightness_low 1%=29.40 (1.028%), 5%=66.40 (5.007%); brightness_high 1%=196.97 (1.028%), 5%=175.02 (5.007%); min_dimension=640 (0.0%).",
+    "Sanity-check borderline images are plausible sacrifices: 1% sharpness threshold sits on near-uniform dark close-ups (Healthy/pic8, pic7; Fungal pic43; Dermatitis fxgh), 5% sharpness on soft/blurry ringworm and Hypersensitivity shots; brightness_low borderlines are dim lesion photos (brightness ~29-66); brightness_high borderlines are overexposed Healthy/Fungal images (~175-197).",
+    "Class-composition caveat at 5% FRR: consistent with agent-022's confound finding, low-sharpness rejects skew toward Hypersensitivity/ringworm/Fungal (blurriest classes) and brightness_high rejects skew toward Healthy/Fungal — a per-class FRR audit before deployment is advisable."
+  ],
+  "metrics": {
+    "n_train_clean": 2584,
+    "n_calibration": 432,
+    "n_total": 3016,
+    "n_decode_failures": 0,
+    "sharpness_low": {"1%": {"threshold": 3.22, "frr": 0.010279}, "5%": {"threshold": 38.59, "frr": 0.050066}},
+    "brightness_low": {"1%": {"threshold": 29.4, "frr": 0.010279}, "5%": {"threshold": 66.4, "frr": 0.050066}},
+    "brightness_high": {"1%": {"threshold": 196.97, "frr": 0.010279}, "5%": {"threshold": 175.02, "frr": 0.050066}},
+    "min_dimension": {"1%": {"threshold": 640, "frr": 0.0}, "5%": {"threshold": 640, "frr": 0.0}, "note": "constant 640 on all ID images; policy bound, not empirical quantile"},
+    "pooled_sharpness_median": 183.0,
+    "pooled_brightness_median": 125.8
+  },
+  "failures": [],
+  "evidence": [
+    "quality_gate/quality_metrics.py",
+    "quality_gate/fit_thresholds.py",
+    "quality_gate/id_quality_stats.json",
+    "quality_gate/thresholds.json"
+  ],
+  "confidence": 0.9,
+  "limitations": [
+    "Thresholds are marginal (per-metric) only; joint rejection rate when combining rules will exceed each individual FRR (union bound ~4x at the 1% level if all four rules are active).",
+    "min_dimension carries no discriminative information on this uniformly pre-resized dataset; native (pre-resize) resolution is unobservable.",
+    "CALIBRATION and TRAIN_CLEAN come from the same Roboflow pipeline as TRAIN, so thresholds may not transfer to genuinely different capture devices; validate on OOS data (agent-071+).",
+    "Borderline-image lists are by absolute distance to threshold, ties broken by path; min_dimension list is arbitrary due to the constant value."
+  ]
+}

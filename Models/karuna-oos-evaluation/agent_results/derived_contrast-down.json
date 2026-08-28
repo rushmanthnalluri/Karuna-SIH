@@ -1,0 +1,239 @@
+{
+ "transform": "contrast-down",
+ "severity": 1.0,
+ "count": 33,
+ "failures": [],
+ "items": [
+  {
+   "image_id": "KARUNA-OOS-0001__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0001__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0001",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0002__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0002__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0002",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0003__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0003__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0003",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0004__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0004__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0004",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0006__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0006__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0006",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0007__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0007__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0007",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0008__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0008__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0008",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0009__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0009__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0009",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0011__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0011__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0011",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0012__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0012__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0012",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0013__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0013__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0013",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0014__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0014__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0014",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0015__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0015__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0015",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0016__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0016__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0016",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0017__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0017__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0017",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0018__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0018__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0018",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0019__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0019__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0019",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0020__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0020__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0020",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0021__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0021__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0021",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0022__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0022__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0022",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0023__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0023__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0023",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0024__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0024__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0024",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0025__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0025__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0025",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0026__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0026__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0026",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0027__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0027__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0027",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0028__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0028__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0028",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0029__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0029__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0029",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0030__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0030__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0030",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0031__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0031__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0031",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0032__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0032__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0032",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0033__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0033__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0033",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0034__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0034__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0034",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  },
+  {
+   "image_id": "KARUNA-OOS-0035__contrast-down__s1",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\derived_images\\contrast-down\\KARUNA-OOS-0035__contrast-down__s1.png",
+   "parent_image_id": "KARUNA-OOS-0035",
+   "transformation": "contrast-down",
+   "severity": 1.0
+  }
+ ]
+}

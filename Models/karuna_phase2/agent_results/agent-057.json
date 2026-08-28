@@ -1,0 +1,47 @@
+{
+  "agent_id": "agent-057",
+  "task": "Team F checkpoint inventory: existence, size, sha256, and registry-entry match for all experiment checkpoints (EXP-001..007 best.pt/last.pt); verify models/candidates/skin_classifier_v2.pt equals the winning experiment's best.pt",
+  "status": "completed",
+  "timestamp": "2026-08-25T12:11:59Z",
+  "samples_evaluated": 0,
+  "findings": [
+    "EXP-001 has no train/weights directory (only record.json); its registry checkpoint is models/baseline/skin_classifier_original.pt, which exists and matches the registry sha256 90655371...e970db",
+    "EXP-002 through EXP-007 all have best.pt and last.pt present under experiments/EXP-00X/train/weights/",
+    "All six registry checkpoint_sha256 values (EXP-002..007) match the recomputed sha256 of best.pt exactly",
+    "best.pt and last.pt differ for every experiment (distinct sha256), as expected",
+    "EXP-006 uses yolov8s-cls (10,266,632 bytes); all others use yolov8n-cls (~2.97 MB), consistent with record.json base_model fields",
+    "models/candidates/skin_classifier_v2.pt (written by agent-054) exists, size 2,973,640 bytes, sha256 f1206e0f...77ed8d — byte-identical to EXP-007 (winner) train/weights/best.pt",
+    "Candidate model verification: PASS — the deployed v2 candidate is exactly the winning EXP-007 best checkpoint"
+  ],
+  "metrics": {
+    "checkpoints_expected": 14,
+    "checkpoints_present": 13,
+    "checkpoints_missing": 1,
+    "registry_hash_matches": 7,
+    "registry_hash_mismatches": 0,
+    "candidate_matches_winner": true,
+    "completeness_table": {
+      "EXP-001": {"best_pt": "n/a (no train dir; baseline ckpt models/baseline/skin_classifier_original.pt present)", "last_pt": "missing", "size_bytes_best": 2973960, "sha256_best": "906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db", "registry_match": true},
+      "EXP-002": {"best_pt": "present", "last_pt": "present", "size_bytes_best": 2973576, "size_bytes_last": 2973576, "sha256_best": "cf929db5bd33a24361a91cd02dcb540fc5544e7ac47dc3327243c19a62b4a128", "sha256_last": "26caec5ee67ae06c705fcb7037e8372b825fdcb15b127f40ba22ec23ff27a52b", "registry_match": true},
+      "EXP-003": {"best_pt": "present", "last_pt": "present", "size_bytes_best": 2973576, "size_bytes_last": 2973576, "sha256_best": "4ac083680b6c32fe2ed373a0b94add1972f373258b6caed71629cdc0444fa477", "sha256_last": "02fca217a1e101edd065adb8f32df1919654febb84c3fa614be9d1c0327afdc6", "registry_match": true},
+      "EXP-004": {"best_pt": "present", "last_pt": "present", "size_bytes_best": 2973512, "size_bytes_last": 2973512, "sha256_best": "125f3a1589684c466d4dfc74388208887f2b3cf13f2f5214e830c06301a3e05a", "sha256_last": "90bb4bfbcbfb774b88fd3613b922e33f832afc2657c82029951f80f690f3c9bb", "registry_match": true},
+      "EXP-005": {"best_pt": "present", "last_pt": "present", "size_bytes_best": 2973576, "size_bytes_last": 2973576, "sha256_best": "9f8171f9c4fff7c2db7d44d32ad65da586f056e640bfc9e1f931c6d2aa342be7", "sha256_last": "23803e44002ffa900f757e1a898b58f65f36f0f9a138f1ff148eb6b165bdba13", "registry_match": true},
+      "EXP-006": {"best_pt": "present", "last_pt": "present", "size_bytes_best": 10266632, "size_bytes_last": 10266632, "sha256_best": "148838d940666ae94ac1a49a883b0b168d6db3ad9539740dd1f9299055dfb856", "sha256_last": "55b9710b809d152b9eeadb68d94ba8eec5de72bc979129e2179202762a87cafe", "registry_match": true},
+      "EXP-007": {"best_pt": "present", "last_pt": "present", "size_bytes_best": 2973640, "size_bytes_last": 2973640, "sha256_best": "f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d", "sha256_last": "a83638977ebab37cd2355d7004313ae2f30f5ec8e4ab1bb8ca2b80651379a48e", "registry_match": true}
+    },
+    "candidate": {"path": "models/candidates/skin_classifier_v2.pt", "exists": true, "size_bytes": 2973640, "sha256": "f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d", "equals_EXP-007_best_pt": true, "model_card": "models/candidates/MODEL_CARD_v2.json present"}
+  },
+  "failures": [],
+  "evidence": [
+    "sha256sum of all experiments/EXP-00X/train/weights/{best,last}.pt recomputed 2026-08-25T12:11Z",
+    "checkpoint_sha256 fields parsed from experiments/EXP-001..007/record.json",
+    "models/candidates/skin_classifier_v2.pt sha256 f1206e0f...77ed8d == EXP-007 best.pt sha256",
+    "models/baseline/skin_classifier_original.pt sha256 90655371...e970db == EXP-001 record.json checkpoint_sha256"
+  ],
+  "confidence": 0.98,
+  "limitations": [
+    "EXP-001 was the baseline evaluation; it has no train/weights output by design — its reference checkpoint is the pre-existing baseline model, counted as present via that path",
+    "Hashes verify file integrity and registry consistency, not model correctness; metric values in record.json were trusted from the registry",
+    "Holdouts were not touched per protocol; inventory covers experiment artifacts only"
+  ]
+}

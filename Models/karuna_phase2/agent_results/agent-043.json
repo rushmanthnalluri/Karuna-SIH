@@ -1,0 +1,52 @@
+{
+  "agent_id": "agent-043",
+  "task": "Verify regularization/training-hygiene args in ultralytics 8.4.127 classify mode (dropout, weight_decay, label_smoothing, patience, seed/deterministic, optimizer/lr0 defaults) and recommend a shared hygiene config for Team F runs",
+  "status": "completed",
+  "timestamp": "2026-08-25T09:25:12Z",
+  "samples_evaluated": 0,
+  "findings": [
+    "DROPOUT: supported, classify-only. cfg/default.yaml:49 'dropout: 0.0 # (float) dropout for classification head (classify only)'. Head location: nn/modules/head.py:914 'self.drop = nn.Dropout(p=0.0, inplace=True)' inside class Classify (head.py:875), applied between global-avg-pool and final Linear: head.py:921 'x = self.linear(self.drop(self.pool(self.conv(x)).flatten(1)))'. Wired at training start in models/yolo/classify/train.py:88-89: 'if isinstance(m, torch.nn.Dropout) and self.args.dropout: m.p = self.args.dropout'. Caveat: the 'and self.args.dropout' truthiness check means only nonzero values are applied; passing dropout=0.0 is a no-op (default already 0.0).",
+    "WEIGHT_DECAY: arg exists, default 0.0005 (default.yaml:99). Scaled by batch before use: engine/trainer.py:302 'weight_decay = self.args.weight_decay * self.batch_size * self.accumulate / self.args.nbs' (nbs=64 nominal). Applied ONLY to the plain-weight param group: trainer.py:1146 g[0] gets 'weight_decay': decay; biases (g[2]) and BN weights (g[1]) get weight_decay 0.0 (trainer.py:1133,1147). So effective L2 = weight_decay * batch/64.",
+    "LABEL_SMOOTHING: NOT supported in 8.4.127. Zero usages in any .py; the only occurrence is cfg/__init__.py:563 'removed_keys = {\"label_smoothing\", \"save_hybrid\", \"crop_fraction\"}' — passing it is treated as a removed/invalid key. Relevant given datasets/label_audit.json noise of ~8-27% by class; mitigation must come from other levers (dropout, weight decay, augmentation, loss-side class weights already in class_weights.json).",
+    "PATIENCE / EARLY STOPPING: arg exists, default 100 (default.yaml:14 'patience: 100 # (int) early stop after N epochs without val improvement'). Implemented as EarlyStopping in utils/torch_utils.py:985; instantiated trainer.py:416 'self.stopper, self.stop = EarlyStopping(patience=self.args.patience), False'. Stop rule (torch_utils.py:1016-1018): delta = epoch - best_epoch; stop when delta >= patience. patience=0 becomes float('inf') (torch_utils.py:1000 'self.patience = patience or float(\"inf\")') i.e. never stops.",
+    "SEED/DETERMINISTIC: both args exist: default.yaml:29 'seed: 0', default.yaml:30 'deterministic: True'. Applied in engine/trainer.py:143 'init_seeds(self.args.seed + 1 + RANK, deterministic=self.args.deterministic)' — note actual torch/numpy seed = seed + 1 (+rank), so seed=42 trains with effective seed 43; fully reproducible as long as ALL runs pass the same value. init_seeds (utils/torch_utils.py:673-693) sets torch.use_deterministic_algorithms(True, warn_only=True) and cudnn.deterministic=True; CPU-only runs (torch 2.13.0+cpu here) are effectively deterministic anyway, warn_only avoids hard errors on nondeterministic ops.",
+    "OPTIMIZER/LR0 DEFAULTS: default.yaml:27 'optimizer: auto', default.yaml:96 'lr0: 0.01 # (SGD=1e-2, Adam/AdamW=1e-3)', lrf=0.01, momentum=0.937, warmup_epochs=3.0, cos_lr=False. Auto resolution (engine/trainer.py:1105-1113): iterations > 10000 -> MuSGD(lr=0.01, momentum=0.9); else AdamW with lr_fit = round(0.002*5/(4+nc),6) and momentum 0.9. For nc=6 -> lr_fit = 0.001. With 2584 imgs / batch 64, iterations stays < 10000 for any sane epoch count, so 'auto' silently means AdamW lr0=0.001 — but a longer run could flip optimizer family, so auto is a reproducibility hazard; pin it explicitly.",
+    "Adam-family param groups get betas=(momentum, 0.999) and optimizer-level weight_decay 0.0, with decay applied per-group (trainer.py:1133,1146) — so AdamW-style decoupled decay only via per-group wiring, not torch's AdamW decoupling semantics beyond that."
+  ],
+  "metrics": {
+    "dropout_supported": true,
+    "dropout_location": "Classify head, after AdaptiveAvgPool2d, before final nn.Linear (head.py:914,921); applied via classify/train.py:88-89",
+    "weight_decay_default": 0.0005,
+    "weight_decay_effective_formula": "weight_decay * batch_size * accumulate / 64",
+    "label_smoothing_supported": false,
+    "patience_default": 100,
+    "seed_default": 0,
+    "deterministic_default": true,
+    "optimizer_default": "auto",
+    "lr0_default": 0.01,
+    "auto_lr_for_nc6_small_data": 0.001,
+    "recommended_seed": 42,
+    "recommended_deterministic": true,
+    "recommended_patience": 30,
+    "recommended_weight_decay": "0.0005 (baseline) to 0.001 (high-noise classes)",
+    "recommended_dropout": "0.1 to 0.2",
+    "recommended_optimizer": "AdamW",
+    "recommended_lr0": 0.001
+  },
+  "failures": [],
+  "evidence": [
+    ".venv-eval/Lib/site-packages/ultralytics/cfg/default.yaml:14,27,29-30,49,96-99 (patience/optimizer/seed/deterministic/dropout/lr0/lrf/momentum/weight_decay defaults)",
+    ".venv-eval/Lib/site-packages/ultralytics/nn/modules/head.py:875,914,921 (Classify head; hardcoded nn.Dropout(p=0.0) before final Linear)",
+    ".venv-eval/Lib/site-packages/ultralytics/models/yolo/classify/train.py:88-89 (args.dropout applied to all nn.Dropout modules in get_model)",
+    ".venv-eval/Lib/site-packages/ultralytics/cfg/__init__.py:563 (label_smoothing in removed_keys — unsupported)",
+    ".venv-eval/Lib/site-packages/ultralytics/engine/trainer.py:143 (init_seeds(seed+1+RANK, deterministic)), :302 (weight_decay batch scaling), :416 (EarlyStopping wiring), :1105-1113 (optimizer=auto resolution: MuSGD vs AdamW lr_fit=0.002*5/(4+nc)), :1132-1147 (per-group weight_decay, betas)",
+    ".venv-eval/Lib/site-packages/ultralytics/utils/torch_utils.py:673-693 (init_seeds/deterministic), :985-1021 (EarlyStopping stop rule, patience=0 -> inf)"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Static source inspection only; no training run performed (Wave-2a rule). Wiring of dropout verified by code path, not by observing an actual run's effective m.p.",
+    "With CPU-only torch, cudnn.deterministic flags are inert; determinism claim rests on CPU op determinism plus fixed seed.",
+    "Recommended patience=30 assumes 50-100-epoch runs on 2584 images; Team F should raise it if epochs exceed ~150.",
+    "label_smoothing unsupported — if label-noise mitigation beyond class weights is wanted, it needs a custom loss wrapper, out of scope for config-only hygiene."
+  ]
+}

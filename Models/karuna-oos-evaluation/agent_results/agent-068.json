@@ -1,0 +1,89 @@
+{
+  "agent_id": "agent-068",
+  "task": "Statistical validation: bootstrap (10000 resamples, numpy default_rng seed 42) 95% percentile CIs for false-reassurance rate, mean top1 confidence (overall/per arm), OOD disease-class call rate, and flip rates of the 3 most damaging robustness transforms",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:13:15Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "False-reassurance (top1=Healthy on diseased animals): 10/33 = 0.3030, 95% CI [0.1515, 0.4545].",
+    "Mean top1 confidence overall 0.5869 (CI [0.5123, 0.6661]); in-dist (n=2) 0.6513 (CI [0.6161, 0.6865]); OOD (n=31) 0.5828 (CI [0.5029, 0.6643]).",
+    "OOD-arm disease-class call rate: 23/31 = 0.7419, 95% CI [0.5806, 0.8710].",
+    "Flip rates: downscale-32 0.6970 CI [0.5455,0.8485]; downscale-64 0.6364 CI [0.4545,0.7879]; gaussian-blur 0.5758 CI [0.3939,0.7273]. All three CIs sit far above 0 -> transforms cause statistically meaningful instability.",
+    "All 23 downscale-32 flips were disease->Healthy (zero Healthy->disease): downscaling asymmetrically converts disease calls into false-reassurance calls, a directional safety degradation, not random label noise.",
+    "Metadata inconsistency spotted: KARUNA-OOS-0032 eval_arm is 'OOD' in predictions.jsonl but null/'unknown' in all three robustness per_image blocks; wave-2 OOD flip denominators (30-31) are affected. Point estimates recomputed from per_image top1_changed match reported flip rates exactly (23/33, 21/33, 19/33)."
+  ],
+  "metrics": {
+    "method": "nonparametric bootstrap, B=10000, numpy default_rng(seed=42), percentile method (2.5/97.5)",
+    "n_total": 33,
+    "n_ood": 31,
+    "n_in_dist": 2,
+    "false_reassurance_rate": {
+      "ci_lo": 0.15151515151515152,
+      "ci_hi": 0.45454545454545453,
+      "point": 0.30303030303030304
+    },
+    "mean_top1_confidence_overall": {
+      "ci_lo": 0.5123097856060606,
+      "ci_hi": 0.6661256106060606,
+      "point": 0.5869065757575758
+    },
+    "mean_top1_confidence_in_dist": {
+      "ci_lo": 0.616097,
+      "ci_hi": 0.686509,
+      "point": 0.651303
+    },
+    "mean_top1_confidence_ood": {
+      "ci_lo": 0.5028583790322579,
+      "ci_hi": 0.6643345387096774,
+      "point": 0.5827519677419354
+    },
+    "ood_disease_class_call_rate": {
+      "ci_lo": 0.5806451612903226,
+      "ci_hi": 0.8709677419354839,
+      "point": 0.7419354838709677
+    },
+    "transform_flip_rates": {
+      "downscale-32": {
+        "ci_lo": 0.5454545454545454,
+        "ci_hi": 0.8484848484848485,
+        "point": 0.696969696969697,
+        "reported_flip_rate": 0.697,
+        "n": 33,
+        "n_flips": 23,
+        "disease_to_healthy": 23
+      },
+      "downscale-64": {
+        "ci_lo": 0.45454545454545453,
+        "ci_hi": 0.7878787878787878,
+        "point": 0.6363636363636364,
+        "reported_flip_rate": 0.636364,
+        "n": 33,
+        "n_flips": 21,
+        "disease_to_healthy": 17
+      },
+      "gaussian-blur": {
+        "ci_lo": 0.3939393939393939,
+        "ci_hi": 0.7272727272727273,
+        "point": 0.5757575757575758,
+        "reported_flip_rate": 0.575758,
+        "n": 33,
+        "n_flips": 19,
+        "disease_to_healthy": 10
+      }
+    }
+  },
+  "failures": [],
+  "evidence": [
+    "karuna-oos-evaluation/predictions.jsonl (33 records)",
+    "karuna-oos-evaluation/agent_results/robustness_downscale-32.json",
+    "karuna-oos-evaluation/agent_results/robustness_downscale-64.json",
+    "karuna-oos-evaluation/agent_results/robustness_gaussian-blur.json"
+  ],
+  "confidence": 0.85,
+  "limitations": [
+    "n=33 overall; in-dist arm n=2 makes its confidence CI a trivial min-max range with no inferential power.",
+    "Percentile bootstrap CIs for rates on small n are coarse/discrete; values near bounds should be read as approximate.",
+    "Bootstrap quantifies sampling variability of this fixed 33-image set, not generalization to new OOS populations; images may not be iid (species/conditions clustered).",
+    "Transform flip-rate CIs treat per-image flips as independent; the same model underlies all three transforms, so cross-transform comparisons are correlated."
+  ]
+}

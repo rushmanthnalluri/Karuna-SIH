@@ -1,0 +1,38 @@
+{
+  "agent_id": "agent-049",
+  "task": "robustness_over-expose",
+  "status": "completed",
+  "timestamp": "2026-08-24T16:54:08Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "Over-exposure (gamma brightening, exponent 1/1.9, severity 1.0) flipped top-1 on 9/33 images (27.3%), all 9 flips in the OOD arm; the 2 in-dist images were unaffected (flip rate 0%).",
+    "Strong directional bias toward the Healthy class: 5 disease->Healthy flips vs 2 Healthy->disease flips; over-exposure washes out lesion texture/contrast, making diseased skin look 'Healthy'.",
+    "Mean confidence delta was slightly positive (+0.0283): flips toward Healthy tended to GAIN confidence (e.g. KARUNA-OOS-0018 Dermatitis->Healthy 0.337->0.587, KARUNA-OOS-0034 Fungal_infections->Healthy 0.266->0.435), while stable disease predictions often LOST confidence (KARUNA-OOS-0032 -0.279, KARUNA-OOS-0030 -0.259).",
+    "Most-affected images: KARUNA-OOS-0022 (Healthy->Dermatitis, conf 0.560->0.874, largest conf swing +0.314), KARUNA-OOS-0031 (Hypersensitivity->Fungal_infections, +0.271), KARUNA-OOS-0018 (Dermatitis->Healthy, +0.250)."
+  ],
+  "metrics": {
+    "top1_flip_rate_overall": 0.2727,
+    "top1_flip_rate_in_dist": 0.0,
+    "top1_flip_rate_ood": 0.2903,
+    "n_in_dist": 2,
+    "n_ood": 31,
+    "mean_conf_delta": 0.0283,
+    "healthy_to_disease_flips": 2,
+    "disease_to_healthy_flips": 5,
+    "n_errors": 0
+  },
+  "failures": [],
+  "evidence": [
+    "agent_results/derived_over-expose.json",
+    "agent_results/derived_over-expose_images.json",
+    "agent_results/predictions_over-expose.jsonl",
+    "agent_results/robustness_over-expose.json",
+    "derived_images/over-expose/"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Only 2 of 33 official images are in_dist, so the in-dist flip rate (0%) is statistically weak; conclusions rest mostly on the OOD arm (n=31).",
+    "Severity fixed at 1.0 per protocol; dose-response across severities not assessed.",
+    "Latency not reported (measured under ~20-way process contention, not meaningful)."
+  ]
+}

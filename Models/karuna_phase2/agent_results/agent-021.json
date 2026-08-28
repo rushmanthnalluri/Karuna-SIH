@@ -1,0 +1,58 @@
+{
+  "agent_id": "agent-021",
+  "task": "Team C: class imbalance measurement across splits (counts, imbalance ratios, effective sample sizes, stratification chi-square) and class-weighting recommendations with computed weight vectors for Team F",
+  "status": "completed",
+  "timestamp": "2026-08-25T07:14:20Z",
+  "samples_evaluated": 4315,
+  "findings": [
+    "TRAIN is moderately imbalanced: ringworm 791 (26.2%) vs Hypersensitivity 230 (7.6%); imbalance ratio max/min = 3.44x.",
+    "Splits are well stratified: 4x6 chi-square = 8.734 (dof=15, p=0.891); class proportions across TRAIN/VALIDATION/CALIBRATION/FINAL_HOLDOUT_B differ by at most 3.6 percentage points (max deviation demodicosis in FINAL_HOLDOUT_B).",
+    "Effective sample size (Kish ESS over class counts) TRAIN = 5.36 of 6 classes; VALIDATION 5.33; CALIBRATION 5.35; FINAL_HOLDOUT_B 5.19.",
+    "Minority class Hypersensitivity has only 230 train images (31 in VALIDATION); it is the primary under-representation risk, not a pathological imbalance.",
+    "Recommendation: use class weighting. Both inverse-frequency and effective-number (beta=0.9999) vectors are computed in metrics and nearly identical (Hypersensitivity ~1.87-1.88, ringworm ~0.55). Balanced sampling is NOT recommended as a replacement: it would discard ~58% of ringworm/demodicosis data per epoch or heavily duplicate the 230 Hypersensitivity images (overfit risk); if used at all, combine mild oversampling with weights capped at ~2.0."
+  ],
+  "metrics": {
+    "counts": {
+      "TRAIN": {"Dermatitis": 546, "Fungal_infections": 375, "Healthy": 492, "Hypersensitivity": 230, "demodicosis": 588, "ringworm": 791},
+      "VALIDATION": {"Dermatitis": 87, "Fungal_infections": 48, "Healthy": 69, "Hypersensitivity": 31, "demodicosis": 87, "ringworm": 106},
+      "CALIBRATION": {"Dermatitis": 88, "Fungal_infections": 49, "Healthy": 70, "Hypersensitivity": 32, "demodicosis": 87, "ringworm": 106},
+      "FINAL_HOLDOUT_B": {"Dermatitis": 66, "Fungal_infections": 54, "Healthy": 69, "Hypersensitivity": 29, "demodicosis": 100, "ringworm": 115}
+    },
+    "totals": {"TRAIN": 3022, "VALIDATION": 428, "CALIBRATION": 432, "FINAL_HOLDOUT_B": 433},
+    "train_class_proportions": {"Dermatitis": 0.180675, "Fungal_infections": 0.124090, "Healthy": 0.162806, "Hypersensitivity": 0.076109, "demodicosis": 0.194573, "ringworm": 0.261747},
+    "imbalance_ratio_max_over_min": {"TRAIN": 3.4391, "VALIDATION": 3.4194, "CALIBRATION": 3.3125, "FINAL_HOLDOUT_B": 3.9655},
+    "effective_sample_size_kish": {"TRAIN": 5.3559, "VALIDATION": 5.3251, "CALIBRATION": 5.3514, "FINAL_HOLDOUT_B": 5.1937},
+    "stratification_check": {
+      "method": "chi-square test of independence on 4x6 contingency table (roles x classes)",
+      "chi2_statistic": 8.7338,
+      "dof": 15,
+      "p_value": 0.8910,
+      "max_abs_proportion_deviation_vs_TRAIN": {"VALIDATION": 0.02260, "CALIBRATION": 0.02303, "FINAL_HOLDOUT_B": 0.03637},
+      "conclusion": "splits are consistent with stratified sampling; no significant distributional shift"
+    },
+    "class_weight_vectors_for_team_f": {
+      "class_order": ["Dermatitis", "Fungal_infections", "Healthy", "Hypersensitivity", "demodicosis", "ringworm"],
+      "inverse_frequency_normalized_mean1": {"Dermatitis": 0.793808, "Fungal_infections": 1.155784, "Healthy": 0.880933, "Hypersensitivity": 1.884430, "demodicosis": 0.737107, "ringworm": 0.547938},
+      "effective_number_beta_0.9999_normalized_mean1": {"Dermatitis": 0.798232, "Fungal_infections": 1.152407, "Healthy": 0.883475, "Hypersensitivity": 1.865419, "demodicosis": 0.742759, "ringworm": 0.557708},
+      "effective_number_of_samples_beta_0.9999": {"Dermatitis": 531.388, "Fungal_infections": 368.074, "Healthy": 480.116, "Hypersensitivity": 227.386, "demodicosis": 571.074, "ringworm": 760.561},
+      "formula_inverse_frequency": "w_c = N/(K*n_c), then normalized so mean(w)=1; N=3022, K=6",
+      "formula_effective_number": "w_c = (1-beta)/(1-beta^n_c) per Cui et al. 2019, beta=0.9999, normalized so mean(w)=1"
+    },
+    "recommendation": {
+      "class_weighting": "recommended (either vector; differences <1.1%)",
+      "balanced_sampling": "not recommended as replacement; optional mild oversampling only if combined with weights",
+      "rationale": "3.44x imbalance with adequate per-class counts (min 230) is the regime where loss re-weighting works well; resampling would waste majority-class data or over-duplicate the 230-image minority class"
+    }
+  },
+  "failures": [],
+  "evidence": [
+    "datasets/manifest_seed.json (4315 entries aggregated by role and class; totals match assigned roles 3022/428/432/433)",
+    "computation script: aggregated counts with collections.Counter; chi-square via scipy.stats.chi2.sf; weights computed from TRAIN counts only"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Holdout labels were used ONLY to count class frequencies for stratification verification; no training, tuning, or threshold decisions were based on them.",
+    "Chi-square test assumes independent samples; near-duplicate images (if any) would slightly inflate effective counts.",
+    "ESS here measures class-count balance, not image-level information content."
+  ]
+}

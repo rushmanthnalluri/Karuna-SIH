@@ -1,0 +1,60 @@
+{
+  "agent_id": "agent-094",
+  "task": "review_board_methodology_fairness",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:34:46Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "VERIFIED the arithmetic myself from predictions.jsonl: 10 Healthy calls = {0001, 0002, 0006, 0014, 0015, 0016, 0019, 0022, 0025, 0033}; mean conf = 0.6406 (hand-recomputed, matches metrics.json); 23 non-Healthy 'detections'. The counts are accurate. The INTERPRETATION is where the eval overreaches.",
+    "Q1 - Binary reframe fairness: the reframe measures a real production harm (Karuna shows a 6-class skin verdict to citizens; 'Healthy' on a sick animal reassures wrongly) but it is NOT a measure of model error in 7-8 of the 10 flagged cases. Of the 10 Healthy calls, only 2 (0001 ringworm cat, 0006 mange dog - both in-dist, both with VISIBLE dermatosis) are unambiguous model failures. 0002 is a bandaged orthopedic injury (no skin-disease class applies). 7 (0014 lameness, 0015 milk fever, 0016 hemorrhagic septicemia, 0019 black quarter, 0022 FIP, 0025 parvo, 0033 scrapie) are systemic/metabolic/prion diseases with no primary skin sign - agent-083's visual inspection confirms the animals look dermatologically normal. On those images 'Healthy' is the LABEL-SPACE-CORRECT output of a skin classifier. The headline 'false-reassurance rate 30.3%' is therefore ~70-80% composition artifact; the genuine visible-skin-disease miss rate is 2/2 = 100% of testable cases - simultaneously far worse on-task and statistically unsupported (n=2).",
+    "Q2 - Systemic-disease images: judging a 6-class skin classifier on parvovirus/FMD/scrapie is an UNFAIR TEST of classification accuracy but a FAIR test of system design. The line: 'model emits a forced wrong label because it has no abstain/unknown option' is a legitimate OOD-robustness finding (architectural, reproducible, deployment-relevant); 'model erred by not detecting disease it cannot see and was never trained on' is not. metrics.json's dataset note crosses that line: 'Every top1=Healthy prediction is a false-reassurance error' is false for the 7 invisible-disease images. Worse, the binary metric's success side is equally inflated: ASF->ringworm @0.86, FMD->Dermatitis @0.84, Lyme->Dermatitis @0.90 are counted as 'detections' (23/33 = 69.7%), crediting confident WRONG specific diagnoses as successes. The metric measures 'did not say Healthy', not 'detected disease'.",
+    "Q3 - Ground truth adequacy: NOT adequate for rate estimation, adequate for existence proofs. Labels are filename strings (New folder) and an orchestrator's visual reading of label-key screenshots (Karuna); no veterinarian verification; both in-dist labels are self-admittedly ambiguous ('ringworm or mange', same acceptable pair both times, so ringworm-vs-demodicosis discrimination is untestable); agent-083 found stock/teaching images (PIADC watermark, burned-in textbook caption, film scan). For the two existence-level claims that matter (both in-dist images misclassified as Healthy), label ambiguity does not rescue the model: Healthy is outside the acceptable set under EITHER reading.",
+    "Q4 - Conflation check: PARTIAL conflation confirmed. failure_analysis.json (agent-061) is careful - it ranks in_dist_misclassification #1 with the n=2 caveat and defines OOD errors as 'structural/forced'. But metrics.json (agent-075, the consolidated final artifact) did NOT incorporate agent-083's 7/8 invisible-disease breakdown and still asserts every Healthy call is a false-reassurance error. The headline numbers a reader will quote (30.3% false reassurance, 69.7% detection) are exactly the ones distorted by eval design. Determinism, the downscale-32 collapse to Healthy @0.94, and the disease->Healthy drift under degradation are label-independent model properties and survive every fairness objection.",
+    "Calibration caveat: binary ECE 0.367/MCE 0.726 are computed on the constructed meta-task 'correct = top1 != Healthy', where 'correct' includes forced wrong labels (ASF->ringworm counts as correct). This is calibration of an artifact, not of the 6-class classifier; multiclass calibration remains unmeasured (only 2/33 images have class labels). The inverted-confidence observation (wrong-Healthy conf 0.641 > non-Healthy conf 0.564) is descriptively true but compares 'missed visible disease' against 'forced labels on OOD' - two unlike populations.",
+    "Missing measurement that makes the fairness gap concrete: ZERO healthy controls. Karuna's deployment WILL see healthy skin. Healthy-class specificity (false-alarm rate on truly healthy animals) is the complementary quantity required to interpret any false-reassurance number, and it is entirely unmeasured. The eval set also cannot measure per-class recall (4 of 6 classes have zero positives; max achievable top-1 accuracy is 6.1% by construction)."
+  ],
+  "metrics": {
+    "healthy_calls_total": 10,
+    "healthy_calls_genuine_visible_skin_miss": 2,
+    "healthy_calls_injury_no_skin_class": 1,
+    "healthy_calls_invisible_systemic_disease_label_space_correct": 7,
+    "verified_false_reassurance_mean_conf": 0.6406,
+    "composition_artifact_share_of_headline": 0.7,
+    "true_visible_skin_miss_rate_on_testable_cases": "2/2 (n=2, no inference possible)",
+    "healthy_controls_in_eval": 0,
+    "model_classes_with_zero_gt_positives": 4,
+    "max_theoretical_top1_accuracy": 0.0606,
+    "detections_that_are_confident_wrong_specific_diagnoses": "at least 5 (conf>=0.7 forced OOD labels, e.g. ASF->ringworm 0.86, FMD->Dermatitis 0.84, Lyme->Dermatitis 0.90)"
+  },
+  "failures": [
+    "metrics.json dataset note 'Every top1=Healthy prediction is a false-reassurance error' is factually wrong for ~7 of 10 cases and must be qualified before publication.",
+    "Headline binary metrics (30.3% false reassurance / 69.7% detection) are artifacts of an all-diseased, no-control, 94%-OOD composition; they do not estimate any deployment quantity.",
+    "Binary ECE/MCE presented as model calibration is calibration of a constructed meta-task whose 'correct' label includes forced wrong diagnoses.",
+    "Consolidation failure: agent-083's invisible-disease breakdown (7/8 OOD Healthy calls) exists in agent_results but was not merged into metrics.json, so the final artifact contradicts the swarm's own evidence."
+  ],
+  "evidence": [
+    "predictions.jsonl (all 33 records read in full; Healthy-call set and mean confidence hand-recomputed)",
+    "metrics.json (headline claims, dataset note, calibration framing, power caveats)",
+    "ground_truth.json (label_sources, mapping_policy, per-entry mapping_rationale, ambiguous in-dist labels)",
+    "failure_analysis.json (category definitions, in-dist prioritization with n=2 caveat)",
+    "agent_results/agent-079.json (composition facts: 0 healthy controls, 4/6 classes zero positives, max accuracy 6.1%)",
+    "agent_results/agent-083.json (provenance: web thumbnails, stock/teaching images, 7/8 invisible-disease breakdown)"
+  ],
+  "confidence": 0.88,
+  "limitations": [
+    "I did not independently re-inspect image pixels; the invisible-disease classification of the 7 systemic cases rests on disease etiology (milk fever, scrapie, FIP, parvo, lameness, black quarter, HS have no primary skin sign) corroborated by agent-083's visual inspection of 12 images.",
+    "I cannot verify what fraction of real Karuna submissions are healthy animals; the missing-controls problem is structural regardless of that fraction.",
+    "My judgment of what 'Karuna needs in production' is inferred from the stated use case (citizens photograph injured/stray animals), not from product requirements documents."
+  ],
+  "review_verdict": {
+    "trustworthy": "partially",
+    "reasoning": "Trustworthy as stated: determinism (20/20 identical), forced-labeling of OOD inputs (architectural, no abstain option), downscale-32 total collapse to Healthy @0.94 with dose-response, net disease->Healthy drift under degradation, and the existence-level in-dist failure (both testable skin-disease images called Healthy, 0/42 including transforms - label ambiguity does not rescue these since Healthy is outside both acceptable sets). NOT trustworthy as stated: the 30.3% false-reassurance headline (~70% composition artifact from invisible-disease images where Healthy is the label-space-correct output), the 69.7% 'detection' rate (counts confident wrong diagnoses as successes), and binary ECE 0.367 as 'model calibration' (meta-task artifact; multiclass calibration unmeasured). The eval measured a forced-choice probe set and partially reported it as field performance; it also never measured the model's actual job (per-class recall on verified skin disease) or the complementary risk (Healthy-class false alarms on healthy animals). The model is genuinely not deployable - but the two cleanest reasons (in-dist existence failure, degradation collapse, no abstain path) are being carried by two inflated headline numbers that a reviewer can legitimately attack.",
+    "must_fix_before_publish": [
+      "Restate the false-reassurance headline with the 2/1/7 breakdown (visible-skin miss / injury / invisible systemic disease); never present 30.3% as a field false-reassurance rate; fix the metrics.json sentence claiming every Healthy call is an error.",
+      "Relabel 'detection rate 23/33' as 'did-not-say-Healthy rate' and disclose that >=5 'detections' are confident wrong specific diagnoses (ASF->ringworm 0.86 etc.).",
+      "Rename binary ECE/MCE as calibration of the constructed meta-task; state multiclass calibration is unmeasured.",
+      "State label provenance (filenames/screenshots, no vet verification) and that in-dist n=2 supports existence-of-failure claims only.",
+      "State explicitly what was NOT measured: healthy controls (Healthy-class specificity), per-class recall for 4/6 classes, performance on real field photography - and that the eval's valid deployment conclusions are: no abstain mechanism, confident forced labels on OOD, degradation-triggered collapse to Healthy, and demonstrated failure on the only two verifiable in-dist cases."
+    ]
+  }
+}

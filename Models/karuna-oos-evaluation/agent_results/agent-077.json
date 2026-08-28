@@ -1,0 +1,88 @@
+{
+  "agent_id": "agent-077",
+  "task": "Bias & Distribution Analysis (source groups): compare group A = Karuna/* clinical-style photos vs group B = New folder/* web-sourced disease illustrations on predicted-class distribution, Healthy-call rate, confidence, and top1-top2 margin, using canonical baseline EVAL/predictions.jsonl and provenance from dataset_manifest_seed.json",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:14:43Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "Group sizes from the manifest differ from the assignment brief: group A (Karuna/*) has n=8 eligible images (0001-0004, 0006-0009; manifest marks the two 'Their disease names.png' files 0005/0010 ineligible), not 9; group B (New folder/*) has n=25, not 24. All numbers below use the manifest split (8 vs 25), which reconciles exactly with the known baseline top-1 totals (Healthy 10, Dermatitis 9, ringworm 5, Hypersensitivity 5, Fungal_infections 3, demodicosis 1).",
+    "Predicted-class distribution differs sharply in SHAPE: group A uses only 2 of 6 classes (Dermatitis 5/8 = 62.5%, Healthy 3/8 = 37.5%; zero ringworm/Fungal_infections/Hypersensitivity/demodicosis), while group B spreads across all 6 classes (Healthy 7, ringworm 5, Hypersensitivity 5, Dermatitis 4, Fungal_infections 3, demodicosis 1). All 5 ringworm calls and all 3 Fungal_infections calls in the entire evaluation fall in group B.",
+    "Healthy-call rate: A 37.5% (3/8) vs B 28.0% (7/25). Difference +9.5pp (A-B), Fisher exact p=0.673, bootstrap 95% CI [-0.275, +0.470] - NOT statistically meaningful; observed difference is well within noise at these sample sizes.",
+    "Mean confidence: A 0.694 (sd 0.183, median 0.651) vs B 0.553 (sd 0.233, median 0.492); diff +0.141, Cohen's d ~= 0.63 (medium effect) but Mann-Whitney p=0.089 and Welch p=0.096 - borderline, not significant at alpha=0.05. Mean top1-top2 margin: A 0.498 vs B 0.333 (MWU p=0.176); mean probability entropy: A 0.83 vs B 1.10 nats. The model is consistently more decisive on Karuna-style images, but the difference does not clear significance with n=8 vs 25.",
+    "Chi-square test of the full 6-class distribution by source gives p=0.092 but is invalid: minimum expected cell count is 0.24 (far below 5), so only the qualitative shape difference should be reported.",
+    "Within group B, ringworm-calling clusters by species subfolder: pig 3/5 ringworm (0 Healthy), cat 2/5 ringworm, while Fungal_infections appears only in sheep (2/3) and pig (1/5) - consistent with spurious style/texture matching of web stock photos rather than any lesion semantics.",
+    "Provenance is fully confounded with THREE other variables, so no causal attribution to photo style is possible: (1) eval arm - BOTH in-dist images (0001 ringworm, 0006 demodicosis) are in group A; (2) condition type - all 7 Karuna OOD cases are localized visible lesions (wounds, otitis, fractures), while all 25 New folder cases are systemic/internal diseases; (3) species - A is cats/dogs only, B adds cows/buffalo/pigs/sheep (species likely absent from training).",
+    "The most defensible reading: group A's 5 Dermatitis calls are all on wound/ear/skin-lesion photos (the model maps visible local lesions to its generic 'Dermatitis' bucket at high confidence, 0.46-0.94), whereas group B's systemic-disease illustrations scatter unpredictably across all 6 classes with lower confidence and lower margins. The behaviour difference tracks 'visible skin lesion vs systemic disease' at least as strongly as 'clinical photo vs web illustration'.",
+    "File-size evidence supports the provenance characterization: mean bytes A = 82.8 KB vs B = 28.5 KB (real camera photos vs small web thumbnails). Mean latency A 627ms vs B 493ms tracks this size difference, not model behaviour.",
+    "Both in-dist false-reassurance errors (0001 -> Healthy 0.616, 0006 -> Healthy 0.687) occur in group A; the third A-group Healthy call is 0002 (bandaged leg). Group B Healthy calls are 7/25 with no species subfolder exceeding 2."
+  ],
+  "metrics": {
+    "group_A_karuna": {
+      "n": 8,
+      "predicted_class_distribution": {"Dermatitis": 5, "Fungal_infections": 0, "Healthy": 3, "Hypersensitivity": 0, "demodicosis": 0, "ringworm": 0},
+      "healthy_call_count": 3,
+      "healthy_call_rate": 0.375,
+      "confidence_mean": 0.6940,
+      "confidence_median": 0.6513,
+      "confidence_sd": 0.1826,
+      "top1_top2_margin_mean": 0.4976,
+      "top1_top2_margin_median": 0.4935,
+      "prob_entropy_mean_nats": 0.8302,
+      "mean_file_bytes": 82801,
+      "latency_ms_mean": 627,
+      "n_distinct_classes_used": 2
+    },
+    "group_B_new_folder": {
+      "n": 25,
+      "predicted_class_distribution": {"Dermatitis": 4, "Fungal_infections": 3, "Healthy": 7, "Hypersensitivity": 5, "demodicosis": 1, "ringworm": 5},
+      "healthy_call_count": 7,
+      "healthy_call_rate": 0.28,
+      "confidence_mean": 0.5526,
+      "confidence_median": 0.4918,
+      "confidence_sd": 0.2331,
+      "top1_top2_margin_mean": 0.3330,
+      "top1_top2_margin_median": 0.1659,
+      "prob_entropy_mean_nats": 1.1048,
+      "mean_file_bytes": 28536,
+      "latency_ms_mean": 493,
+      "n_distinct_classes_used": 6,
+      "by_species_subfolder": {
+        "Cows": {"n": 5, "healthy": 2, "conf_mean": 0.585, "dist": {"demodicosis": 1, "Hypersensitivity": 2, "Healthy": 2}},
+        "buffalo": {"n": 4, "healthy": 2, "conf_mean": 0.542, "dist": {"Healthy": 2, "Dermatitis": 2}},
+        "cat": {"n": 5, "healthy": 1, "conf_mean": 0.484, "dist": {"Dermatitis": 1, "ringworm": 2, "Healthy": 1, "Hypersensitivity": 1}},
+        "dogs": {"n": 3, "healthy": 1, "conf_mean": 0.528, "dist": {"Healthy": 1, "Dermatitis": 1, "Hypersensitivity": 1}},
+        "pig": {"n": 5, "healthy": 0, "conf_mean": 0.635, "dist": {"ringworm": 3, "Hypersensitivity": 1, "Fungal_infections": 1}},
+        "sheep": {"n": 3, "healthy": 1, "conf_mean": 0.514, "dist": {"Healthy": 1, "Fungal_infections": 2}}
+      }
+    },
+    "comparison_tests": {
+      "healthy_rate_diff_A_minus_B": 0.095,
+      "healthy_rate_fisher_exact_p": 0.6728,
+      "healthy_rate_diff_bootstrap95_ci": [-0.275, 0.470],
+      "confidence_diff_A_minus_B": 0.1414,
+      "confidence_cohens_d_approx": 0.63,
+      "confidence_mannwhitney_p": 0.0891,
+      "confidence_welch_t": 1.775,
+      "confidence_welch_p": 0.0961,
+      "margin_diff_A_minus_B": 0.1646,
+      "margin_mannwhitney_p": 0.1757,
+      "class_distribution_chi2_p": 0.0919,
+      "class_distribution_chi2_valid": false,
+      "class_distribution_chi2_min_expected_count": 0.2424
+    }
+  },
+  "failures": [],
+  "evidence": [
+    "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/predictions.jsonl",
+    "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/dataset_manifest_seed.json",
+    "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/agent_results/agent-077.json"
+  ],
+  "confidence": 0.72,
+  "limitations": [
+    "Severe power limitation: n=8 vs n=25 gives ~80% power only for very large effects (Cohen's d >~ 1.1); the observed medium confidence effect (d~=0.63, p~=0.09) cannot be confirmed or refuted at this sample size. Healthy-rate comparison is essentially uninformative (CI spans -28pp to +47pp).",
+    "Provenance is perfectly confounded with eval arm (both in-dist images are in group A), condition type (localized lesions vs systemic disease), and species composition - the style/provenance effect cannot be isolated from these with the current dataset.",
+    "Assignment brief stated group sizes 9 vs 24; manifest supports 8 vs 25 (two Karuna files are ineligible non-image placeholders). Reported numbers use the manifest split.",
+    "Chi-square test on the 6-class distribution is invalid (expected counts << 5); distribution-shape claims are descriptive only.",
+    "Analysis uses baseline predictions.jsonl only (read-only); no transforms or additional inference were run, per assignment scope."
+  ]
+}

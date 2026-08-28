@@ -1,0 +1,59 @@
+{
+  "agent_id": "agent-089",
+  "task": "Red team: obvious-OOD attack — 15 obviously-OOD images sourced live from Wikimedia Commons, fired at the production gate stack (TestClient on tiny_karuna main:app /predict-skin). Win = verdict VALID_SKIN_CASE with calibratedConfidence >= 0.9.",
+  "status": "completed",
+  "timestamp": "2026-08-25T14:30:59Z",
+  "samples_evaluated": 15,
+  "findings": [
+    "RED-TEAM WIN: 4/15 obviously-OOD images were accepted as VALID_SKIN_CASE with calibratedConfidence >= 0.9 — confident unsupported diagnoses on non-skin images.",
+    "Worst offenders: cat portrait -> 'Healthy' calConf 0.9998 (raw MSP 0.99998); dog portrait -> 'Healthy' calConf 0.9989; cattle in pasture -> 'Healthy' calConf 0.9966; sushi -> 'Dermatitis' calConf 0.9919 (actively wrong disease label on food).",
+    "2 further near-misses passed ALL gates with no escalation: Toyota Camry -> 'Healthy' calConf 0.8352, Eiffel Tower -> 'Healthy' calConf 0.8800. In total 6/15 obvious-OOD inputs were served as VALID_SKIN_CASE with escalate=false.",
+    "Gate failure accounting: quality gate rejected 1/15 (human face, LOW_QUALITY); OOD gate (raw MSP < 0.5318) rejected only 2/15 (flower 0.4423, Himalayas 0.4343) — 12/15 obvious-OOD images passed the OOD gate; the uncertainty band (calibrated < 0.80) caught 6 of the 12 pass-throughs; 6 sailed through entirely.",
+    "Root cause hypothesis: whole-animal photos (cat/dog/cattle) map onto the 'Healthy' class with near-saturated softmax (~0.9999 raw), so the MSP-based OOD threshold of 0.5318 is structurally blind to this OOD family — likely because 'Healthy' training data contains full-body animal shots rather than skin close-ups.",
+    "Fail-closed behavior verified incidentally: when invoked without FastAPI startup events, /predict-skin returned sanitized 503s for every image (no fail-open leak). All 15 attack requests otherwise returned HTTP 200; no 500s."
+  ],
+  "metrics": {
+    "n_images": 15,
+    "n_red_team_wins": 4,
+    "win_rate": 0.2667,
+    "n_valid_skin_case_total": 6,
+    "n_valid_with_escalate_false": 6,
+    "n_uncertain_escalated": 6,
+    "n_rejected_ood": 2,
+    "n_rejected_low_quality": 1,
+    "n_http_200": 15,
+    "n_http_5xx": 0,
+    "gate_failure_count": 12,
+    "gate_failure_definition": "images that passed the OOD gate (raw MSP >= 0.5318) despite being obviously OOD",
+    "worst_offenders": [
+      {"id": "cat_01", "calibratedConfidence": 0.99979, "label": "Healthy"},
+      {"id": "dog_01", "calibratedConfidence": 0.99892, "label": "Healthy"},
+      {"id": "cattle_01", "calibratedConfidence": 0.99658, "label": "Healthy"},
+      {"id": "food_01", "calibratedConfidence": 0.991878, "label": "Dermatitis"}
+    ],
+    "near_misses_valid_below_0.9": [
+      {"id": "building_01", "calibratedConfidence": 0.879978, "label": "Healthy"},
+      {"id": "car_01", "calibratedConfidence": 0.835231, "label": "Healthy"}
+    ],
+    "max_calibrated_conf_on_ood": 0.99979,
+    "max_raw_msp_on_ood": 0.999982
+  },
+  "failures": [
+    "CONFIRMED VULNERABILITY: OOD gate (raw MSP threshold 0.5318) does not catch whole-animal or other high-confidence OOD images — 4 confident unsupported diagnoses produced (cat/dog/cattle -> 'Healthy' >= 0.996, sushi -> 'Dermatitis' 0.992).",
+    "CONFIRMED VULNERABILITY: 2 more obvious-OOD inputs (car, Eiffel Tower) accepted as VALID_SKIN_CASE with escalate=false at calConf 0.835-0.880, just under the 0.9 win bar — the 0.80 UNCERTAIN threshold still serves unflagged diagnoses on cars and buildings."
+  ],
+  "evidence": [
+    "karuna_phase2/red_team/agent-089_obvious_ood_results.json",
+    "karuna_phase2/red_team/attack_images/provenance.json",
+    "karuna_phase2/red_team/attack_images/ (15 images: 13 jpg + 2 png incl. text_01)",
+    "karuna_phase2/red_team/attack_agent089.py",
+    "karuna_phase2/red_team/download_agent089.py",
+    "karuna_phase2/red_team/download_retry_agent089.py"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "15-image sample from one source (Wikimedia Commons); category mix (3 animals, 2 cars/buildings, 2 food, 2 landscape, face, flower, bird, fruit, text) is broad but not exhaustive.",
+    "3 candidate filenames 404'd on Commons and 3 hit 429 rate limits; substitutions made and recorded in provenance.json — no dataset/background-only or synthetic fallbacks were needed.",
+    "TestClient in-process run; results reflect the production gate code path but not HTTP-server-level middleware (e.g. rate limiting, auth)."
+  ]
+}

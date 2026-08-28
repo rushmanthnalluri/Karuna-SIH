@@ -1,0 +1,310 @@
+{
+  "matrix_id": "experiment_matrix",
+  "version": "0.9-partial",
+  "created_by": "agent-046",
+  "created_utc": "2026-08-25T09:19:38Z",
+  "status": "partial_blocked_on_missing_dependencies",
+  "global": {
+    "seed": 42,
+    "python": "D:/Karuna_Full_Project/Models/.venv-eval/Scripts/python.exe",
+    "ultralytics_version": "8.4.127",
+    "torch_version": "2.13.0+cpu",
+    "device": "cpu",
+    "num_classes": 6,
+    "class_names": ["Dermatitis", "Fungal_infections", "Healthy", "Hypersensitivity", "demodicosis", "ringworm"],
+    "frozen_roles": {
+      "VALIDATION": {"n_images": 428, "aggregate_sha256": "0e9f307e161be119f501b059f500a0814da72e1839a9d9efae8048fc189f7f4e", "use": "model selection ONLY"},
+      "CALIBRATION": {"n_images": 432, "aggregate_sha256": "72fcd242dbf0f13e414db93386ed1888f31048434e48b59a59e491b4e337e361", "use": "threshold/temperature fitting ONLY"},
+      "FINAL_HOLDOUT_A": {"n_images": 33, "aggregate_sha256": "8dbd58c91a567b67bbbf212ff548866736d1f97b2475245c9092c97f1bb6dc89", "use": "UNTOUCHABLE"},
+      "FINAL_HOLDOUT_B": {"n_images": 433, "aggregate_sha256": "6597fefc90d1c83324067e7d5a0c0a5712ac0d092ed123cd8abf7c4269f10e5f", "use": "UNTOUCHABLE"}
+    },
+    "rules": [
+      "No evaluation against FINAL_HOLDOUT_A/B in any EXP.",
+      "No threshold setting in training EXPs; thresholds come from CALIBRATION only, post-hoc.",
+      "Model selection across EXPs uses VALIDATION metrics only."
+    ]
+  },
+  "experiments": [
+    {
+      "id": "EXP-001",
+      "name": "evaluate_original_checkpoint_on_validation",
+      "status": "ready",
+      "type": "evaluation_only",
+      "depends_on": [],
+      "model": {
+        "checkpoint": "models/baseline/skin_classifier_original.pt",
+        "architecture": "yolov8n-cls (as shipped in checkpoint)",
+        "training": "NONE - no training, no fine-tuning, checkpoint used as-is"
+      },
+      "hyperparameters": {
+        "seed": 42,
+        "mode": "val",
+        "imgsz": 128,
+        "batch": 32,
+        "device": "cpu",
+        "augmentation": "none (val-time resize/normalize only)",
+        "epochs": 0,
+        "patience": null
+      },
+      "dataset": {
+        "split": "VALIDATION",
+        "dataset_version": "manifest_seed.json role=VALIDATION",
+        "n_images": 428,
+        "aggregate_sha256": "0e9f307e161be119f501b059f500a0814da72e1839a9d9efae8048fc189f7f4e",
+        "note": "No training data consumed by this experiment."
+      },
+      "outputs": {
+        "dir": "experiments/EXP-001/",
+        "artifacts": ["val_metrics.json", "confusion_matrix.png", "per_class_report.csv", "misclassified_manifest.csv"]
+      },
+      "expected_duration_min": 10,
+      "rationale": "Phase-1 assessed the original model out-of-distribution; EXP-001 establishes its in-distribution VALIDATION baseline as the reference point for EXP-002..006."
+    },
+    {
+      "id": "EXP-002",
+      "name": "clean_retrain_baseline",
+      "status": "ready",
+      "type": "training",
+      "depends_on": ["EXP-001"],
+      "model": {
+        "architecture": "yolov8n-cls",
+        "pretrained": "yolov8n-cls.pt (ImageNet weights, ultralytics default)",
+        "init": "pretrained backbone, fresh classifier head"
+      },
+      "hyperparameters": {
+        "seed": 42,
+        "epochs": 3,
+        "patience": null,
+        "early_stopping": false,
+        "imgsz": 128,
+        "batch": 32,
+        "optimizer": "auto (ultralytics default)",
+        "lr0": "default (0.01)",
+        "augmentation": "ultralytics classification defaults (hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, degrees=0.0, translate=0.1, scale=0.5, fliplr=0.5, erasing=0.4 default off for cls unless enabled)",
+        "class_weighting": "none"
+      },
+      "dataset": {
+        "split": "TRAIN_CLEAN",
+        "dataset_version": "TRAIN_CLEAN_v2",
+        "manifest": "datasets/train_clean_manifest.json",
+        "n_images": 2584,
+        "aggregate_sha256": "7e302be58cbd1fedb4c625397596fba09d53d75520ddabfd55e95d74199e1aa0",
+        "class_distribution": {"Dermatitis": 479, "Fungal_infections": 284, "Healthy": 349, "Hypersensitivity": 168, "demodicosis": 568, "ringworm": 736},
+        "selection_split": "VALIDATION (428 imgs, hash 0e9f307e...) for epoch checkpoint comparison only"
+      },
+      "outputs": {
+        "dir": "experiments/EXP-002/",
+        "artifacts": ["weights/best.pt", "weights/last.pt", "results.csv", "val_metrics.json", "confusion_matrix.png", "training_log.txt"]
+      },
+      "expected_duration_min": 90,
+      "rationale": "Leakage-free control arm: same recipe class as the broken original, retrained on leakage-repaired TRAIN_CLEAN_v2. All improved arms (EXP-003..006) are compared against this, not against the original checkpoint."
+    },
+    {
+      "id": "EXP-003",
+      "name": "imbalance_mechanism",
+      "status": "partial_missing_dependency_agent-042",
+      "type": "training",
+      "depends_on": ["EXP-002"],
+      "model": {
+        "architecture": "yolov8n-cls",
+        "pretrained": "yolov8n-cls.pt (ImageNet weights)"
+      },
+      "hyperparameters": {
+        "seed": 42,
+        "epochs": 3,
+        "patience": null,
+        "imgsz": 128,
+        "batch": 32,
+        "optimizer": "auto (ultralytics default)",
+        "lr0": "default (0.01)",
+        "augmentation": "identical to EXP-002 (ultralytics classification defaults)",
+        "class_weighting": {
+          "scheme": "effective_number_of_samples",
+          "beta": 0.9999,
+          "source": "datasets/class_weights.json (agent-027 recommendation for EXP-003)",
+          "weights_STALE_pre_clean_TRAIN_N3022": {
+            "Dermatitis": 0.798232,
+            "Fungal_infections": 1.152407,
+            "Healthy": 0.883475,
+            "Hypersensitivity": 1.865419,
+            "demodicosis": 0.742759,
+            "ringworm": 0.557708
+          },
+          "application": "per-sample WeightedRandomSampler (replacement=True, num_samples=2584) OR class-weighted loss; pick ONE per agent-042 mechanism decision",
+          "WARNING": "Weights were computed on pre-clean TRAIN (N=3022). TRAIN_CLEAN_v2 has N=2584 with different counts (e.g. Hypersensitivity 230->168, ringworm 791->736). Weights MUST be recomputed on TRAIN_CLEAN_v2 before execution, or staleness explicitly accepted by agent-042."
+        }
+      },
+      "dataset": {
+        "split": "TRAIN_CLEAN",
+        "dataset_version": "TRAIN_CLEAN_v2",
+        "n_images": 2584,
+        "aggregate_sha256": "7e302be58cbd1fedb4c625397596fba09d53d75520ddabfd55e95d74199e1aa0",
+        "selection_split": "VALIDATION"
+      },
+      "outputs": {
+        "dir": "experiments/EXP-003/",
+        "artifacts": ["weights/best.pt", "weights/last.pt", "results.csv", "val_metrics.json", "confusion_matrix.png", "training_log.txt"]
+      },
+      "expected_duration_min": 95,
+      "missing_dependencies": [
+        "agent_results/agent-042.json ABSENT - final mechanism choice (sampler vs loss, ENS vs inverse-frequency, arms/ablations) unconfirmed",
+        "class_weights.json requires recompute on TRAIN_CLEAN_v2 (2584 imgs) or documented acceptance of pre-clean weights"
+      ],
+      "rationale": "Isolates the class-imbalance lever against the EXP-002 control. ENS is the provisional scheme per agent-027 (max imbalance ratio ~4.4x post-clean: ringworm 736 vs Hypersensitivity 168), pending agent-042 confirmation."
+    },
+    {
+      "id": "EXP-004",
+      "name": "improved_augmentation",
+      "status": "blocked_missing_dependency",
+      "type": "training",
+      "depends_on": ["EXP-002"],
+      "model": {
+        "architecture": "yolov8n-cls",
+        "pretrained": "yolov8n-cls.pt (ImageNet weights)"
+      },
+      "hyperparameters": {
+        "seed": 42,
+        "epochs": 3,
+        "patience": null,
+        "imgsz": 128,
+        "batch": 32,
+        "optimizer": "auto (ultralytics default)",
+        "lr0": "default (0.01)",
+        "class_weighting": "none (isolate augmentation lever vs EXP-002)",
+        "augmentation": "TBD - NOT GUESSED. datasets/augmentation_policy.json is ABSENT and agent_results/agent-043.json (policy owner) is absent. Policy must define per-transform type/strength/probability before this entry is executable."
+      },
+      "dataset": {
+        "split": "TRAIN_CLEAN",
+        "dataset_version": "TRAIN_CLEAN_v2",
+        "n_images": 2584,
+        "aggregate_sha256": "7e302be58cbd1fedb4c625397596fba09d53d75520ddabfd55e95d74199e1aa0",
+        "selection_split": "VALIDATION"
+      },
+      "outputs": {
+        "dir": "experiments/EXP-004/",
+        "artifacts": ["weights/best.pt", "weights/last.pt", "results.csv", "val_metrics.json", "confusion_matrix.png", "training_log.txt"]
+      },
+      "expected_duration_min": null,
+      "expected_duration_note": "Cannot estimate until augmentation policy is fixed (heavy transforms change CPU epoch cost).",
+      "missing_dependencies": [
+        "datasets/augmentation_policy.json ABSENT",
+        "agent_results/agent-043.json ABSENT (augmentation policy owner)"
+      ],
+      "rationale": "Phase-1 showed collapse under quality loss; a principled augmentation policy (blur/noise/downscale robustness + label-noise-aware regularization) is the candidate fix. Exact transforms must come from the policy file, not from this matrix."
+    },
+    {
+      "id": "EXP-005",
+      "name": "higher_resolution",
+      "status": "blocked_missing_dependency",
+      "type": "training",
+      "depends_on": ["EXP-002"],
+      "model": {
+        "architecture": "yolov8n-cls",
+        "pretrained": "yolov8n-cls.pt (ImageNet weights)"
+      },
+      "hyperparameters": {
+        "seed": 42,
+        "epochs": 3,
+        "patience": null,
+        "imgsz": "TBD - candidate values (e.g. 224 or 256) must come from agent-040 resolution/timing analysis; NOT GUESSED here",
+        "batch": "TBD - set by agent-040 (CPU memory/time tradeoff at higher res)",
+        "optimizer": "auto (ultralytics default)",
+        "lr0": "default (0.01)",
+        "augmentation": "identical to EXP-002 (ultralytics classification defaults)",
+        "class_weighting": "none"
+      },
+      "dataset": {
+        "split": "TRAIN_CLEAN",
+        "dataset_version": "TRAIN_CLEAN_v2",
+        "n_images": 2584,
+        "aggregate_sha256": "7e302be58cbd1fedb4c625397596fba09d53d75520ddabfd55e95d74199e1aa0",
+        "selection_split": "VALIDATION"
+      },
+      "outputs": {
+        "dir": "experiments/EXP-005/",
+        "artifacts": ["weights/best.pt", "weights/last.pt", "results.csv", "val_metrics.json", "confusion_matrix.png", "training_log.txt"]
+      },
+      "expected_duration_min": null,
+      "expected_duration_note": "CPU epoch time scales ~quadratically with imgsz; estimate pending agent-040 (and agent-044 timing probe) numbers.",
+      "missing_dependencies": [
+        "agent_results/agent-040.json ABSENT (higher-res recommendation)",
+        "agent_results/agent-044.json ABSENT (timing probe - informs CPU duration estimate)"
+      ],
+      "rationale": "Weak demodicosis/ringworm discrimination may be resolution-limited at imgsz 128 (fine texture cues). Resolution arm isolates that lever."
+    },
+    {
+      "id": "EXP-006",
+      "name": "architecture_change",
+      "status": "blocked_missing_dependency",
+      "type": "training",
+      "depends_on": ["EXP-002"],
+      "model": {
+        "architecture": "TBD - candidate backbone(s) must come from agent-041 architecture analysis; NOT GUESSED here",
+        "pretrained": "TBD (per agent-041)"
+      },
+      "hyperparameters": {
+        "seed": 42,
+        "epochs": 3,
+        "patience": null,
+        "imgsz": 128,
+        "batch": 32,
+        "optimizer": "auto (ultralytics default)",
+        "lr0": "default (0.01)",
+        "augmentation": "identical to EXP-002 (ultralytics classification defaults)",
+        "class_weighting": "none"
+      },
+      "dataset": {
+        "split": "TRAIN_CLEAN",
+        "dataset_version": "TRAIN_CLEAN_v2",
+        "n_images": 2584,
+        "aggregate_sha256": "7e302be58cbd1fedb4c625397596fba09d53d75520ddabfd55e95d74199e1aa0",
+        "selection_split": "VALIDATION"
+      },
+      "outputs": {
+        "dir": "experiments/EXP-006/",
+        "artifacts": ["weights/best.pt", "weights/last.pt", "results.csv", "val_metrics.json", "confusion_matrix.png", "training_log.txt"]
+      },
+      "expected_duration_min": null,
+      "expected_duration_note": "Depends on chosen backbone size; pending agent-041 (and agent-044 probe if a non-yolov8n backbone is probed).",
+      "missing_dependencies": [
+        "agent_results/agent-041.json ABSENT (architecture recommendation)"
+      ],
+      "rationale": "Tests whether yolov8n-cls capacity/inductive bias is the limiting factor, holding data, resolution, and augmentation at EXP-002 settings."
+    },
+    {
+      "id": "EXP-007",
+      "name": "composed_best_recipe",
+      "status": "deferred",
+      "type": "composition",
+      "depends_on": ["EXP-002", "EXP-003", "EXP-004", "EXP-005", "EXP-006"],
+      "definition": "MARKED: composed post-hoc from EXP-002..006 VALIDATION results by orchestrator. This matrix intentionally fixes NO hyperparameters for EXP-007; the orchestrator selects the winning levers (imbalance mechanism, augmentation policy, resolution, architecture) strictly by VALIDATION metrics and records the composition decision in experiments/registry.json before any EXP-007 run.",
+      "hyperparameters": null,
+      "dataset": {
+        "split": "TRAIN_CLEAN",
+        "dataset_version": "TRAIN_CLEAN_v2 (or successor, recorded at composition time)",
+        "aggregate_sha256": "7e302be58cbd1fedb4c625397596fba09d53d75520ddabfd55e95d74199e1aa0",
+        "selection_split": "VALIDATION"
+      },
+      "outputs": {
+        "dir": "experiments/EXP-007/",
+        "artifacts": ["composition_decision.json", "weights/best.pt", "val_metrics.json"]
+      },
+      "expected_duration_min": null,
+      "constraints": [
+        "Composition decision must cite per-EXP VALIDATION metrics only.",
+        "CALIBRATION used only afterward for threshold/temperature fitting.",
+        "FINAL_HOLDOUT_A/B remain untouched."
+      ]
+    }
+  ],
+  "missing_dependencies_summary": [
+    "agent_results/agent-039.json ABSENT (Team E input; specific dependency unclear without file)",
+    "agent_results/agent-040.json ABSENT - blocks EXP-005",
+    "agent_results/agent-041.json ABSENT - blocks EXP-006",
+    "agent_results/agent-042.json ABSENT - blocks EXP-003 finalization",
+    "agent_results/agent-043.json ABSENT + datasets/augmentation_policy.json ABSENT - blocks EXP-004",
+    "agent_results/agent-044.json ABSENT - timing probe, informs duration estimates for EXP-005/006",
+    "agent_results/agent-045.json ABSENT (Team E input; specific dependency unclear without file)",
+    "datasets/class_weights.json is stale w.r.t. TRAIN_CLEAN_v2 (computed on pre-clean N=3022) - recompute needed for EXP-003"
+  ]
+}

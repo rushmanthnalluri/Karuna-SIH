@@ -1,0 +1,130 @@
+{
+ "experiment_id": "EXP-006",
+ "seed": 42,
+ "started_utc": "2026-08-25T10:29:57Z",
+ "data": "datasets/train_clean",
+ "base_model": "yolov8s-cls.pt",
+ "hyperparameters": {
+  "epochs": 3,
+  "imgsz": 128,
+  "batch": 32,
+  "workers": 2,
+  "seed": 42,
+  "deterministic": true,
+  "optimizer": "AdamW",
+  "lr0": 0.001,
+  "lrf": 0.01,
+  "weight_decay": 0.0005,
+  "dropout": 0.1,
+  "patience": 30,
+  "warmup_epochs": 3,
+  "verbose": false
+ },
+ "mode": "train",
+ "checkpoint": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\experiments\\EXP-006\\train\\weights\\best.pt",
+ "checkpoint_sha256": "148838d940666ae94ac1a49a883b0b168d6db3ad9539740dd1f9299055dfb856",
+ "results_csv": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\experiments\\EXP-006\\train\\results.csv",
+ "training_duration_s": 3849.6,
+ "eval_tag": "VALIDATION",
+ "n_val": 428,
+ "val_top1": 0.8388,
+ "val_macroF1": 0.7923,
+ "per_class": {
+  "Dermatitis": {
+   "precision": 0.8831,
+   "recall": 0.7816,
+   "f1": 0.8293,
+   "support": 87
+  },
+  "Fungal_infections": {
+   "precision": 0.8077,
+   "recall": 0.4375,
+   "f1": 0.5676,
+   "support": 48
+  },
+  "Healthy": {
+   "precision": 0.8158,
+   "recall": 0.8986,
+   "f1": 0.8552,
+   "support": 69
+  },
+  "Hypersensitivity": {
+   "precision": 0.6897,
+   "recall": 0.6452,
+   "f1": 0.6667,
+   "support": 31
+  },
+  "demodicosis": {
+   "precision": 0.9457,
+   "recall": 1.0,
+   "f1": 0.9721,
+   "support": 87
+  },
+  "ringworm": {
+   "precision": 0.7891,
+   "recall": 0.9528,
+   "f1": 0.8632,
+   "support": 106
+  }
+ },
+ "confusion_matrix": {
+  "labels": [
+   "Dermatitis",
+   "Fungal_infections",
+   "Healthy",
+   "Hypersensitivity",
+   "demodicosis",
+   "ringworm"
+  ],
+  "matrix": [
+   [
+    68,
+    1,
+    2,
+    3,
+    0,
+    13
+   ],
+   [
+    3,
+    21,
+    11,
+    2,
+    4,
+    7
+   ],
+   [
+    0,
+    2,
+    62,
+    4,
+    1,
+    0
+   ],
+   [
+    1,
+    2,
+    1,
+    20,
+    0,
+    7
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    87,
+    0
+   ],
+   [
+    5,
+    0,
+    0,
+    0,
+    0,
+    101
+   ]
+  ]
+ }
+}

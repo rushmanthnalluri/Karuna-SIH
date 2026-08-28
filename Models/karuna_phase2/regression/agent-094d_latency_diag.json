@@ -1,0 +1,30 @@
+{
+ "n_gate_passed": 10,
+ "forward_fires_per_endpoint_request": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "dedup_confirmed_single_forward": true,
+ "endpoint_ms": {
+  "p50": 78.9,
+  "mean": 74.9,
+  "min": 57.5,
+  "max": 82.6
+ },
+ "offline_raw_forward_ms": {
+  "p50": 21.5,
+  "agent087_ref_p50": 22.35
+ },
+ "offline_gate_evaluate_ms": {
+  "p50": 65.4,
+  "agent087_ref_p50": 31.35
+ }
+}

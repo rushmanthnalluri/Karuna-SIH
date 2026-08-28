@@ -1,0 +1,52 @@
+{
+  "agent_id": "agent-058",
+  "objective": "Readiness criteria bookkeeping: consolidate every readiness condition from FINAL_PHASE2_REPORT.md section 1.3 (5 conditions) and mission section 26 (5 items) with status DONE/PARTIAL/NOT DONE/NOT APPLICABLE and evidence links, driving the final verdict.",
+  "inputs": [
+    "karuna_phase2/FINAL_PHASE2_REPORT.md section 1.3",
+    "karuna_phase3/red_team_v3/safety_gate_report.json",
+    "karuna_phase3/red_team_v3/residual_forensics.json (via safety_gate_report consolidation)",
+    "karuna_phase3/deployment/deployment_hash_manifest.md",
+    "karuna_phase3/experiments/EXP-E-s7/record.json, EXP-E-s123/record.json, selection_decision.json, reproducibility_v3.json",
+    "karuna_phase3/agent_results/agent-038.json, agent-039.json, agent-045_audit.json (referenced)",
+    "karuna_phase3/curation/vet_review_queue.json, curation/curation_pipeline.md",
+    "karuna_phase3/datasets/train_curated_v3_manifest.json, exp_c_train_manifest.json",
+    "karuna_phase3/models/candidates/MODEL_CARD_v3.json",
+    "karuna_phase3/validation/temperature_ece_agent044.json"
+  ],
+  "changes": [
+    "Created validation/readiness_criteria.json and validation/readiness_criteria.md. No evaluation run, no sealed data read by this agent, no model/gate/threshold/config modifications — bookkeeping consolidation only."
+  ],
+  "artifacts": [
+    "validation/readiness_criteria.json",
+    "validation/readiness_criteria.md",
+    "agent_results/agent-058.json"
+  ],
+  "metrics": {
+    "phase2_s1_3_done": 2,
+    "phase2_s1_3_partial": 1,
+    "phase2_s1_3_not_done": 2,
+    "mission_s26_done": 2,
+    "mission_s26_not_done": 3,
+    "residual_fa_bound_pct": 2.0,
+    "residual_fa_corpus_strict": "8/263 = 3.0% (NOT MET)",
+    "residual_fa_corpus_roster": "13/263 = 4.9%",
+    "residual_fa_panel": "8/27 = 29.6% (cal>=0.80)",
+    "residual_fa_legacy": "~3/33 confident",
+    "vet_queue_pending": "155/155",
+    "multi_seed_panel_fa": "9/9/11 (seeds 42/7/123)",
+    "multi_seed_id_top1": "0.785/0.7687/0.750",
+    "overall_readiness": "NOT READY FOR VALIDATED TESTING"
+  },
+  "seed": 42,
+  "dataset_version": "FINAL_HOLDOUT_A/B (sealed)",
+  "model_version": "skin_classifier_v3 EXP-E (deployed)",
+  "evaluation_version": "p3_final_v1",
+  "risks": [
+    "Residual false-accept bound NOT MET (best 3.0% vs <=2%); safety_gate_report hard_gate verdict FAIL; agent-051 shows 13/19 residuals irreducible at gate level — training-side fix required.",
+    "Veterinary oversight absent: bound's pre-registered panel must be vet-adjudicated and currently is not; 155 label flags and HOLDOUT_A ground truth unadjudicated.",
+    "Calibration-set condition of P2-1.3.5 unmet (n=432 refit vs phase-2 n=216); gate threshold stability across seeds not demonstrated."
+  ],
+  "conclusion": "All 10 readiness items booked with evidence. Verdict: NOT READY FOR VALIDATED TESTING — scope contraction (DONE) and gate-enforced escalation (DONE) hold; statistical robustness PARTIAL (multi-seed DONE, larger calibration set NOT DONE); residual false-accept bound NOT MET and veterinary oversight NOT DONE. Mission section 26: Healthy-class curation and multi-seed DONE; Fungal data, vet adjudication, external clinical validation NOT DONE. Deployment posture unchanged: triage support with mandatory escalation, never autonomous diagnosis.",
+  "status": "completed",
+  "timestamp": "2026-08-28T14:46:57Z"
+}

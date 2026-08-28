@@ -1,0 +1,202 @@
+{
+  "report": "karuna-quality-gate-report",
+  "version": "1.0.0",
+  "built_by": "agent-074 (Team H consolidation, Wave 3b)",
+  "timestamp_utc": "2026-08-25T13:57:44Z",
+  "status": "final",
+  "sources": {
+    "agent-069": "quality_gate/quality_metrics.py implementation (assess API)",
+    "agent-070": "quality_gate/fit_thresholds.py, id_quality_stats.json, thresholds.json (n=3016 fit)",
+    "agent-071": "synthetic degradation validation (200 stratified CALIBRATION images x 17 degradations, seed 42)",
+    "agent-072": "quality_gate/gate_logic_spec.json (verdict logic, response contract, soft-warning tier)",
+    "artifacts": [
+      "quality_gate/quality_metrics.py",
+      "quality_gate/fit_thresholds.py",
+      "quality_gate/id_quality_stats.json",
+      "quality_gate/thresholds.json",
+      "quality_gate/gate_logic_spec.json",
+      "quality_gate/degradation_grid.png"
+    ]
+  },
+  "metrics_implemented": {
+    "module": "quality_gate/quality_metrics.py",
+    "dependencies": "stdlib + numpy + cv2/PIL only; deterministic; CPU",
+    "conventions": "cv2 decode BGR -> grayscale; sharpness = variance of cv2.Laplacian(gray, CV_64F); brightness = grayscale mean [0,255]; min_dimension = min(width_px, height_px); metrics computed on the RAW decoded image BEFORE any model resize/letterbox/normalization",
+    "primary_api": {
+      "resolution_dims(image)": "-> (width, height)",
+      "laplacian_sharpness(image)": "-> float",
+      "brightness_mean(image)": "-> float",
+      "contrast_std(image)": "-> float",
+      "assess(image)": "-> dict {width, height, pixels, min_dim, max_dim, aspect_ratio, laplacian_var, brightness, contrast_std, ok, error}; ok=False (metrics None) on undecodable input so the gate fails safe on corrupt images"
+    },
+    "compat_api": "compute_quality_metrics / iter_split_images / compute_split / distribution_stats preserved for fit_thresholds.py; cross-API consistency asserted (compute_quality_metrics()['sharpness'] == laplacian_sharpness())",
+    "inputs": "filesystem path, PIL.Image (any mode), numpy arrays (H,W,3 / H,W / H,W,4; uint8 or float [0,255])",
+    "determinism": "repeated assess() on same files returns identical dicts; demo sampling random.Random(42)"
+  },
+  "id_distributions": {
+    "fit_sample": "TRAIN_CLEAN (2584) + CALIBRATION (432) pooled ID, n=3016, 0 decode failures",
+    "pooled_n3016": {
+      "laplacian_var": {"min": 1.1111, "p01": 3.2163, "p05": 38.6977, "median": 179.2978, "p95": 1077.1263, "p99": 2533.9161, "max": 7471.7816},
+      "brightness": {"min": 8.6488, "p01": 29.4159, "p05": 66.4818, "median": 125.9488, "p95": 174.9579, "p99": 196.9681, "max": 229.9779},
+      "min_dimension": {"constant": 640, "std": 0.0, "note": "every ID image exactly 640x640 (publisher pre-resized); resolution rule is an input-contract check, not a fitted quantile"}
+    },
+    "train_clean_n2584": {
+      "laplacian_var": {"p01": 3.3144, "median": 176.6785, "p99": 2532.1842},
+      "brightness": {"p01": 30.5569, "p99": 196.9624},
+      "min_dimension": "all 640x640"
+    },
+    "calibration_n432": {
+      "laplacian_var": {"p01": 3.1531, "median": 196.8283, "p99": 2573.4324},
+      "brightness": {"p01": 18.8450, "p99": 197.0487},
+      "min_dimension": "all 640x640"
+    },
+    "distribution_notes": [
+      "laplacian_var is heavy-tailed (max 7472 vs median ~177): percentile-based thresholds are more robust than mean/std cutoffs",
+      "min_dimension is degenerate on ID data (constant 640); native pre-resize resolution is unobservable"
+    ]
+  },
+  "threshold_candidates": {
+    "fit_rule": "conservative: smallest threshold rejecting >= target fraction of pooled ID (n=3016)",
+    "sharpness_low": {
+      "direction": "reject if <= threshold",
+      "1%": {"threshold": 3.2154, "achieved_frr": 0.010279, "n_rejected": 31},
+      "5%": {"threshold": 38.5880, "achieved_frr": 0.050066, "n_rejected": 151}
+    },
+    "brightness_low": {
+      "direction": "reject if <= threshold",
+      "1%": {"threshold": 29.3990, "achieved_frr": 0.010279, "n_rejected": 31},
+      "5%": {"threshold": 66.4041, "achieved_frr": 0.050066, "n_rejected": 151}
+    },
+    "brightness_high": {
+      "direction": "reject if >= threshold",
+      "1%": {"threshold": 196.9694, "achieved_frr": 0.010279, "n_rejected": 31},
+      "5%": {"threshold": 175.0193, "achieved_frr": 0.050066, "n_rejected": 151}
+    },
+    "min_dimension": {
+      "direction": "reject if < threshold",
+      "threshold": 640.0, "achieved_frr": 0.0,
+      "note": "constant on all ID images; policy bound, not empirical quantile"
+    },
+    "union_caveat": "thresholds are marginal (per-metric); joint rejection rate exceeds each individual FRR (union bound ~4x at the 1% level if all four rules active)"
+  },
+  "degradation_validation": {
+    "method": "200 stratified CALIBRATION images (seed 42; allocation Dermatitis 41, Fungal 23, Healthy 32, Hypersensitivity 15, demodicosis 40, ringworm 49), 17 deterministic degradations, rejection rate per transform/severity under agent-070 gates with agent-072 logic; outputs re-upscaled to 640 so resolution loss is detected via sharpness",
+    "clean_frr_on_sample": {"1%_target": 0.0100, "5%_target": 0.0900},
+    "rejection_by_severity": {
+      "blur": {
+        "severities": ["k3", "k5", "k9", "k15"],
+        "reject_rate_1pct_target": [0.015, 0.035, 0.080, 0.650],
+        "reject_rate_5pct_target": [0.420, 0.775, 1.000, 1.000],
+        "first_over_50pct": {"1pct": "k15", "5pct": "k5"}
+      },
+      "downscale_upscale": {
+        "severities": ["s128", "s64", "s32", "s16"],
+        "reject_rate_1pct_target": [0.055, 0.955, 1.000, 1.000],
+        "reject_rate_5pct_target": [1.000, 1.000, 1.000, 1.000],
+        "first_over_50pct": {"1pct": "s64", "5pct": "s128"}
+      },
+      "darken": {
+        "severities": ["x0.6", "x0.4", "x0.25"],
+        "reject_rate_1pct_target": [0.005, 0.035, 0.435],
+        "reject_rate_5pct_target": [0.430, 0.985, 1.000],
+        "first_over_50pct": {"1pct": null, "5pct": "x0.4"}
+      },
+      "brighten": {
+        "severities": ["g1.5", "g2.0", "g2.5"],
+        "reject_rate_1pct_target": [0.030, 0.085, 0.215],
+        "reject_rate_5pct_target": [0.205, 0.405, 0.620],
+        "first_over_50pct": {"1pct": null, "5pct": "g2.5"}
+      },
+      "jpeg": {
+        "severities": ["q40", "q20", "q10"],
+        "reject_rate_1pct_target": [0.010, 0.010, 0.010],
+        "reject_rate_5pct_target": [0.090, 0.090, 0.085],
+        "first_over_50pct": {"1pct": null, "5pct": null},
+        "note": "sharpness/brightness gates are largely insensitive to compression artifacts; blockiness can even RAISE Laplacian variance"
+      }
+    },
+    "phase1_collapse_response_requirement": {
+      "requirement": ">= 0.9 rejection for downscale-s32 and blur-k15",
+      "1pct_target": {"downscale_s32": 1.000, "blur_k15": 0.650, "pass": false},
+      "5pct_target": {"downscale_s32": 1.000, "blur_k15": 1.000, "pass": true}
+    },
+    "sharpness_operating_point_sensitivity_cal_only": [
+      {"point": "p01 (3.15)", "clean_frr": 0.01, "blur_k15": 0.615, "downscale_s32": 1.000},
+      {"point": "p02 (7.79)", "clean_frr": 0.01, "blur_k15": 0.955, "downscale_s32": 1.000},
+      {"point": "p05 (37.01)", "clean_frr": 0.05, "blur_k15": 1.000, "downscale_s32": 1.000},
+      {"point": "p10 (69.78)", "clean_frr": 0.09, "blur_k15": 1.000, "downscale_s32": 1.000}
+    ],
+    "evidence": "quality_gate/degradation_grid.png; agent_results/agent-071.json"
+  },
+  "production_thresholds": {
+    "status": "ORCHESTRATOR-ADJUDICATED",
+    "values": {
+      "sharpness_laplacian_var_min": {"value": 38.59, "basis": "5% FRR candidate (achieved 5.007% on pooled ID)"},
+      "brightness_mean_range": {"value": [29.40, 196.97], "basis": "1% tail candidates (low 29.3990, high 196.9694; achieved 1.028% each)"},
+      "min_dim_px": {"value": 224, "basis": "fixed floor (yolov8n-cls input size); ID data is uniformly 640x640 so no empirical quantile exists"}
+    },
+    "rationale": [
+      "Catches all phase-1 collapse conditions: with sharpness at the 5% operating point, downscale-32 and downscale-64 reject at 100%, and blur k9/k15 reject at 100% (k5 at 77.5%); the 1% sharpness gate (3.22) FAILS the collapse requirement (blur k15 -> 0.650) because the clean ID set itself contains lap-var as low as 1.1.",
+      "Brightness stays at the tight 1% tails [29.40, 196.97]: darken x0.25 still rejects 43.5% via the low tail (exposure shifts preserve usable info at mid severity, an accepted policy), and the union clean FRR stays bounded.",
+      "Union clean false-reject rate ~7% (5.01% sharpness + ~2 x 1.03% brightness tails, minus overlap) is accepted as a safety-first tradeoff: quality rejection is recoverable (user retakes the photo), a collapsed prediction is not.",
+      "min_dim floor fixed at 224 rather than the degenerate 640 fit: the publisher pre-resized all ID data to 640x640, so 640 would reject nothing internally and is unvalidatable; 224 guards real-world uploads below classifier input size while matching gate_logic_spec.json.",
+      "JPEG blind spot documented: compression artifacts are largely invisible to sharpness/brightness gates (rejection <= ~9% at q10); a blockiness metric is recommended if compressed captures must be screened."
+    ],
+    "gate_logic": {
+      "reject_if_any": [
+        "min_dim < 224 -> RESOLUTION_TOO_LOW",
+        "sharpness <= 38.59 -> IMAGE_TOO_BLURRY",
+        "brightness <= 29.40 -> IMAGE_TOO_DARK",
+        "brightness >= 196.97 -> IMAGE_TOO_BRIGHT",
+        "undecodable image -> IMAGE_UNREADABLE"
+      ],
+      "boundary_semantics": "strict inequalities; a value exactly equal to a threshold passes the reject rule but falls inside the soft-warning zone",
+      "all_rules_evaluated": "no short-circuit; reasons[] lists all fired check ids in fixed order RESOLUTION_TOO_LOW, IMAGE_TOO_BLURRY, IMAGE_TOO_DARK, IMAGE_TOO_BRIGHT"
+    }
+  },
+  "response_contract": {
+    "rejected_response": {
+      "http_status": 422,
+      "body": {
+        "status": "rejected",
+        "reason": "LOW_IMAGE_QUALITY",
+        "details": {
+          "failed_checks": ["<check id>", "..."],
+          "metrics": {"min_dim_px": "<int>", "sharpness_laplacian_var": "<float, 1 decimal>", "brightness_mean": "<float, 1 decimal>"},
+          "thresholds": {"min_dim_px": 224, "sharpness_laplacian_var_min": 38.59, "brightness_mean_range": [29.40, 196.97]}
+        },
+        "message": "<invites a better photo; one concrete tip matched to the FIRST failed check; never names/hints at any disease, condition, or severity; quality rejection is never a diagnosis>"
+      }
+    },
+    "soft_warning_tier": {
+      "description": "Image passes but lies within 20% of a reject threshold (pass side); processed normally, warnings annotate under a 'quality' key; never blocks inference, never alters model output",
+      "warning_rules": [
+        "WARN_NEAR_RESOLUTION_LIMIT: min_dim < 224 * 1.20 (268.8)",
+        "WARN_NEAR_BLUR_LIMIT: sharpness < 38.59 * 1.20 (46.31)",
+        "WARN_NEAR_DARK_LIMIT: brightness < 29.40 * 1.20 (35.28)",
+        "WARN_NEAR_BRIGHT_LIMIT: brightness > 196.97 * 0.80 (157.58)"
+      ],
+      "semantics": "evaluated only when no reject rule fired; a rejected image never carries soft warnings"
+    },
+    "passed_response_annotation": {
+      "quality": {"status": "pass", "warnings": [{"code": "<WARN_*>", "message": "<short user-facing tip>"}], "metrics": {"min_dim_px": "<int>", "sharpness_laplacian_var": "<float>", "brightness_mean": "<float>"}}
+    },
+    "edge_cases": {
+      "undecodable_image": "reject IMAGE_UNREADABLE; metrics omitted; thresholds included",
+      "thresholds_file_missing": "fail closed: HTTP 503, never silently skip quality checks",
+      "alpha_or_cmyk": "converted to 3-channel BGR at decode; never rejected for format",
+      "extreme_aspect_ratio": "not gated; only min_dim matters"
+    },
+    "spec_reference": "quality_gate/gate_logic_spec.json v1.0.0 (normative; numeric values there predate the adjudicated set — the production values above supersede its example numbers)"
+  },
+  "limitations": [
+    "Thresholds are fit on 640px-normalized ID data (Roboflow pipeline); native capture resolution is unobservable and transfer to genuinely different devices is unverified — validate on OOS data before/with deployment.",
+    "Brightness union effects: brightness_low and sharpness_low rejects overlap (dim close-ups are also low-texture), and combining all four rules yields a union FRR (~7% at the production set) above each marginal rate.",
+    "No per-class FRR audit yet: at 5% FRR, sharpness rejects skew toward Hypersensitivity/ringworm/Fungal (blurriest classes) and brightness_high rejects skew toward Healthy/Fungal — a per-class audit is advisable before deployment.",
+    "JPEG blind spot: q10 rejection only ~8.5-9%; a blockiness metric is recommended if compressed captures must be screened.",
+    "Laplacian variance conflates blur with low texture; sharpness rejects may occasionally hit low-texture but usable photos.",
+    "Darken/brighten mid-severities mostly pass the 1% brightness tails; whether that tolerance is desired is a policy decision.",
+    "Degradation validation is synthetic and deterministic; real-world capture degradation may differ.",
+    "Degradation curves were measured per-target (all gates at 1% or all at 5%); the adjudicated production mix (sharpness 5% + brightness 1% + min_dim 224) was not re-run as a combined gate — expected behavior interpolates: blur/downscale follow the 5% sharpness curve, darken/brighten follow the 1% brightness curves."
+  ]
+}

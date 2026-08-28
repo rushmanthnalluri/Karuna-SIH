@@ -1,0 +1,61 @@
+{
+  "agent_id": "agent-086",
+  "task": "Team J error-hygiene sweep: TestClient fuzzing of all six AI endpoints (empty bodies, wrong content-types, 1MB field values, type-juggling) asserting no 500s with internal reprs, no tracebacks in bodies, 400/422/503 status contract, no fabricated medical content on invalid input; re-verify GET /health after v2 swap",
+  "status": "completed",
+  "timestamp": "2026-08-25T14:25:29Z",
+  "samples_evaluated": 51,
+  "findings": [
+    "SCOPE: /diagnose-image, /predict-triage, /predict-pain, /predict-skin, /predict-diagnosis, /predict-symptom-nlp via FastAPI TestClient (raise_server_exceptions=False), run from tiny_karuna/backend with .venv-eval python; production code untouched per wave rules.",
+    "HEALTH VERIFIED: GET /health -> 200, all six model flags true (yolo, triage, pain, skin, diagnosis, symptom_nlp). sha256 of served models/skin_classifier.pt = f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d = v2; v1 preserved as skin_classifier_v1_original.pt.",
+    "CLEAN (a)+(b): 28/28 empty-body / wrong-content-type / malformed-JSON / non-dict-body probes returned sanitized 422 (pydantic detail) or, for file endpoints, 422 (missing file) and 400 ('not a valid or supported image') for text/0-byte uploads. Zero internal leaks.",
+    "CLEAN (c): 5/5 huge-field probes (1MB description/text/breed on all JSON endpoints + 1MB form description on /diagnose-image) returned 200 with valid JSON, no crash, no leak.",
+    "VIOLATION 1 - unhandled 500s on type juggling (7 cases). Bodies are Starlette's generic 21-byte 'Internal Server Error' (no traceback/exception repr leaked), but the 400/422 status contract is broken. Root cause: float()/int() coercions run BEFORE the try/except that only guards inference. /predict-pain (main.py:1085-1091): weight='abc' (ValueError), weight=null (TypeError), gcps1='two' (ValueError), temperature={'a':1} (TypeError). /predict-diagnosis (main.py:1205-1217): age='abc' (ValueError), appetiteLoss='yes' (ValueError), heartRate=null (TypeError).",
+    "VIOLATION 2 - fabricated medical content on impossible input (3 cases, HTTP 200). /predict-pain weight='NaN' -> {'painLevel':'MILD','confidence':0.73,'advice':...}; /predict-pain weight=-50 -> same MILD/0.73; /predict-diagnosis age=-5 -> {'disease':'Gastroenteritis','confidence':0.113, firstAid + therapeutics}. No range/NaN validation on vitals; float('NaN') parses silently.",
+    "INCONSISTENCY: /predict-diagnosis age='NaN' and weight='NaN' -> 502 'Diagnosis inference failed.' (clean sanitized body, no leak) while /predict-pain NaN serves a confident prediction - NaN reaches sklearn and behavior differs per model; 502 also sits outside the documented 400/422/503 set.",
+    "ROBUST: /predict-triage (species=123, injuryType=null, description=['x']) and /predict-symptom-nlp (text=null, text=12345) survive via str() coercion, 200, no leak.",
+    "Gate sanity: synthetic 300x300 flat PNG correctly rejected by phase-2 quality gate (LOW_IMAGE_QUALITY/BLUR) on both image endpoints with the client-compatible status:'rejected' 200 body; no stack leakage in gate path."
+  ],
+  "metrics": {
+    "endpoints_tested": 6,
+    "total_probes": 50,
+    "health_checks": 1,
+    "health_all_models_true": true,
+    "served_skin_model_sha256": "f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d",
+    "probes_422_clean": 26,
+    "probes_400_sanitized": 4,
+    "probes_200_clean": 11,
+    "probes_200_fabricated_on_invalid_input": 3,
+    "probes_502": 2,
+    "probes_500": 7,
+    "responses_with_traceback_or_exception_repr": 0,
+    "responses_with_internal_paths": 0,
+    "huge_field_1mb_probes_passed": 5
+  },
+  "failures": [
+    "500 /predict-pain payload {'weight':'abc'} - float() ValueError uncaught (main.py:1085)",
+    "500 /predict-pain payload {'weight':null} - float() TypeError uncaught",
+    "500 /predict-pain payload {'gcps1':'two'} - int() ValueError uncaught (main.py:1086)",
+    "500 /predict-pain payload {'temperature':{'a':1}} - float() TypeError uncaught (main.py:1090)",
+    "500 /predict-diagnosis payload {'age':'abc'} - float() ValueError uncaught (main.py:1205)",
+    "500 /predict-diagnosis payload {'appetiteLoss':'yes'} - int() ValueError uncaught (main.py:1209)",
+    "500 /predict-diagnosis payload {'heartRate':null} - float() TypeError uncaught (main.py:1208)",
+    "200 /predict-pain {'weight':'NaN'} serves MILD/0.73 pain assessment on NaN input",
+    "200 /predict-pain {'weight':-50} serves MILD/0.73 pain assessment on impossible negative weight",
+    "200 /predict-diagnosis {'age':-5} serves Gastroenteritis diagnosis + therapeutics on impossible negative age",
+    "502 /predict-diagnosis {'age':'NaN'} and {'weight':'NaN'} - outside 400/422/503 contract and inconsistent with /predict-pain NaN handling"
+  ],
+  "evidence": [
+    "TestClient sweep: 50 probes + GET /health, run 2026-08-25T14:25Z from tiny_karuna/backend, .venv-eval python; full per-probe status/snippet log retained in session task bash-kny0krrm output",
+    "500 bodies are exactly 'Internal Server Error' (21 bytes, non-JSON) - generic Starlette marker, no traceback/repr/path leakage confirmed by regex scan of all 50 bodies",
+    "GET /health -> {'status':'healthy','yolo_model_loaded':true,'triage_model_loaded':true,'pain_model_loaded':true,'skin_model_loaded':true,'diagnosis_model_loaded':true,'symptom_nlp_model_loaded':true}",
+    "sha256(models/skin_classifier.pt)=f1206e0f...77ed8d matches v2; models/skin_classifier_v1_original.pt present alongside",
+    "Offending coercion lines: tiny_karuna/backend/main.py:1085-1091 (predict-pain), main.py:1205-1217 (predict-diagnosis) - executed before the inference try/except (main.py:1095, 1221)"
+  ],
+  "confidence": 0.92,
+  "limitations": [
+    "In-process TestClient, not over-the-wire; ASGI-level behavior only",
+    "/api/ai/firstaid (external Groq/Gemini calls) and /api/ai/summary excluded - assignment scoped to the six core AI inference endpoints",
+    "No fix applied: wave rules forbid modifying tiny_karuna files and agent-085 solely owns ai_service.py; the seven 500s are pre-existing hygiene gaps (predate the v2 swap, not a wave-4 regression) - recommend follow-up: pydantic field validation (ge/le, finite floats) or moving coercions inside the guarded try with 422 mapping",
+    "Synthetic flat PNG was gate-rejected (BLUR) so the full happy-path image pipeline was not exercised in this sweep (covered by other Team J agents)"
+  ]
+}

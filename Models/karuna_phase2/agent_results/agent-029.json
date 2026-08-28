@@ -1,0 +1,53 @@
+{
+  "agent_id": "agent-029",
+  "task": "Team C - Species/domain coverage: verify TRAIN classes are dog-only via seeded visual sampling; analyze multi-species domain gap vs legacy holdout and production scope",
+  "status": "completed",
+  "timestamp": "2026-08-25T07:21:30Z",
+  "samples_evaluated": 60,
+  "findings": [
+    "Sampling: 10 TRAIN images per class x 6 classes = 60 images, random.Random(42) over manifest_seed.json TRAIN entries; every sampled image visually inspected via ReadMediaFile.",
+    "Species check: 0 confirmed non-dog images in 60. ~48/60 unambiguously dogs (full/partial animal visible: labradors, beagle, chihuahua, dachshund, puppies, paws, muzzles). ~11/60 are extreme skin/fur close-ups where species cannot be visually confirmed but are dog-consistent (coat type, clinical context). 1/60 ambiguous (train/Hypersensitivity/Hypersensitivity_image_4_jpg.rf.52cf838b50f24be6b9356584c3512309.jpg: gray-furred face close-up with periocular alopecia, cannot rule out cat). No cats, cows, buffalo, pigs, or sheep identified in any class.",
+    "Estimated species mix: >=95-98% dog across all 6 TRAIN classes; consistent with Kaggle dataset title 'Dog's skin diseases'. Dataset carries no species label field, so '100% dog' cannot be proven from metadata - it rests on this visual audit and provenance.",
+    "Per-class: Dermatitis 10/10 dog (2 images are web screenshots with burned-in text 'most common cause for itching is fleas and manges'). Fungal_infections 10/10 dog/dog-consistent (1 anomalous solid-green Wood's-lamp-like image pic25; 1 heavy tick-infestation image pic57 - ectoparasites, not fungal; flagged for Team B). Healthy 8/10 clearly dog + 2 fur-only close-ups; 1 severe anomaly: train/Healthy/pic19_jpg.rf.1b33cc506aada56b69d650d45ffa4dcc.jpg is a solid red frame with no animal visible (flagged for Teams A/B). Hypersensitivity 9/10 dog + 1 ambiguous; note 17_jpg appears twice with different .rf. augmentation hashes (same black-dog source photo - duplicate/near-duplicate, flagged for Team A). demodicosis 10/10 dog-consistent close-ups. ringworm 10/10 dog.",
+    "Domain gap: TRAIN, VALIDATION, CALIBRATION, and FINAL_HOLDOUT_B all derive from the same dog-only Kaggle dataset -> every in-distribution validation number phase 2 produces is a DOG-ONLY claim.",
+    "FINAL_HOLDOUT_A (KARUNA-LEGACY-OOS-33, frozen) species mix: cat 9, dog 7, cow 5, pig 5, buffalo 4, sheep 3; arms OOD=31 / in_dist=2. Only 2/33 images carry a mappable dog-skin-class label (ringworm x1, demodicosis x1); 31/33 have gt_skin_class=None. Most livestock images depict systemic NON-skin diseases (FMD, mastitis, ketosis, milk fever, parvovirus, distemper, FeLV, FIV, FIP, PRRS, scrapie, bluetongue) - they are OOD in BOTH species and condition. Labels are single-rater, non-veterinarian (label_version 1.0).",
+    "Phase-1 baseline evidence of the gap (karuna-oos-evaluation/metrics.json, read-only reference): on the legacy holdout the original model's in-dist arm top1 = 0/2 (both diseased dogs predicted 'Healthy'), overall diseased-detection rate 69.7% (23/33), false-reassurance rate 30.3% (10/33, mean confidence 0.64) - i.e. confident failure is already documented on multi-species inputs.",
+    "Validated-claims consequence: phase 2 can legitimately claim 'validated for 6-class CANINE skin-disease classification' only. Multi-species (cat/cow/buffalo/pig/sheep) performance is UNPROVEN: the only multi-species evidence is 31 OOD images, 3-9 per species, mostly non-dermatological, with non-vet single-rater labels - insufficient for any per-species accuracy claim. FINAL_HOLDOUT_A supports at most an OOD/abstention-behavior claim (does the system flag rather than confidently misclassify non-dog inputs), never a multi-species disease-accuracy claim.",
+    "Recommendation: any production claim covering non-dog species requires (a) multi-species dermatology data acquisition, (b) per-species evaluation sets with veterinarian labels, (c) an OOD/species gate validated to abstain on out-of-scope species before multi-species deployment is claimed."
+  ],
+  "metrics": {
+    "train_images_sampled": 60,
+    "sample_per_class": 10,
+    "sampling_seed": 42,
+    "confirmed_dog": 48,
+    "dog_consistent_closeup_species_unconfirmable": 11,
+    "ambiguous_possible_cat": 1,
+    "confirmed_non_dog": 0,
+    "estimated_dog_share_pct": [95, 100],
+    "anomalous_images_flagged": 3,
+    "train_class_sizes": {"Dermatitis": 546, "Fungal_infections": 375, "Healthy": 492, "Hypersensitivity": 230, "demodicosis": 588, "ringworm": 791},
+    "holdout_A_species": {"cat": 9, "dog": 7, "cow": 5, "buffalo": 4, "pig": 5, "sheep": 3},
+    "holdout_A_arms": {"OOD": 31, "in_dist": 2},
+    "holdout_A_mappable_skin_labels": 2,
+    "phase1_baseline_legacy_holdout": {"in_dist_top1": 0.0, "diseased_detection_rate": 0.69697, "false_reassurance_rate": 0.30303, "false_reassurance_mean_confidence": 0.640648}
+  },
+  "failures": [],
+  "evidence": [
+    "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/manifest_seed.json (TRAIN pool 3022; seed-42 sample of 60)",
+    "60 visual inspections of train/{Dermatitis,Fungal_infections,Healthy,Hypersensitivity,demodicosis,ringworm}/ images (10 per class, ReadMediaFile, read-only)",
+    "Ambiguous image: train/Hypersensitivity/Hypersensitivity_image_4_jpg.rf.52cf838b50f24be6b9356584c3512309.jpg",
+    "Anomaly (no animal, solid red): train/Healthy/pic19_jpg.rf.1b33cc506aada56b69d650d45ffa4dcc.jpg",
+    "Duplicate source flagged: train/Hypersensitivity/17_jpg.rf.cffad62dd59eeb987c35c259225fdb38.jpg and 17_jpg.rf.63ea6253c6aa480938cc87d0854dfc4d.jpg",
+    "D:/Karuna_Full_Project/Models/karuna_phase2/final_holdout/holdout_manifest.json (KARUNA-LEGACY-OOS-33; species/arm counts computed from rel_path)",
+    "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images/ directory listing (Cats/Dogs/Cows/buffalo/cat/dogs/pig/sheep)",
+    "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/metrics.json (phase-1 baseline OOS performance, read-only reference)"
+  ],
+  "confidence": 0.9,
+  "limitations": [
+    "Species labels do not exist in the dataset metadata; dog-only conclusion rests on a 60-image visual audit (10/class), not an exhaustive review of all 3022 TRAIN images - rare non-dog images below ~5% prevalence could be missed (with 60 samples, 95% upper bound on missed non-dog prevalence ~4.9% assuming random sampling).",
+    "11/60 images are extreme close-ups where species is visually unconfirmable; they are counted as dog-consistent by context, not by direct observation.",
+    "The 1 ambiguous image (possible cat) could not be resolved at available resolution.",
+    "Holdout-A species counts are derived from directory names in rel_path, not from per-image visual verification (holdout is frozen; no label edits made or implied).",
+    "Phase-1 baseline numbers are quoted from karuna-oos-evaluation/metrics.json as read-only reference, not recomputed by this agent."
+  ]
+}

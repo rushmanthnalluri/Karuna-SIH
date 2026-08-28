@@ -1,0 +1,42 @@
+{
+  "agent_id": "agent-023",
+  "objective": "Build Oxford-IIIT Pet dog hard negatives: 150 whole-body dog images (in-species/out-of-framing) as OOD negatives that must NOT be classified 'Healthy'.",
+  "inputs": [
+    "https://www.robots.ox.ac.uk/~vgg/data/pets/data/images.tar.gz (~792MB, sha1 b07d8d8bce6f2e4d5a1040b8dc23b66d12c1dc3a, 7390 images after extract)"
+  ],
+  "changes": [
+    "Downloaded and extracted Oxford-IIIT Pet images.tar.gz into datasets/ood_negatives/oxford_pets/ (verified: 7390 images, PIL-decodable).",
+    "Split dog vs cat by filename breed prefix (12 known cat breeds excluded); 4990 dog images across 25 breeds available.",
+    "Stratified round-robin sample (seed 42): 150 dog images, exactly 6 per breed x 25 breeds, RGB-converted, saved as JPEG q95 into datasets/ood_negatives/dog_fullbody/.",
+    "Wrote per-image manifest.jsonl (id, source_url, original_file, breed, license, download_utc, sha256, bytes, width, height, category) and provenance.json.",
+    "Cleaned up images.tar.gz + extraction (~2GB) to save space; sampled 150 + manifest + provenance + sampling script retained."
+  ],
+  "artifacts": [
+    "datasets/ood_negatives/dog_fullbody/dog_fullbody_0001.jpg ... dog_fullbody_0150.jpg (150 files, 13MB)",
+    "datasets/ood_negatives/dog_fullbody/manifest.jsonl",
+    "datasets/ood_negatives/oxford_pets/provenance.json",
+    "datasets/ood_negatives/oxford_pets/sample_dogs.py",
+    "agent_results/agent-023.json"
+  ],
+  "metrics": {
+    "total_images_extracted": 7390,
+    "dog_images_available": 4990,
+    "dog_breeds": 25,
+    "sampled": 150,
+    "per_breed": 6,
+    "skipped_unreadable_or_small": 0,
+    "tar_sha1": "b07d8d8bce6f2e4d5a1040b8dc23b66d12c1dc3a",
+    "corpus_bytes": 13631488
+  },
+  "seed": 42,
+  "dataset_version": "ood_negatives_dog_fullbody_v1",
+  "model_version": "n/a",
+  "evaluation_version": "n/a",
+  "risks": [
+    "IIIT-Pet contains some pet face close-ups; a small fraction of samples may be headshots rather than full-body — spot-check of 2 images showed whole-body dogs, and the breed-level stratification keeps mix diverse. Downstream dedup agent-024 should still run pHash near-duplicate check vs phase-2.",
+    "License is research-use only; not redistributable commercially."
+  ],
+  "conclusion": "150 stratified whole-body dog hard negatives acquired from Oxford-IIIT Pet with full per-image provenance; no ID-domain (skin-disease close-up) content involved; contamination enforcement left to agent-024.",
+  "status": "completed",
+  "timestamp": "2026-08-25T17:09:49Z"
+}

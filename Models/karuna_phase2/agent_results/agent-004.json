@@ -1,0 +1,296 @@
+{
+ "agent_id": "agent-004",
+ "task": "Holdout-33 leakage audit: exact-hash + 64-bit pHash Hamming comparison of the 33 legacy phase-1 FINAL_HOLDOUT_A images (KARUNA-LEGACY-OOS-33) against all 4315 Kaggle dataset images (train/valid/test, all roles). Flag threshold: Hamming <= 10.",
+ "status": "completed",
+ "timestamp": "2026-08-25T07:15:56Z",
+ "samples_evaluated": 4348,
+ "findings": [
+  "VERDICT: The legacy OOS-33 set is VERIFIABLY DISJOINT from the 4315-image training dataset. No exact or near-duplicate overlap detected.",
+  "Exact-hash (sha256): 0 matches across all 33x4315 pairs; all 33 legacy files re-hashed and match holdout_manifest.json (integrity OK).",
+  "pHash (imagehash.phash, 64-bit): 0 of 142,395 pairs at Hamming distance <= 10.",
+  "Per-legacy minimum distances range 14-20 bits (of 64): min=14 (3 images), p25=16, median=18, max=20. Even the closest pair is 4 bits above the flag threshold.",
+  "Visual confirmation (ReadMediaFile, read-only; deterministic selection = the 3 closest pairs, not random so no seed needed; seed 42 stated as default policy) of the three d=14 pairs shows clearly different images: OOS-0018 buffalo black-quarter (whole animal) vs train/Dermatitis hotspot-32 (fur close-up); OOS-0024 cat URI face vs train/demodicosis D124 skin close-up; OOS-0035 sheep blue-tongue mouth vs train/Healthy 037 Bernese dog full-body.",
+  "Nearest neighbors are spread across roles (19 TRAIN, 9 CALIBRATION, 1 VALIDATION, 4 FINAL_HOLDOUT_B) and are only generic 'animal photo' low-frequency similarity, not duplicates.",
+  "This closes the phase-1 'train/test overlap untestable' gap: FINAL_HOLDOUT_A labels/evaluations were not contaminated by training-data copies of the same images."
+ ],
+ "metrics": {
+  "n_legacy_images": 33,
+  "n_dataset_images": 4315,
+  "n_pairs_compared": 142395,
+  "exact_sha256_matches": 0,
+  "phash_bits": 64,
+  "flag_threshold_hamming": 10,
+  "flagged_pairs_le10": 0,
+  "min_hamming_overall": 14,
+  "min_dist_p25": 16,
+  "min_dist_median": 18,
+  "min_dist_max": 20,
+  "legacy_files_sha256_verified": 33,
+  "legacy_integrity_failures": 0,
+  "min_hamming_per_legacy": {
+   "KARUNA-OOS-0001": 18,
+   "KARUNA-OOS-0002": 16,
+   "KARUNA-OOS-0003": 16,
+   "KARUNA-OOS-0004": 18,
+   "KARUNA-OOS-0006": 18,
+   "KARUNA-OOS-0007": 18,
+   "KARUNA-OOS-0008": 18,
+   "KARUNA-OOS-0009": 18,
+   "KARUNA-OOS-0011": 20,
+   "KARUNA-OOS-0012": 16,
+   "KARUNA-OOS-0013": 18,
+   "KARUNA-OOS-0014": 18,
+   "KARUNA-OOS-0015": 16,
+   "KARUNA-OOS-0016": 16,
+   "KARUNA-OOS-0017": 18,
+   "KARUNA-OOS-0018": 14,
+   "KARUNA-OOS-0019": 18,
+   "KARUNA-OOS-0020": 18,
+   "KARUNA-OOS-0021": 18,
+   "KARUNA-OOS-0022": 16,
+   "KARUNA-OOS-0023": 18,
+   "KARUNA-OOS-0024": 14,
+   "KARUNA-OOS-0025": 16,
+   "KARUNA-OOS-0026": 18,
+   "KARUNA-OOS-0027": 18,
+   "KARUNA-OOS-0028": 18,
+   "KARUNA-OOS-0029": 18,
+   "KARUNA-OOS-0030": 16,
+   "KARUNA-OOS-0031": 16,
+   "KARUNA-OOS-0032": 18,
+   "KARUNA-OOS-0033": 18,
+   "KARUNA-OOS-0034": 20,
+   "KARUNA-OOS-0035": 14
+  },
+  "nearest_dataset_image_per_legacy": {
+   "KARUNA-OOS-0001": {
+    "hamming": 18,
+    "dataset_rel": "train/ringworm/436834555_971428530700227_1190221486636769474_n_jpg.rf.f6f23824aa3d62e6aa938737290fc6b6.jpg",
+    "dataset_role": "TRAIN",
+    "dataset_class": "ringworm"
+   },
+   "KARUNA-OOS-0002": {
+    "hamming": 16,
+    "dataset_rel": "valid/Hypersensitivity/1309_jpg.rf.55283027e78d6987fe5831442e7c9dbb.jpg",
+    "dataset_role": "CALIBRATION",
+    "dataset_class": "Hypersensitivity"
+   },
+   "KARUNA-OOS-0003": {
+    "hamming": 16,
+    "dataset_rel": "valid/Healthy/images-49_jpg.rf.6c9fa4ddb8f36b4831d54d8d88e5f548.jpg",
+    "dataset_role": "CALIBRATION",
+    "dataset_class": "Healthy"
+   },
+   "KARUNA-OOS-0004": {
+    "hamming": 18,
+    "dataset_rel": "train/Fungal_infections/Fungal3_png_jpg.rf.b2b0debccc1d98d74dbeacee4ef7823e.jpg",
+    "dataset_role": "TRAIN",
+    "dataset_class": "Fungal_infections"
+   },
+   "KARUNA-OOS-0006": {
+    "hamming": 18,
+    "dataset_rel": "train/Fungal_infections/FUNGAL-INFECTION_005_png_jpg.rf.ac96f7d80a396d4a6d63f57ea6ca06c6.jpg",
+    "dataset_role": "TRAIN",
+    "dataset_class": "Fungal_infections"
+   },
+   "KARUNA-OOS-0007": {
+    "hamming": 18,
+    "dataset_rel": "train/Fungal_infections/FUNGAL-INFECTION_029_jpg.rf.137b1bdfb5e012f06a805c3a7953528e.jpg",
+    "dataset_role": "TRAIN",
+    "dataset_class": "Fungal_infections"
+   },
+   "KARUNA-OOS-0008": {
+    "hamming": 18,
+    "dataset_rel": "valid/Hypersensitivity/1158_jpg.rf.b408a15e85e3639ab617c32bcf79e43f.jpg",
+    "dataset_role": "CALIBRATION",
+    "dataset_class": "Hypersensitivity"
+   },
+   "KARUNA-OOS-0009": {
+    "hamming": 18,
+    "dataset_rel": "valid/Healthy/images-31_jpg.rf.47c5885c7cbd805de69117f017ca0279.jpg",
+    "dataset_role": "CALIBRATION",
+    "dataset_class": "Healthy"
+   },
+   "KARUNA-OOS-0011": {
+    "hamming": 20,
+    "dataset_rel": "train/Healthy/pic40_jpg.rf.478d1b14c8647faa1429e9e135a57718.jpg",
+    "dataset_role": "TRAIN",
+    "dataset_class": "Healthy"
+   },
+   "KARUNA-OOS-0012": {
+    "hamming": 16,
+    "dataset_rel": "test/ringworm/1000010566_x16_jpg.rf.c3d09bb07234f50bce594366bdac66ae.jpg",
+    "dataset_role": "FINAL_HOLDOUT_B",
+    "dataset_class": "ringworm"
+   },
+   "KARUNA-OOS-0013": {
+    "hamming": 18,
+    "dataset_rel": "train/Healthy/dogs_168_jpg.rf.178fa96034223bab04940d0cdb07a8e2.jpg",
+    "dataset_role": "TRAIN",
+    "dataset_class": "Healthy"
+   },
+   "KARUNA-OOS-0014": {
+    "hamming": 18,
+    "dataset_rel": "train/Healthy/Image_3_jpg.rf.54d0722948133edd48299c425fa07e0e.jpg",
+    "dataset_role": "TRAIN",
+    "dataset_class": "Healthy"
+   },
+   "KARUNA-OOS-0015": {
+    "hamming": 16,
+    "dataset_rel": "train/Hypersensitivity/Hypersensitivity_image_4_jpg.rf.461582951868b3986d6f627214841751.jpg",
+    "dataset_role": "TRAIN",
+    "dataset_class": "Hypersensitivity"
+   },
+   "KARUNA-OOS-0016": {
+    "hamming": 16,
+    "dataset_rel": "valid/ringworm/436770000_474575525363319_4064234022423729288_n_jpg.rf.858c0ad895dba74f33534f01ac59c0ab.jpg",
+    "dataset_role": "CALIBRATION",
+    "dataset_class": "ringworm"
+   },
+   "KARUNA-OOS-0017": {
+    "hamming": 18,
+    "dataset_rel": "train/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_01456_jpg.rf.1f5eeac6a3763cf5b16b763de667aac6.jpg",
+    "dataset_role": "TRAIN",
+    "dataset_class": "Dermatitis"
+   },
+   "KARUNA-OOS-0018": {
+    "hamming": 14,
+    "dataset_rel": "train/Dermatitis/hotspot-32-_jpg.rf.e6f58fde8343d985b49c93d37dac325d.jpg",
+    "dataset_role": "TRAIN",
+    "dataset_class": "Dermatitis"
+   },
+   "KARUNA-OOS-0019": {
+    "hamming": 18,
+    "dataset_rel": "train/Dermatitis/hot-spots-suck_00103_jpg.rf.bbd452ea024a9238a9bedf0751c6eaf7.jpg",
+    "dataset_role": "TRAIN",
+    "dataset_class": "Dermatitis"
+   },
+   "KARUNA-OOS-0020": {
+    "hamming": 18,
+    "dataset_rel": "valid/demodicosis/IMG_5226_jpeg_jpg.rf.0cd0fd7a33de1d4dabe209262b40842e.jpg",
+    "dataset_role": "CALIBRATION",
+    "dataset_class": "demodicosis"
+   },
+   "KARUNA-OOS-0021": {
+    "hamming": 18,
+    "dataset_rel": "valid/ringworm/NEWR53_jpeg_jpg.rf.a454ff1302565eef0cc18496d4a3c7e2.jpg",
+    "dataset_role": "CALIBRATION",
+    "dataset_class": "ringworm"
+   },
+   "KARUNA-OOS-0022": {
+    "hamming": 16,
+    "dataset_rel": "valid/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_01363_jpg.rf.98d284b802f5df4daa2b828a0eb8fdae.jpg",
+    "dataset_role": "CALIBRATION",
+    "dataset_class": "Dermatitis"
+   },
+   "KARUNA-OOS-0023": {
+    "hamming": 18,
+    "dataset_rel": "valid/ringworm/1000010498_x16_jpg.rf.e459b3d905f45a3e1e9c1de5d287bf36.jpg",
+    "dataset_role": "VALIDATION",
+    "dataset_class": "ringworm"
+   },
+   "KARUNA-OOS-0024": {
+    "hamming": 14,
+    "dataset_rel": "train/demodicosis/D124_png_jpg.rf.e7c1c41f9bc4334f5d95f6ee019f0ce8.jpg",
+    "dataset_role": "TRAIN",
+    "dataset_class": "demodicosis"
+   },
+   "KARUNA-OOS-0025": {
+    "hamming": 16,
+    "dataset_rel": "train/Dermatitis/1000010536_x4_jpg.rf.0fb66c97cfd539e51fdbdf630a8a40a7.jpg",
+    "dataset_role": "TRAIN",
+    "dataset_class": "Dermatitis"
+   },
+   "KARUNA-OOS-0026": {
+    "hamming": 18,
+    "dataset_rel": "train/Healthy/dogs_054_jpg.rf.85706ac5ca3f44c12faf960a20405b1e.jpg",
+    "dataset_role": "TRAIN",
+    "dataset_class": "Healthy"
+   },
+   "KARUNA-OOS-0027": {
+    "hamming": 18,
+    "dataset_rel": "train/Hypersensitivity/B9781416056638000070_f007-027-9781416056638_jpg.rf.e33075f4dfb32443bf106e7ca997ad25.jpg",
+    "dataset_role": "TRAIN",
+    "dataset_class": "Hypersensitivity"
+   },
+   "KARUNA-OOS-0028": {
+    "hamming": 18,
+    "dataset_rel": "test/ringworm/1000010496_x4_jpg.rf.470ea124b5779f5887f8746fb58ce7ac.jpg",
+    "dataset_role": "FINAL_HOLDOUT_B",
+    "dataset_class": "ringworm"
+   },
+   "KARUNA-OOS-0029": {
+    "hamming": 18,
+    "dataset_rel": "train/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_01375_jpg.rf.e70e6e48eee9cd341b116b7815301165.jpg",
+    "dataset_role": "TRAIN",
+    "dataset_class": "Dermatitis"
+   },
+   "KARUNA-OOS-0030": {
+    "hamming": 16,
+    "dataset_rel": "train/demodicosis/P12_png_jpg.rf.88c8217809cc74aa552cefbfbce1e0b1.jpg",
+    "dataset_role": "TRAIN",
+    "dataset_class": "demodicosis"
+   },
+   "KARUNA-OOS-0031": {
+    "hamming": 16,
+    "dataset_rel": "test/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_00016_jpg.rf.ab33519bec2147795d67705246a70d39.jpg",
+    "dataset_role": "FINAL_HOLDOUT_B",
+    "dataset_class": "Dermatitis"
+   },
+   "KARUNA-OOS-0032": {
+    "hamming": 18,
+    "dataset_rel": "valid/ringworm/R26_png_jpg.rf.75ba95d49659da04a6320798ed06ba64.jpg",
+    "dataset_role": "CALIBRATION",
+    "dataset_class": "ringworm"
+   },
+   "KARUNA-OOS-0033": {
+    "hamming": 18,
+    "dataset_rel": "train/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_01663_jpg.rf.401265bc1bf525a7bf761b10bcbe6103.jpg",
+    "dataset_role": "TRAIN",
+    "dataset_class": "Dermatitis"
+   },
+   "KARUNA-OOS-0034": {
+    "hamming": 20,
+    "dataset_rel": "train/Healthy/EPC_SkinHealthy_3_canva_jpg.rf.40bac7bb52ae19d78a2acffda029d848.jpg",
+    "dataset_role": "TRAIN",
+    "dataset_class": "Healthy"
+   },
+   "KARUNA-OOS-0035": {
+    "hamming": 14,
+    "dataset_rel": "train/Healthy/037_jpg.rf.7caee69399a0711eaddf98bb898c0a75.jpg",
+    "dataset_role": "TRAIN",
+    "dataset_class": "Healthy"
+   }
+  },
+  "closest_pairs_visual_check": {
+   "KARUNA-OOS-0018": {
+    "hamming": 14,
+    "dataset_rel": "train/Dermatitis/hotspot-32-_jpg.rf.e6f58fde8343d985b49c93d37dac325d.jpg",
+    "visual": "different images (buffalo whole-body lesion vs white-fur hotspot close-up)"
+   },
+   "KARUNA-OOS-0024": {
+    "hamming": 14,
+    "dataset_rel": "train/demodicosis/D124_png_jpg.rf.e7c1c41f9bc4334f5d95f6ee019f0ce8.jpg",
+    "visual": "different images (white cat face vs dog skin close-up)"
+   },
+   "KARUNA-OOS-0035": {
+    "hamming": 14,
+    "dataset_rel": "train/Healthy/037_jpg.rf.7caee69399a0711eaddf98bb898c0a75.jpg",
+    "visual": "different images (sheep mouth/hands vs Bernese dog full-body)"
+   }
+  }
+ },
+ "failures": [],
+ "evidence": [
+  "D:/Karuna_Full_Project/Models/karuna_phase2/final_holdout/holdout_manifest.json (33 legacy images, sha256 verified)",
+  "D:/Karuna_Full_Project/Models/karuna_phase2/datasets/manifest_seed.json (4315 dataset images)",
+  "Method: imagehash 4.3.2 phash (default hash_size=8 -> 64-bit), PIL 12.3.0 RGB conversion; Hamming via XOR popcount over full 33x4315 matrix",
+  "Visual: ReadMediaFile on the 3 minimum-distance (d=14) pairs - all confirmed distinct images"
+ ],
+ "confidence": 0.97,
+ "limitations": [
+  "pHash (64-bit, DCT-based) is sensitive to gross low-frequency structure; a heavily cropped, re-colored, or text-overlaid duplicate could theoretically exceed d>10. Exact-hash + pHash + visual check of the closest pairs mitigates but does not eliminate this tail risk.",
+  "The <=10 threshold is a standard near-duplicate cutoff, not dataset-calibrated; the observed gap (min 14) gives 4 bits of margin.",
+  "Only image content was compared; metadata/filename provenance of the Kaggle set was not independently re-verified in this task."
+ ]
+}

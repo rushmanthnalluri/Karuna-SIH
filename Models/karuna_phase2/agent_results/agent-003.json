@@ -1,0 +1,3734 @@
+{
+ "agent_id": "agent-003",
+ "task": "Cross-split near-duplicate leakage detection: pHash (64-bit) all 4315 manifest images; compare TRAIN x (VALIDATION+CALIBRATION+FINAL_HOLDOUT_B), flag Hamming<=8; plus horizontal-flip pHash test on seed-42 sample of 500 eval images",
+ "status": "completed",
+ "timestamp": "2026-08-25T07:15:26Z",
+ "samples_evaluated": 4315,
+ "findings": [
+  "431 cross-boundary near-dup pairs (Hamming<=8) between TRAIN and eval roles; 189 are exact pHash matches (distance 0).",
+  "VALIDATION: 113/428 (26.4%) images have a near-twin in TRAIN (mean min dist 2.5).",
+  "CALIBRATION: 104/432 (24.1%) images have a near-twin in TRAIN (mean min dist 2.62).",
+  "FINAL_HOLDOUT_B: 100/433 (23.1%) images have a near-twin in TRAIN (mean min dist 2.92).",
+  "Total unique eval images with a TRAIN near-twin: 317/1293 (24.5%).",
+  "399/431 pairs share the same class label; 32 pairs are class-mismatched near-duplicates (possible mislabels in addition to leakage), e.g. train ringworm KARUNA-DS-002389 vs calibration Dermatitis KARUNA-DS-003171 at distance 0.",
+  "Filenames show Roboflow augmentation suffixes (_x16_jpg.rf.<hash>) \u2014 leakage pattern consistent with augment-then-split: augmented variants of the same source image landed on both sides of the split.",
+  "Mirror test (seed-42 sample of 500 eval images, flipped pHash vs TRAIN): 28 hits; 6 already caught unflipped, 22 NEW mirror-only near-dup pairs (eval image is a horizontally flipped near-twin of a TRAIN image).",
+  "Distance histogram of the 431 pairs: {0:189, 2:68, 4:41, 6:47, 8:86}."
+ ],
+ "metrics": {
+  "phash_bits": 64,
+  "hamming_threshold": 8,
+  "images_hashed": 4315,
+  "hash_failures": 0,
+  "train_images": 3022,
+  "eval_images_compared": 1293,
+  "cross_boundary_pairs_total": 431,
+  "exact_matches_dist0": 189,
+  "same_class_pairs": 399,
+  "class_mismatch_pairs": 32,
+  "pair_distance_histogram": {
+   "0": 189,
+   "2": 68,
+   "4": 41,
+   "6": 47,
+   "8": 86
+  },
+  "eval_images_with_train_twin": {
+   "VALIDATION": {
+    "count": 113,
+    "of": 428,
+    "pct": 26.4,
+    "mean_min_dist": 2.5
+   },
+   "CALIBRATION": {
+    "count": 104,
+    "of": 432,
+    "pct": 24.1,
+    "mean_min_dist": 2.62
+   },
+   "FINAL_HOLDOUT_B": {
+    "count": 100,
+    "of": 433,
+    "pct": 23.1,
+    "mean_min_dist": 2.92
+   },
+   "ALL_EVAL_UNIQUE": {
+    "count": 317,
+    "of": 1293,
+    "pct": 24.5
+   }
+  },
+  "flip_test": {
+   "seed": 42,
+   "sample_size": 500,
+   "mirror_hits": 28,
+   "already_detected_unflipped": 6,
+   "new_mirror_only_pairs": 22,
+   "new_mirror_only_image_ids": [
+    "KARUNA-DS-003087",
+    "KARUNA-DS-003106",
+    "KARUNA-DS-003116",
+    "KARUNA-DS-003128",
+    "KARUNA-DS-003147",
+    "KARUNA-DS-003157",
+    "KARUNA-DS-003161",
+    "KARUNA-DS-003198",
+    "KARUNA-DS-003206",
+    "KARUNA-DS-003223",
+    "KARUNA-DS-003224",
+    "KARUNA-DS-003251",
+    "KARUNA-DS-003252",
+    "KARUNA-DS-003847",
+    "KARUNA-DS-003882",
+    "KARUNA-DS-003888",
+    "KARUNA-DS-003905",
+    "KARUNA-DS-003925",
+    "KARUNA-DS-003972",
+    "KARUNA-DS-003981",
+    "KARUNA-DS-004179",
+    "KARUNA-DS-004305"
+   ]
+  },
+  "leakage_pairs": [
+   {
+    "train_image_id": "KARUNA-DS-002389",
+    "eval_image_id": "KARUNA-DS-003171",
+    "eval_role": "CALIBRATION",
+    "train_class": "ringworm",
+    "eval_class": "Dermatitis",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000732",
+    "eval_image_id": "KARUNA-DS-003237",
+    "eval_role": "CALIBRATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000624",
+    "eval_image_id": "KARUNA-DS-003238",
+    "eval_role": "CALIBRATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000735",
+    "eval_image_id": "KARUNA-DS-003238",
+    "eval_role": "CALIBRATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000746",
+    "eval_image_id": "KARUNA-DS-003241",
+    "eval_role": "CALIBRATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000026",
+    "eval_image_id": "KARUNA-DS-003243",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000757",
+    "eval_image_id": "KARUNA-DS-003243",
+    "eval_role": "CALIBRATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000753",
+    "eval_image_id": "KARUNA-DS-003245",
+    "eval_role": "CALIBRATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000759",
+    "eval_image_id": "KARUNA-DS-003245",
+    "eval_role": "CALIBRATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000777",
+    "eval_image_id": "KARUNA-DS-003249",
+    "eval_role": "CALIBRATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000786",
+    "eval_image_id": "KARUNA-DS-003258",
+    "eval_role": "CALIBRATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000809",
+    "eval_image_id": "KARUNA-DS-003262",
+    "eval_role": "CALIBRATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000810",
+    "eval_image_id": "KARUNA-DS-003262",
+    "eval_role": "CALIBRATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000866",
+    "eval_image_id": "KARUNA-DS-003282",
+    "eval_role": "CALIBRATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000644",
+    "eval_image_id": "KARUNA-DS-003291",
+    "eval_role": "CALIBRATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000911",
+    "eval_image_id": "KARUNA-DS-003291",
+    "eval_role": "CALIBRATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001042",
+    "eval_image_id": "KARUNA-DS-003302",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000934",
+    "eval_image_id": "KARUNA-DS-003314",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000935",
+    "eval_image_id": "KARUNA-DS-003315",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000939",
+    "eval_image_id": "KARUNA-DS-003318",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000943",
+    "eval_image_id": "KARUNA-DS-003321",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001137",
+    "eval_image_id": "KARUNA-DS-003356",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001138",
+    "eval_image_id": "KARUNA-DS-003357",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001139",
+    "eval_image_id": "KARUNA-DS-003357",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001148",
+    "eval_image_id": "KARUNA-DS-003359",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001149",
+    "eval_image_id": "KARUNA-DS-003359",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001150",
+    "eval_image_id": "KARUNA-DS-003361",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001151",
+    "eval_image_id": "KARUNA-DS-003362",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001154",
+    "eval_image_id": "KARUNA-DS-003364",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001158",
+    "eval_image_id": "KARUNA-DS-003366",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001164",
+    "eval_image_id": "KARUNA-DS-003367",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001171",
+    "eval_image_id": "KARUNA-DS-003369",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001171",
+    "eval_image_id": "KARUNA-DS-003370",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001172",
+    "eval_image_id": "KARUNA-DS-003371",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001173",
+    "eval_image_id": "KARUNA-DS-003371",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001175",
+    "eval_image_id": "KARUNA-DS-003375",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001176",
+    "eval_image_id": "KARUNA-DS-003377",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001183",
+    "eval_image_id": "KARUNA-DS-003379",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001195",
+    "eval_image_id": "KARUNA-DS-003382",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001196",
+    "eval_image_id": "KARUNA-DS-003383",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001196",
+    "eval_image_id": "KARUNA-DS-003384",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001207",
+    "eval_image_id": "KARUNA-DS-003386",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001208",
+    "eval_image_id": "KARUNA-DS-003386",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001225",
+    "eval_image_id": "KARUNA-DS-003390",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001234",
+    "eval_image_id": "KARUNA-DS-003392",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001247",
+    "eval_image_id": "KARUNA-DS-003394",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001248",
+    "eval_image_id": "KARUNA-DS-003394",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001252",
+    "eval_image_id": "KARUNA-DS-003395",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001253",
+    "eval_image_id": "KARUNA-DS-003395",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001266",
+    "eval_image_id": "KARUNA-DS-003399",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001271",
+    "eval_image_id": "KARUNA-DS-003400",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001485",
+    "eval_image_id": "KARUNA-DS-003449",
+    "eval_role": "CALIBRATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001583",
+    "eval_image_id": "KARUNA-DS-003478",
+    "eval_role": "CALIBRATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001590",
+    "eval_image_id": "KARUNA-DS-003479",
+    "eval_role": "CALIBRATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001601",
+    "eval_image_id": "KARUNA-DS-003482",
+    "eval_role": "CALIBRATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001605",
+    "eval_image_id": "KARUNA-DS-003482",
+    "eval_role": "CALIBRATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001618",
+    "eval_image_id": "KARUNA-DS-003486",
+    "eval_role": "CALIBRATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001622",
+    "eval_image_id": "KARUNA-DS-003488",
+    "eval_role": "CALIBRATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001632",
+    "eval_image_id": "KARUNA-DS-003494",
+    "eval_role": "CALIBRATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001633",
+    "eval_image_id": "KARUNA-DS-003494",
+    "eval_role": "CALIBRATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001431",
+    "eval_image_id": "KARUNA-DS-003821",
+    "eval_role": "CALIBRATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "ringworm",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000415",
+    "eval_image_id": "KARUNA-DS-003935",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000440",
+    "eval_image_id": "KARUNA-DS-003936",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000731",
+    "eval_image_id": "KARUNA-DS-003977",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000738",
+    "eval_image_id": "KARUNA-DS-003978",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000741",
+    "eval_image_id": "KARUNA-DS-003978",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000734",
+    "eval_image_id": "KARUNA-DS-003979",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000737",
+    "eval_image_id": "KARUNA-DS-003979",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000667",
+    "eval_image_id": "KARUNA-DS-003983",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000764",
+    "eval_image_id": "KARUNA-DS-003983",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000667",
+    "eval_image_id": "KARUNA-DS-003984",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000764",
+    "eval_image_id": "KARUNA-DS-003984",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000790",
+    "eval_image_id": "KARUNA-DS-003987",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000793",
+    "eval_image_id": "KARUNA-DS-003987",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000638",
+    "eval_image_id": "KARUNA-DS-003996",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000634",
+    "eval_image_id": "KARUNA-DS-004002",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001026",
+    "eval_image_id": "KARUNA-DS-004004",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000930",
+    "eval_image_id": "KARUNA-DS-004008",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000941",
+    "eval_image_id": "KARUNA-DS-004011",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000958",
+    "eval_image_id": "KARUNA-DS-004018",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001158",
+    "eval_image_id": "KARUNA-DS-004032",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001159",
+    "eval_image_id": "KARUNA-DS-004033",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001160",
+    "eval_image_id": "KARUNA-DS-004033",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001181",
+    "eval_image_id": "KARUNA-DS-004037",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001182",
+    "eval_image_id": "KARUNA-DS-004037",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001183",
+    "eval_image_id": "KARUNA-DS-004038",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001192",
+    "eval_image_id": "KARUNA-DS-004039",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001197",
+    "eval_image_id": "KARUNA-DS-004040",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001232",
+    "eval_image_id": "KARUNA-DS-004044",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001254",
+    "eval_image_id": "KARUNA-DS-004046",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001267",
+    "eval_image_id": "KARUNA-DS-004047",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001293",
+    "eval_image_id": "KARUNA-DS-004048",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001299",
+    "eval_image_id": "KARUNA-DS-004049",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001307",
+    "eval_image_id": "KARUNA-DS-004050",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001316",
+    "eval_image_id": "KARUNA-DS-004052",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001316",
+    "eval_image_id": "KARUNA-DS-004053",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001319",
+    "eval_image_id": "KARUNA-DS-004054",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001320",
+    "eval_image_id": "KARUNA-DS-004054",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001323",
+    "eval_image_id": "KARUNA-DS-004055",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001487",
+    "eval_image_id": "KARUNA-DS-004081",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001538",
+    "eval_image_id": "KARUNA-DS-004086",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001576",
+    "eval_image_id": "KARUNA-DS-004090",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001588",
+    "eval_image_id": "KARUNA-DS-004093",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001593",
+    "eval_image_id": "KARUNA-DS-004093",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001607",
+    "eval_image_id": "KARUNA-DS-004094",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001611",
+    "eval_image_id": "KARUNA-DS-004096",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001631",
+    "eval_image_id": "KARUNA-DS-004098",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001635",
+    "eval_image_id": "KARUNA-DS-004098",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-002363",
+    "eval_image_id": "KARUNA-DS-004210",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-002663",
+    "eval_image_id": "KARUNA-DS-004271",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-002675",
+    "eval_image_id": "KARUNA-DS-004272",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-002842",
+    "eval_image_id": "KARUNA-DS-004295",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000850",
+    "eval_image_id": "KARUNA-DS-004313",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "ringworm",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000851",
+    "eval_image_id": "KARUNA-DS-004313",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "ringworm",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000058",
+    "eval_image_id": "KARUNA-DS-003042",
+    "eval_role": "VALIDATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000079",
+    "eval_image_id": "KARUNA-DS-003050",
+    "eval_role": "VALIDATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000408",
+    "eval_image_id": "KARUNA-DS-003163",
+    "eval_role": "VALIDATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000410",
+    "eval_image_id": "KARUNA-DS-003163",
+    "eval_role": "VALIDATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000904",
+    "eval_image_id": "KARUNA-DS-003218",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000905",
+    "eval_image_id": "KARUNA-DS-003218",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000715",
+    "eval_image_id": "KARUNA-DS-003232",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000717",
+    "eval_image_id": "KARUNA-DS-003233",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000026",
+    "eval_image_id": "KARUNA-DS-003242",
+    "eval_role": "VALIDATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000757",
+    "eval_image_id": "KARUNA-DS-003242",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000760",
+    "eval_image_id": "KARUNA-DS-003247",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000761",
+    "eval_image_id": "KARUNA-DS-003247",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000777",
+    "eval_image_id": "KARUNA-DS-003248",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000799",
+    "eval_image_id": "KARUNA-DS-003261",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000806",
+    "eval_image_id": "KARUNA-DS-003263",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000875",
+    "eval_image_id": "KARUNA-DS-003285",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000898",
+    "eval_image_id": "KARUNA-DS-003290",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000634",
+    "eval_image_id": "KARUNA-DS-003293",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000984",
+    "eval_image_id": "KARUNA-DS-003297",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000926",
+    "eval_image_id": "KARUNA-DS-003307",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000932",
+    "eval_image_id": "KARUNA-DS-003311",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000933",
+    "eval_image_id": "KARUNA-DS-003313",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000936",
+    "eval_image_id": "KARUNA-DS-003317",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000946",
+    "eval_image_id": "KARUNA-DS-003323",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000948",
+    "eval_image_id": "KARUNA-DS-003324",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001399",
+    "eval_image_id": "KARUNA-DS-003329",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001143",
+    "eval_image_id": "KARUNA-DS-003358",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001144",
+    "eval_image_id": "KARUNA-DS-003358",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001154",
+    "eval_image_id": "KARUNA-DS-003363",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001164",
+    "eval_image_id": "KARUNA-DS-003368",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001174",
+    "eval_image_id": "KARUNA-DS-003372",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001174",
+    "eval_image_id": "KARUNA-DS-003373",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001175",
+    "eval_image_id": "KARUNA-DS-003374",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001187",
+    "eval_image_id": "KARUNA-DS-003380",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001190",
+    "eval_image_id": "KARUNA-DS-003381",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001209",
+    "eval_image_id": "KARUNA-DS-003387",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001210",
+    "eval_image_id": "KARUNA-DS-003387",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001229",
+    "eval_image_id": "KARUNA-DS-003391",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001230",
+    "eval_image_id": "KARUNA-DS-003391",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001236",
+    "eval_image_id": "KARUNA-DS-003393",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001237",
+    "eval_image_id": "KARUNA-DS-003393",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001254",
+    "eval_image_id": "KARUNA-DS-003396",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001266",
+    "eval_image_id": "KARUNA-DS-003398",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001275",
+    "eval_image_id": "KARUNA-DS-003402",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001275",
+    "eval_image_id": "KARUNA-DS-003403",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001288",
+    "eval_image_id": "KARUNA-DS-003404",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001289",
+    "eval_image_id": "KARUNA-DS-003404",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001303",
+    "eval_image_id": "KARUNA-DS-003405",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001304",
+    "eval_image_id": "KARUNA-DS-003405",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001305",
+    "eval_image_id": "KARUNA-DS-003406",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001306",
+    "eval_image_id": "KARUNA-DS-003406",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001307",
+    "eval_image_id": "KARUNA-DS-003407",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001308",
+    "eval_image_id": "KARUNA-DS-003408",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001309",
+    "eval_image_id": "KARUNA-DS-003408",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001312",
+    "eval_image_id": "KARUNA-DS-003409",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001313",
+    "eval_image_id": "KARUNA-DS-003409",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001317",
+    "eval_image_id": "KARUNA-DS-003411",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001317",
+    "eval_image_id": "KARUNA-DS-003412",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001323",
+    "eval_image_id": "KARUNA-DS-003415",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001511",
+    "eval_image_id": "KARUNA-DS-003455",
+    "eval_role": "VALIDATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001521",
+    "eval_image_id": "KARUNA-DS-003458",
+    "eval_role": "VALIDATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001537",
+    "eval_image_id": "KARUNA-DS-003462",
+    "eval_role": "VALIDATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001544",
+    "eval_image_id": "KARUNA-DS-003463",
+    "eval_role": "VALIDATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001559",
+    "eval_image_id": "KARUNA-DS-003466",
+    "eval_role": "VALIDATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001564",
+    "eval_image_id": "KARUNA-DS-003467",
+    "eval_role": "VALIDATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001567",
+    "eval_image_id": "KARUNA-DS-003470",
+    "eval_role": "VALIDATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001577",
+    "eval_image_id": "KARUNA-DS-003476",
+    "eval_role": "VALIDATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001584",
+    "eval_image_id": "KARUNA-DS-003477",
+    "eval_role": "VALIDATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001589",
+    "eval_image_id": "KARUNA-DS-003480",
+    "eval_role": "VALIDATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001592",
+    "eval_image_id": "KARUNA-DS-003480",
+    "eval_role": "VALIDATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001626",
+    "eval_image_id": "KARUNA-DS-003489",
+    "eval_role": "VALIDATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001628",
+    "eval_image_id": "KARUNA-DS-003490",
+    "eval_role": "VALIDATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-001627",
+    "eval_image_id": "KARUNA-DS-003491",
+    "eval_role": "VALIDATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000487",
+    "eval_image_id": "KARUNA-DS-003674",
+    "eval_role": "VALIDATION",
+    "train_class": "Dermatitis",
+    "eval_class": "ringworm",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-002376",
+    "eval_image_id": "KARUNA-DS-003715",
+    "eval_role": "VALIDATION",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 0
+   },
+   {
+    "train_image_id": "KARUNA-DS-000035",
+    "eval_image_id": "KARUNA-DS-003034",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-000074",
+    "eval_image_id": "KARUNA-DS-003046",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-000221",
+    "eval_image_id": "KARUNA-DS-003100",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-000230",
+    "eval_image_id": "KARUNA-DS-003102",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-000251",
+    "eval_image_id": "KARUNA-DS-003111",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-000469",
+    "eval_image_id": "KARUNA-DS-003177",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001020",
+    "eval_image_id": "KARUNA-DS-003300",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-000922",
+    "eval_image_id": "KARUNA-DS-003303",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001405",
+    "eval_image_id": "KARUNA-DS-003331",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001150",
+    "eval_image_id": "KARUNA-DS-003360",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001194",
+    "eval_image_id": "KARUNA-DS-003382",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001198",
+    "eval_image_id": "KARUNA-DS-003385",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001213",
+    "eval_image_id": "KARUNA-DS-003388",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001214",
+    "eval_image_id": "KARUNA-DS-003388",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001215",
+    "eval_image_id": "KARUNA-DS-003389",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001216",
+    "eval_image_id": "KARUNA-DS-003389",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001233",
+    "eval_image_id": "KARUNA-DS-003392",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001258",
+    "eval_image_id": "KARUNA-DS-003397",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001259",
+    "eval_image_id": "KARUNA-DS-003397",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001272",
+    "eval_image_id": "KARUNA-DS-003400",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001273",
+    "eval_image_id": "KARUNA-DS-003401",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001274",
+    "eval_image_id": "KARUNA-DS-003401",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001318",
+    "eval_image_id": "KARUNA-DS-003413",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001532",
+    "eval_image_id": "KARUNA-DS-003460",
+    "eval_role": "CALIBRATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001533",
+    "eval_image_id": "KARUNA-DS-003460",
+    "eval_role": "CALIBRATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-002955",
+    "eval_image_id": "KARUNA-DS-003675",
+    "eval_role": "CALIBRATION",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-002836",
+    "eval_image_id": "KARUNA-DS-003810",
+    "eval_role": "CALIBRATION",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-002899",
+    "eval_image_id": "KARUNA-DS-003889",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "Dermatitis",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-000276",
+    "eval_image_id": "KARUNA-DS-003916",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-000412",
+    "eval_image_id": "KARUNA-DS-003935",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001014",
+    "eval_image_id": "KARUNA-DS-004003",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-000923",
+    "eval_image_id": "KARUNA-DS-004005",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001180",
+    "eval_image_id": "KARUNA-DS-004036",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001191",
+    "eval_image_id": "KARUNA-DS-004039",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001198",
+    "eval_image_id": "KARUNA-DS-004041",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001202",
+    "eval_image_id": "KARUNA-DS-004042",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001203",
+    "eval_image_id": "KARUNA-DS-004042",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001223",
+    "eval_image_id": "KARUNA-DS-004043",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001224",
+    "eval_image_id": "KARUNA-DS-004043",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001231",
+    "eval_image_id": "KARUNA-DS-004044",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001235",
+    "eval_image_id": "KARUNA-DS-004045",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001294",
+    "eval_image_id": "KARUNA-DS-004048",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001298",
+    "eval_image_id": "KARUNA-DS-004049",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-000664",
+    "eval_image_id": "KARUNA-DS-004073",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Hypersensitivity",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-000665",
+    "eval_image_id": "KARUNA-DS-004073",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Hypersensitivity",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-002269",
+    "eval_image_id": "KARUNA-DS-004206",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-002293",
+    "eval_image_id": "KARUNA-DS-004225",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-002413",
+    "eval_image_id": "KARUNA-DS-004230",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-002416",
+    "eval_image_id": "KARUNA-DS-004231",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-002422",
+    "eval_image_id": "KARUNA-DS-004234",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-003009",
+    "eval_image_id": "KARUNA-DS-004314",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-000011",
+    "eval_image_id": "KARUNA-DS-003064",
+    "eval_role": "VALIDATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-000113",
+    "eval_image_id": "KARUNA-DS-003064",
+    "eval_role": "VALIDATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-000255",
+    "eval_image_id": "KARUNA-DS-003115",
+    "eval_role": "VALIDATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-000274",
+    "eval_image_id": "KARUNA-DS-003124",
+    "eval_role": "VALIDATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-000411",
+    "eval_image_id": "KARUNA-DS-003163",
+    "eval_role": "VALIDATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-000776",
+    "eval_image_id": "KARUNA-DS-003250",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-000619",
+    "eval_image_id": "KARUNA-DS-003280",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-000967",
+    "eval_image_id": "KARUNA-DS-003296",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001011",
+    "eval_image_id": "KARUNA-DS-003298",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001402",
+    "eval_image_id": "KARUNA-DS-003330",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001406",
+    "eval_image_id": "KARUNA-DS-003334",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001176",
+    "eval_image_id": "KARUNA-DS-003376",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001180",
+    "eval_image_id": "KARUNA-DS-003378",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001188",
+    "eval_image_id": "KARUNA-DS-003380",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001189",
+    "eval_image_id": "KARUNA-DS-003381",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001318",
+    "eval_image_id": "KARUNA-DS-003414",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-001591",
+    "eval_image_id": "KARUNA-DS-003480",
+    "eval_role": "VALIDATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 2
+   },
+   {
+    "train_image_id": "KARUNA-DS-000008",
+    "eval_image_id": "KARUNA-DS-003024",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-000077",
+    "eval_image_id": "KARUNA-DS-003049",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-000160",
+    "eval_image_id": "KARUNA-DS-003082",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-000163",
+    "eval_image_id": "KARUNA-DS-003082",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-000237",
+    "eval_image_id": "KARUNA-DS-003104",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-000234",
+    "eval_image_id": "KARUNA-DS-003105",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-000252",
+    "eval_image_id": "KARUNA-DS-003114",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-000257",
+    "eval_image_id": "KARUNA-DS-003114",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-000259",
+    "eval_image_id": "KARUNA-DS-003114",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-000270",
+    "eval_image_id": "KARUNA-DS-003119",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-000276",
+    "eval_image_id": "KARUNA-DS-003120",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-000623",
+    "eval_image_id": "KARUNA-DS-003238",
+    "eval_role": "CALIBRATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-000829",
+    "eval_image_id": "KARUNA-DS-003267",
+    "eval_role": "CALIBRATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-001136",
+    "eval_image_id": "KARUNA-DS-003356",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-002351",
+    "eval_image_id": "KARUNA-DS-003696",
+    "eval_role": "CALIBRATION",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-000294",
+    "eval_image_id": "KARUNA-DS-003919",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-000416",
+    "eval_image_id": "KARUNA-DS-003935",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-000436",
+    "eval_image_id": "KARUNA-DS-003964",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Dermatitis",
+    "eval_class": "Fungal_infections",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-000711",
+    "eval_image_id": "KARUNA-DS-003976",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-000834",
+    "eval_image_id": "KARUNA-DS-003990",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-000840",
+    "eval_image_id": "KARUNA-DS-003993",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-000992",
+    "eval_image_id": "KARUNA-DS-004008",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-001082",
+    "eval_image_id": "KARUNA-DS-004022",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-001364",
+    "eval_image_id": "KARUNA-DS-004062",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-001388",
+    "eval_image_id": "KARUNA-DS-004068",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-001642",
+    "eval_image_id": "KARUNA-DS-004100",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-002489",
+    "eval_image_id": "KARUNA-DS-004222",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-002327",
+    "eval_image_id": "KARUNA-DS-004224",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-002680",
+    "eval_image_id": "KARUNA-DS-004274",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-002858",
+    "eval_image_id": "KARUNA-DS-004297",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-002923",
+    "eval_image_id": "KARUNA-DS-004304",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-000262",
+    "eval_image_id": "KARUNA-DS-003117",
+    "eval_role": "VALIDATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-000276",
+    "eval_image_id": "KARUNA-DS-003123",
+    "eval_role": "VALIDATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-000845",
+    "eval_image_id": "KARUNA-DS-003274",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-001098",
+    "eval_image_id": "KARUNA-DS-003342",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-001486",
+    "eval_image_id": "KARUNA-DS-003450",
+    "eval_role": "VALIDATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-001547",
+    "eval_image_id": "KARUNA-DS-003465",
+    "eval_role": "VALIDATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-001548",
+    "eval_image_id": "KARUNA-DS-003465",
+    "eval_role": "VALIDATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-002299",
+    "eval_image_id": "KARUNA-DS-003704",
+    "eval_role": "VALIDATION",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-002435",
+    "eval_image_id": "KARUNA-DS-003730",
+    "eval_role": "VALIDATION",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-002770",
+    "eval_image_id": "KARUNA-DS-003800",
+    "eval_role": "VALIDATION",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 4
+   },
+   {
+    "train_image_id": "KARUNA-DS-000174",
+    "eval_image_id": "KARUNA-DS-003085",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-000250",
+    "eval_image_id": "KARUNA-DS-003109",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-000260",
+    "eval_image_id": "KARUNA-DS-003114",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-000267",
+    "eval_image_id": "KARUNA-DS-003119",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-000540",
+    "eval_image_id": "KARUNA-DS-003197",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-000827",
+    "eval_image_id": "KARUNA-DS-003266",
+    "eval_role": "CALIBRATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-000860",
+    "eval_image_id": "KARUNA-DS-003288",
+    "eval_role": "CALIBRATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-000896",
+    "eval_image_id": "KARUNA-DS-003288",
+    "eval_role": "CALIBRATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-000917",
+    "eval_image_id": "KARUNA-DS-003288",
+    "eval_role": "CALIBRATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-001108",
+    "eval_image_id": "KARUNA-DS-003349",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-001373",
+    "eval_image_id": "KARUNA-DS-003429",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-001374",
+    "eval_image_id": "KARUNA-DS-003429",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-001391",
+    "eval_image_id": "KARUNA-DS-003433",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-001642",
+    "eval_image_id": "KARUNA-DS-003496",
+    "eval_role": "CALIBRATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-002160",
+    "eval_image_id": "KARUNA-DS-003644",
+    "eval_role": "CALIBRATION",
+    "train_class": "demodicosis",
+    "eval_class": "demodicosis",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-002889",
+    "eval_image_id": "KARUNA-DS-003823",
+    "eval_role": "CALIBRATION",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-000304",
+    "eval_image_id": "KARUNA-DS-003920",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-000600",
+    "eval_image_id": "KARUNA-DS-003958",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-000762",
+    "eval_image_id": "KARUNA-DS-003983",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-000762",
+    "eval_image_id": "KARUNA-DS-003984",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-000834",
+    "eval_image_id": "KARUNA-DS-003991",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-001016",
+    "eval_image_id": "KARUNA-DS-004011",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-001366",
+    "eval_image_id": "KARUNA-DS-004063",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-001387",
+    "eval_image_id": "KARUNA-DS-004067",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-001388",
+    "eval_image_id": "KARUNA-DS-004069",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-001540",
+    "eval_image_id": "KARUNA-DS-004087",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-001613",
+    "eval_image_id": "KARUNA-DS-004096",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-002313",
+    "eval_image_id": "KARUNA-DS-004210",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-002363",
+    "eval_image_id": "KARUNA-DS-004223",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-001914",
+    "eval_image_id": "KARUNA-DS-004242",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "demodicosis",
+    "eval_class": "ringworm",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-002713",
+    "eval_image_id": "KARUNA-DS-004278",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-002859",
+    "eval_image_id": "KARUNA-DS-004297",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-000117",
+    "eval_image_id": "KARUNA-DS-003067",
+    "eval_role": "VALIDATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-000136",
+    "eval_image_id": "KARUNA-DS-003072",
+    "eval_role": "VALIDATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-000228",
+    "eval_image_id": "KARUNA-DS-003101",
+    "eval_role": "VALIDATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-000290",
+    "eval_image_id": "KARUNA-DS-003134",
+    "eval_role": "VALIDATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-000417",
+    "eval_image_id": "KARUNA-DS-003165",
+    "eval_role": "VALIDATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-000418",
+    "eval_image_id": "KARUNA-DS-003165",
+    "eval_role": "VALIDATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-000677",
+    "eval_image_id": "KARUNA-DS-003220",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-000725",
+    "eval_image_id": "KARUNA-DS-003236",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-000727",
+    "eval_image_id": "KARUNA-DS-003236",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-000836",
+    "eval_image_id": "KARUNA-DS-003269",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-001777",
+    "eval_image_id": "KARUNA-DS-003539",
+    "eval_role": "VALIDATION",
+    "train_class": "demodicosis",
+    "eval_class": "demodicosis",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-001959",
+    "eval_image_id": "KARUNA-DS-003596",
+    "eval_role": "VALIDATION",
+    "train_class": "demodicosis",
+    "eval_class": "demodicosis",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-002515",
+    "eval_image_id": "KARUNA-DS-003738",
+    "eval_role": "VALIDATION",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-002915",
+    "eval_image_id": "KARUNA-DS-003837",
+    "eval_role": "VALIDATION",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-002937",
+    "eval_image_id": "KARUNA-DS-003856",
+    "eval_role": "VALIDATION",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 6
+   },
+   {
+    "train_image_id": "KARUNA-DS-002509",
+    "eval_image_id": "KARUNA-DS-003051",
+    "eval_role": "CALIBRATION",
+    "train_class": "ringworm",
+    "eval_class": "Dermatitis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000231",
+    "eval_image_id": "KARUNA-DS-003103",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000306",
+    "eval_image_id": "KARUNA-DS-003129",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000302",
+    "eval_image_id": "KARUNA-DS-003133",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000305",
+    "eval_image_id": "KARUNA-DS-003133",
+    "eval_role": "CALIBRATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000825",
+    "eval_image_id": "KARUNA-DS-003265",
+    "eval_role": "CALIBRATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000839",
+    "eval_image_id": "KARUNA-DS-003270",
+    "eval_role": "CALIBRATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002988",
+    "eval_image_id": "KARUNA-DS-003278",
+    "eval_role": "CALIBRATION",
+    "train_class": "ringworm",
+    "eval_class": "Fungal_infections",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001377",
+    "eval_image_id": "KARUNA-DS-003431",
+    "eval_role": "CALIBRATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002360",
+    "eval_image_id": "KARUNA-DS-003473",
+    "eval_role": "CALIBRATION",
+    "train_class": "ringworm",
+    "eval_class": "Hypersensitivity",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002480",
+    "eval_image_id": "KARUNA-DS-003533",
+    "eval_role": "CALIBRATION",
+    "train_class": "ringworm",
+    "eval_class": "demodicosis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002483",
+    "eval_image_id": "KARUNA-DS-003533",
+    "eval_role": "CALIBRATION",
+    "train_class": "ringworm",
+    "eval_class": "demodicosis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002001",
+    "eval_image_id": "KARUNA-DS-003607",
+    "eval_role": "CALIBRATION",
+    "train_class": "demodicosis",
+    "eval_class": "demodicosis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002178",
+    "eval_image_id": "KARUNA-DS-003688",
+    "eval_role": "CALIBRATION",
+    "train_class": "demodicosis",
+    "eval_class": "ringworm",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001653",
+    "eval_image_id": "KARUNA-DS-003722",
+    "eval_role": "CALIBRATION",
+    "train_class": "demodicosis",
+    "eval_class": "ringworm",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001742",
+    "eval_image_id": "KARUNA-DS-003722",
+    "eval_role": "CALIBRATION",
+    "train_class": "demodicosis",
+    "eval_class": "ringworm",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001825",
+    "eval_image_id": "KARUNA-DS-003722",
+    "eval_role": "CALIBRATION",
+    "train_class": "demodicosis",
+    "eval_class": "ringworm",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002165",
+    "eval_image_id": "KARUNA-DS-003732",
+    "eval_role": "CALIBRATION",
+    "train_class": "demodicosis",
+    "eval_class": "ringworm",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002483",
+    "eval_image_id": "KARUNA-DS-003732",
+    "eval_role": "CALIBRATION",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001676",
+    "eval_image_id": "KARUNA-DS-003758",
+    "eval_role": "CALIBRATION",
+    "train_class": "demodicosis",
+    "eval_class": "ringworm",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002908",
+    "eval_image_id": "KARUNA-DS-003830",
+    "eval_role": "CALIBRATION",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000061",
+    "eval_image_id": "KARUNA-DS-003889",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000247",
+    "eval_image_id": "KARUNA-DS-003910",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000262",
+    "eval_image_id": "KARUNA-DS-003913",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000394",
+    "eval_image_id": "KARUNA-DS-003932",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001601",
+    "eval_image_id": "KARUNA-DS-003937",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Dermatitis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001605",
+    "eval_image_id": "KARUNA-DS-003937",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Dermatitis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000709",
+    "eval_image_id": "KARUNA-DS-003974",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000666",
+    "eval_image_id": "KARUNA-DS-003983",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000666",
+    "eval_image_id": "KARUNA-DS-003984",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000835",
+    "eval_image_id": "KARUNA-DS-003991",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000839",
+    "eval_image_id": "KARUNA-DS-003992",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000840",
+    "eval_image_id": "KARUNA-DS-003992",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000841",
+    "eval_image_id": "KARUNA-DS-003994",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000636",
+    "eval_image_id": "KARUNA-DS-004002",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000938",
+    "eval_image_id": "KARUNA-DS-004010",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001007",
+    "eval_image_id": "KARUNA-DS-004010",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001017",
+    "eval_image_id": "KARUNA-DS-004011",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001088",
+    "eval_image_id": "KARUNA-DS-004026",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001365",
+    "eval_image_id": "KARUNA-DS-004062",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001367",
+    "eval_image_id": "KARUNA-DS-004063",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001424",
+    "eval_image_id": "KARUNA-DS-004073",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002776",
+    "eval_image_id": "KARUNA-DS-004102",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "demodicosis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001813",
+    "eval_image_id": "KARUNA-DS-004124",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "demodicosis",
+    "eval_class": "demodicosis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001792",
+    "eval_image_id": "KARUNA-DS-004129",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "demodicosis",
+    "eval_class": "demodicosis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001795",
+    "eval_image_id": "KARUNA-DS-004130",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "demodicosis",
+    "eval_class": "demodicosis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001691",
+    "eval_image_id": "KARUNA-DS-004172",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "demodicosis",
+    "eval_class": "demodicosis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002242",
+    "eval_image_id": "KARUNA-DS-004208",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002477",
+    "eval_image_id": "KARUNA-DS-004242",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002463",
+    "eval_image_id": "KARUNA-DS-004244",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002555",
+    "eval_image_id": "KARUNA-DS-004255",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002841",
+    "eval_image_id": "KARUNA-DS-004295",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002943",
+    "eval_image_id": "KARUNA-DS-004309",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000231",
+    "eval_image_id": "KARUNA-DS-003101",
+    "eval_role": "VALIDATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000319",
+    "eval_image_id": "KARUNA-DS-003141",
+    "eval_role": "VALIDATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000441",
+    "eval_image_id": "KARUNA-DS-003169",
+    "eval_role": "VALIDATION",
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000835",
+    "eval_image_id": "KARUNA-DS-003269",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000841",
+    "eval_image_id": "KARUNA-DS-003271",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002988",
+    "eval_image_id": "KARUNA-DS-003279",
+    "eval_role": "VALIDATION",
+    "train_class": "ringworm",
+    "eval_class": "Fungal_infections",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000618",
+    "eval_image_id": "KARUNA-DS-003280",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000874",
+    "eval_image_id": "KARUNA-DS-003284",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000636",
+    "eval_image_id": "KARUNA-DS-003293",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000995",
+    "eval_image_id": "KARUNA-DS-003312",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001092",
+    "eval_image_id": "KARUNA-DS-003339",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001370",
+    "eval_image_id": "KARUNA-DS-003428",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001368",
+    "eval_image_id": "KARUNA-DS-003430",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001383",
+    "eval_image_id": "KARUNA-DS-003430",
+    "eval_role": "VALIDATION",
+    "train_class": "Healthy",
+    "eval_class": "Healthy",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001512",
+    "eval_image_id": "KARUNA-DS-003455",
+    "eval_role": "VALIDATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002360",
+    "eval_image_id": "KARUNA-DS-003472",
+    "eval_role": "VALIDATION",
+    "train_class": "ringworm",
+    "eval_class": "Hypersensitivity",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000722",
+    "eval_image_id": "KARUNA-DS-003476",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Hypersensitivity",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000726",
+    "eval_image_id": "KARUNA-DS-003476",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Hypersensitivity",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-000729",
+    "eval_image_id": "KARUNA-DS-003476",
+    "eval_role": "VALIDATION",
+    "train_class": "Fungal_infections",
+    "eval_class": "Hypersensitivity",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001570",
+    "eval_image_id": "KARUNA-DS-003476",
+    "eval_role": "VALIDATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001574",
+    "eval_image_id": "KARUNA-DS-003476",
+    "eval_role": "VALIDATION",
+    "train_class": "Hypersensitivity",
+    "eval_class": "Hypersensitivity",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001699",
+    "eval_image_id": "KARUNA-DS-003501",
+    "eval_role": "VALIDATION",
+    "train_class": "demodicosis",
+    "eval_class": "demodicosis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001725",
+    "eval_image_id": "KARUNA-DS-003522",
+    "eval_role": "VALIDATION",
+    "train_class": "demodicosis",
+    "eval_class": "demodicosis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001915",
+    "eval_image_id": "KARUNA-DS-003522",
+    "eval_role": "VALIDATION",
+    "train_class": "demodicosis",
+    "eval_class": "demodicosis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002002",
+    "eval_image_id": "KARUNA-DS-003606",
+    "eval_role": "VALIDATION",
+    "train_class": "demodicosis",
+    "eval_class": "demodicosis",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002346",
+    "eval_image_id": "KARUNA-DS-003729",
+    "eval_role": "VALIDATION",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002491",
+    "eval_image_id": "KARUNA-DS-003729",
+    "eval_role": "VALIDATION",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-001742",
+    "eval_image_id": "KARUNA-DS-003738",
+    "eval_role": "VALIDATION",
+    "train_class": "demodicosis",
+    "eval_class": "ringworm",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002849",
+    "eval_image_id": "KARUNA-DS-003813",
+    "eval_role": "VALIDATION",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002902",
+    "eval_image_id": "KARUNA-DS-003828",
+    "eval_role": "VALIDATION",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002933",
+    "eval_image_id": "KARUNA-DS-003856",
+    "eval_role": "VALIDATION",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002967",
+    "eval_image_id": "KARUNA-DS-003872",
+    "eval_role": "VALIDATION",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 8
+   },
+   {
+    "train_image_id": "KARUNA-DS-002989",
+    "eval_image_id": "KARUNA-DS-003875",
+    "eval_role": "VALIDATION",
+    "train_class": "ringworm",
+    "eval_class": "ringworm",
+    "hamming": 8
+   }
+  ],
+  "mirror_only_pairs": [
+   {
+    "eval_image_id": "KARUNA-DS-003251",
+    "eval_role": "VALIDATION",
+    "train_image_id": "KARUNA-DS-000433",
+    "hamming": 8,
+    "train_class": "Dermatitis",
+    "eval_class": "Fungal_infections"
+   },
+   {
+    "eval_image_id": "KARUNA-DS-003882",
+    "eval_role": "CALIBRATION",
+    "train_image_id": "KARUNA-DS-002814",
+    "hamming": 2,
+    "train_class": "ringworm",
+    "eval_class": "ringworm"
+   },
+   {
+    "eval_image_id": "KARUNA-DS-003888",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_image_id": "KARUNA-DS-000060",
+    "hamming": 8,
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis"
+   },
+   {
+    "eval_image_id": "KARUNA-DS-003116",
+    "eval_role": "VALIDATION",
+    "train_image_id": "KARUNA-DS-000261",
+    "hamming": 6,
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis"
+   },
+   {
+    "eval_image_id": "KARUNA-DS-004305",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_image_id": "KARUNA-DS-002926",
+    "hamming": 4,
+    "train_class": "ringworm",
+    "eval_class": "ringworm"
+   },
+   {
+    "eval_image_id": "KARUNA-DS-003981",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_image_id": "KARUNA-DS-000753",
+    "hamming": 2,
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections"
+   },
+   {
+    "eval_image_id": "KARUNA-DS-004179",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_image_id": "KARUNA-DS-002111",
+    "hamming": 8,
+    "train_class": "demodicosis",
+    "eval_class": "demodicosis"
+   },
+   {
+    "eval_image_id": "KARUNA-DS-003252",
+    "eval_role": "CALIBRATION",
+    "train_image_id": "KARUNA-DS-000433",
+    "hamming": 8,
+    "train_class": "Dermatitis",
+    "eval_class": "Fungal_infections"
+   },
+   {
+    "eval_image_id": "KARUNA-DS-003198",
+    "eval_role": "CALIBRATION",
+    "train_image_id": "KARUNA-DS-000550",
+    "hamming": 2,
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections"
+   },
+   {
+    "eval_image_id": "KARUNA-DS-003161",
+    "eval_role": "VALIDATION",
+    "train_image_id": "KARUNA-DS-000395",
+    "hamming": 8,
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis"
+   },
+   {
+    "eval_image_id": "KARUNA-DS-003087",
+    "eval_role": "VALIDATION",
+    "train_image_id": "KARUNA-DS-000190",
+    "hamming": 6,
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis"
+   },
+   {
+    "eval_image_id": "KARUNA-DS-003905",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_image_id": "KARUNA-DS-000219",
+    "hamming": 0,
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis"
+   },
+   {
+    "eval_image_id": "KARUNA-DS-003224",
+    "eval_role": "VALIDATION",
+    "train_image_id": "KARUNA-DS-000684",
+    "hamming": 4,
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections"
+   },
+   {
+    "eval_image_id": "KARUNA-DS-003147",
+    "eval_role": "VALIDATION",
+    "train_image_id": "KARUNA-DS-000346",
+    "hamming": 6,
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis"
+   },
+   {
+    "eval_image_id": "KARUNA-DS-003847",
+    "eval_role": "VALIDATION",
+    "train_image_id": "KARUNA-DS-002922",
+    "hamming": 8,
+    "train_class": "ringworm",
+    "eval_class": "ringworm"
+   },
+   {
+    "eval_image_id": "KARUNA-DS-003223",
+    "eval_role": "CALIBRATION",
+    "train_image_id": "KARUNA-DS-000679",
+    "hamming": 6,
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections"
+   },
+   {
+    "eval_image_id": "KARUNA-DS-003106",
+    "eval_role": "VALIDATION",
+    "train_image_id": "KARUNA-DS-000250",
+    "hamming": 8,
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis"
+   },
+   {
+    "eval_image_id": "KARUNA-DS-003157",
+    "eval_role": "VALIDATION",
+    "train_image_id": "KARUNA-DS-000383",
+    "hamming": 4,
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis"
+   },
+   {
+    "eval_image_id": "KARUNA-DS-003925",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_image_id": "KARUNA-DS-000347",
+    "hamming": 8,
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis"
+   },
+   {
+    "eval_image_id": "KARUNA-DS-003972",
+    "eval_role": "FINAL_HOLDOUT_B",
+    "train_image_id": "KARUNA-DS-000705",
+    "hamming": 8,
+    "train_class": "Fungal_infections",
+    "eval_class": "Fungal_infections"
+   },
+   {
+    "eval_image_id": "KARUNA-DS-003128",
+    "eval_role": "VALIDATION",
+    "train_image_id": "KARUNA-DS-000296",
+    "hamming": 4,
+    "train_class": "Dermatitis",
+    "eval_class": "Dermatitis"
+   },
+   {
+    "eval_image_id": "KARUNA-DS-003206",
+    "eval_role": "CALIBRATION",
+    "train_image_id": "KARUNA-DS-002248",
+    "hamming": 8,
+    "train_class": "ringworm",
+    "eval_class": "Fungal_infections"
+   }
+  ]
+ },
+ "failures": [],
+ "evidence": [
+  "datasets/manifest_seed.json (roles/paths)",
+  "pHash computed with imagehash 4.3.2 (phash, RGB-converted), Hamming on 64-bit hash, full pairwise TRAIN x eval comparison vectorized in numpy",
+  "Flip test: PIL Image.FLIP_LEFT_RIGHT on seed-42 random.sample of 500 eval images"
+ ],
+ "confidence": 0.92,
+ "limitations": [
+  "pHash at Hamming<=8 catches visually near-identical images; heavier augmentations (strong crop/rotate/color shift) may evade detection \u2014 leakage estimate is a lower bound.",
+  "Flip test covers only a 500-image seed-42 sample of the 1293 eval images, so mirror-only leakage count is a sample estimate (~4.4% of sampled images).",
+  "FINAL_HOLDOUT_A (33 legacy images) was out of scope for this assignment and not compared.",
+  "Distance-0 pairs with different class labels were not visually adjudicated here; flagged for Team B (label quality)."
+ ]
+}

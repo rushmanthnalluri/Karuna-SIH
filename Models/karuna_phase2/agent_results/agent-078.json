@@ -1,0 +1,48 @@
+{
+ "agent_id": "agent-078",
+ "task": "Team I: confidence communication policy - calibration/confidence_policy.json defining calibrated_confidence semantics, high/medium/low bands with empirical CAL_EVAL correctness, mandatory API wording rules, and uncertainty-flag thresholds feeding agent-066.",
+ "status": "completed",
+ "timestamp": "2026-08-25T13:36:42Z",
+ "samples_evaluated": 432,
+ "findings": [
+  "agent-076/077 calibration artifacts were absent; agent-078 computed calibration itself: temperature scaling on stratified seed-42 CAL_FIT half (n=215) of the frozen CALIBRATION split, evaluated on held-out CAL_EVAL half (n=217). Holdouts never touched.",
+  "Optimal temperature T=1.25: CAL_EVAL NLL 0.403->0.384, ECE 0.0670->0.0528; top-1 accuracy unchanged at 0.8664 (temperature preserves argmax).",
+  "High band (conf >= 0.75): CAL_EVAL correctness 94.9% (n=176); CAL_FIT 95.4% (n=173) - band edges transfer cleanly across halves.",
+  "Medium band (0.30-0.75): CAL_EVAL correctness only 52.5% (n=40) - vet confirmation wording is mandatory here.",
+  "Low band (< 0.30): essentially unobserved in-distribution (n=1 on CAL_EVAL); expected to fire mainly on OOD/poor-quality inputs; routed to abstention signals.",
+  "Low top1-top2 margin (< 0.10) marks unreliable predictions: 57.1% correctness on CAL_FIT (n=7, directional)."
+ ],
+ "metrics": {
+  "temperature": 1.25,
+  "cal_eval_n": 217,
+  "cal_eval_top1": 0.8664,
+  "cal_eval_ece_before": 0.067,
+  "cal_eval_ece_after": 0.0528,
+  "cal_eval_nll_before": 0.403,
+  "cal_eval_nll_after": 0.3844,
+  "band_high_rule": "conf >= 0.75",
+  "band_high_correctness_eval": 0.9489,
+  "band_high_n_eval": 176,
+  "band_medium_rule": "0.30 <= conf < 0.75",
+  "band_medium_correctness_eval": 0.525,
+  "band_medium_n_eval": 40,
+  "band_low_rule": "conf < 0.30",
+  "band_low_n_eval": 1,
+  "uncertainty_flag_margin_threshold": 0.1
+ },
+ "failures": [],
+ "evidence": [
+  "calibration/confidence_policy.json",
+  "calibration/_agent078_compute.py",
+  "calibration/_agent078_calibration_stats.json",
+  "calibration/_agent078_logits.npz",
+  "datasets/calibration_manifest.json (frozen, agent-008)"
+ ],
+ "confidence": 0.8,
+ "limitations": [
+  "Medium/low band correctness estimates rest on small CAL_EVAL counts (40 / 1); treat low-band correctness as unknown.",
+  "Calibration is in-distribution only; OOD inputs will be overconfident relative to true accuracy.",
+  "Bands not validated on sealed holdouts per hard rules.",
+  "Policy should be re-grounded if agent-076/077 later publish canonical calibration artifacts."
+ ]
+}

@@ -1,0 +1,53 @@
+{
+  "agent_id": "agent-053",
+  "task": "EXP-007 combined strategy: train yolov8n-cls (seed=42, deterministic) on oversampled datasets/train_bal with policy augmentation (scale=0.2, fliplr=0.5, flipud=0.0, auto_augment=null, hsv_h=0.01, hsv_s=0.2, hsv_v=0.25, erasing=0.25), 4 epochs, imgsz=128, batch=32; evaluate on VALIDATION only and compare vs EXP-003 (balancing) and EXP-004 (policy augmentation).",
+  "status": "completed",
+  "timestamp": "2026-08-25T12:08:31Z",
+  "samples_evaluated": 428,
+  "findings": [
+    "EXP-007 VALIDATION: top1=0.8949, macroF1=0.8799 (n_val=428).",
+    "Combination beats EXP-003 (0.8388/0.8066) by +5.61pt top1 / +7.33pt macroF1.",
+    "Combination beats EXP-004 (0.8715/0.8441) by +2.34pt top1 / +3.58pt macroF1.",
+    "Verdict: COMBINED (oversampling + policy aug) is the best VALIDATION strategy of the wave; gains are additive, not merely the max of the two levers.",
+    "Weak-class recalls: Fungal_infections remains weakest at 0.6667 (support 48); Dermatitis 0.8506, Healthy 0.9130, Hypersensitivity 0.9677, demodicosis 0.9885, ringworm 0.9245.",
+    "Main residual confusions: Fungal_infections -> Healthy (6) and -> ringworm (5); Dermatitis -> ringworm (7)."
+  ],
+  "metrics": {
+    "val_top1": 0.8949,
+    "val_macroF1": 0.8799,
+    "n_val": 428,
+    "training_duration_s": 1698.6,
+    "per_class_recall": {
+      "Dermatitis": 0.8506,
+      "Fungal_infections": 0.6667,
+      "Healthy": 0.913,
+      "Hypersensitivity": 0.9677,
+      "demodicosis": 0.9885,
+      "ringworm": 0.9245
+    },
+    "per_class_f1": {
+      "Dermatitis": 0.881,
+      "Fungal_infections": 0.7356,
+      "Healthy": 0.9,
+      "Hypersensitivity": 0.8824,
+      "demodicosis": 0.9773,
+      "ringworm": 0.9032
+    },
+    "delta_vs_EXP-003": {"top1": 0.0561, "macroF1": 0.0733},
+    "delta_vs_EXP-004": {"top1": 0.0234, "macroF1": 0.0358}
+  },
+  "failures": [],
+  "evidence": [
+    "experiments/EXP-007/record.json",
+    "experiments/EXP-007/train/results.csv",
+    "experiments/EXP-007/train/weights/best.pt (sha256 f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d)",
+    "experiments/registry.json"
+  ],
+  "confidence": 0.9,
+  "limitations": [
+    "VALIDATION-only selection; final_holdout untouched and unevaluated per protocol.",
+    "Single seed (42); no variance estimate across seeds.",
+    "Fungal_infections recall (0.6667) still below 0.70 despite both levers; small support (48) limits stability of that estimate.",
+    "EXP-003/EXP-004 reference numbers taken from orchestrator briefing, not re-verified from their record.json files."
+  ]
+}

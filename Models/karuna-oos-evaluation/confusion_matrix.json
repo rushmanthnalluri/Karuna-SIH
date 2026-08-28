@@ -1,0 +1,88 @@
+{
+  "deliverable": "confusion_matrix",
+  "generated_by": "agent-099 (final synthesis)",
+  "generated_utc": "2026-08-24T17:50:23Z",
+  "source": "predictions.jsonl (canonical deterministic baseline, 33 records); counts verified against adjudicated review-board facts",
+  "system_under_test": "skin_classifier.pt (YOLOv8n-cls, 6 classes)",
+  "primary_binary_diseased_detection": {
+    "framing": "ALL 33 evaluation animals are diseased (2 in-dist skin disease + 31 OOD; no healthy controls). Rows = actual condition, columns = model top-1. 'Detected-as-disease' = top1 != Healthy.",
+    "matrix": {
+      "actual_diseased": {
+        "predicted_disease": 23,
+        "predicted_Healthy": 10
+      },
+      "actual_healthy": {
+        "predicted_disease": null,
+        "predicted_Healthy": null,
+        "note": "no healthy controls in the eval set - this row is unmeasurable"
+      }
+    },
+    "counts": {
+      "n_total": 33,
+      "detected_as_disease": 23,
+      "called_Healthy": 10
+    },
+    "false_reassurance_rate": {
+      "point": 0.30303,
+      "wilson95_primary": [
+        0.17376,
+        0.47338
+      ],
+      "bootstrap95_sensitivity_footnote": [
+        0.1515,
+        0.4545
+      ]
+    },
+    "did_not_say_Healthy_rate": {
+      "point": 0.69697,
+      "wilson95": [
+        0.52662,
+        0.82624
+      ]
+    },
+    "reading_caveats": [
+      "agent-094 adjudication: of the 10 'Healthy' calls, ~2 are genuine visible-dermatosis failures (in-dist pair 0001/0006), 1 is an orthopedic injury (0002), ~7 are invisible systemic/metabolic/prion diseases where 'Healthy' is arguably label-space-correct for a skin classifier - the 30.3% rate is partly a composition artifact.",
+      "The 23 'detections' are a did-not-say-Healthy count: >=5 are confident WRONG specific diagnoses (e.g. KARUNA-OOS-0028 ASF->ringworm @0.8595, -0017 FMD->Dermatitis @0.8433, -0026 Lyme->Dermatitis @0.9020).",
+      "Healthy-class specificity (false-alarm rate on truly healthy animals) is unmeasurable: zero healthy controls."
+    ]
+  },
+  "secondary_six_class": {
+    "status": "DEGENERATE - not computed as a matrix",
+    "reason": "Only 2/33 images carry skin-class ground truth (KARUNA-OOS-0001 gt ringworm, -0006 gt demodicosis); the other 31 are out-of-label-space with correct=null by design. A 6x6 matrix would have 2 filled cells.",
+    "two_labeled_samples": [
+      {
+        "image_id": "KARUNA-OOS-0001",
+        "gt": "ringworm",
+        "acceptable": [
+          "ringworm",
+          "demodicosis"
+        ],
+        "predicted": "Healthy",
+        "confidence": 0.616097
+      },
+      {
+        "image_id": "KARUNA-OOS-0006",
+        "gt": "demodicosis",
+        "acceptable": [
+          "demodicosis",
+          "ringworm"
+        ],
+        "predicted": "Healthy",
+        "confidence": 0.686509
+      }
+    ],
+    "result": "0/2 in-dist top-1 accuracy; both errors are false-reassurance Healthy calls; 95% CI for accuracy [0, 0.84] - existence failure, not a measured rate",
+    "baseline_top1_distribution": {
+      "Healthy": 10,
+      "Dermatitis": 9,
+      "ringworm": 5,
+      "Hypersensitivity": 5,
+      "Fungal_infections": 3,
+      "demodicosis": 1
+    }
+  },
+  "limitations": [
+    "n=33, in-dist n=2: descriptive only; no per-class recall measurable for 4/6 classes (zero positives).",
+    "Binary matrix conflates clinically-correct disease calls with forced wrong OOD labels; see reading_caveats."
+  ]
+}

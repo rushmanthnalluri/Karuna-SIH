@@ -1,0 +1,134 @@
+[
+ {
+  "image_id": "KARUNA-OOS-0001",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Cats\\Cat-1.jpeg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0002",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Cats\\Cat-2.jpeg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0003",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Cats\\Cat-3.jpeg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0004",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Cats\\Cat-4.jpeg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0006",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Dogs\\Dog-1.jpeg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0007",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Dogs\\Dog-2.jpeg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0008",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Dogs\\Dog-3.jpeg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0009",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\Karuna\\Dogs\\Dog-5.jpeg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0011",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\Cows\\1.BRD.jpg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0012",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\Cows\\2.Mastitis.jpg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0013",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\Cows\\3.Ketosis.jpg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0014",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\Cows\\4. Lameness (Claw Diseases).jpg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0015",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\Cows\\5. milkn fever.jpg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0016",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\buffalo\\1. Hemorrhagic septicemia.jpg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0017",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\buffalo\\2.  Foot and Mouth Disease (FMD).jpg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0018",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\buffalo\\3. mastitis.jpg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0019",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\buffalo\\4. black quarter.jpg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0020",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\cat\\1. Feline Leukemia Virus (FeLV).jpg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0021",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\cat\\2. Feline Immunodeficiency Virus (FIV).jpg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0022",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\cat\\3. Feline Infectious Peritonitis (FIP).jpg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0023",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\cat\\4.Panleukopenia.jpg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0024",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\cat\\5. Upper Respiratory Infection (URI).webp"
+ },
+ {
+  "image_id": "KARUNA-OOS-0025",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\dogs\\1. parvovirus.jpg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0026",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\dogs\\2. lyme.jpg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0027",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\dogs\\3.distemper.jpg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0028",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\pig\\1. African Swine Fever.jpg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0029",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\pig\\2. Swine Influenza.jpg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0030",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\pig\\3. Porcine Reproductive and Respiratory Syndrome (PRRS).jpg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0031",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\pig\\4. Erysipelas.jpg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0032",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\pig\\5. Gl\u00e4sser's Disease.jpg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0033",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\sheep\\1. scrapie.jpg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0034",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\sheep\\2. Foot Rot.jpg"
+ },
+ {
+  "image_id": "KARUNA-OOS-0035",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna-oos-evaluation\\oos_images\\New folder\\sheep\\3. Blue Tongue.jpg"
+ }
+]

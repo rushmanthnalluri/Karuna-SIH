@@ -1,0 +1,40 @@
+{
+  "agent_id": "agent-036",
+  "task": "robustness_gaussian-noise",
+  "status": "completed",
+  "timestamp": "2026-08-24T16:51:08Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "Gaussian noise (severity 1.0) flipped top-1 predictions on 8/33 images (24.2% overall flip rate).",
+    "0 Healthy->disease flips, but 5 disease->Healthy flips: noise pushes borderline disease predictions toward the Healthy class (KARUNA-OOS-0008, 0011, 0018, 0029, 0034).",
+    "Mean confidence delta +0.0094 (near zero) hides large per-image swings, e.g. KARUNA-OOS-0032 -0.538 (Fungal_infections 0.878->0.339, no flip) and KARUNA-OOS-0025 +0.449 (Healthy, no flip).",
+    "Largest flip with confidence collapse: KARUNA-OOS-0026 Dermatitis->ringworm with conf_delta -0.449.",
+    "In-dist arm (n=2): 0 flips; both remained misclassified before and after. OOD arm (n=30): 8 flips (26.7%)."
+  ],
+  "metrics": {
+    "n_processed": 33,
+    "n_errors": 0,
+    "top1_flip_rate_overall": 0.2424,
+    "top1_flip_rate_in_dist": 0.0,
+    "top1_flip_rate_OOD": 0.2667,
+    "top1_flip_rate_unknown_arm": 0.0,
+    "mean_conf_delta": 0.009411,
+    "healthy_to_disease_count": 0,
+    "disease_to_healthy_count": 5
+  },
+  "failures": [],
+  "evidence": [
+    "agent_results/derived_gaussian-noise.json",
+    "agent_results/derived_gaussian-noise_images.json",
+    "agent_results/predictions_gaussian-noise.jsonl",
+    "agent_results/robustness_gaussian-noise.json",
+    "derived_images/gaussian-noise/ (33 png files)"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Single severity (1.0) only; no severity sweep.",
+    "KARUNA-OOS-0032 has eval_arm=null in baseline predictions.jsonl; bucketed as 'unknown' in robustness_gaussian-noise.json.",
+    "In-dist arm has only 2 samples, so its 0% flip rate is not statistically meaningful.",
+    "Latency measured under ~20-way process contention; not reported."
+  ]
+}

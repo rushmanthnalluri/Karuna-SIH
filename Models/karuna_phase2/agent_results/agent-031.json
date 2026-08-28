@@ -1,0 +1,61 @@
+{
+  "agent_id": "agent-031",
+  "task": "Define SAFE geometric augmentation ranges (degrees, translate, scale, shear, perspective, fliplr, flipud) for ultralytics classify training on veterinary skin-lesion photos, grounded in visual inspection of 6 train_clean sample images (1 per class).",
+  "status": "completed",
+  "timestamp": "2026-08-25T09:18:59Z",
+  "samples_evaluated": 6,
+  "findings": [
+    "Dataset mixes two shot types: (a) extreme lesion close-ups with no canonical orientation (Dermatitis, demodicosis, ringworm samples) and (b) gravity-consistent mid/whole-body shots (Healthy side-profile, Fungal_infections top-down dog, Hypersensitivity trunk shot). A single global policy must be safe for BOTH types.",
+    "RECOMMENDED ARGS for model.train(): degrees=30.0, translate=0.1, scale=0.3, shear=2.0, perspective=0.0, fliplr=0.5, flipud=0.0.",
+    "degrees=30.0: lesions themselves have no canonical orientation (rotation is label-preserving), but whole-body/Healthy shots are gravity-biased; handheld phone photos of pets typically tilt +/-15-20 deg, so 30 covers real capture variance with margin while never producing upside-down animals that never occur at inference.",
+    "fliplr=0.5: left/right reflection is always label-preserving for skin lesions and animal bodies; safe for all classes, keep at default 0.5.",
+    "flipud=0.0: DEBATABLE -> set OFF. For pure close-up crops it would be label-preserving, but this dataset contains whole-body shots (Healthy, some Fungal_infections) where a vertical flip synthesizes physically implausible scenes and may teach the model to discard legitimate global-layout cues that separate Healthy from lesion classes. Zero cost to keep off since fliplr + rotation already provide reflection/rotation diversity.",
+    "scale=0.3 (zoom range 0.7-1.3): camera-to-lesion distance varies in the field, so moderate zoom aug is relevant; but zooming OUT past ~0.7 shrinks small subtle lesions (Hypersensitivity macules/papules are low-contrast and texture-level) below discriminative resolution, and ultralytics classify already applies RandomResizedCrop on top. Kept below the 0.5 default.",
+    "shear=2.0 (degrees, small): heavy shear distorts lesion morphology -- critically, ringworm's pathognomonic annular/ring shape becomes elliptical, destroying the key cue and potentially faking ring-like ellipses in other classes; crust/papule texture gradients in demodicosis/Dermatitis also skew. 2.0 adds mild viewpoint jitter without morphological damage.",
+    "perspective=0.0: perspective warp is the most morphology-deforming transform (turns circles into off-axis ellipses, alters lesion aspect ratios and edge gradients); real phone viewpoint changes are modest and already approximated by small shear+rotation. Keep OFF (classify default).",
+    "Compounding-artifact observation: multiple train_clean images already carry Roboflow rotation augmentation (visible black corners in the Dermatitis and ringworm samples). Aggressive affine on top of already-rotated images increases black-corner fraction and wasted pixels -- a further reason to keep affine parameters modest.",
+    "PER-CLASS EXCEPTIONS / notes: ringworm is the most sensitive class (keep shear<=2, perspective=0 strictly); Hypersensitivity is most sensitive to zoom-out (do not raise scale beyond 0.3); Healthy and whole-body Fungal shots motivate flipud=0 and degrees<=30; demodicosis/Dermatitis/ringworm close-ups alone could tolerate degrees up to 90-180 and flipud=0.5 IF a future class-conditional or crop-only pipeline is built -- not possible in a single ultralytics run, hence the conservative global policy."
+  ],
+  "metrics": {
+    "recommended_args": {
+      "degrees": 30.0,
+      "translate": 0.1,
+      "scale": 0.3,
+      "shear": 2.0,
+      "perspective": 0.0,
+      "fliplr": 0.5,
+      "flipud": 0.0
+    },
+    "ultralytics_classify_defaults_for_reference": {
+      "degrees": 0.0,
+      "translate": 0.1,
+      "scale": 0.5,
+      "shear": 0.0,
+      "perspective": 0.0,
+      "fliplr": 0.5,
+      "flipud": 0.0
+    },
+    "per_class_exceptions": {
+      "ringworm": "strictest: shear<=2.0, perspective=0.0 (protect annular ring morphology)",
+      "Hypersensitivity": "scale<=0.3 (avoid zoom-out losing subtle low-contrast macules)",
+      "Healthy": "flipud=0.0, degrees<=30 (gravity-consistent whole-body context)",
+      "demodicosis_Dermatitis_ringworm_closeups_only": "could tolerate degrees=90-180 + flipud=0.5 in a future crop-only pipeline; not in mixed global policy"
+    }
+  },
+  "failures": [],
+  "evidence": [
+    "datasets/train_clean/Dermatitis/1000010494_x16_jpg.rf.00d359d7b8fbb6e03261a661d509d0fc.jpg (close-up lesion, prior rotation black corner visible)",
+    "datasets/train_clean/Fungal_infections/1005_jpg.rf.8f921a530e4840ba5cd5ed4c3353a6a7.jpg (top-down whole-body shot, owner foot in frame)",
+    "datasets/train_clean/Healthy/009_jpg.rf.1fd488f91d5c31fe42c60a0d377563aa.jpg (gravity-consistent side-profile whole body)",
+    "datasets/train_clean/Hypersensitivity/1011_jpg.rf.67454b7588ec5d9b9cb5371632486ac5.jpg (trunk mid-shot, subtle low-contrast papules)",
+    "datasets/train_clean/demodicosis/1-1-_jpg.rf.eebf0e87892957114c91ca6a3ced8e50.jpg (extreme close-up crusted lesion)",
+    "datasets/train_clean/ringworm/1000010496_x4_jpg.rf.21f06fa64d619be6ae404ea123d995ed.jpg (close-up annular crusted lesion, prior rotation black corner visible)"
+  ],
+  "confidence": 0.82,
+  "limitations": [
+    "Ranges are reasoned from 6 samples (1 per class) plus domain knowledge of phone-capture variance; not empirically validated by training runs (full training is out of scope for Wave 2a).",
+    "Ultralytics applies one global augmentation policy per run; per-class exceptions are advisory for a future class-conditional pipeline and cannot be enforced within a single model.train() call.",
+    "Only geometric args covered; photometric (hsv_*) and blur/noise policies are other agents' scope.",
+    "Shot-type proportions (close-up vs whole-body) were not measured across the full 2584-image set; flipud/degrees recommendations assume a non-trivial fraction of whole-body images as seen in the sample."
+  ]
+}

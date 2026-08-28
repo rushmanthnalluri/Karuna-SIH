@@ -1,0 +1,62 @@
+{
+ "agent_id": "agent-081",
+ "task": "Bias & Distribution Analysis: class-prior bias of skin_classifier.pt on the 33-image OOS eval set, and top1 distribution shift under 20 wave-2 robustness transforms",
+ "status": "completed",
+ "timestamp": "2026-08-24T17:15:23Z",
+ "samples_evaluated": 33,
+ "findings": [
+  "Baseline effective class prior (top1, n=33, all-diseased eval set): Healthy 10 (30.3%), Dermatitis 9 (27.3%), ringworm 5 (15.2%), Hypersensitivity 5 (15.2%), Fungal_infections 3 (9.1%), demodicosis 1 (3.0%). Healthy is the modal class despite every animal being diseased -> the plurality prior is a false-reassurance bias.",
+  "Mean softmax prob mass per class (baseline): Dermatitis 0.265, Healthy 0.262, ringworm 0.160, Fungal_infections 0.147, Hypersensitivity 0.120, demodicosis 0.046. Median mass: Dermatitis 0.162, Healthy 0.146, Fungal 0.092, ringworm 0.074, Hyper 0.042, demodicosis 0.010. demodicosis is systematically starved of probability mass (mean 4.6%, ~3.6x below uniform).",
+  "Versus uniform (16.67% per class): top1 chi2=10.82, df=5, critical 11.07 at p=0.05 -> NOT statistically distinguishable from uniform at alpha=.05 with n=33, but the point estimates skew to Healthy (1.82x uniform) and Dermatitis (1.64x), and away from demodicosis (0.18x). Low power: n=33 can only detect very large deviations (Cohen's w >= ~0.58); treat the skew as a descriptive signal, not a proven deviation from a uniform prior.",
+  "Training-time class balance is unknown (no training manifest available), so bias cannot be attributed to training-prior mismatch vs model inductive bias. If training was balanced, the observed Healthy/Dermatitis skew on all-diseased inputs is itself evidence of a learned default-class attractor.",
+  "Top1 entropy = 1.612 nats of max 1.792 (ratio 0.90): near-flat spread across classes, i.e. the model happily assigns every class to OOD inputs rather than concentrating - the prior looks 'diverse' while being uniformly wrong; a healthy model would instead collapse to low confidence / abstention.",
+  "In-dist arm (n=2): both images predicted Healthy (100% false reassurance on the only arm where classes are in-label-space). OOD arm (n=31): Healthy 8, Dermatitis 9, ringworm 5, Hyper 5, Fungal 3, demodicosis 1.",
+  "Perturbation direction: information-destroying transforms collapse predictions to Healthy - downscale-32: 33/33 Healthy (23 disease->Healthy flips, 0 reverse); downscale-64: 27/33 (17 d2H); gaussian-blur: 19/33 (10 d2H); gaussian-noise: 15/33; jpeg-q10: 14/33; contrast-up: 13/33. Healthy is the low-information attractor: as image detail is destroyed the model defaults to 'Healthy' with HIGH confidence (mean conf +0.35 under downscale-32, many confs >0.99).",
+  "Exception: center-crop-60 pushes AWAY from Healthy (2/33) toward Fungal_infections (14/33, +33.3pp); center-crop-80 similarly +15.2pp Fungal. Zooming into skin texture reads as 'fungal' - a texture-driven shortcut. rotate-15 also reduces Healthy (5/33), shifting to Dermatitis/Fungal/ringworm.",
+  "Mean top1-share delta across all 20 transforms: Healthy +7.3pp, Fungal +3.6pp, demodicosis +0.6pp, ringworm -2.9pp, Dermatitis -3.5pp, Hypersensitivity -5.2pp. Net flip flow across all transforms: disease->Healthy 91 vs Healthy->disease 48 (net +43 toward Healthy). Healthy is the single largest flip destination (96 of 245 flips; Fungal 51, Dermatitis 34).",
+  "Conclusion: YES, dominant-class bias toward Healthy as the default/attractor. Photometric and geometric transforms (rotation, brightness, low-light, perspective) leave the prior roughly intact; information-destroying transforms (downscale, blur, noise, aggressive jpeg) push strongly toward Healthy; aggressive center-crop is the only transform family that pushes away (toward Fungal_infections). Clinically this is the worst possible bias direction: degraded real-world photos of diseased animals become confident 'Healthy' false reassurances."
+ ],
+ "metrics": {
+  "n": 33,
+  "n_in_dist": 2,
+  "n_ood": 31,
+  "baseline_top1_counts": {"Healthy": 10, "Dermatitis": 9, "ringworm": 5, "Hypersensitivity": 5, "Fungal_infections": 3, "demodicosis": 1},
+  "baseline_top1_share": {"Healthy": 0.303, "Dermatitis": 0.2727, "ringworm": 0.1515, "Hypersensitivity": 0.1515, "Fungal_infections": 0.0909, "demodicosis": 0.0303},
+  "baseline_mean_prob_mass": {"Dermatitis": 0.2647, "Healthy": 0.2618, "ringworm": 0.1599, "Fungal_infections": 0.147, "Hypersensitivity": 0.1203, "demodicosis": 0.0462},
+  "baseline_median_prob_mass": {"Dermatitis": 0.1622, "Healthy": 0.1459, "Fungal_infections": 0.0922, "ringworm": 0.0737, "Hypersensitivity": 0.0415, "demodicosis": 0.0099},
+  "uniform_share_reference": 0.1667,
+  "top1_chi2_vs_uniform": 10.82,
+  "chi2_df": 5,
+  "chi2_crit_p05": 11.07,
+  "chi2_significant_p05": false,
+  "top1_entropy_nats": 1.6119,
+  "top1_entropy_ratio_of_max": 0.8996,
+  "in_dist_top1": {"Healthy": 2},
+  "ood_top1": {"Healthy": 8, "Dermatitis": 9, "ringworm": 5, "Hypersensitivity": 5, "Fungal_infections": 3, "demodicosis": 1},
+  "healthy_share_per_transform": {
+   "baseline": 0.303, "downscale-32": 1.0, "downscale-64": 0.818, "gaussian-blur": 0.576, "gaussian-noise": 0.455, "jpeg-q10": 0.424, "contrast-up": 0.394, "occlusion-25": 0.394, "over-expose": 0.394, "contrast-down": 0.364, "brightness-up": 0.333, "color-shift": 0.333, "perspective-tilt": 0.303, "brightness-down": 0.273, "jpeg-q30": 0.273, "rotate-180": 0.273, "low-light": 0.242, "rotate-90": 0.242, "center-crop-80": 0.212, "rotate-15": 0.152, "center-crop-60": 0.061
+  },
+  "mean_top1_delta_vs_baseline_across_20_transforms": {"Healthy": 0.0727, "Fungal_infections": 0.0364, "demodicosis": 0.0061, "ringworm": -0.0288, "Dermatitis": -0.0348, "Hypersensitivity": -0.0515},
+  "total_disease_to_healthy_flips": 91,
+  "total_healthy_to_disease_flips": 48,
+  "flip_destinations_all_transforms": {"Healthy": 96, "Fungal_infections": 51, "Dermatitis": 34, "Hypersensitivity": 24, "ringworm": 21, "demodicosis": 19},
+  "training_class_balance": "unknown"
+ },
+ "failures": [],
+ "evidence": [
+  "predictions.jsonl (33 baseline records; top1 counts and per-class prob mass computed directly from probs)",
+  "agent_results/robustness_downscale-32.json (33/33 -> Healthy, 23 disease->Healthy flips, mean conf +0.35)",
+  "agent_results/robustness_downscale-64.json (27/33 Healthy)",
+  "agent_results/robustness_gaussian-blur.json (19/33 Healthy)",
+  "agent_results/robustness_center-crop-60.json (Healthy collapses to 2/33; Fungal_infections 14/33)",
+  "all 20 agent_results/robustness_*.json re-aggregated for per-transform top1 counts and Healthy-share ranking"
+ ],
+ "confidence": 0.8,
+ "limitations": [
+  "n=33 total and in-dist n=2: chi2 vs uniform (10.82, df=5) is under the p=.05 threshold; power to detect moderate prior skew is low - all distribution statements are descriptive, not confirmatory.",
+  "Training-time class balance is unknown, so the Healthy/Dermatitis skew cannot be causally attributed to training-prior imbalance vs learned inductive bias.",
+  "Robustness transforms were evaluated at a single severity each; dose-response of the Healthy collapse is only shown for downscale (32 vs 64).",
+  "The eval set contains zero healthy controls, so the 'Healthy' prior's false-reassurance rate on truly healthy animals (specificity of the Healthy class) cannot be measured here.",
+  "Some wave-2 robustness reports use heterogeneous key naming (top1_flip_rate as float vs dict; healthy_flip_counts key variants); aggregation normalized both forms, no data appeared missing (all files n=33, 0 errors)."
+ ]
+}

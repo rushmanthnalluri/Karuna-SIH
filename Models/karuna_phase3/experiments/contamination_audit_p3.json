@@ -1,0 +1,180 @@
+{
+ "audit_id": "contamination_audit_p3",
+ "created_by": "agent-037",
+ "created_utc": "2026-08-26T09:44:14Z",
+ "seed": 42,
+ "device": "cpu",
+ "deterministic": true,
+ "trees": [
+  "exp_a_train",
+  "exp_b_train",
+  "exp_c_train",
+  "exp_d_train",
+  "exp_f_train"
+ ],
+ "sealed_sets": {
+  "counts": {
+   "EVAL_NEG": 222,
+   "SAFETY_PANEL": 27,
+   "FINAL_HOLDOUT_A": 33,
+   "VALIDATION": 428,
+   "CALIBRATION": 432,
+   "FINAL_HOLDOUT_B": 433
+  },
+  "n_unique_sealed_sha256": 1560,
+  "n_sealed_phashed": 1560,
+  "missing_sealed_files": [],
+  "unhashable_sealed": [],
+  "sources": {
+   "EVAL_NEG": "karuna_phase3/datasets/ood_corpus_split.json 'eval' ids + ood_corpus_manifest.json",
+   "SAFETY_PANEL": "karuna_phase3/datasets/safety_panel.json",
+   "VALIDATION/CALIBRATION/FINAL_HOLDOUT_B": "karuna_phase2/datasets/manifest_seed.json by role",
+   "FINAL_HOLDOUT_A": "karuna_phase2/final_holdout/holdout_manifest.json (33 legacy sha256s)"
+  }
+ },
+ "global_checks": {
+  "synthetic_lineage_train_clean_only": {
+   "n_synth": 180,
+   "source_root_field": "karuna_phase2/datasets/train_clean (READ-ONLY, train split only)",
+   "method": "source_image must (a) point under train_clean/, (b) be a member of karuna_phase2/datasets/train_clean_files.json (TRAIN role of manifest_seed, TRAIN_CLEAN_v2), (c) source sha256 not in any sealed set",
+   "n_violations": 0,
+   "violations": [],
+   "status": "PASS"
+  }
+ },
+ "per_tree": {
+  "exp_a_train": {
+   "sha256_exact_dup": {
+    "n_files": 5152,
+    "n_collisions": 0,
+    "collisions": [],
+    "status": "PASS"
+   },
+   "phash_near_dup": {
+    "sample_n": 500,
+    "n_hashed": 500,
+    "threshold": 8,
+    "n_hits": 0,
+    "hits": [],
+    "status": "PASS"
+   },
+   "unsupported_external_composition": {
+    "n_unsupported_files": 736,
+    "n_external_matched": 736,
+    "n_unique_ood_ids": 520,
+    "ids_subset_of_train": true,
+    "n_eval_ids": 0,
+    "eval_collisions": [],
+    "status": "PASS"
+   },
+   "tree_status": "PASS"
+  },
+  "exp_b_train": {
+   "sha256_exact_dup": {
+    "n_files": 4416,
+    "n_collisions": 0,
+    "collisions": [],
+    "status": "PASS"
+   },
+   "phash_near_dup": {
+    "sample_n": 500,
+    "n_hashed": 500,
+    "threshold": 8,
+    "n_hits": 0,
+    "hits": [],
+    "status": "PASS"
+   },
+   "unsupported_external_composition": {
+    "status": "PASS",
+    "note": "no Unsupported dir",
+    "n_unsupported_files": 0,
+    "n_external_matched": 0,
+    "n_unique_ood_ids": 0,
+    "ids_subset_of_train": true,
+    "n_eval_ids": 0,
+    "eval_collisions": []
+   },
+   "tree_status": "PASS"
+  },
+  "exp_c_train": {
+   "sha256_exact_dup": {
+    "n_files": 5193,
+    "n_collisions": 0,
+    "collisions": [],
+    "status": "PASS"
+   },
+   "phash_near_dup": {
+    "sample_n": 500,
+    "n_hashed": 500,
+    "threshold": 8,
+    "n_hits": 0,
+    "hits": [],
+    "status": "PASS"
+   },
+   "unsupported_external_composition": {
+    "n_unsupported_files": 777,
+    "n_external_matched": 520,
+    "n_unique_ood_ids": 520,
+    "ids_subset_of_train": true,
+    "n_eval_ids": 0,
+    "eval_collisions": [],
+    "status": "PASS"
+   },
+   "tree_status": "PASS"
+  },
+  "exp_d_train": {
+   "sha256_exact_dup": {
+    "n_files": 5373,
+    "n_collisions": 0,
+    "collisions": [],
+    "status": "PASS"
+   },
+   "phash_near_dup": {
+    "sample_n": 500,
+    "n_hashed": 500,
+    "threshold": 8,
+    "n_hits": 0,
+    "hits": [],
+    "status": "PASS"
+   },
+   "unsupported_external_composition": {
+    "n_unsupported_files": 957,
+    "n_external_matched": 520,
+    "n_unique_ood_ids": 520,
+    "ids_subset_of_train": true,
+    "n_eval_ids": 0,
+    "eval_collisions": [],
+    "status": "PASS"
+   },
+   "tree_status": "PASS"
+  },
+  "exp_f_train": {
+   "sha256_exact_dup": {
+    "n_files": 5582,
+    "n_collisions": 0,
+    "collisions": [],
+    "status": "PASS"
+   },
+   "phash_near_dup": {
+    "sample_n": 500,
+    "n_hashed": 500,
+    "threshold": 8,
+    "n_hits": 0,
+    "hits": [],
+    "status": "PASS"
+   },
+   "unsupported_external_composition": {
+    "n_unsupported_files": 1166,
+    "n_external_matched": 778,
+    "n_unique_ood_ids": 520,
+    "ids_subset_of_train": true,
+    "n_eval_ids": 0,
+    "eval_collisions": [],
+    "status": "PASS"
+   },
+   "tree_status": "PASS"
+  }
+ },
+ "overall_status": "PASS",
+ "lineage_check_corrected_utc": "2026-08-26T09:46:44Z"
+}

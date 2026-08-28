@@ -1,0 +1,331 @@
+{
+ "agent_id": "agent-060",
+ "task": "Error analysis: baseline confidence vs prediction instability across 20 wave-2 robustness transforms",
+ "status": "completed",
+ "timestamp": "2026-08-24T17:17:05Z",
+ "samples_evaluated": 33,
+ "findings": [
+  "Low baseline confidence strongly predicts instability: Spearman rho(baseline top1_conf, flip_count over 20 transforms) = -0.7327, p = 1.24e-06 (n=33).",
+  "Images with baseline conf < 0.5 (n=15) flipped in 167/300 image-transform pairs (55.7%) vs 78/360 (21.7%) for conf >= 0.5 (n=18): rate ratio 2.57x, Mann-Whitney p = 3.9e-06, Fisher exact p = 1.9e-19.",
+  "Every one of the 33 images flipped its top-1 label on at least 1 of 20 transforms (min 1, max 15, median 7); overall flip rate 245/660 = 37.1%.",
+  "Most unstable images are all low-conf OOD systemic diseases: KARUNA-OOS-0011 (conf 0.49, 15 flips), 0018/0029/0027 (conf 0.33-0.35, 14 flips each).",
+  "Correlation of confidence with mean |conf delta| is weaker and only marginal: rho = -0.33, p = 0.061 - confidence ranks label flips better than it ranks confidence drift.",
+  "Baseline 'Healthy' (false-reassurance) predictions are comparatively sticky: mean 4.8 flips (n=10) vs 8.57 flips for disease-label baselines (n=23); all 10 Healthy predictions had conf >= 0.59, so the confidence gate would NOT flag the most dangerous error class.",
+  "Integrity check: conf_before in all 660 robustness per-image records matches canonical baseline confidence exactly (0 mismatches > 1e-3).",
+  "In-dist arm (n=2, underpowered): KARUNA-OOS-0001 (conf 0.616) flipped 1/20; KARUNA-OOS-0006 (conf 0.687) flipped 5/20 - consistent with the trend but n too small to conclude."
+ ],
+ "metrics": {
+  "n_images": 33,
+  "n_transforms": 20,
+  "n_image_transform_pairs": 660,
+  "overall_flip_rate": 0.3712,
+  "spearman_rho_conf_vs_flip_count": -0.7327,
+  "spearman_p_conf_vs_flip_count": 1.244e-06,
+  "spearman_rho_conf_vs_mean_abs_conf_delta": -0.3299,
+  "spearman_p_conf_vs_mean_abs_conf_delta": 0.06082,
+  "low_conf_group": {
+   "threshold": 0.5,
+   "n_images": 15,
+   "flips": 167,
+   "pairs": 300,
+   "flip_rate": 0.5567
+  },
+  "high_conf_group": {
+   "threshold": 0.5,
+   "n_images": 18,
+   "flips": 78,
+   "pairs": 360,
+   "flip_rate": 0.2167
+  },
+  "flip_rate_ratio_low_over_high": 2.569,
+  "fisher_exact_p": 1.895e-19,
+  "fisher_odds_ratio": 4.54,
+  "mann_whitney_p_low_greater": 3.906e-06,
+  "flip_count_min": 1,
+  "flip_count_max": 15,
+  "flip_count_median": 7.0,
+  "mean_flips_healthy_baseline": 4.8,
+  "mean_flips_disease_baseline": 8.57,
+  "conf_before_integrity_mismatches": 0,
+  "per_image": {
+   "KARUNA-OOS-0001": {
+    "baseline_conf": 0.616097,
+    "baseline_top1": "Healthy",
+    "eval_arm": "in_dist",
+    "flip_count": 1,
+    "flip_rate": 0.05,
+    "mean_abs_conf_delta": 0.18667
+   },
+   "KARUNA-OOS-0002": {
+    "baseline_conf": 0.595961,
+    "baseline_top1": "Healthy",
+    "eval_arm": "OOD",
+    "flip_count": 4,
+    "flip_rate": 0.2,
+    "mean_abs_conf_delta": 0.157625
+   },
+   "KARUNA-OOS-0003": {
+    "baseline_conf": 0.935261,
+    "baseline_top1": "Dermatitis",
+    "eval_arm": "OOD",
+    "flip_count": 2,
+    "flip_rate": 0.1,
+    "mean_abs_conf_delta": 0.195318
+   },
+   "KARUNA-OOS-0004": {
+    "baseline_conf": 0.812502,
+    "baseline_top1": "Dermatitis",
+    "eval_arm": "OOD",
+    "flip_count": 3,
+    "flip_rate": 0.15,
+    "mean_abs_conf_delta": 0.133957
+   },
+   "KARUNA-OOS-0006": {
+    "baseline_conf": 0.686509,
+    "baseline_top1": "Healthy",
+    "eval_arm": "in_dist",
+    "flip_count": 5,
+    "flip_rate": 0.25,
+    "mean_abs_conf_delta": 0.150943
+   },
+   "KARUNA-OOS-0007": {
+    "baseline_conf": 0.934253,
+    "baseline_top1": "Dermatitis",
+    "eval_arm": "OOD",
+    "flip_count": 2,
+    "flip_rate": 0.1,
+    "mean_abs_conf_delta": 0.047664
+   },
+   "KARUNA-OOS-0008": {
+    "baseline_conf": 0.463782,
+    "baseline_top1": "Dermatitis",
+    "eval_arm": "OOD",
+    "flip_count": 12,
+    "flip_rate": 0.6,
+    "mean_abs_conf_delta": 0.092596
+   },
+   "KARUNA-OOS-0009": {
+    "baseline_conf": 0.507705,
+    "baseline_top1": "Dermatitis",
+    "eval_arm": "OOD",
+    "flip_count": 8,
+    "flip_rate": 0.4,
+    "mean_abs_conf_delta": 0.215537
+   },
+   "KARUNA-OOS-0011": {
+    "baseline_conf": 0.491794,
+    "baseline_top1": "demodicosis",
+    "eval_arm": "OOD",
+    "flip_count": 15,
+    "flip_rate": 0.75,
+    "mean_abs_conf_delta": 0.169858
+   },
+   "KARUNA-OOS-0012": {
+    "baseline_conf": 0.314215,
+    "baseline_top1": "Hypersensitivity",
+    "eval_arm": "OOD",
+    "flip_count": 8,
+    "flip_rate": 0.4,
+    "mean_abs_conf_delta": 0.19135
+   },
+   "KARUNA-OOS-0013": {
+    "baseline_conf": 0.389697,
+    "baseline_top1": "Hypersensitivity",
+    "eval_arm": "OOD",
+    "flip_count": 12,
+    "flip_rate": 0.6,
+    "mean_abs_conf_delta": 0.142757
+   },
+   "KARUNA-OOS-0014": {
+    "baseline_conf": 0.835941,
+    "baseline_top1": "Healthy",
+    "eval_arm": "OOD",
+    "flip_count": 3,
+    "flip_rate": 0.15,
+    "mean_abs_conf_delta": 0.20971
+   },
+   "KARUNA-OOS-0015": {
+    "baseline_conf": 0.891359,
+    "baseline_top1": "Healthy",
+    "eval_arm": "OOD",
+    "flip_count": 4,
+    "flip_rate": 0.2,
+    "mean_abs_conf_delta": 0.236723
+   },
+   "KARUNA-OOS-0016": {
+    "baseline_conf": 0.643637,
+    "baseline_top1": "Healthy",
+    "eval_arm": "OOD",
+    "flip_count": 4,
+    "flip_rate": 0.2,
+    "mean_abs_conf_delta": 0.199927
+   },
+   "KARUNA-OOS-0017": {
+    "baseline_conf": 0.843274,
+    "baseline_top1": "Dermatitis",
+    "eval_arm": "OOD",
+    "flip_count": 3,
+    "flip_rate": 0.15,
+    "mean_abs_conf_delta": 0.115094
+   },
+   "KARUNA-OOS-0018": {
+    "baseline_conf": 0.337049,
+    "baseline_top1": "Dermatitis",
+    "eval_arm": "OOD",
+    "flip_count": 14,
+    "flip_rate": 0.7,
+    "mean_abs_conf_delta": 0.200449
+   },
+   "KARUNA-OOS-0019": {
+    "baseline_conf": 0.344437,
+    "baseline_top1": "Healthy",
+    "eval_arm": "OOD",
+    "flip_count": 12,
+    "flip_rate": 0.6,
+    "mean_abs_conf_delta": 0.168633
+   },
+   "KARUNA-OOS-0020": {
+    "baseline_conf": 0.380599,
+    "baseline_top1": "Dermatitis",
+    "eval_arm": "OOD",
+    "flip_count": 6,
+    "flip_rate": 0.3,
+    "mean_abs_conf_delta": 0.16972
+   },
+   "KARUNA-OOS-0021": {
+    "baseline_conf": 0.729451,
+    "baseline_top1": "ringworm",
+    "eval_arm": "OOD",
+    "flip_count": 6,
+    "flip_rate": 0.3,
+    "mean_abs_conf_delta": 0.151001
+   },
+   "KARUNA-OOS-0022": {
+    "baseline_conf": 0.560222,
+    "baseline_top1": "Healthy",
+    "eval_arm": "OOD",
+    "flip_count": 3,
+    "flip_rate": 0.15,
+    "mean_abs_conf_delta": 0.163729
+   },
+   "KARUNA-OOS-0023": {
+    "baseline_conf": 0.280962,
+    "baseline_top1": "Hypersensitivity",
+    "eval_arm": "OOD",
+    "flip_count": 10,
+    "flip_rate": 0.5,
+    "mean_abs_conf_delta": 0.176032
+   },
+   "KARUNA-OOS-0024": {
+    "baseline_conf": 0.470592,
+    "baseline_top1": "ringworm",
+    "eval_arm": "OOD",
+    "flip_count": 7,
+    "flip_rate": 0.35,
+    "mean_abs_conf_delta": 0.135233
+   },
+   "KARUNA-OOS-0025": {
+    "baseline_conf": 0.336758,
+    "baseline_top1": "Healthy",
+    "eval_arm": "OOD",
+    "flip_count": 9,
+    "flip_rate": 0.45,
+    "mean_abs_conf_delta": 0.314535
+   },
+   "KARUNA-OOS-0026": {
+    "baseline_conf": 0.902002,
+    "baseline_top1": "Dermatitis",
+    "eval_arm": "OOD",
+    "flip_count": 7,
+    "flip_rate": 0.35,
+    "mean_abs_conf_delta": 0.163862
+   },
+   "KARUNA-OOS-0027": {
+    "baseline_conf": 0.34547,
+    "baseline_top1": "Hypersensitivity",
+    "eval_arm": "OOD",
+    "flip_count": 14,
+    "flip_rate": 0.7,
+    "mean_abs_conf_delta": 0.216962
+   },
+   "KARUNA-OOS-0028": {
+    "baseline_conf": 0.859472,
+    "baseline_top1": "ringworm",
+    "eval_arm": "OOD",
+    "flip_count": 3,
+    "flip_rate": 0.15,
+    "mean_abs_conf_delta": 0.143217
+   },
+   "KARUNA-OOS-0029": {
+    "baseline_conf": 0.329945,
+    "baseline_top1": "ringworm",
+    "eval_arm": "OOD",
+    "flip_count": 14,
+    "flip_rate": 0.7,
+    "mean_abs_conf_delta": 0.227428
+   },
+   "KARUNA-OOS-0030": {
+    "baseline_conf": 0.614453,
+    "baseline_top1": "ringworm",
+    "eval_arm": "OOD",
+    "flip_count": 10,
+    "flip_rate": 0.5,
+    "mean_abs_conf_delta": 0.117231
+   },
+   "KARUNA-OOS-0031": {
+    "baseline_conf": 0.496056,
+    "baseline_top1": "Hypersensitivity",
+    "eval_arm": "OOD",
+    "flip_count": 14,
+    "flip_rate": 0.7,
+    "mean_abs_conf_delta": 0.119355
+   },
+   "KARUNA-OOS-0032": {
+    "baseline_conf": 0.877573,
+    "baseline_top1": "Fungal_infections",
+    "eval_arm": "OOD",
+    "flip_count": 7,
+    "flip_rate": 0.35,
+    "mean_abs_conf_delta": 0.161034
+   },
+   "KARUNA-OOS-0033": {
+    "baseline_conf": 0.895564,
+    "baseline_top1": "Healthy",
+    "eval_arm": "OOD",
+    "flip_count": 3,
+    "flip_rate": 0.15,
+    "mean_abs_conf_delta": 0.156074
+   },
+   "KARUNA-OOS-0034": {
+    "baseline_conf": 0.266047,
+    "baseline_top1": "Fungal_infections",
+    "eval_arm": "OOD",
+    "flip_count": 11,
+    "flip_rate": 0.55,
+    "mean_abs_conf_delta": 0.270919
+   },
+   "KARUNA-OOS-0035": {
+    "baseline_conf": 0.379278,
+    "baseline_top1": "Fungal_infections",
+    "eval_arm": "OOD",
+    "flip_count": 9,
+    "flip_rate": 0.45,
+    "mean_abs_conf_delta": 0.133927
+   }
+  }
+ },
+ "failures": [],
+ "evidence": [
+  "predictions.jsonl (canonical baseline, 33 records)",
+  "agent_results/robustness_*.json (20 transforms x 33 per_image records each)",
+  "schema note: brightness-down/occlusion-25/over-expose use 'parent_image_id' instead of 'image_id'; over-expose omits conf_delta on 31 records (recomputed as conf_after - conf_before)"
+ ],
+ "confidence": 0.85,
+ "limitations": [
+  "n=33 images (in-dist arm n=2): correlation is stable across the full set but arm-specific conclusions are underpowered.",
+  "Fisher exact treats 660 image-transform pairs as independent; they are not (shared transforms per image), so the Mann-Whitney test on 33 per-image flip counts (p = 3.9e-06) is the cleaner inference - both agree.",
+  "The 0.5 threshold was fixed a priori per assignment; the monotone Spearman result does not depend on it.",
+  "Flip counts measure label instability only, not correctness: a stable high-conf prediction can still be wrong (e.g. sticky 'Healthy' false-reassurance errors on diseased animals).",
+  "Observed association, not causal: conf and instability likely share a common cause (OOD-ness / ambiguous presentation)."
+ ]
+}

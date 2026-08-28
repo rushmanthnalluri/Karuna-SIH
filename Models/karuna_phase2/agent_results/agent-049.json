@@ -1,0 +1,49 @@
+{
+ "agent_id": "agent-049",
+ "task": "EXP-003 balanced oversampling: build datasets/train_bal per train_bal_spec.json (736/class physical duplication, seed 42), train yolov8n-cls via experiments/run_train.py, evaluate on VALIDATION only",
+ "status": "completed",
+ "timestamp": "2026-08-25T10:28:14Z",
+ "samples_evaluated": 428,
+ "findings": [
+  "TRAIN_BAL_v1 built exactly per spec: 736 files/class, 4416 total (Dermatitis 479->736, Fungal_infections 284->736, Healthy 349->736, Hypersensitivity 168->736 at 4.38x, demodicosis 568->736, ringworm 736 unchanged); duplicates named __seed42_dup<k>, deterministic random.Random(42) shuffle selection; train_clean untouched.",
+  "EXP-003 VALIDATION: top1 0.8388, macroF1 0.8066 -- beats EXP-002 clean control (0.7991 / 0.7149) by +3.97pt top1 and +9.17pt macroF1. Still below EXP-001 original checkpoint (0.8621 / 0.838), but that baseline trained on leaked data and is not the valid comparator.",
+  "Hypersensitivity (target weak class): recall 0.4194 -> 0.9032 (+0.484, 28/31) -- oversampling works. Cost: precision only 0.6087 (46 predicted vs 31 true; over-prediction absorbs 7 Fungal, 4 Dermatitis, 4 Healthy, 2 ringworm), consistent with 4.38x duplication amplifying both the class prior and its ~26% label noise.",
+  "Fungal_infections recall doubled 0.25 -> 0.50 but remains the weakest class (24/48; confused with Healthy 7, Hypersensitivity 7, Dermatitis 6) -- oversampling alone does not fix it; likely needs the augmentation/resolution levers (EXP-004/005).",
+  "Costs on majority classes: ringworm recall 0.9151 -> 0.8302 (-8.5pt), Healthy 0.8551 -> 0.8261 (-2.9pt); Dermatitis (0.8736) and demodicosis (0.977->0.9885) unchanged/better.",
+  "No overfitting signature in 3 epochs: train top1 0.850 vs internal-val top1 0.852 (results.csv epochs 1-3: train loss 1.166->0.550, internal val loss 0.874->0.400, still decreasing). Duplicates receive independent augmentation, so Hypersensitivity is not memorized verbatim; the noise shows up as precision loss (prior shift), not train/val gap.",
+  "Ultralytics auto-split train_bal 80/20 internally (no train/ subdir) for epoch-val and best.pt selection -- same canonical code path as EXP-002, and record metrics come from run_train.py on the canonical 428-image VALIDATION regardless. Caveat: dup pairs can straddle that internal split, making ultralytics' internal val mildly optimistic for checkpoint selection vs EXP-002."
+ ],
+ "metrics": {
+  "experiment_id": "EXP-003",
+  "dataset_version": "TRAIN_BAL_v1",
+  "dataset_hash": "c48c2904894b9d1a12633e52de05ad443f1672a2a4a74c45a2920cece0b92fa4",
+  "n_train_files": 4416,
+  "val_top1": 0.8388,
+  "val_macroF1": 0.8066,
+  "val_top1_control_EXP-002": 0.7991,
+  "val_macroF1_control_EXP-002": 0.7149,
+  "per_class_recall": {"Dermatitis": 0.8736, "Fungal_infections": 0.5, "Healthy": 0.8261, "Hypersensitivity": 0.9032, "demodicosis": 0.9885, "ringworm": 0.8302},
+  "per_class_precision": {"Dermatitis": 0.76, "Fungal_infections": 0.75, "Healthy": 0.8769, "Hypersensitivity": 0.6087, "demodicosis": 0.9663, "ringworm": 0.9167},
+  "per_class_recall_control_EXP-002": {"Dermatitis": 0.8736, "Fungal_infections": 0.25, "Healthy": 0.8551, "Hypersensitivity": 0.4194, "demodicosis": 0.977, "ringworm": 0.9151},
+  "checkpoint_sha256": "4ac083680b6c32fe2ed373a0b94add1972f373258b6caed71629cdc0444fa477",
+  "training_duration_s": 2557.6,
+  "epochs_completed": 3
+ },
+ "failures": [],
+ "evidence": [
+  "experiments/EXP-003/record.json",
+  "experiments/EXP-003/train/results.csv",
+  "experiments/EXP-003/train/weights/best.pt",
+  "experiments/registry.json",
+  "datasets/train_bal_manifest.json",
+  "datasets/build_train_bal.py",
+  "datasets/train_bal_spec.json"
+ ],
+ "confidence": 0.9,
+ "limitations": [
+  "Internal 80/20 auto-split of train_bal (ultralytics, no train/ subdir) lets duplicate pairs straddle internal train/val; best-epoch selection may be mildly optimistic relative to EXP-002. Canonical VALIDATION metrics are unaffected (disjoint from train_clean lineage).",
+  "Only 3 epochs at imgsz 128 with warmup_epochs=3 (matrix-fixed); LR barely peaked, so both arms are undertrained -- absolute numbers will move with longer schedules.",
+  "Hypersensitivity 4.38x duplication amplifies its ~26% estimated label noise into the prior; visible as 0.61 precision. A noise-robust loss or lower duplication cap may beat full balance for this class.",
+  "Fungal_infections recall 0.50 despite 2.59x oversampling indicates class-overlap/feature limits, not just imbalance."
+ ]
+}

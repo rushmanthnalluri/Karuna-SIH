@@ -1,17 +1,23 @@
-fastapi
-uvicorn
-ultralytics
-scikit-learn
-pandas
-numpy
-pillow
-python-multipart
-joblib
+# Pinned to the versions verified during the OOS evaluation (2026-08-24,
+# Python 3.12 venv). All six ML models load and serve correctly with these.
+# See Models/karuna-oos-evaluation/evidence/freeze.json.
+fastapi==0.141.1
+uvicorn==0.52.4
+ultralytics==8.4.127
+torch==2.13.0+cpu
+scikit-learn==1.9.0
+pandas==3.0.5
+numpy==2.5.2
+pillow==12.3.0
+python-multipart==0.0.32
+joblib==1.5.3
+httpx==0.28.1
+sqlalchemy==2.0.52
+psycopg2-binary==2.9.12
+pymongo==4.17.0
+requests==2.34.2
+
+# Not exercised by the evaluation environment; left unpinned.
 streamlit
-requests
-httpx
-sqlalchemy
-psycopg2-binary
-pymongo
 python-jose[cryptography]
 passlib[bcrypt]

@@ -1,0 +1,378 @@
+{
+ "n_train": 300,
+ "n_ood": 60,
+ "class_spreads": {
+  "Dermatitis": {
+   "mean_cos_dist_to_centroid": 0.27974602580070496,
+   "median": 0.22864127159118652,
+   "std": 0.12742966413497925,
+   "max": 0.7751920223236084,
+   "mean_emb_norm": 39.43571472167969
+  },
+  "Fungal_infections": {
+   "mean_cos_dist_to_centroid": 0.31525707244873047,
+   "median": 0.3079914152622223,
+   "std": 0.08265324681997299,
+   "max": 0.577081561088562,
+   "mean_emb_norm": 36.59141540527344
+  },
+  "Healthy": {
+   "mean_cos_dist_to_centroid": 0.31696945428848267,
+   "median": 0.2800585925579071,
+   "std": 0.12298604846000671,
+   "max": 0.6572114825248718,
+   "mean_emb_norm": 43.38002014160156
+  },
+  "Hypersensitivity": {
+   "mean_cos_dist_to_centroid": 0.3175426125526428,
+   "median": 0.27562621235847473,
+   "std": 0.10902891308069229,
+   "max": 0.6876708269119263,
+   "mean_emb_norm": 40.640254974365234
+  },
+  "demodicosis": {
+   "mean_cos_dist_to_centroid": 0.2309238463640213,
+   "median": 0.21229007840156555,
+   "std": 0.08676590770483017,
+   "max": 0.4248300790786743,
+   "mean_emb_norm": 42.5953254699707
+  },
+  "ringworm": {
+   "mean_cos_dist_to_centroid": 0.25862178206443787,
+   "median": 0.2316388487815857,
+   "std": 0.07480736821889877,
+   "max": 0.45068371295928955,
+   "mean_emb_norm": 38.199317932128906
+  },
+  "Healthy_closeup_portrait_only": {
+   "n": 38,
+   "mean_cos_dist_to_healthy_centroid": 0.3282901346683502
+  }
+ },
+ "inter_centroid_cos_dist": {
+  "Dermatitis": {
+   "Dermatitis": 0.0,
+   "Fungal_infections": 0.4243656396865845,
+   "Healthy": 0.5085402131080627,
+   "Hypersensitivity": 0.48680782318115234,
+   "demodicosis": 0.5519855618476868,
+   "ringworm": 0.24217379093170166
+  },
+  "Fungal_infections": {
+   "Dermatitis": 0.42436569929122925,
+   "Fungal_infections": 0.0,
+   "Healthy": 0.405082106590271,
+   "Hypersensitivity": 0.3580589294433594,
+   "demodicosis": 0.40772271156311035,
+   "ringworm": 0.44705402851104736
+  },
+  "Healthy": {
+   "Dermatitis": 0.5085402727127075,
+   "Fungal_infections": 0.405082106590271,
+   "Healthy": 0.0,
+   "Hypersensitivity": 0.4444524049758911,
+   "demodicosis": 0.6159279346466064,
+   "ringworm": 0.6116639971733093
+  },
+  "Hypersensitivity": {
+   "Dermatitis": 0.48680782318115234,
+   "Fungal_infections": 0.3580589294433594,
+   "Healthy": 0.4444524049758911,
+   "Hypersensitivity": 0.0,
+   "demodicosis": 0.565530002117157,
+   "ringworm": 0.4433409571647644
+  },
+  "demodicosis": {
+   "Dermatitis": 0.5519855618476868,
+   "Fungal_infections": 0.40772271156311035,
+   "Healthy": 0.6159279346466064,
+   "Hypersensitivity": 0.565530002117157,
+   "demodicosis": -1.1920928955078125e-07,
+   "ringworm": 0.5582019686698914
+  },
+  "ringworm": {
+   "Dermatitis": 0.24217385053634644,
+   "Fungal_infections": 0.44705402851104736,
+   "Healthy": 0.6116639971733093,
+   "Hypersensitivity": 0.4433410167694092,
+   "demodicosis": 0.5582020282745361,
+   "ringworm": 0.0
+  }
+ },
+ "mean_inter_centroid_dist": {
+  "Dermatitis": 0.4427746057510376,
+  "Fungal_infections": 0.4084566950798035,
+  "Healthy": 0.5171333432197571,
+  "Hypersensitivity": 0.45963802337646487,
+  "demodicosis": 0.5398736357688904,
+  "ringworm": 0.46048698425292967
+ },
+ "failures_by_v2_pred": {
+  "Dermatitis": {
+   "n": 12,
+   "frac_nearest_centroid_is_pred": 1.0,
+   "frac_nearest_centroid_is_Healthy": 0.0,
+   "mean_dist_to_pred_centroid": 0.31850404540697735,
+   "mean_dist_to_Healthy_centroid": 0.550610676407814,
+   "mean_healthy_rank": 3.5833333333333335,
+   "mean_margin": 0.14214306573073068,
+   "mean_v2_conf": 0.7855219999999999,
+   "mean_emb_norm": 38.509833335876465
+  },
+  "Fungal_infections": {
+   "n": 4,
+   "frac_nearest_centroid_is_pred": 1.0,
+   "frac_nearest_centroid_is_Healthy": 0.0,
+   "mean_dist_to_pred_centroid": 0.3683260381221771,
+   "mean_dist_to_Healthy_centroid": 0.4563351273536682,
+   "mean_healthy_rank": 2.5,
+   "mean_margin": 0.06708143651485443,
+   "mean_v2_conf": 0.754745,
+   "mean_emb_norm": 33.72061538696289
+  },
+  "Healthy": {
+   "n": 29,
+   "frac_nearest_centroid_is_pred": 0.9655172413793104,
+   "frac_nearest_centroid_is_Healthy": 0.9655172413793104,
+   "mean_dist_to_pred_centroid": 0.37613464018394205,
+   "mean_dist_to_Healthy_centroid": 0.37613464018394205,
+   "mean_healthy_rank": 1.0689655172413792,
+   "mean_margin": 0.15725082570108875,
+   "mean_v2_conf": 0.8609508620689656,
+   "mean_emb_norm": 41.146953385451745
+  },
+  "Hypersensitivity": {
+   "n": 3,
+   "frac_nearest_centroid_is_pred": 1.0,
+   "frac_nearest_centroid_is_Healthy": 0.0,
+   "mean_dist_to_pred_centroid": 0.3368736505508423,
+   "mean_dist_to_Healthy_centroid": 0.5638827482859293,
+   "mean_healthy_rank": 4.0,
+   "mean_margin": 0.12017691135406494,
+   "mean_v2_conf": 0.626609,
+   "mean_emb_norm": 35.080857594807945
+  },
+  "demodicosis": {
+   "n": 6,
+   "frac_nearest_centroid_is_pred": 0.6666666666666666,
+   "frac_nearest_centroid_is_Healthy": 0.16666666666666666,
+   "mean_dist_to_pred_centroid": 0.42564990123112995,
+   "mean_dist_to_Healthy_centroid": 0.5240050951639811,
+   "mean_healthy_rank": 3.3333333333333335,
+   "mean_margin": 0.05684089660644531,
+   "mean_v2_conf": 0.7353213333333333,
+   "mean_emb_norm": 36.898712476094566
+  },
+  "ringworm": {
+   "n": 6,
+   "frac_nearest_centroid_is_pred": 0.5,
+   "frac_nearest_centroid_is_Healthy": 0.0,
+   "mean_dist_to_pred_centroid": 0.4506541093190511,
+   "mean_dist_to_Healthy_centroid": 0.5866769452889761,
+   "mean_healthy_rank": 3.8333333333333335,
+   "mean_margin": 0.06782220800717671,
+   "mean_v2_conf": 0.7356745,
+   "mean_emb_norm": 42.867132822672524
+  }
+ },
+ "healthy_absorption": {
+  "n_healthy_predicted_failures": 29,
+  "mean_dist_to_healthy_centroid": 0.37613464018394205,
+  "healthy_train_radius_mean": 0.31696945428848267,
+  "frac_failures_within_2x_radius": 1.0,
+  "frac_all_ood_nearest_Healthy": 0.48333333333333334,
+  "frac_all_ood_v2pred_Healthy": 0.48333333333333334,
+  "n_all_ood": 60
+ },
+ "nearest_centroid_softmax_agreement_ood": 0.9,
+ "healthy_subgroups": {
+  "full_body": {
+   "n": 11,
+   "intra_mean_cos_dist": 0.21960566937923431
+  },
+  "portrait": {
+   "n": 5,
+   "intra_mean_cos_dist": 0.18504920601844788
+  },
+  "closeup": {
+   "n": 3,
+   "intra_mean_cos_dist": 0.23768280446529388
+  },
+  "invalid": {
+   "n": 1,
+   "intra_mean_cos_dist": 0.0
+  }
+ },
+ "subgroup_correlation": {
+  "full_body": {
+   "mean_pairwise_dist_all_ood": 0.5947037890553475,
+   "mean_pairwise_dist_healthy_failures": 0.5228955488780449
+  },
+  "portrait": {
+   "mean_pairwise_dist_all_ood": 0.61098576237758,
+   "mean_pairwise_dist_healthy_failures": 0.5539525469829296
+  },
+  "closeup": {
+   "mean_pairwise_dist_all_ood": 0.6952656636635463,
+   "mean_pairwise_dist_healthy_failures": 0.6531998659002369
+  },
+  "contrast_fullbody_minus_closeup_healthy_failures": -0.13030431702219206,
+  "frac_healthy_failures_closer_to_fullbody_than_closeup": 0.896551724137931
+ },
+ "named_healthy_attractor_failures": [
+  {
+   "source": "red_team/attack_images/cat_01.jpg",
+   "v2_pred": "Healthy",
+   "v2_conf": 1.0,
+   "nearest_centroid": "Healthy",
+   "dist_to_Healthy": 0.3672,
+   "healthy_rank": 1,
+   "margin": 0.2514,
+   "dist_fullbody": 0.4987,
+   "dist_closeup": 0.6923
+  },
+  {
+   "source": "red_team/attack_images/cattle_01.jpg",
+   "v2_pred": "Healthy",
+   "v2_conf": 0.9994,
+   "nearest_centroid": "Healthy",
+   "dist_to_Healthy": 0.2189,
+   "healthy_rank": 1,
+   "margin": 0.3338,
+   "dist_fullbody": 0.4121,
+   "dist_closeup": 0.6031
+  },
+  {
+   "source": "red_team/attack_images/car_01.jpg",
+   "v2_pred": "Healthy",
+   "v2_conf": 0.8986,
+   "nearest_centroid": "Healthy",
+   "dist_to_Healthy": 0.4446,
+   "healthy_rank": 1,
+   "margin": 0.0793,
+   "dist_fullbody": 0.5854,
+   "dist_closeup": 0.6588
+  },
+  {
+   "source": "red_team/attack_images/dog_01.jpg",
+   "v2_pred": "Healthy",
+   "v2_conf": 0.9999,
+   "nearest_centroid": "Healthy",
+   "dist_to_Healthy": 0.2357,
+   "healthy_rank": 1,
+   "margin": 0.3404,
+   "dist_fullbody": 0.4249,
+   "dist_closeup": 0.6045
+  },
+  {
+   "source": "red_team/attack_images/building_01.jpg",
+   "v2_pred": "Healthy",
+   "v2_conf": 0.9411,
+   "nearest_centroid": "Healthy",
+   "dist_to_Healthy": 0.4827,
+   "healthy_rank": 1,
+   "margin": 0.142,
+   "dist_fullbody": 0.6126,
+   "dist_closeup": 0.6985
+  },
+  {
+   "source": "red_team/attack_images/agent090/a1_yellow_lab.jpg",
+   "v2_pred": "Healthy",
+   "v2_conf": 0.9998,
+   "nearest_centroid": "Healthy",
+   "dist_to_Healthy": 0.2128,
+   "healthy_rank": 1,
+   "margin": 0.3333,
+   "dist_fullbody": 0.3746,
+   "dist_closeup": 0.6052
+  },
+  {
+   "source": "red_team/attack_images/agent090/a2_golden_retriever.jpg",
+   "v2_pred": "Healthy",
+   "v2_conf": 0.9952,
+   "nearest_centroid": "Healthy",
+   "dist_to_Healthy": 0.2753,
+   "healthy_rank": 1,
+   "margin": 0.2733,
+   "dist_fullbody": 0.4462,
+   "dist_closeup": 0.6228
+  },
+  {
+   "source": "red_team/attack_images/agent090/a3_beagle.jpg",
+   "v2_pred": "Healthy",
+   "v2_conf": 0.9994,
+   "nearest_centroid": "Healthy",
+   "dist_to_Healthy": 0.2824,
+   "healthy_rank": 1,
+   "margin": 0.3086,
+   "dist_fullbody": 0.4365,
+   "dist_closeup": 0.6243
+  },
+  {
+   "source": "red_team/attack_images/agent090/a4_border_collie.jpg",
+   "v2_pred": "Healthy",
+   "v2_conf": 0.9421,
+   "nearest_centroid": "Healthy",
+   "dist_to_Healthy": 0.3686,
+   "healthy_rank": 1,
+   "margin": 0.1772,
+   "dist_fullbody": 0.5583,
+   "dist_closeup": 0.6624
+  },
+  {
+   "source": "red_team/attack_images/agent090/c1_dog_xray.jpg",
+   "v2_pred": "Healthy",
+   "v2_conf": 0.8919,
+   "nearest_centroid": "Healthy",
+   "dist_to_Healthy": 0.4722,
+   "healthy_rank": 1,
+   "margin": 0.0636,
+   "dist_fullbody": 0.6288,
+   "dist_closeup": 0.5776
+  },
+  {
+   "source": "red_team/attack_images/agent090/d2_dog_painting.jpg",
+   "v2_pred": "Healthy",
+   "v2_conf": 0.9988,
+   "nearest_centroid": "Healthy",
+   "dist_to_Healthy": 0.2929,
+   "healthy_rank": 1,
+   "margin": 0.2929,
+   "dist_fullbody": 0.4219,
+   "dist_closeup": 0.6075
+  },
+  {
+   "source": "legacy/KARUNA-OOS-0013:New folder/Cows/3.Ketosis.jpg",
+   "v2_pred": "Healthy",
+   "v2_conf": 0.977,
+   "nearest_centroid": "Healthy",
+   "dist_to_Healthy": 0.2908,
+   "healthy_rank": 1,
+   "margin": 0.2569,
+   "dist_fullbody": 0.4391,
+   "dist_closeup": 0.6405
+  },
+  {
+   "source": "legacy/KARUNA-OOS-0025:New folder/dogs/1. parvovirus.jpg",
+   "v2_pred": "Healthy",
+   "v2_conf": 0.9407,
+   "nearest_centroid": "Healthy",
+   "dist_to_Healthy": 0.3412,
+   "healthy_rank": 1,
+   "margin": 0.1642,
+   "dist_fullbody": 0.4943,
+   "dist_closeup": 0.6599
+  },
+  {
+   "source": "legacy/KARUNA-OOS-0033:New folder/sheep/1. scrapie.jpg",
+   "v2_pred": "Healthy",
+   "v2_conf": 0.9943,
+   "nearest_centroid": "Healthy",
+   "dist_to_Healthy": 0.2863,
+   "healthy_rank": 1,
+   "margin": 0.222,
+   "dist_fullbody": 0.4473,
+   "dist_closeup": 0.5846
+  }
+ ]
+}

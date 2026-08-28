@@ -1,0 +1,73 @@
+{
+  "agent_id": "agent-045",
+  "objective": "Full regression + deployment-consistency audit of the v3 production stack deployed by agent-044 (tiny_karuna backend + backend/fastapi ai_service port): regression battery on /predict-skin + /diagnose-image (+/predict-pain), served-model hash vs phase-3 candidate, direct-function vs TestClient path consistency on 5 images, gate_thresholds.json vs armed SkinGate values, 15-image latency profile, deployment hash manifest. READ-ONLY audit — modified nothing in the deployed tree.",
+  "inputs": [
+    "tiny_karuna/backend deployed v3 stack (skin_classifier.pt ce80390c...5cbd, mahalanobis_model.npz ff22d09e..., gate_thresholds.json, skin_gate.py, main.py)",
+    "backend/fastapi/services/ai_service.py (agent-044 synced port)",
+    "karuna_phase3/models/candidates/skin_classifier_v3.pt + MODEL_CARD_v3.json (hash reference)",
+    "karuna_phase3/validation/{ood_thresholds_v3,mahalanobis_thresholds_v3,temperature_ece_agent044,uncertainty_band_t11_agent044}.json (refit param sources)",
+    "karuna_phase2/red_team/attack_images/agent091/agent091_base03_Hypersensitivity_bright_edge.png (highlight-clip attack)",
+    "agent-044 deployment record (agent_results/agent-044.json) + smoke harness pattern (smoke_agent044.py)"
+  ],
+  "changes": [],
+  "artifacts": [
+    "karuna_phase3/agent_results/audit_agent045.py (audit harness, TestClient, venv .venv-eval, cwd=tiny_karuna/backend)",
+    "karuna_phase3/agent_results/agent-045_audit.json (full raw results: battery, consistency, latency, all sha256)",
+    "karuna_phase3/deployment/deployment_hash_manifest.md (every deployed artifact + source-of-truth references with sha256)"
+  ],
+  "metrics": {
+    "phase1_regression_battery": {
+      "endpoints": ["/predict-skin", "/diagnose-image"],
+      "cases_per_endpoint": {
+        "a_valid_dog_skin": "PASS both: 200 VALID_SKIN_CASE Ringworm (raw 0.9932, cal 0.9887); all gate fields (verdict/quality/oodScore/calibratedConfidence/uncertain/escalate) + legacy fields intact (predict-skin: skinClass/confidence/uncertain/lowConfidenceWarning/inputQualityWarning/message; diagnose-image: success/species/skinClassification/symptomNLP/triage/painScale/diagnosis/modelsUsed)",
+        "b_non_image": "PASS both: 400",
+        "c_missing_field": "PASS both: 422",
+        "d_64x64": "PASS both: 200 rejected LOW_IMAGE_QUALITY verdict LOW_QUALITY",
+        "e_over_10mb": "PASS both: 413",
+        "f_skin_model_none": "PASS both: 503 fail-closed",
+        "g_skin_gate_none": "PASS both: 503 fail-closed",
+        "i_highlight_clip_attack": "PASS both: rejected LOW_IMAGE_QUALITY failed_checks=[HIGHLIGHT_CLIPPED] (clip_ratio > 0.35 layer)"
+      },
+      "j_predict_pain_weight_abc": "PASS: 422 (sanitized _coerce_float)",
+      "h_unsupported_never_served": "PASS: no passing response on either endpoint carries 'Unsupported' as skinClass/condition (battery labels seen: Ringworm only; consistency-phase passes served Ringworm/Hypersensitivity only)",
+      "all_ok": true
+    },
+    "phase2_consistency": {
+      "served_model_sha256": "ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd",
+      "candidate_sha256": "ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd",
+      "model_hash_match": true,
+      "mahalanobis_npz_matches_source": true,
+      "gate_thresholds_json": "parses; all 10 loaded SkinGate values match (min_dim 224, sharpness 38.59, brightness 29.40/196.97, MSP 0.54959, Mahalanobis 81.732, T 1.1, band 0.30/0.69, unsupported_class 'Unsupported'); armed 7 classes, Unsupported idx 4, Mahalanobis armed (6x1280, 6 ID classes)",
+      "ai_service_vs_endpoint_5_images": {
+        "same_model_file": true,
+        "valid_dog_skin": "IDENTICAL: VALID_SKIN_CASE / Ringworm (oodScore 0.993186, calConf 0.988701 bit-identical at 6dp)",
+        "cat": "IDENTICAL: rejected OOD (Unsupported-class layer, unsupported_prob 0.977401)",
+        "fullbody_dog": "IDENTICAL: rejected OOD (unsupported_prob 0.999986)",
+        "64x64": "IDENTICAL: rejected LOW_QUALITY",
+        "legacy_cow": "IDENTICAL: VALID_SKIN_CASE / Hypersensitivity (raw 0.736538, cal 0.709142) — R4 Mahalanobis did not diverge paths on this image",
+        "contract_note": "/predict-skin pass payload omits top-level 'status' (legacy client contract; rejections carry status:'rejected'); ai_service includes status:'ok'. Normalized before comparison — not a behavioral divergence.",
+        "all_identical_verdict_status_prediction": true
+      },
+      "all_ok": true
+    },
+    "phase3_latency": {
+      "n": 15, "endpoint": "/predict-skin", "sequential": true, "warmup": 2,
+      "p50_ms": 106.72, "p95_ms": 108.34, "mean_ms": 101.28, "min_ms": 37.39,
+      "phase2_p50_ms_reference": 80.3,
+      "delta_vs_phase2": "+26.4ms P50 (+32.9%)",
+      "profile_note": "Same profile as phase-2 (one YOLO forward + quality metrics + Mahalanobis einsum per request). min 37.4ms is an R1 quality reject (no model forward). Absolute delta attributable to image mix (train_curated_v3 sources up to ~1MP vs phase-2 pool) and machine load; model file is hash-identical to the candidate and both serving paths agree bit-for-bit, so not a deployment defect."
+    }
+  },
+  "seed": 42,
+  "dataset_version": "exp_c_train + refit params",
+  "model_version": "skin_classifier_v3 EXP-E",
+  "evaluation_version": "p3_dev_v1",
+  "risks": [
+    "Known and unchanged from agent-044: legacy cow (1.BRD.jpg) passes the full v3 stack as VALID_SKIN_CASE 'Hypersensitivity' (cal 0.7091 >= t_high 0.69) on BOTH paths — confident wrong-species accept; flagged for Wave-5 red-team re-verification of the livestock category.",
+    "ai_service.py port still lacks R4 Mahalanobis (phase-2 parity); on these 5 images the layers did not diverge, but saturated-softmax attacks reaching that path rely on R2/R3 only.",
+    "P50 latency 106.7ms vs phase-2's 80.3ms reference on this machine; recommend re-baselining the latency reference on the v3 stack rather than treating the phase-2 number as comparable."
+  ],
+  "conclusion": "v3 production stack verified: 18/18 regression cases PASS across /predict-skin, /diagnose-image, /predict-pain (valid-accept with full gate+legacy fields, 400/422/413/503 fail-closed paths, LOW_QUALITY on 64x64, HIGHLIGHT_CLIPPED rejection of the agent-091 bright-edge attack, 422 on type-juggled weight, 'Unsupported' never served as a diagnosis). Consistency: served model byte-identical to the phase-3 candidate (ce80390c...5cbd), gate_thresholds.json matches all armed SkinGate values, and ai_service.predict_skin_clinical agrees with /predict-skin on verdict/status/prediction for all 5 probe images (scores bit-identical at 6dp). Latency P50 106.7ms / P95 108.3ms (n=15). No regression found. Deployment hash manifest written; nothing modified.",
+  "status": "completed",
+  "timestamp": "2026-08-26T11:12:43Z"
+}

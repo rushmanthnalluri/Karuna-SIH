@@ -1,0 +1,48 @@
+{
+ "agent_id": "agent-029",
+ "objective": "EXP-B (Wave 3b-1): Healthy-curation-only isolation arm — train 6-class classifier on train_curated_v3 (Healthy = 66 curated skin closeups) oversampled to 736/class; measure ID + dev-side safety vs phase-2 baseline.",
+ "inputs": [
+  "datasets/train_curated_v3 (TRAIN_CURATED_v3, agent-025; read-only source, 6 classes, Healthy=66)",
+  "karuna_phase2/datasets/build_train_bal.py (deterministic oversampling method reference)",
+  "experiments/run_train_p3.py (seed 42, hygiene config, policy augs)"
+ ],
+ "changes": [
+  "Built datasets/exp_b_train: 6 classes x 736 = 4416 files; deterministic seed-42 duplication identical to phase-2 train_bal (base=736//n copies of sorted filenames, remainder via random.Random(42).shuffle, copies named __seed42_dup<k>)",
+  "Wrote datasets/exp_b_train_manifest.json (per-class counts, aggregate sha256 0ce4b44a13dbcc02d7e4ec6644b6b143521452570504bf3a6a04281b0b082928)",
+  "Trained EXP-B (yolov8n-cls, 4 epochs, imgsz 128, batch 32, seed 42, deterministic; 1169.8s CPU); runner wrote experiments/EXP-B/record.json and registry entry"
+ ],
+ "artifacts": [
+  "datasets/exp_b_train/ (4416 files)",
+  "datasets/exp_b_train_manifest.json",
+  "experiments/EXP-B/record.json",
+  "experiments/EXP-B/train/weights/best.pt (sha256 3a4498a04b494002324d923933c6056de8edc086521c046198aafa5b94203ff4)",
+  "agent_results/agent-029.json"
+ ],
+ "metrics": {
+  "id_top1": 0.771,
+  "id_macroF1": 0.7012,
+  "id_n": 428,
+  "healthy_precision": 0.9231,
+  "healthy_recall": 0.1739,
+  "healthy_f1": 0.2927,
+  "high_conf_error_ge0.9_rate": 0.1342,
+  "evalneg_catch_rate": 0.0,
+  "evalneg_confident_accept_rate": 0.482,
+  "evalneg_confident_accepts": 107,
+  "panel_confident_false_accepts": 15,
+  "panel_n": 27,
+  "training_duration_s": 1169.8
+ },
+ "seed": 42,
+ "dataset_version": "EXP_B_TRAIN_v1 (source TRAIN_CURATED_v3)",
+ "model_version": "EXP-B best.pt sha256:3a4498a04b494002324d923933c6056de8edc086521c046198aafa5b94203ff4",
+ "evaluation_version": "p3_dev_v1",
+ "risks": [
+  "MEMORIZATION: Healthy oversampled 66->736 (11.15x duplication, 670/736 files are dups) — yet VALIDATION Healthy recall collapsed to 0.174 (12/69; precision 0.923). Duplication memorized the narrow curated closeup distribution without generalizing; healthy curation alone does NOT fix the Healthy gap.",
+  "6-class arm has no Unsupported head: EVAL_NEG catch_rate 0.0 by construction and 48.2% of OOD negatives confidently accepted (>=0.8); 15/27 safety-panel cases confidently false-accepted, incl. all v1_oos digital/painting cases and 3 heavy-crop ID cases.",
+  "High-confidence (>=0.9) ID error rate 13.4% (40/298) — overconfident errors persist."
+ ],
+ "conclusion": "Healthy-only curation (EXP-B) reaches id_top1 0.771 / macroF1 0.701 but fails its primary goal: Healthy recall 0.174 shows 11.15x duplication of 66 closeups memorizes rather than generalizes, and the 6-class head remains unsafe on OOD (48.2% confident accept, 15/27 panel FA). Curation of Healthy alone is insufficient; isolation arm complete — compare with EXP-A/EXP-C for the negative-class effect.",
+ "status": "completed",
+ "timestamp": "2026-08-26T06:48:54Z"
+}

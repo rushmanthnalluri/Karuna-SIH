@@ -1,0 +1,43 @@
+{
+  "agent_id": "agent-073",
+  "task": "Team H wave-3b-ii: verify production quality-gate integration (tiny_karuna/backend/skin_gate.py via TestClient /predict-skin, 6 constructed cases) against design artifacts quality_gate/gate_logic_spec.json + quality_report.json",
+  "status": "completed",
+  "timestamp": "2026-08-25T16:02:25Z",
+  "samples_evaluated": 6,
+  "findings": [
+    "FUNCTIONAL: gate armed at startup (fail-closed 503 if not) and all 6 cases behaved as designed. (a) clean train_clean image (seed-42 pick: datasets/train_clean/Dermatitis/hotspot-79-_jpg.rf.940e2df368f26bfbcdead1f97847c204.jpg; min_dim 640, sharpness 139.51, brightness 110.01) -> PASS, verdict VALID_SKIN_CASE, cal 0.8373. (b) 200px -> rejected [LOW_RESOLUTION]. (c) Gaussian blur k=9 (sharpness 6.89 < 38.59) -> rejected [BLUR]. (d) dark x0.2 (brightness 21.59) -> rejected [BLUR, UNDEREXPOSED]: multi-fail collected in fixed evaluation order, no short-circuit, per spec reject semantics. (e) 60% white-paste PNG (clip_ratio 0.6027 > 0.35, brightness 192.16 < 196.97) -> rejected [HIGHLIGHT_CLIPPED] only, cleanly isolated from OVEREXPOSED.",
+    "METRICS FIDELITY: details.metrics (and quality.metrics) match my own independent cv2 computation on the identical uploaded bytes EXACTLY (max abs diff 0.0 across all 6 cases x 6 keys: width/height/min_dim/sharpness/brightness/clip_ratio); definitions match quality_metrics.py (raw decoded image, pre-resize, Laplacian CV_64F var, gray mean).",
+    "THRESHOLDS: production values match the adjudicated set exactly — min_dim 224, sharpness_low 38.59, brightness [29.40, 196.97], highlight-clip ratio 0.35 (gate_thresholds.json + HIGHLIGHT_CLIP_MAX_RATIO); behaviorally confirmed by cases b/c/d/e and passes at 640px/brightness 192.16.",
+    "REJECTION BODY: status='rejected', reason='LOW_IMAGE_QUALITY', details.failed_checks, details.metrics, and user message all present; message invites a better photo with quality-only wording — scan found no disease/condition/severity/diagnosis terms (spec message_rules satisfied in substance).",
+    "SOFT-WARNING TIER: NOT IMPLEMENTED. Pass responses carry quality={passed, failed_checks, metrics} with no 'warnings' array; case (f) (brightness 159.20, inside the spec WARN_NEAR_BRIGHT_LIMIT band 157.58..196.97) passed with verdict UNCERTAIN and zero warning annotation."
+  ],
+  "metrics": {
+    "cases_run": 6,
+    "expected_vs_actual_outcome_match": "6/6",
+    "metric_max_abs_diff_vs_independent_cv2": 0.0,
+    "reject_cases": {"b_lowres_200px": ["LOW_RESOLUTION"], "c_blur_k9": ["BLUR"], "d_dark_x0.2": ["BLUR", "UNDEREXPOSED"], "e_blown_60pct": ["HIGHLIGHT_CLIPPED"]},
+    "pass_cases": {"a_clean": {"verdict": "VALID_SKIN_CASE", "oodScore": 0.888351, "calibratedConfidence": 0.837261}, "f_near_threshold_bright_159.2": {"verdict": "UNCERTAIN", "calibratedConfidence": 0.762555, "warnings_emitted": 0}},
+    "case_metrics_independent": {"a_clean": {"min_dim": 640, "sharpness": 139.51, "brightness": 110.01, "clip_ratio": 0.0041}, "b": {"min_dim": 200, "sharpness": 884.0, "brightness": 109.99}, "c": {"sharpness": 6.89, "brightness": 109.98}, "d": {"sharpness": 6.97, "brightness": 21.59}, "e": {"sharpness": 104.71, "brightness": 192.16, "clip_ratio": 0.6027}, "f": {"sharpness": 275.19, "brightness": 159.2, "clip_ratio": 0.0728}},
+    "spec_contract_deviations_found": 6
+  },
+  "failures": [
+    "DEVIATION-1 HTTP status: rejections return HTTP 200, not the spec's 422 (deliberate, code comment: 'client-compatible').",
+    "DEVIATION-2 check-id vocabulary: production uses LOW_RESOLUTION/BLUR/UNDEREXPOSED/OVEREXPOSED (+ HIGHLIGHT_CLIPPED, documented Wave-4b addition) vs spec ids RESOLUTION_TOO_LOW/IMAGE_TOO_BLURRY/IMAGE_TOO_DARK/IMAGE_TOO_BRIGHT.",
+    "DEVIATION-3 details lacks the 'thresholds' object required by the spec's rejected_response schema.",
+    "DEVIATION-4 metric key names differ (min_dim/sharpness/brightness, plus extras width/height/clip_ratio) vs spec min_dim_px/sharpness_laplacian_var/brightness_mean, and values are not rounded to 1 decimal.",
+    "DEVIATION-5 message is one generic template naming all failed checks, not the spec's per-first-failed-check templates (core message rules — invite better photo, no diagnosis wording — still met).",
+    "DEVIATION-6 soft-warning tier absent (see findings); also undecodable-upload edge case yields HTTP 400 via _prepare_image rather than a status:rejected/IMAGE_UNREADABLE body (code inspection, not one of the 6 cases)."
+  ],
+  "evidence": [
+    "TestClient run from tiny_karuna/backend, .venv-eval python (cv2 5.0.0, torch 2.13.0+cpu, ultralytics 8.4.127); gate armed from gate_thresholds.json; raw request/response dump: D:/tmp/agent073_raw.json; script: D:/tmp/agent073_verify.py",
+    "skin_gate.py:186-220 (R1 quality evaluation, all rules, no short-circuit), main.py:1200-1204 (HTTP-200 rejected passthrough), main.py:1229-1241 (pass response shape)",
+    "quality_gate/gate_logic_spec.json v1.0.0 (normative contract), quality_gate/quality_report.json (adjudicated thresholds 38.59 / [29.40,196.97] / 224; report notes spec example numbers superseded)"
+  ],
+  "confidence": 0.93,
+  "limitations": [
+    "6 synthetic cases from one seed-42 train_clean base image; threshold exact-boundary semantics (value == threshold passes, strict <) confirmed by code inspection only, not exercised behaviorally.",
+    "IMAGE_UNREADABLE and thresholds-file-missing (503 fail-closed) edge cases verified by code inspection, not executed.",
+    "Deviations are integration-fidelity observations vs the normative spec, not functional failures: the gate rejects/accepts correctly and metrics are bit-exact; several deviations (HTTP 200, HIGHLIGHT_CLIPPED, check-id vocabulary) are documented, adjudicated production decisions that postdate the spec.",
+    "Did not modify any file; holdouts never touched; seed 42, CPU."
+  ]
+}

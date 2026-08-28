@@ -1,0 +1,61 @@
+{
+  "agent_id": "agent-037",
+  "task": "Inspect installed ultralytics 8.4.127: enumerate classify-training augmentation hyperparameters + defaults; check label_smoothing, native class weights, and custom-sampler injection without forking.",
+  "status": "completed",
+  "timestamp": "2026-08-25T09:28:01Z",
+  "samples_evaluated": 0,
+  "findings": [
+    "CLASSIFY AUGMENT PARAMS ACTUALLY CONSUMED (dataset.py:1196-1211 -> augment.py:classify_augmentations 2907-3006): imgsz=224 (classify default set in classify/train.py:62-63) -> RandomResizedCrop size; scale=0.5 -> converted at dataset.py:1196 to crop-area range (1.0-scale, 1.0)=(0.5,1.0); fliplr=0.5 -> RandomHorizontalFlip; flipud=0.0 -> RandomVerticalFlip (off); auto_augment='randaugment' (choices: randaugment|autoaugment|augmix|None; torchvision 0.28.0 satisfies all version gates 0.10/0.11/0.13); hsv_h=0.015, hsv_s=0.7, hsv_v=0.4 -> ColorJitter(brightness=hsv_v, contrast=hsv_v, saturation=hsv_s, hue=hsv_h); erasing=0.4 -> RandomErasing(p=0.4).",
+    "CRITICAL QUIRK: hsv_h/hsv_s/hsv_v are accepted but SILENTLY INERT under defaults — ColorJitter is disabled whenever auto_augment is truthy and force_color_jitter=False (augment.py:2965-2998), and ClassificationDataset never passes force_color_jitter (dataset.py:1197-1208). Default auto_augment='randaugment' therefore means hsv color jitter does nothing unless auto_augment=None or transforms are overridden.",
+    "FIXED (non-configurable) classify transform pieces: crop ratio hardcoded to (3/4, 4/3) and interpolation 'BILINEAR' (augment.py:2957-2959); val/inference uses classify_transforms = Resize+CenterCrop+Normalize only (augment.py:2859-2903, dataset.py:1210).",
+    "SILENTLY IGNORED BY CLASSIFY (valid cfg keys, pass validation, zero effect on classify training): degrees, translate, shear, perspective, mosaic, mixup, cutmix, copy_paste, copy_paste_mode, bgr, close_mosaic, multi_scale. Rotation/translation/geometric aug are NOT available in the native classify pipeline in 8.4.127.",
+    "LABEL_SMOOTHING: REMOVED from ultralytics. cfg/__init__.py:563 removed_keys={'label_smoothing','save_hybrid','crop_fraction'} -> passing it only triggers a deprecation warning and the value is dropped. v8ClassificationLoss (utils/loss.py:998-1005) is plain F.cross_entropy(preds, batch['cls'], reduction='mean') with no label_smoothing argument.",
+    "CLASS WEIGHTS: NOT supported natively for classify. cls_pw (cfg/default.yaml:107, default 0.0) is consumed only by detect (models/yolo/detect/train.py:163-175 -> model.class_weights -> loss.py:360-362,439-440) and semantic (models/yolo/semantic/train.py:105-107, loss.py:1420). classify/train.py contains no cls_pw/class_weights reference; v8ClassificationLoss has no weight= argument.",
+    "CUSTOM SAMPLER: no config-level injection. build_dataloader (data/build.py:318-357) has no sampler parameter; single-process (rank=-1) => sampler=None, DDP => DistributedSampler/ContiguousDistributedSampler only.",
+    "NO-FORK INJECTION PATHS THAT WORK: (1) model.train(trainer=...) officially accepts a custom trainer class/instance (engine/model.py:768-772, doc 781-782, instantiation 842) -> subclass ClassificationTrainer and override get_dataloader (classify/train.py:125-173) to return a DataLoader with WeightedRandomSampler for mode=='train'; this is the supported route for both class-weighted sampling and custom transforms. (2) Class-weighted CE / label smoothing: override ClassificationModel.init_criterion (nn/tasks.py:887) via the same custom trainer's get_model, swapping in a criterion calling F.cross_entropy(..., weight=..., label_smoothing=...). (3) The 'augmentations' custom-Albumentations kwarg (allowed custom key, cfg/__init__.py:622-624; serialized in engine/trainer.py:132-135) is consumed ONLY by the detection v8_transforms pipeline (data/augment.py:2850) — useless for classify.",
+    "Unknown cfg keys are rejected with SyntaxError + suggestions (cfg/__init__.py:591-636 check_dict_alignment); only 'augmentations' and 'save_dir' are allowed beyond default.yaml keys."
+  ],
+  "metrics": {
+    "ultralytics_version": "8.4.127",
+    "torchvision_version": "0.28.0+cpu",
+    "classify_augment_defaults": {
+      "imgsz": 224,
+      "scale": 0.5,
+      "fliplr": 0.5,
+      "flipud": 0.0,
+      "auto_augment": "randaugment",
+      "hsv_h": 0.015,
+      "hsv_s": 0.7,
+      "hsv_v": 0.4,
+      "erasing": 0.4,
+      "ratio": "(3/4, 4/3) hardcoded",
+      "interpolation": "BILINEAR hardcoded"
+    },
+    "label_smoothing_supported": false,
+    "class_weights_supported_classify": false,
+    "cls_pw_tasks_supported": ["detect", "semantic"],
+    "custom_sampler_config_injection": false,
+    "custom_trainer_injection_without_fork": true,
+    "augmentations_kwarg_works_for_classify": false,
+    "silently_ignored_for_classify": ["degrees", "translate", "shear", "perspective", "mosaic", "mixup", "cutmix", "copy_paste", "copy_paste_mode", "bgr", "close_mosaic", "multi_scale"]
+  },
+  "failures": [],
+  "evidence": [
+    "ultralytics/models/yolo/classify/train.py:62-63 (imgsz default 224), 123 (build_dataset), 125-173 (get_dataloader, no sampler hook), no cls_pw/label_smoothing references in file",
+    "ultralytics/data/dataset.py:1196-1211 (ClassificationDataset -> classify_augmentations arg mapping)",
+    "ultralytics/data/augment.py:2907-3006 (classify_augmentations signature/defaults, ColorJitter disable logic 2965-2998), 2859-2903 (classify_transforms val pipeline), 2850 (Albumentations consumed only in v8_transforms detection path)",
+    "ultralytics/cfg/default.yaml:117-134 (augment defaults), 107 (cls_pw), 49 (dropout classify-only)",
+    "ultralytics/cfg/__init__.py:563 (label_smoothing in removed_keys), 591-636 (check_dict_alignment, allowed_custom_keys={'augmentations','save_dir'})",
+    "ultralytics/utils/loss.py:998-1005 (v8ClassificationLoss = plain F.cross_entropy, no label_smoothing/weight)",
+    "ultralytics/models/yolo/detect/train.py:163-175 and models/yolo/semantic/train.py:105-107 (cls_pw consumed only here)",
+    "ultralytics/data/build.py:318-357 (build_dataloader: no sampler param, None for rank=-1)",
+    "ultralytics/engine/model.py:768-772, 781-782, 842 (train(trainer=...) custom trainer injection)",
+    "ultralytics/nn/tasks.py:887 (ClassificationModel.init_criterion -> v8ClassificationLoss; override point for weighted/smoothed CE)"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Findings are static source inspection of the installed package, not runtime verification; no training runs executed (wave rules).",
+    "Behavior verified against exactly ultralytics 8.4.127 + torchvision 0.28.0+cpu in .venv-eval; other environments may differ.",
+    "Custom-trainer subclassing route was confirmed as an official API (engine/model.py train(trainer=...)) but a working WeightedRandomSampler subclass was not implemented/tested in this wave."
+  ]
+}

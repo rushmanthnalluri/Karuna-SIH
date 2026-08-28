@@ -1,0 +1,57 @@
+{
+ "agent_id": "agent-094e",
+ "task": "mahalanobis_integration — deploy the Mahalanobis embedding-distance gate as a SECOND OOD layer (R2b) into the production stack (tiny_karuna/backend/skin_gate.py), per agent-094b's recommendation, and re-measure the red-team KPI on the 27 documented confident unsupported diagnoses.",
+ "status": "completed",
+ "timestamp": "2026-08-25T15:26:17Z",
+ "samples_evaluated": 287,
+ "findings": [
+  "Integration live: SkinGate now evaluates quality -> MSP-OOD -> Mahalanobis-OOD (R2b, min-class distance on the 1280-d penultimate embedding, reject > 57.428083) -> temperature T=1.2574 -> UNCERTAIN band. The embedding was already available from the existing final-Linear hook (now also captures the Linear input). main.py untouched; its generic gate calls and pass-path fields (top1_label, top1_conf_raw, uncertain, verdict, ...) are unchanged.",
+  "Convention verified: production gate distances on 3 seed-42 CALIBRATION images (KARUNA-DS-003172/003384/003868) + the agent-094b sanity image KARUNA-DS-003024 match stored distances within 5e-7 (tolerance 1e-3); KARUNA-DS-003024 reproduces agent-094b's fresh_extraction 58.368249 exactly.",
+  "KPI on the documented 27 confident failures (REAL production /predict-skin via TestClient): BEFORE = 26 still confident (agent-091 bright_edge was already quality-rejected by the Wave-4b highlight-clip check). AFTER = 15 confident, 12 rejected — 11 by the new Mahalanobis layer + 1 by quality. The 11 caught are byte-identical to agent-094b's predicted 5pct catch set (40.7% of 27). New overall confident-unsupported-diagnosis count: 15 (down from 26/27).",
+  "Full attack corpus context (n=263: attack_images/ recursively + 33 agent-094 legacy_oos): confident diagnoses 136 -> 118; Mahalanobis layer rejects 27 corpus images overall; MSP (18) and quality (41) layers unchanged in behavior.",
+  "Fail-safe guard verified: with the npz absent the layer is skipped, the rest of the gate stays live, and pass payloads carry details.mahalanobis = 'unavailable' (tested on an ID CALIBRATION image -> VALID_SKIN_CASE, marker present).",
+  "Union ID cost on 20 random TRAIN (train_clean) images, seed 42: 2/20 rejected before (both quality layer) -> 3/20 after; the single new rejection (KARUNA-DS-001189, Healthy, d=63.38) is the Mahalanobis layer. +1/20 on this small sample is consistent with agent-094b's n=200 measured 3.5% union FRR."
+ ],
+ "metrics": {
+  "artifact_sha256": "b21bc16245291f65442b027f7f2cfd14d30b956b11a36655f12cf9388923f08b",
+  "artifact_deployed_to": "tiny_karuna/backend/mahalanobis_model.npz (identical to karuna_phase2/ood/mahalanobis_model.npz)",
+  "mahalanobis_threshold": 57.428083,
+  "threshold_persisted_in": "tiny_karuna/backend/gate_thresholds.json (mahalanobis_threshold + mahalanobis_source)",
+  "convention_check": {"n_calibration_images": 4, "max_abs_diff_vs_stored": 4.7e-7, "tolerance": 1e-3, "agent094b_sanity_distance": 58.368249, "passed": true},
+  "roster27_confident_unsupported_before": 26,
+  "roster27_confident_unsupported_after": 15,
+  "roster27_rejected_after": 12,
+  "roster27_caught_by_mahalanobis": 11,
+  "roster27_caught_by_quality_preexisting": 1,
+  "roster27_catch_set_matches_agent094b_prediction": true,
+  "attack_corpus_n": 263,
+  "attack_corpus_confident_dx_before": 136,
+  "attack_corpus_confident_dx_after": 118,
+  "attack_corpus_mahalanobis_rejections": 27,
+  "id_frr_sample_n": 20,
+  "id_frr_before": 0.10,
+  "id_frr_after": 0.15,
+  "id_newly_rejected_by_mahalanobis": ["KARUNA-DS-001189"],
+  "agent094b_union_frr_reference_n200": 0.035,
+  "py_compile": "pass",
+  "guard_test_artifact_missing": "pass (layer skipped, details.mahalanobis='unavailable', gate live)"
+ },
+ "failures": [
+  "gate_before in-process eval of agent093_g_truncated.jpg raised OSError (image file is truncated) — expected: production does not set LOAD_TRUNCATED_IMAGES; the live endpoint correctly returns HTTP 400 for the same file. Not in the 27 roster; no KPI impact."
+ ],
+ "evidence": [
+  "tiny_karuna/backend/skin_gate.py (R2b layer, guarded artifact load, _maha_distance, details.mahalanobis on pass and mahalanobis_distance on reject)",
+  "tiny_karuna/backend/gate_thresholds.json (mahalanobis_threshold: 57.428083)",
+  "tiny_karuna/backend/mahalanobis_model.npz (sha256 b21bc162...23f08b)",
+  "karuna_phase2/red_team/agent094e_integration_eval.py (reproducible eval script)",
+  "karuna_phase2/red_team/agent094e_integration_results.json (full per-image before/after rows: roster27, 263-image corpus, 20-image ID check, convention rows)"
+ ],
+ "confidence": 0.95,
+ "limitations": [
+  "ID cost re-checked on only n=20 train_clean images (task scope): 2/20 -> 3/20, i.e. one new Mahalanobis rejection; each sample is 5pp, so this is a smoke check, not a re-fit — agent-094b's n=200 stratified union FRR of 3.5% remains the authoritative figure.",
+  "BEFORE state was emulated with the identical gate code and the Mahalanobis layer disabled (gate_before._maha=None) rather than by reverting the file; behaviorally equivalent to the pre-094e gate.",
+  "In-process BEFORE eval uses PIL Image.open().convert('RGB') while the endpoint applies ImageOps.exif_transpose; only agent093_b_exif6.jpg is EXIF-sensitive and it is not in the 27 roster, so the KPI is unaffected.",
+  "The 15 residual confident unsupported diagnoses (agent-089 food_01; agent-090 b2_cat_miliary_dermatitis, e1_dog_skin_watermarked; 7 agent-092 crop/flip/rot90 cases; 5 agent-094 legacy v1_oos) are the documented gaps called out by agent-094b — out of scope here.",
+  "Passing-image payloads gain one additive key (details.mahalanobis); /predict-skin's own ok-response (built by main.py) does not forward it, so endpoint clients see no schema change. Rejection bodies now include details.mahalanobis_distance when the Mahalanobis layer fires."
+ ]
+}

@@ -1,0 +1,51 @@
+{
+  "agent_id": "agent-084",
+  "task": "Reproducibility & Integrity: SHA-256 re-verification of oos_images vs dataset_manifest_seed.json, source archive hashing, model copy equivalence, freeze.json model-hash check, and archive mtime inspection",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:14:14Z",
+  "samples_evaluated": 35,
+  "findings": [
+    "Image integrity: all 35 manifest entries re-hashed and verified. 35/35 SHA-256 matches, 35/35 byte-size matches, 0 missing files, 0 extra/untracked files under EVAL/oos_images (recursive walk found exactly 35 files).",
+    "Model integrity: D:/Karuna_Full_Project/Models/skin_classifier.pt.zip and EVAL/models_eval/skin_classifier.pt are byte-identical (both sha256=906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db, 2,973,960 bytes).",
+    "freeze.json consistency: EVAL/evidence/freeze.json model_sha256 (906553718e89...79e970db) matches both physical model copies exactly. Frozen at 2026-08-24T16:26:22Z, seed 42, cpu.",
+    "Source archive 'New folder.zip': sha256=92a16a32f88657fa26dda7c03b2562c5418259f6527edcd9c77c1cb967432986, 719,229 bytes, mtime 2026-08-24 21:21:00 +0530; mtime equals ctime, so no modification or metadata change since creation.",
+    "Source archive '5_6077903856606387784.zip': sha256=314352d833df046d5ce11140516c26855df1ee3f9127bd1e7c25ff55acd67ea0, 695,681 bytes, mtime 2026-08-24 21:18:02 +0530 but ctime 2026-08-24 21:27:23 +0530. Content untouched since 21:18 (mtime preserved), but a metadata-level event (copy/rename/attrib) occurred at 21:27. Content integrity is unaffected; noted for completeness.",
+    "Naming observation: 'skin_classifier.pt.zip' is NOT a ZIP archive in content — it is byte-identical to the raw .pt eval copy (i.e., an uncompressed copy carrying a .zip suffix). Harmless to evaluation integrity since the freeze hash was computed over the actual bytes used, but the extension is misleading."
+  ],
+  "metrics": {
+    "manifest_entries": 35,
+    "files_on_disk": 35,
+    "images_hash_match": 35,
+    "images_size_match": 35,
+    "hash_mismatches": 0,
+    "size_mismatches": 0,
+    "missing_on_disk": 0,
+    "extra_on_disk": 0,
+    "model_sha256": "906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db",
+    "model_zip_copy_sha256": "906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db",
+    "model_bytes": 2973960,
+    "model_copies_equal": true,
+    "freeze_model_hash_match": true,
+    "archive_new_folder_zip_sha256": "92a16a32f88657fa26dda7c03b2562c5418259f6527edcd9c77c1cb967432986",
+    "archive_new_folder_zip_bytes": 719229,
+    "archive_new_folder_zip_mtime_ist": "2026-08-24 21:21:00 +0530",
+    "archive_telegram_zip_sha256": "314352d833df046d5ce11140516c26855df1ee3f9127bd1e7c25ff55acd67ea0",
+    "archive_telegram_zip_bytes": 695681,
+    "archive_telegram_zip_mtime_ist": "2026-08-24 21:18:02 +0530",
+    "archive_telegram_zip_ctime_ist": "2026-08-24 21:27:23 +0530"
+  },
+  "failures": [],
+  "evidence": [
+    "karuna-oos-evaluation/dataset_manifest_seed.json (35 entries, all re-verified)",
+    "karuna-oos-evaluation/evidence/freeze.json (model_sha256 field)",
+    "SHA-256 recomputed via chunked reads (1 MiB) with Python hashlib from .venv-eval; recursive os.walk of EVAL/oos_images",
+    "ls -l / stat output for both source archives and both model files"
+  ],
+  "confidence": 0.99,
+  "limitations": [
+    "No pre-evaluation baseline hashes exist for the two source archives, so their current hashes are recorded as new provenance anchors; mtime inspection is the only evidence they were not altered post-extraction.",
+    "The ctime>mtime delta on 5_6077903856606387784.zip indicates a past metadata operation (copy/rename); content hash is stable but the reason for the metadata event cannot be determined retroactively.",
+    "Hash verification proves current file state, not correctness of the extraction process itself (i.e., that manifest bytes equal archive contents was not re-checked by re-extracting, to avoid touching read-only sources).",
+    "Read-only assignment: nothing was modified; no image re-decode or model reload was performed (hash-level integrity only)."
+  ]
+}

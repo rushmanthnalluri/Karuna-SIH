@@ -1,0 +1,53 @@
+{
+ "agent_id": "agent-042",
+ "objective": "Wave 4a gate refit: fit a new class-conditional Mahalanobis model (6 ID classes, per-class means + shared Ledoit-Wolf covariance) on 1280-d embeddings from skin_classifier_v3 (EXP-E) using a stratified train_curated_v3 sample (seed 42), fit min-distance rejection thresholds at 1/5/10% FRR on the 432 ID CALIBRATION images only, and sanity-score the 222 EVAL_NEG images (eval-only).",
+ "inputs": [
+  "models/candidates/skin_classifier_v3.pt (sha256 ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd)",
+  "datasets/train_curated_v3 (CURATED tree, 6 ID classes; reference-fit sample, seed 42)",
+  "karuna_phase2/datasets/manifest_seed.json role=CALIBRATION (432 ID images, threshold fitting only)",
+  "datasets/ood_corpus_split.json eval ids + datasets/ood_corpus_manifest.json (222 EVAL_NEG images, eval-side reporting only)"
+ ],
+ "changes": [
+  "Added validation/mahalanobis_v3_fit_agent042.py (embedding extraction via final-Linear hook, Ledoit-Wolf fit, threshold fitting, eval-neg scoring).",
+  "Created validation/mahalanobis_v3.npz (means 6x1280 float32, shared precision 1280x1280, classes, shrinkage, n_train, seed, model_sha256, train_files/labels).",
+  "Created validation/mahalanobis_thresholds_v3.json (1/5/10% FRR thresholds + achieved FRR + eval-neg exceedance)."
+ ],
+ "artifacts": [
+  "validation/mahalanobis_v3.npz",
+  "validation/mahalanobis_thresholds_v3.json",
+  "validation/mahalanobis_v3_fit_agent042.py",
+  "agent_results/agent-042.json"
+ ],
+ "metrics": {
+  "n_train_embeddings": 566,
+  "per_class_sampled": {"Dermatitis": 100, "Fungal_infections": 100, "Healthy": 66, "Hypersensitivity": 100, "demodicosis": 100, "ringworm": 100},
+  "n_calibration_scored": 432,
+  "n_eval_neg_scored": 222,
+  "ledoit_wolf_shrinkage": 0.098782,
+  "train_min_dist_mean": 21.011,
+  "cal_min_dist_mean": 46.641,
+  "cal_min_dist_median": 43.354,
+  "cal_min_dist_p95": 81.496,
+  "cal_min_dist_max": 123.845,
+  "threshold_1pct": {"value": 109.798873, "achieved_frr": 0.009259},
+  "threshold_5pct": {"value": 81.731904, "achieved_frr": 0.048611},
+  "threshold_10pct": {"value": 63.439205, "achieved_frr": 0.099537},
+  "eval_neg_fraction_exceeding_5pct": 0.427928,
+  "eval_neg_fraction_exceeding_1pct": 0.081081,
+  "eval_neg_fraction_exceeding_10pct": 0.797297,
+  "eval_neg_min_dist_mean": 80.115
+ },
+ "seed": 42,
+ "dataset_version": "TRAIN_CURATED_v3 (reference fit) + phase2 manifest_seed CALIBRATION (thresholds) + ood_corpus_v1 eval split (eval-only)",
+ "model_version": "skin_classifier_v3 EXP-E",
+ "evaluation_version": "p3_dev_v1",
+ "risks": [
+  "Deviation from the 600-image target: curated Healthy has only 66 images, so n_train=566 (5x100 + 66); documented in thresholds JSON.",
+  "EVAL_NEG exceedance at the 5% FRR threshold is only 42.8%: under EXP-E the explicit Unsupported class (trained on TRAIN_NEG of the same OOD corpus) absorbs OOD mass in embedding space, so Mahalanobis-over-6-ID-classes is a weak standalone OOD gate. Use it as a complement to the Unsupported head, not as the primary OOD signal.",
+  "CALIBRATION distances are ~2.2x train distances (finite-sample inflation, same as phase-2 agent-060); thresholds were therefore fit on CALIBRATION scores, never on train percentiles.",
+  "Thresholds derive from only 432 CALIBRATION points; tail (1%) estimates are coarse (achieved 0.93%)."
+ ],
+ "conclusion": "Refit complete and phase-2-consistent. v3 thresholds (HIGH min-class Mahalanobis distance = suspicious): 1% FRR -> 109.799 (achieved 0.93%), 5% -> 81.732 (achieved 4.86%), 10% -> 63.439 (achieved 9.95%). EVAL_NEG sanity: 42.8% exceed the 5% threshold (vs 46.6 cal mean / 80.1 neg mean), confirming partial OOD separation but weak standalone gating under EXP-E; recommend pairing with the Unsupported-class head for OOD/abstention decisions.",
+ "status": "completed",
+ "timestamp": "2026-08-26T10:16:46Z"
+}

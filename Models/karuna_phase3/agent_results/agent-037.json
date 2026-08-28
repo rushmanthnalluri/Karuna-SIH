@@ -1,0 +1,56 @@
+{
+  "agent_id": "agent-037",
+  "objective": "Experiment contamination audit (Wave 3c-1): verify no Phase-3 experiment training tree (datasets/exp_{a,b,c,d,f}_train) contains sealed data, via sha256 exact-dup, pHash<=8 near-dup on a 500-file seed-42 sample per tree, synthetic-negative lineage check, and Unsupported/external composition check.",
+  "inputs": [
+    "karuna_phase3/datasets/exp_a_train (5152), exp_b_train (4416), exp_c_train (5193), exp_d_train (5373), exp_f_train (5582)",
+    "karuna_phase3/datasets/ood_corpus_split.json (520 train / 222 eval ids) + ood_corpus_manifest.json",
+    "karuna_phase3/datasets/safety_panel.json (27 phase-2 red-team cases)",
+    "karuna_phase2/datasets/manifest_seed.json (VALIDATION 428, CALIBRATION 432, FINAL_HOLDOUT_B 433)",
+    "karuna_phase2/final_holdout/holdout_manifest.json (FINAL_HOLDOUT_A 33 legacy)",
+    "karuna_phase3/datasets/synthetic_negatives_manifest.json (180 files)",
+    "karuna_phase3/datasets/unsupported_pool/external_manifest.json (520 TRAIN_NEG)",
+    "karuna_phase2/datasets/train_clean_files.json (2584 TRAIN-side whitelist)"
+  ],
+  "changes": [
+    "Built sealed reference sets: EVAL_NEG 222, SAFETY_PANEL 27, VALIDATION 428, CALIBRATION 432, FINAL_HOLDOUT_B 433, FINAL_HOLDOUT_A 33 = 1560 unique sha256; all files present on disk, none missing.",
+    "sha256-scanned every file in all 5 training trees (25716 files total) against the sealed sha256 union.",
+    "Computed pHash (imagehash.phash hash_size=8, RGB) for all 1560 sealed images, cached to datasets/sealed_phash_cache.json; sampled 500 files per tree (random.Random(42) over sorted rel paths) and checked Hamming distance <=8 against all sealed pHashes.",
+    "Verified all 180 synthetic negatives' source_image entries point under train_clean/, are members of karuna_phase2/datasets/train_clean_files.json (TRAIN_CLEAN_v2, TRAIN role only), and no source sha256 appears in any sealed set.",
+    "Verified every Unsupported/external file (matched by sha256 to the OOD corpus) maps only to TRAIN_NEG ids; zero EVAL_NEG ids in any tree."
+  ],
+  "artifacts": [
+    "karuna_phase3/experiments/contamination_audit_p3.json",
+    "karuna_phase3/datasets/sealed_phash_cache.json"
+  ],
+  "metrics": {
+    "overall_status": "PASS",
+    "sealed_unique_sha256": 1560,
+    "sealed_phashed": 1560,
+    "sealed_missing_files": 0,
+    "trees_audited": 5,
+    "files_sha256_scanned": 25716,
+    "sha256_exact_dup_collisions": 0,
+    "phash_sample_per_tree": 500,
+    "phash_threshold_hamming": 8,
+    "phash_near_dup_hits": 0,
+    "synth_lineage_violations": 0,
+    "synth_lineage_checked": 180,
+    "unsupported_external_files_matched": {"exp_a_train": 736, "exp_b_train": 0, "exp_c_train": 520, "exp_d_train": 520, "exp_f_train": 778},
+    "unsupported_unique_ood_ids": {"exp_a_train": 520, "exp_b_train": 0, "exp_c_train": 520, "exp_d_train": 520, "exp_f_train": 520},
+    "eval_neg_ids_in_any_tree": 0,
+    "per_tree_status": {"exp_a_train": "PASS", "exp_b_train": "PASS", "exp_c_train": "PASS", "exp_d_train": "PASS", "exp_f_train": "PASS"}
+  },
+  "seed": 42,
+  "dataset_version": "exp_a/b/c/d/f_train per datasets/exp_*_train_manifest.json (EXP_C_TRAIN_v1, EXP_F_TRAIN_v1); sealed_phash_cache_v1",
+  "model_version": "n/a (dataset audit, no model trained)",
+  "evaluation_version": "p3_dev_v1",
+  "risks": [
+    "pHash near-dup check covers a 500-file random sample per tree (not exhaustive); exact-dup sha256 check IS exhaustive over all 25716 files.",
+    "pHash<=8 catches near-duplicates but not heavily transformed derivatives (e.g. strong crops/recolors) of sealed images.",
+    "exp_a_train external files (736) include in-tree __dup oversampling copies of the 520 TRAIN_NEG ids; all copies verified TRAIN_NEG-only.",
+    "Initial lineage cross-check against manifest_seed rel paths was a false-positive (rel uses raw train/ paths); corrected to train_clean_files.json membership - methodology note recorded in the audit JSON."
+  ],
+  "conclusion": "PASS. No experiment training tree contains sealed data: 0 exact sha256 collisions and 0 pHash<=8 near-dups against EVAL_NEG/SAFETY_PANEL/VALIDATION/CALIBRATION/FINAL_HOLDOUT_B/FINAL_HOLDOUT_A across all 5 trees; all 180 synthetic negatives derive only from train_clean (TRAIN role); Unsupported/external composition is exclusively TRAIN_NEG ids (520 unique, zero EVAL_NEG). EXP-A/C/D/F training trees are contamination-free; EXP-B tree also clean.",
+  "status": "completed",
+  "timestamp": "2026-08-26T09:47:18Z"
+}

@@ -1,0 +1,181 @@
+{
+ "agent_id": "agent-006",
+ "task": "Dataset Intelligence: inventory of oos_images/New folder/dogs — file listing, PIL readability/metadata, cross-check vs dataset_manifest_seed.json, anomaly report",
+ "status": "completed",
+ "timestamp": "2026-08-24T16:30:16Z",
+ "samples_evaluated": 3,
+ "findings": [
+  "Folder 'New folder/dogs' contains 3 files, 0 subdirectories, 0 other entries.",
+  "All 3/3 files opened, verified, and pixel-decoded successfully with PIL.",
+  "Manifest cross-check: 3/3 manifest entries for this folder matched on disk; 3/3 sha256 match; 3/3 byte-size match.",
+  "All 3 images are small web-resolution baseline JPEGs (300x265, 547x365, 399x240), RGB, non-progressive, stripped metadata (no EXIF, no ICC profile, no DPI tag), OOD arm, non-skin canine systemic diseases (parvovirus, Lyme, distemper) with gt_skin_class=null.",
+  "No anomalies detected."
+ ],
+ "metrics": {
+  "folder": "New folder/dogs",
+  "files_on_disk": 3,
+  "subdirs": [],
+  "non_file_entries": [],
+  "manifest_entries_for_folder": 3,
+  "images_readable": 3,
+  "images_unreadable": 0,
+  "sha256_matches": 3,
+  "bytes_matches": 3,
+  "anomaly_count": 0,
+  "anomalies": [],
+  "total_bytes": 44527,
+  "per_image": [
+   {
+    "filename": "1. parvovirus.jpg",
+    "rel_path": "New folder/dogs/1. parvovirus.jpg",
+    "fs_bytes": 11929,
+    "sha256": "c08c62633da202498bc51b503f0e74a6c0d6574817b2b2dbae4ed822c7618699",
+    "pil_format": "JPEG",
+    "width": 300,
+    "height": 265,
+    "mode": "RGB",
+    "n_frames": 1,
+    "dpi": null,
+    "progressive": false,
+    "has_exif": false,
+    "has_icc_profile": false,
+    "jfif_version": [
+     1,
+     1
+    ],
+    "comment": null,
+    "pixel_decode_ok": true,
+    "band_count": 3,
+    "channel_extrema": [
+     [
+      0,
+      213
+     ],
+     [
+      0,
+      187
+     ],
+     [
+      0,
+      158
+     ]
+    ],
+    "extension": "jpg",
+    "in_manifest": true,
+    "image_id": "KARUNA-OOS-0025",
+    "manifest_bytes": 11929,
+    "manifest_sha256": "c08c62633da202498bc51b503f0e74a6c0d6574817b2b2dbae4ed822c7618699",
+    "eligible_for_inference": true,
+    "eval_arm": "OOD",
+    "gt_condition": "Canine parvovirus",
+    "gt_skin_class": null,
+    "bytes_match": true,
+    "sha256_match": true
+   },
+   {
+    "filename": "2. lyme.jpg",
+    "rel_path": "New folder/dogs/2. lyme.jpg",
+    "fs_bytes": 20565,
+    "sha256": "e38aa958dd2be33cda330c2638ededda2456fd3ee55a848578d20166e135df82",
+    "pil_format": "JPEG",
+    "width": 547,
+    "height": 365,
+    "mode": "RGB",
+    "n_frames": 1,
+    "dpi": null,
+    "progressive": false,
+    "has_exif": false,
+    "has_icc_profile": false,
+    "jfif_version": [
+     1,
+     1
+    ],
+    "comment": null,
+    "pixel_decode_ok": true,
+    "band_count": 3,
+    "channel_extrema": [
+     [
+      14,
+      255
+     ],
+     [
+      0,
+      253
+     ],
+     [
+      0,
+      250
+     ]
+    ],
+    "extension": "jpg",
+    "in_manifest": true,
+    "image_id": "KARUNA-OOS-0026",
+    "manifest_bytes": 20565,
+    "manifest_sha256": "e38aa958dd2be33cda330c2638ededda2456fd3ee55a848578d20166e135df82",
+    "eligible_for_inference": true,
+    "eval_arm": "OOD",
+    "gt_condition": "Lyme disease",
+    "gt_skin_class": null,
+    "bytes_match": true,
+    "sha256_match": true
+   },
+   {
+    "filename": "3.distemper.jpg",
+    "rel_path": "New folder/dogs/3.distemper.jpg",
+    "fs_bytes": 12033,
+    "sha256": "89e286d114996939cbeca557d223d90a33ee941ab6c28be4d22b4884918ce997",
+    "pil_format": "JPEG",
+    "width": 399,
+    "height": 240,
+    "mode": "RGB",
+    "n_frames": 1,
+    "dpi": null,
+    "progressive": false,
+    "has_exif": false,
+    "has_icc_profile": false,
+    "jfif_version": [
+     1,
+     1
+    ],
+    "comment": null,
+    "pixel_decode_ok": true,
+    "band_count": 3,
+    "channel_extrema": [
+     [
+      1,
+      255
+     ],
+     [
+      0,
+      255
+     ],
+     [
+      0,
+      255
+     ]
+    ],
+    "extension": "jpg",
+    "in_manifest": true,
+    "image_id": "KARUNA-OOS-0027",
+    "manifest_bytes": 12033,
+    "manifest_sha256": "89e286d114996939cbeca557d223d90a33ee941ab6c28be4d22b4884918ce997",
+    "eligible_for_inference": true,
+    "eval_arm": "OOD",
+    "gt_condition": "Canine distemper",
+    "gt_skin_class": null,
+    "bytes_match": true,
+    "sha256_match": true
+   }
+  ]
+ },
+ "failures": [],
+ "evidence": [
+  "agent_results/agent-006.json"
+ ],
+ "confidence": 0.98,
+ "limitations": [
+  "Inventory limited to the single assigned folder 'New folder/dogs' (3 files); other dataset folders were out of scope.",
+  "Metadata limited to filesystem stat, sha256, and PIL-exposed fields (format, dims, mode, dpi, EXIF/ICC presence); no pixel-content or perceptual-hash analysis performed.",
+  "Filename-derived disease labels (parvovirus/lyme/distemper) accepted from manifest gt_condition; not independently verified."
+ ]
+}

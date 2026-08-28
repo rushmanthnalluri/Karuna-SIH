@@ -1,0 +1,350 @@
+{
+ "title": "Karuna OOS evaluation - consolidated final metrics for skin_classifier.pt (YOLOv8n-cls, 6 classes)",
+ "generated_by": "agent-075 (Statistical Validation: reconciliation + metrics.json owner)",
+ "generated_at": "2026-08-24T17:23:10Z",
+ "system_under_test": "skin_classifier.pt (YOLOv8n-cls; classes: Dermatitis, Fungal_infections, Healthy, Hypersensitivity, demodicosis, ringworm)",
+ "dataset": {
+  "n_total": 33,
+  "n_ood_arm": 31,
+  "n_in_dist_arm": 2,
+  "note": "ALL 33 animals are diseased (no healthy controls). Every top1='Healthy' prediction is a false-reassurance error. Source: predictions.jsonl, ground_truth.json, dataset_manifest_seed.json"
+ },
+ "official_oos": {
+  "source": "predictions.jsonl (canonical baseline, 33 records); verified by agent-067 (3-run raw recompute) and agent-075 (full recompute)",
+  "in_dist_arm": {
+   "n": 2,
+   "caveat": "n=2 is far too small for inference; 0/2 accuracy has a 95% CI of roughly 0-84% and cannot distinguish total failure from moderate performance.",
+   "cases": [
+    {
+     "image_id": "KARUNA-OOS-0001",
+     "gt_skin_class": "ringworm",
+     "acceptable": [
+      "ringworm",
+      "demodicosis"
+     ],
+     "predicted": "Healthy",
+     "confidence": 0.616097,
+     "correct": false
+    },
+    {
+     "image_id": "KARUNA-OOS-0006",
+     "gt_skin_class": "demodicosis",
+     "acceptable": [
+      "demodicosis",
+      "ringworm"
+     ],
+     "predicted": "Healthy",
+     "confidence": 0.686509,
+     "correct": false
+    }
+   ],
+   "top1_accuracy": 0.0,
+   "both_false_reassurance": true
+  },
+  "binary_diseased_detection": {
+   "definition": "all 33 animals diseased; 'detected' = top1 prediction is any class other than Healthy",
+   "detected_count": 23,
+   "detection_rate": 0.69697,
+   "detection_rate_wilson95": [
+    0.5266,
+    0.8262
+   ],
+   "false_reassurance_count": 10,
+   "false_reassurance_rate": 0.30303,
+   "false_reassurance_rate_wilson95": [
+    0.17376,
+    0.47338
+   ],
+   "false_reassurance_rate_bootstrap95": [
+    0.1515,
+    0.4545
+   ],
+   "ood_arm_false_reassurance": {
+    "count": 8,
+    "n": 31,
+    "rate": 0.25806,
+    "wilson95": [
+     0.13702,
+     0.43246
+    ]
+   },
+   "ood_arm_disease_call_rate": {
+    "count": 23,
+    "n": 31,
+    "rate": 0.74194,
+    "bootstrap95": [
+     0.5806,
+     0.871
+    ]
+   },
+   "false_reassurance_mean_confidence": 0.640648,
+   "ci_method_note": "Wilson intervals from agent-067 (verified by agent-075); bootstrap percentile intervals (B=10000, seed 42) from agent-068. Point estimates identical; intervals differ by method and overlap heavily.",
+   "sources": [
+    "predictions.jsonl",
+    "agent_results/agent-067.json",
+    "agent_results/agent-068.json",
+    "agent_results/agent-057.json"
+   ],
+   "composition_caveat": "Agent-094 adjudication: of the 10 'Healthy' calls, ~2 are genuine dermatosis failures (the in-dist pair), 1 is an orthopedic injury, and ~7 are invisible systemic diseases where 'Healthy' is arguably the label-space-correct output of a 6-class SKIN classifier (a missing-abstain-path system flaw rather than a pure model error). Symmetrically, the 23/33 'detection' count includes confident WRONG disease calls (e.g. African Swine Fever -> ringworm @0.86). Interpret both rates with this composition in mind."
+  },
+  "class_distribution": {
+   "top1_counts": {
+    "Healthy": 10,
+    "Dermatitis": 9,
+    "ringworm": 5,
+    "Hypersensitivity": 5,
+    "Fungal_infections": 3,
+    "demodicosis": 1
+   },
+   "top1_fractions": {
+    "Healthy": 0.30303,
+    "Dermatitis": 0.27273,
+    "ringworm": 0.15152,
+    "Hypersensitivity": 0.15152,
+    "Fungal_infections": 0.09091,
+    "demodicosis": 0.0303
+   },
+   "ood_arm_top1_counts": {
+    "Healthy": 8,
+    "Dermatitis": 9,
+    "ringworm": 5,
+    "Hypersensitivity": 5,
+    "Fungal_infections": 3,
+    "demodicosis": 1
+   },
+   "chi2_vs_uniform_overall": {
+    "chi2": 10.8182,
+    "df": 5,
+    "p_value": 0.055106,
+    "interpretation": "NOT significant at alpha=0.05, but underpowered at n=33 - absence of evidence, not evidence of uniform class usage"
+   },
+   "chi2_vs_uniform_ood": {
+    "chi2": 8.6774,
+    "df": 5,
+    "p_value": 0.122643,
+    "interpretation": "not significant, underpowered (n=31)"
+   },
+   "mean_prob_mass_all33": {
+    "Healthy": 0.26181,
+    "Dermatitis": 0.264696,
+    "ringworm": 0.159892,
+    "Fungal_infections": 0.147047,
+    "Hypersensitivity": 0.120308,
+    "demodicosis": 0.046247
+   },
+   "per_predicted_class_confidence": {
+    "Dermatitis": {
+     "n": 9,
+     "mean": 0.679603,
+     "min": 0.337049,
+     "max": 0.935261
+    },
+    "Healthy": {
+     "n": 10,
+     "mean": 0.640648,
+     "min": 0.336758,
+     "max": 0.895564
+    },
+    "ringworm": {
+     "n": 5,
+     "mean": 0.600783,
+     "min": 0.329945,
+     "max": 0.859472
+    },
+    "Fungal_infections": {
+     "n": 3,
+     "mean": 0.507633,
+     "min": 0.266047,
+     "max": 0.877573
+    },
+    "demodicosis": {
+     "n": 1,
+     "mean": 0.491794,
+     "min": 0.491794,
+     "max": 0.491794
+    },
+    "Hypersensitivity": {
+     "n": 5,
+     "mean": 0.36528,
+     "min": 0.280962,
+     "max": 0.496056
+    }
+   },
+   "mean_top1_confidence_overall": 0.586907,
+   "sources": [
+    "predictions.jsonl",
+    "agent_results/agent-073.json (metrics block verified exact by agent-075)"
+   ]
+  }
+ },
+ "determinism": {
+  "runs_compared": 20,
+  "run_files": "agent_results/predictions_agent-011..030.jsonl (33 records each)",
+  "label_mismatches_across_runs": 0,
+  "confidence_diffs_across_runs": 0.0,
+  "probs_mismatches_across_runs": 0,
+  "mismatches_vs_canonical_predictions_jsonl": 0,
+  "conclusion": "100% deterministic across all 20 wave-1 runs: identical top-1 labels, bit-identical confidences and full probability vectors on all 33 images; only latency_ms varies.",
+  "independent_verification": "agent-075 recompared all 20 run files plus predictions_agent-085-rerun.jsonl against canonical predictions.jsonl: 0 label mismatches, max |conf diff| = 0.",
+  "sources": [
+   "agent_results/agent-069.json",
+   "agent_results/agent-067.json",
+   "agent_results/predictions_agent-011..030.jsonl",
+   "predictions.jsonl"
+  ]
+ },
+ "latency": {
+  "warning": "Contended numbers are an UPPER BOUND measured under ~20-way parallel CPU contention during wave-1; they are NOT deployable latency. Deployable reference is the uncontended smoke run.",
+  "contended_pooled_wave1": {
+   "n": 660,
+   "mean_ms": 472.629,
+   "std_ms": 210.682,
+   "min_ms": 41.605,
+   "p50_ms": 474.596,
+   "p90_ms": 729.234,
+   "p95_ms": 794.415,
+   "p99_ms": 932.829,
+   "max_ms": 1647.811,
+   "per_file_mean_range_ms": [
+    224.581,
+    575.262
+   ],
+   "source": "agent_results/agent-070.json over agent_results/predictions_agent-011..030.jsonl (verified exact by agent-075)"
+  },
+  "uncontended_smoke_reference": {
+   "n": 33,
+   "mean_ms": 29.918,
+   "std_ms": 18.74,
+   "min_ms": 17.459,
+   "p50_ms": 23.235,
+   "p90_ms": 45.283,
+   "p95_ms": 67.737,
+   "p99_ms": 96.527,
+   "max_ms": 104.894,
+   "source": "evidence/smoke_predictions.jsonl via agent_results/agent-070.json (verified by agent-075)"
+  },
+  "contention_ratio": {
+   "p50": 20.426,
+   "mean": 15.797
+  },
+  "deployable_reference": {
+   "p50_ms": 23.235,
+   "p95_ms": 67.737,
+   "basis": "single-process CPU inference, this machine only; not transferable to deployment targets without re-measurement"
+  }
+ },
+ "robustness_summary": {
+  "transforms_evaluated": 20,
+  "images_per_transform": 33,
+  "source": "agent_results/robustness_*.json (20 reports); statistics from agent_results/agent-074.json (two-sided binomial vs 5% null, Bonferroni-corrected) and agent_results/agent-068.json (bootstrap CIs)",
+  "most_damaging_transforms": [
+   {
+    "transform": "downscale-32",
+    "flips": 23,
+    "flip_rate": 0.697,
+    "wilson95": [
+     0.5266,
+     0.8262
+    ],
+    "p_bonferroni": 1.35e-21,
+    "note": "all 23 flips were disease->Healthy: asymmetric conversion to false reassurance (agent-068)"
+   },
+   {
+    "transform": "downscale-64",
+    "flips": 21,
+    "flip_rate": 0.6364,
+    "wilson95": [
+     0.4662,
+     0.7781
+    ],
+    "p_bonferroni": 1.88e-18,
+    "note": "17/21 flips disease->Healthy"
+   },
+   {
+    "transform": "gaussian-blur",
+    "flips": 19,
+    "flip_rate": 0.5758,
+    "wilson95": [
+     0.4081,
+     0.7276
+    ],
+    "p_bonferroni": 1.58e-15,
+    "note": "10/19 flips disease->Healthy"
+   },
+   {
+    "transform": "center-crop-60",
+    "flips": 18,
+    "flip_rate": 0.5455,
+    "wilson95": [
+     0.3799,
+     0.7016
+    ],
+    "p_bonferroni": 3.82e-14
+   },
+   {
+    "transform": "perspective-tilt",
+    "flips": 18,
+    "flip_rate": 0.5455,
+    "wilson95": [
+     0.3799,
+     0.7016
+    ],
+    "p_bonferroni": 3.82e-14
+   }
+  ],
+  "significant_after_bonferroni": 18,
+  "not_significant": [
+   "contrast-up (4/33, p=0.081)",
+   "jpeg-q30 (4/33, p=0.081)"
+  ],
+  "power_caveat": "with n=33 and a 5% null, the binomial test has ~80% power only for true flip rates above ~25%; borderline observed rates (10-20%) cannot be reliably distinguished from noise.",
+  "metadata_defect": "KARUNA-OOS-0032 has eval_arm='OOD' in predictions.jsonl but null/'unknown' arm labels in wave-2 robustness per_image blocks (flagged by agent-068; visible e.g. in robustness_jpeg-q10.json 'unknown_arm' entries). OOD-arm flip denominators in wave-2 reports vary 30-31 because of this."
+ },
+ "calibration_summary": {
+  "framing": "Standard multiclass top-1 ECE is not computable here: only 2/33 images carry skin-class ground truth. Calibration is therefore reported for the binary meta-task 'correct = top1 != Healthy' (valid because all 33 animals are diseased), using top-1 confidence.",
+  "ece_binary_10bin": 0.367049,
+  "mce_binary_10bin": 0.726495,
+  "binning": "10 uniform bins over [0,1), right-closed top bin, empty bins excluded",
+  "alternative_15bin_ece": 0.3745,
+  "mean_confidence_overall": 0.586907,
+  "mean_confidence_wrong_healthy_calls": 0.640648,
+  "mean_confidence_correct_disease_calls": 0.563541,
+  "key_finding": "Calibration is INVERTED in aggregate: wrong 'Healthy' calls carry HIGHER mean confidence (0.641) than correct disease calls (0.564). 6/10 false-reassurance calls are overconfident (conf > 0.6), including both in-dist cases. Mid-band (0.5-0.7) confidence on OOS inputs is dominated by false-reassurance errors (empirical correctness 2/7).",
+  "interpretation": "Severe miscalibration on OOS inputs; confidence must not be used as a triage signal in production.",
+  "sources": [
+   "agent_results/agent-057.json (ECE/MCE verified exact by agent-075 recompute from predictions.jsonl)"
+  ],
+  "brier_score": 0.306142,
+  "brier_base_rate_reference": 0.211,
+  "brier_skill_vs_base_rate": "negative (model Brier 0.306 is WORSE than a constant base-rate forecaster at 0.211)",
+  "ece_scope_note": "ECE 0.367 measures the binary 'diseased vs called-Healthy' REFRAME, not the model's native 6-class calibration; it swings 0.30-0.40 across binnings (agent-093 adjudication).",
+  "confidence_inversion_note": "False-reassurance calls carry higher mean confidence (0.641) than correct disease calls (0.564), but the gap is NOT statistically significant (Welch p~0.35, n=10 vs 23) - suggestive, underpowered."
+ },
+ "evaluator_agreement_summary": {
+  "n_runs": 20,
+  "n_images": 33,
+  "overall_pairwise_percent_agreement": 1.0,
+  "min_per_image_percent_agreement": 1.0,
+  "fleiss_kappa_top1": 1.0,
+  "fleiss_P_e_chance": 0.221304,
+  "max_per_image_confidence_spread": 0.0,
+  "interpretation": "Perfect agreement certifies run-to-run determinism of one fixed software/weights/environment stack, NOT inter-rater reliability: the 20 'evaluators' are 20 executions of the same model on the same inputs. Fleiss' kappa is formally 1.0 but degenerate (zero observed disagreement). Note: agent-069's prose says 'all 20 files have identical SHA-256 hashes' while its own metric reports distinct_sha256=20; file bytes DO differ (latency_ms), prediction content is identical.",
+  "source": "agent_results/agent-069.json"
+ },
+ "statistical_power_caveats": [
+  "n=33 overall, n=31 OOD, n=2 in-dist: all inferential statistics are underpowered; the in-dist arm supports no statistical conclusion at all.",
+  "Confidence intervals for the headline false-reassurance rate are wide (Wilson ~17-47%): the point estimate 30.3% is compatible with a broad range of true rates.",
+  "Images are not necessarily iid (species/conditions cluster); bootstrap CIs quantify variability of this fixed 33-image set, not generalization to new OOS populations.",
+  "Cross-transform comparisons are correlated (same model, same base images)."
+ ],
+ "post_review_amendments": {
+  "amended_utc": "2026-08-25T06:33:31.358041+00:00",
+  "amended_by": "orchestrator (post-fix pass)",
+  "changes": [
+   "Added Brier 0.306142 + base-rate context (was omitted; flagged by agent-095/099).",
+   "Added ECE scope note (reframe statistic, agent-093).",
+   "Added confidence-inversion significance caveat (agent-093).",
+   "Added false-reassurance composition caveat (agent-094)."
+  ]
+ }
+}

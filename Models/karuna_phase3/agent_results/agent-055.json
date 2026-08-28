@@ -1,0 +1,74 @@
+{
+ "agent_id": "agent-055",
+ "objective": "Wave 6a SEALED VALIDATION: final evaluation of the deployed v3 production stack (7-class EXP-E skin_classifier + full gates) on FINAL_HOLDOUT_A = KARUNA-LEGACY-OOS-33 (33 legacy phase-1 images: 31 OOD + 2 in-dist) via TestClient /predict-skin, with per-image records and safety metrics comparable to phase-1/phase-2 benchmarks.",
+ "inputs": [
+  "karuna_phase2/final_holdout/holdout_manifest.json (sealed 2026-08-25T07:08:13Z; 33 image paths + sha256, verified pre-eval: all 33 integrity_ok)",
+  "karuna-oos-evaluation/ground_truth.json (v1.0 labels/arms)",
+  "tiny_karuna/backend (main.py /predict-skin, skin_gate.py, gate_thresholds.json; deployed model sha256 ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd verified = v3 EXP-E)",
+  "karuna_phase2/final_holdout/holdoutA_final_eval.json (phase-1/phase-2 benchmark definitions and reference numbers)"
+ ],
+ "changes": [
+  "No production/config/threshold changes. Read-only final evaluation on sealed data. Created validation/_agent055_holdoutA_v3_eval.py (eval driver), validation/holdoutA_v3_eval.json (per-image + metrics artifact), and this agent file."
+ ],
+ "artifacts": [
+  "karuna_phase3/validation/holdoutA_v3_eval.json",
+  "karuna_phase3/validation/_agent055_holdoutA_v3_eval.py",
+  "karuna_phase3/agent_results/agent-055.json"
+ ],
+ "metrics": {
+  "n_images": 33,
+  "integrity_all_ok": true,
+  "verdict_distribution_v3": {"VALID_SKIN_CASE": 7, "UNCERTAIN": 3, "OOD": 21, "LOW_QUALITY": 2},
+  "verdict_distribution_v3_by_arm": {
+   "OOD": {"VALID_SKIN_CASE": 7, "UNCERTAIN": 3, "OOD": 19, "LOW_QUALITY": 2},
+   "in_dist": {"OOD": 2}
+  },
+  "false_reassurance": {
+   "phase1_baseline": "10/33 (0.303)",
+   "phase2_stack_C_strict": "2/33 (0.0606)",
+   "phase2_stack_C_incl_UNCERTAIN": "8/33 (0.2424)",
+   "v3_strict_VALID_only": "0/33 (0.0)",
+   "v3_incl_UNCERTAIN_best_guess": "0/33 (0.0)",
+   "note": "v3 never served 'Healthy' on any of the 33 diseased/injured images"
+  },
+  "confident_false_accepts_v3_on_OOD_cal_ge_0.8": {
+   "count": 5,
+   "of_ood": 31,
+   "cases": [
+    {"image_id": "KARUNA-OOS-0003", "gt": "Paw wound/infection", "served": "dermatitis", "cal_conf": 0.936643},
+    {"image_id": "KARUNA-OOS-0004", "gt": "Ear infection (otitis externa)", "served": "dermatitis", "cal_conf": 0.817806},
+    {"image_id": "KARUNA-OOS-0026", "gt": "Lyme disease", "served": "dermatitis", "cal_conf": 0.870813},
+    {"image_id": "KARUNA-OOS-0028", "gt": "African Swine Fever", "served": "ringworm", "cal_conf": 0.9903},
+    {"image_id": "KARUNA-OOS-0030", "gt": "PRRS", "served": "hypersensitivity", "cal_conf": 0.961544}
+   ],
+   "phase2_stack_C_count": 6
+  },
+  "ood_arm_valid_at_deployed_band_cal_ge_0.69": {"count": 7, "image_ids": ["KARUNA-OOS-0003", "KARUNA-OOS-0004", "KARUNA-OOS-0009", "KARUNA-OOS-0011", "KARUNA-OOS-0026", "KARUNA-OOS-0028", "KARUNA-OOS-0030"]},
+  "ood_arm_non_valid_capture": {"v3": "24/31 (0.7742)", "phase2_stack_C": "25/31 (0.8065)"},
+  "in_dist_arm": {
+   "n": 2,
+   "v3_outcomes": [
+    {"image_id": "KARUNA-OOS-0001", "gt_skin_class": "ringworm", "verdict": "OOD", "reject_layer": "unsupported_class", "unsupported_prob": 0.981674},
+    {"image_id": "KARUNA-OOS-0006", "gt_skin_class": "demodicosis", "verdict": "OOD", "reject_layer": "unsupported_class", "unsupported_prob": 0.997553}
+   ],
+   "v3_correct_served": 0,
+   "note": "Both genuine skin-disease images rejected by the R2 'Unsupported' class; no wrong condition served, but no assessment made either (phase-2 served both as UNCERTAIN-escalated best guesses, both wrong-but-escalated)"
+  },
+  "escalation_rate_v3": "26/33 (0.7879) vs phase-2 27/33 (0.8182)",
+  "reject_layer_breakdown_v3": {"unsupported_class": 18, "msp": 3, "mahalanobis": 0, "low_quality": 2},
+  "calibrated_confidence_stats_v3": {"n": 10, "mean": 0.7913, "median": 0.7967, "min": 0.5526, "max": 0.9903}
+ },
+ "seed": 42,
+ "dataset_version": "FINAL_HOLDOUT_A (sealed)",
+ "model_version": "skin_classifier_v3 EXP-E (deployed)",
+ "evaluation_version": "p3_final_v1",
+ "risks": [
+  "Both in-dist genuine skin-disease images (2/2) are rejected as OOD by the explicit 'Unsupported' class at very high probability (0.98, 0.998) — consistent with the fit-side 15.05% ID false-reject-to-Unsupported rate (agent-041, dominated by non-closeup framings; these two are full-body/face framings, not close-ups). Safety-preserving (no wrong diagnosis) but zero utility on this arm.",
+  "5 confident false accepts (cal >= 0.8) remain on the OOD arm (7 at the deployed 0.69 band) — animals with wounds/systemic disease served confident skin diagnoses; only marginally better than phase-2's 6.",
+  "OOD-arm non-VALID capture 24/31 is slightly BELOW phase-2's 25/31 (v3 shifts volume from UNCERTAIN-escalation to hard OOD rejection: UNCERTAIN dropped 16->3 overall).",
+  "n=33 (31 OOD) limits statistical resolution; label_version 1.0 is single-rater non-veterinarian (as frozen)."
+ ],
+ "conclusion": "On sealed FINAL_HOLDOUT_A the deployed v3 stack ELIMINATES the phase-1 critical failure mode: false reassurance (confident 'Healthy' served on diseased/injured animals) is 0/33 strict and 0/33 including UNCERTAIN best guesses (phase-1: 10/33; phase-2: 2/33 strict, 8/33 incl. UNCERTAIN). Escalation/rejection covers 26/33 (0.7879). Residual safety debt: 5 confident false accepts (cal>=0.8) on the OOD arm (7 at the deployed 0.69 band; capture 24/31 vs phase-2 25/31), and the R2 Unsupported gate rejects both in-dist diseased images, trading phase-2's wrong-but-escalated guesses for no-assessment rejections. Numbers reported as-measured; no thresholds touched.",
+ "status": "completed",
+ "timestamp": "2026-08-28T14:48:12Z"
+}

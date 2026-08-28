@@ -1,0 +1,352 @@
+[
+ {
+  "image_id": "KARUNA-DS-001577",
+  "rel": "train/Hypersensitivity/Hypersensitivity4_png_jpg.rf.35c1f0e6271e786e5b1e76f8b5938437.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\Hypersensitivity4_png_jpg.rf.35c1f0e6271e786e5b1e76f8b5938437.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001442",
+  "rel": "train/Hypersensitivity/15_jpg.rf.d513e68daf4c89f13d0c86d52db188e0.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\15_jpg.rf.d513e68daf4c89f13d0c86d52db188e0.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001420",
+  "rel": "train/Hypersensitivity/1209_jpg.rf.d62348eede57e54a5508a6c49651e556.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\1209_jpg.rf.d62348eede57e54a5508a6c49651e556.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001603",
+  "rel": "train/Hypersensitivity/Hypersensitivity_2_jpg.rf.829840501014aac1581be059b011039a.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\Hypersensitivity_2_jpg.rf.829840501014aac1581be059b011039a.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001484",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-005-9781416056638_jpg.rf.9864ad42e52e1f05670ffdcb6a3f5cde.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-005-9781416056638_jpg.rf.9864ad42e52e1f05670ffdcb6a3f5cde.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001476",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-001-9781416056638_jpg.rf.f4622042e64ef69f3dabf3ffa5bcf154.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-001-9781416056638_jpg.rf.f4622042e64ef69f3dabf3ffa5bcf154.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001471",
+  "rel": "train/Hypersensitivity/6_jpg.rf.ef0a13a0cd8777138aea70e75bfd9ed3.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\6_jpg.rf.ef0a13a0cd8777138aea70e75bfd9ed3.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001449",
+  "rel": "train/Hypersensitivity/1713_jpg.rf.8366e9b79b590ea815e4be3a4d911cf4.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\1713_jpg.rf.8366e9b79b590ea815e4be3a4d911cf4.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001602",
+  "rel": "train/Hypersensitivity/Hypersensitivity_2_jpg.rf.7afa42a783b73d91555b4f7b9f54629b.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\Hypersensitivity_2_jpg.rf.7afa42a783b73d91555b4f7b9f54629b.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001440",
+  "rel": "train/Hypersensitivity/15_jpg.rf.6e0816a68566fdbe9e79e507c103b81d.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\15_jpg.rf.6e0816a68566fdbe9e79e507c103b81d.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001587",
+  "rel": "train/Hypersensitivity/Hypersensitivity5_png_jpg.rf.fe8200ce82184ae043ef3bfb7d1ba13a.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\Hypersensitivity5_png_jpg.rf.fe8200ce82184ae043ef3bfb7d1ba13a.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001640",
+  "rel": "train/Hypersensitivity/pic4_jpg.rf.22d7bbde04c8e8a112aa3d24c98a75d7.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\pic4_jpg.rf.22d7bbde04c8e8a112aa3d24c98a75d7.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001553",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-040-9781416056638_jpg.rf.cc1d6bf27e6c7e7d5ce3cfed6e491c50.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-040-9781416056638_jpg.rf.cc1d6bf27e6c7e7d5ce3cfed6e491c50.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001436",
+  "rel": "train/Hypersensitivity/1400_jpg.rf.3da2e10e5ebfa49de017df56a1fb59ab.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\1400_jpg.rf.3da2e10e5ebfa49de017df56a1fb59ab.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001565",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-044-9781416056638_jpg.rf.e023e71d2268d8d5eba9b95ebae23f35.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-044-9781416056638_jpg.rf.e023e71d2268d8d5eba9b95ebae23f35.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001522",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-025-9781416056638_jpg.rf.b7e8807d2a01e391b421438d7b93f261.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-025-9781416056638_jpg.rf.b7e8807d2a01e391b421438d7b93f261.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001422",
+  "rel": "train/Hypersensitivity/1277_jpg.rf.c73a5f4a2e1f8dd1045ee3a488c4ade3.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\1277_jpg.rf.c73a5f4a2e1f8dd1045ee3a488c4ade3.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001421",
+  "rel": "train/Hypersensitivity/1277_jpg.rf.81f4edf51845d50f2cc7bee1670a1b03.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\1277_jpg.rf.81f4edf51845d50f2cc7bee1670a1b03.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001437",
+  "rel": "train/Hypersensitivity/1466_jpg.rf.283bdc26b5a0334b4244d81bc9337dc0.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\1466_jpg.rf.283bdc26b5a0334b4244d81bc9337dc0.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001469",
+  "rel": "train/Hypersensitivity/27_jpg.rf.8b300ccd1beed7d15dee25614591b295.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\27_jpg.rf.8b300ccd1beed7d15dee25614591b295.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001473",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-001-9781416056638_jpg.rf.165a6bc9f74ac14b5df147c0aacd7541.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-001-9781416056638_jpg.rf.165a6bc9f74ac14b5df147c0aacd7541.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001543",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-036-9781416056638_jpg.rf.90173da4396b95c1471c90bfb60f4d31.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-036-9781416056638_jpg.rf.90173da4396b95c1471c90bfb60f4d31.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001568",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-046-9781416056638_jpg.rf.72b774c14004066a1e81aaf3f5467f90.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-046-9781416056638_jpg.rf.72b774c14004066a1e81aaf3f5467f90.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001641",
+  "rel": "train/Hypersensitivity/pic5_jpg.rf.be1789258e08015a0b88086eb11d2d61.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\pic5_jpg.rf.be1789258e08015a0b88086eb11d2d61.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001557",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-041-9781416056638_jpg.rf.5a97ef84086ada2504fb557a55a3c830.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-041-9781416056638_jpg.rf.5a97ef84086ada2504fb557a55a3c830.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001464",
+  "rel": "train/Hypersensitivity/23_jpg.rf.390bb9f827e7983cc81400aeed2c8dbe.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\23_jpg.rf.390bb9f827e7983cc81400aeed2c8dbe.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001597",
+  "rel": "train/Hypersensitivity/Hypersensitivity_2_jpg.rf.2bca34754494043e82aac4f207aed3ac.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\Hypersensitivity_2_jpg.rf.2bca34754494043e82aac4f207aed3ac.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001580",
+  "rel": "train/Hypersensitivity/Hypersensitivity4_png_jpg.rf.baeb8b1f458ded5127156e6719d47325.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\Hypersensitivity4_png_jpg.rf.baeb8b1f458ded5127156e6719d47325.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001593",
+  "rel": "train/Hypersensitivity/Hypersensitivity_1_jpg.rf.dfdfa25ba95ae011accc8e1b4ac582bf.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\Hypersensitivity_1_jpg.rf.dfdfa25ba95ae011accc8e1b4ac582bf.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001631",
+  "rel": "train/Hypersensitivity/hs5_jpg.rf.0c408e999b64e89be399918a32deadd8.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\hs5_jpg.rf.0c408e999b64e89be399918a32deadd8.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001521",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-025-9781416056638_jpg.rf.692d53e32b1c20377b9085565bbd649c.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-025-9781416056638_jpg.rf.692d53e32b1c20377b9085565bbd649c.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001470",
+  "rel": "train/Hypersensitivity/6_jpg.rf.140c6d903d5324236a2c9269c9bbfd02.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\6_jpg.rf.140c6d903d5324236a2c9269c9bbfd02.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001528",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-028-9781416056638_jpg.rf.dee6ed381a9e22dff1dbaccefa9f7aa2.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-028-9781416056638_jpg.rf.dee6ed381a9e22dff1dbaccefa9f7aa2.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001564",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-043-9781416056638_jpg.rf.ddf9dfcb8257be8bf2fa3c64608ae9ec.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-043-9781416056638_jpg.rf.ddf9dfcb8257be8bf2fa3c64608ae9ec.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001485",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-006-9781416056638_jpg.rf.31b7769b06b0c2f8b48eeb90b7973114.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-006-9781416056638_jpg.rf.31b7769b06b0c2f8b48eeb90b7973114.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001415",
+  "rel": "train/Hypersensitivity/1011_jpg.rf.7b6b902e150274cb945a3d524380aa5a.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\1011_jpg.rf.7b6b902e150274cb945a3d524380aa5a.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001454",
+  "rel": "train/Hypersensitivity/17_jpg.rf.cffad62dd59eeb987c35c259225fdb38.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\17_jpg.rf.cffad62dd59eeb987c35c259225fdb38.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001592",
+  "rel": "train/Hypersensitivity/Hypersensitivity_1_jpg.rf.d28bd4ed16b4b3c12885e0af8412f21f.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\Hypersensitivity_1_jpg.rf.d28bd4ed16b4b3c12885e0af8412f21f.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001628",
+  "rel": "train/Hypersensitivity/hs2_jpg.rf.22bf9fc778278e58ed1843771a7bbf01.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\hs2_jpg.rf.22bf9fc778278e58ed1843771a7bbf01.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001501",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-013-9781416056638_jpg.rf.7e85404f51d04483171c6d07f7ed6631.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-013-9781416056638_jpg.rf.7e85404f51d04483171c6d07f7ed6631.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001609",
+  "rel": "train/Hypersensitivity/Hypersensitivity_image_1_jpg.rf.f5f2ad40c45e57a59b2ebd214baf94d2.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\Hypersensitivity_image_1_jpg.rf.f5f2ad40c45e57a59b2ebd214baf94d2.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001453",
+  "rel": "train/Hypersensitivity/17_jpg.rf.63ea6253c6aa480938cc87d0854dfc4d.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\17_jpg.rf.63ea6253c6aa480938cc87d0854dfc4d.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001624",
+  "rel": "train/Hypersensitivity/hps11_jpg.rf.b0a2afddf0acec11f0adeac0f0b52894.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\hps11_jpg.rf.b0a2afddf0acec11f0adeac0f0b52894.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001500",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-013-9781416056638_jpg.rf.24e1d1ac7240f9c25a84ccbbe96b594c.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-013-9781416056638_jpg.rf.24e1d1ac7240f9c25a84ccbbe96b594c.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001634",
+  "rel": "train/Hypersensitivity/hs5_jpg.rf.55ca66521e012e4026bc1b7022a9781d.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\hs5_jpg.rf.55ca66521e012e4026bc1b7022a9781d.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001625",
+  "rel": "train/Hypersensitivity/hps11_jpg.rf.b8716a598ee1f6558ff2de687ca96e64.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\hps11_jpg.rf.b8716a598ee1f6558ff2de687ca96e64.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001511",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-019-9781416056638_jpg.rf.7e9d186e13c92cc86ecc483764ed570d.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-019-9781416056638_jpg.rf.7e9d186e13c92cc86ecc483764ed570d.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001438",
+  "rel": "train/Hypersensitivity/1525_jpg.rf.9bba31ec2e6487b5a0fdff9f6d328d33.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\1525_jpg.rf.9bba31ec2e6487b5a0fdff9f6d328d33.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001505",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-015-9781416056638_jpg.rf.d7b571cdf93b7b5b13c35ee5bbc580ac.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-015-9781416056638_jpg.rf.d7b571cdf93b7b5b13c35ee5bbc580ac.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001502",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-013-9781416056638_jpg.rf.cf59ffc9ce1e7b6e682ebd22b3e18f75.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-013-9781416056638_jpg.rf.cf59ffc9ce1e7b6e682ebd22b3e18f75.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001621",
+  "rel": "train/Hypersensitivity/Hypersensitivity_image_4_jpg.rf.dc4ad1d02d1770dbe05a0f71dfa0659d.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\Hypersensitivity_image_4_jpg.rf.dc4ad1d02d1770dbe05a0f71dfa0659d.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001481",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-004-9781416056638_jpg.rf.6d1fb9f45f27f08dd2fcdfb771e6bd49.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-004-9781416056638_jpg.rf.6d1fb9f45f27f08dd2fcdfb771e6bd49.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001425",
+  "rel": "train/Hypersensitivity/12_jpg.rf.7803fa484a855ab54f3bba1fbe004659.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\12_jpg.rf.7803fa484a855ab54f3bba1fbe004659.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001531",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-029-9781416056638_jpg.rf.d0022c2f996452d3bbcd9e93f36fe924.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-029-9781416056638_jpg.rf.d0022c2f996452d3bbcd9e93f36fe924.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001551",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-039-9781416056638_jpg.rf.bf21ca684a66a68ec5bc61a05960be42.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-039-9781416056638_jpg.rf.bf21ca684a66a68ec5bc61a05960be42.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001445",
+  "rel": "train/Hypersensitivity/1621_jpg.rf.e9caf554f3ae034bf2bcedbe4c4722c8.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\1621_jpg.rf.e9caf554f3ae034bf2bcedbe4c4722c8.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001510",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-018-9781416056638_jpg.rf.76a1530464b3c577a4df73796e13e576.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-018-9781416056638_jpg.rf.76a1530464b3c577a4df73796e13e576.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001434",
+  "rel": "train/Hypersensitivity/1400_jpg.rf.0976a7cdac2fd4d2de2a2b270fae01f3.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\1400_jpg.rf.0976a7cdac2fd4d2de2a2b270fae01f3.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001555",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-041-9781416056638_jpg.rf.1692fb0cbdfd212c8355e26bc857a029.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-041-9781416056638_jpg.rf.1692fb0cbdfd212c8355e26bc857a029.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001489",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-008-9781416056638_jpg.rf.34d38d11263ba0fc682fda65447034a4.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-008-9781416056638_jpg.rf.34d38d11263ba0fc682fda65447034a4.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001574",
+  "rel": "train/Hypersensitivity/Hypersensitivity2_png_jpg.rf.81e2c0fc8fda8835405cee5ff3a43fe3.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\Hypersensitivity2_png_jpg.rf.81e2c0fc8fda8835405cee5ff3a43fe3.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001572",
+  "rel": "train/Hypersensitivity/Hypersensitivity2_png_jpg.rf.74e6010e4408dc9c2a77c7712f1ed94a.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\Hypersensitivity2_png_jpg.rf.74e6010e4408dc9c2a77c7712f1ed94a.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001506",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-016-9781416056638_jpg.rf.295c60f5265b179a9aa3e1be437e9318.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-016-9781416056638_jpg.rf.295c60f5265b179a9aa3e1be437e9318.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001561",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-042-9781416056638_jpg.rf.b6988c6bda578f2cc26908a7268e9030.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-042-9781416056638_jpg.rf.b6988c6bda578f2cc26908a7268e9030.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001463",
+  "rel": "train/Hypersensitivity/20_jpg.rf.8014623676a4f47d87852a6e875a2d8f.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\20_jpg.rf.8014623676a4f47d87852a6e875a2d8f.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001431",
+  "rel": "train/Hypersensitivity/1384_jpg.rf.16a7c9c52c429013ece2ba8c01e1108f.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\1384_jpg.rf.16a7c9c52c429013ece2ba8c01e1108f.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001591",
+  "rel": "train/Hypersensitivity/Hypersensitivity_1_jpg.rf.8d7ce134ddbe60189a2007ee4814140f.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\Hypersensitivity_1_jpg.rf.8d7ce134ddbe60189a2007ee4814140f.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001472",
+  "rel": "train/Hypersensitivity/6_jpg.rf.fef2e6fb7c52036a1959db376984d14e.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\6_jpg.rf.fef2e6fb7c52036a1959db376984d14e.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001488",
+  "rel": "train/Hypersensitivity/B9781416056638000070_f007-008-9781416056638_jpg.rf.151076ca4e24690623f12d7d13cb54aa.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\B9781416056638000070_f007-008-9781416056638_jpg.rf.151076ca4e24690623f12d7d13cb54aa.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-001586",
+  "rel": "train/Hypersensitivity/Hypersensitivity5_png_jpg.rf.bd26fb8ec90f215d5dc601f6d6d6cf83.jpg",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\train\\Hypersensitivity\\Hypersensitivity5_png_jpg.rf.bd26fb8ec90f215d5dc601f6d6d6cf83.jpg"
+ }
+]

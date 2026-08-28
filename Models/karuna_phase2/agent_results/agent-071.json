@@ -1,0 +1,672 @@
+{
+  "agent_id": "agent-071",
+  "task": "Synthetic degradation validation of the input quality gate: 200 stratified CALIBRATION images (seed 42), 17 deterministic degradations (blur k=3/5/9/15, downscale-upscale 128/64/32/16, darken x0.6/0.4/0.25, brighten gamma 1.5/2.0/2.5, jpeg q=40/20/10); rejection rate per transform/severity using quality_gate/thresholds.json (agent-070 gates, both FRR targets); degradation grid PNG.",
+  "status": "completed",
+  "timestamp": "2026-08-25T13:51:30Z",
+  "samples_evaluated": 3600,
+  "findings": [
+    "Validated the OPERATIVE gate: agent-070's thresholds.json (pooled TRAIN_CLEAN+CALIBRATION n=3016) with agent-072 logic. 1% target: sharp<=3.22, bright<=29.40, bright>=196.97, min_dim<640; 5% target: sharp<=38.59, bright<=66.40, bright>=175.02.",
+    "Clean false-reject rate on the 200-image stratified CALIBRATION sample: 0.0100 (1% target) / 0.0900 (5% target).",
+    "Blur @1%: k3=0.015, k5=0.035, k9=0.080, k15=0.650 \u2014 first >50%: k15. @5%: k3=0.420, k5=0.775, k9=1.000, k15=1.000 \u2014 first >50%: k5.",
+    "Downscale-upscale @1%: s128=0.055, s64=0.955, s32=1.000, s16=1.000 \u2014 first >50%: s64. @5%: s128=1.000, s64=1.000, s32=1.000, s16=1.000 \u2014 first >50%: s128.",
+    "Darken @1%: x0.6=0.005, x0.4=0.035, x0.25=0.435; @5%: x0.6=0.430, x0.4=0.985, x0.25=1.000. First >50%: None / x0.4.",
+    "Brighten @1%: g1.5=0.030, g2.0=0.085, g2.5=0.215; @5%: g1.5=0.205, g2.0=0.405, g2.5=0.620. First >50%: None / g2.5.",
+    "JPEG @1%: q40=0.010, q20=0.010, q10=0.010; @5%: q40=0.090, q20=0.090, q10=0.085 \u2014 sharpness/brightness gates are largely insensitive to compression artifacts (blockiness can even raise Laplacian variance).",
+    "Phase-1 collapse response: downscale-32 rejected at 1.000 (1% target) / 1.000 (5%); heavy blur k=15 at 0.650 / 1.000. Requirement (>=0.9 each): FAIL at 1% target, PASS at 5% target.",
+    "KEY RECOMMENDATION: the 1% FRR sharpness gate (3.22) under-rejects heavy blur (k=15 -> 0.650) because the clean ID set itself contains images with lap-var as low as 1.2; operate the sharpness gate at the 5% target (38.59) or an intermediate point (~7.8, CAL p02: FRR ~1%, k=15 rejection 0.955) to satisfy the collapse-response requirement."
+  ],
+  "metrics": {
+    "n_sampled": 200,
+    "stratified_alloc": {
+      "Dermatitis": 41,
+      "Fungal_infections": 23,
+      "Healthy": 32,
+      "Hypersensitivity": 15,
+      "demodicosis": 40,
+      "ringworm": 49
+    },
+    "gate_source": "quality_gate/thresholds.json (agent-070, pooled TRAIN_CLEAN+CALIBRATION n=3016); logic per agent-072 gate_logic_spec.json",
+    "per_target": {
+      "1%": {
+        "gate_values": {
+          "sharp": 3.215410067534447,
+          "bri_lo": 29.39896728515625,
+          "bri_hi": 196.969365234375,
+          "min_dim": 640.0
+        },
+        "clean_false_reject_rate": 0.01,
+        "clean_rejected": 2,
+        "per_transform": {
+          "blur": {
+            "severities": {
+              "k3": {
+                "reject_rate": 0.015,
+                "rejected": 3,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 2,
+                  "brightness_low": 1,
+                  "brightness_high": 1
+                },
+                "mean_laplacian_var": 62.686,
+                "mean_brightness": 124.554
+              },
+              "k5": {
+                "reject_rate": 0.035,
+                "rejected": 7,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 6,
+                  "brightness_low": 1,
+                  "brightness_high": 1
+                },
+                "mean_laplacian_var": 28.583,
+                "mean_brightness": 124.528
+              },
+              "k9": {
+                "reject_rate": 0.08,
+                "rejected": 16,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 15,
+                  "brightness_low": 1,
+                  "brightness_high": 1
+                },
+                "mean_laplacian_var": 7.944,
+                "mean_brightness": 124.527
+              },
+              "k15": {
+                "reject_rate": 0.65,
+                "rejected": 130,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 129,
+                  "brightness_low": 1,
+                  "brightness_high": 1
+                },
+                "mean_laplacian_var": 3.257,
+                "mean_brightness": 124.529
+              }
+            },
+            "first_severity_reject_over_50pct": "k15"
+          },
+          "downscale": {
+            "severities": {
+              "s128": {
+                "reject_rate": 0.055,
+                "rejected": 11,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 10,
+                  "brightness_low": 1,
+                  "brightness_high": 1
+                },
+                "mean_laplacian_var": 8.932,
+                "mean_brightness": 124.427
+              },
+              "s64": {
+                "reject_rate": 0.955,
+                "rejected": 191,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 191,
+                  "brightness_low": 1,
+                  "brightness_high": 1
+                },
+                "mean_laplacian_var": 2.298,
+                "mean_brightness": 124.405
+              },
+              "s32": {
+                "reject_rate": 1.0,
+                "rejected": 200,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 200,
+                  "brightness_low": 1,
+                  "brightness_high": 1
+                },
+                "mean_laplacian_var": 1.704,
+                "mean_brightness": 124.399
+              },
+              "s16": {
+                "reject_rate": 1.0,
+                "rejected": 200,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 200,
+                  "brightness_low": 1,
+                  "brightness_high": 1
+                },
+                "mean_laplacian_var": 1.464,
+                "mean_brightness": 124.398
+              }
+            },
+            "first_severity_reject_over_50pct": "s64"
+          },
+          "darken": {
+            "severities": {
+              "x0.6": {
+                "reject_rate": 0.005,
+                "rejected": 1,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 1,
+                  "brightness_low": 1,
+                  "brightness_high": 0
+                },
+                "mean_laplacian_var": 135.219,
+                "mean_brightness": 74.331
+              },
+              "x0.4": {
+                "reject_rate": 0.035,
+                "rejected": 7,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 3,
+                  "brightness_low": 6,
+                  "brightness_high": 0
+                },
+                "mean_laplacian_var": 60.938,
+                "mean_brightness": 49.427
+              },
+              "x0.25": {
+                "reject_rate": 0.435,
+                "rejected": 87,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 8,
+                  "brightness_low": 83,
+                  "brightness_high": 0
+                },
+                "mean_laplacian_var": 24.577,
+                "mean_brightness": 30.771
+              }
+            },
+            "first_severity_reject_over_50pct": null
+          },
+          "brighten": {
+            "severities": {
+              "g1.5": {
+                "reject_rate": 0.03,
+                "rejected": 6,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 0,
+                  "brightness_low": 0,
+                  "brightness_high": 6
+                },
+                "mean_laplacian_var": 320.905,
+                "mean_brightness": 150.077
+              },
+              "g2.0": {
+                "reject_rate": 0.085,
+                "rejected": 17,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 0,
+                  "brightness_low": 0,
+                  "brightness_high": 17
+                },
+                "mean_laplacian_var": 293.365,
+                "mean_brightness": 166.591
+              },
+              "g2.5": {
+                "reject_rate": 0.215,
+                "rejected": 43,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 0,
+                  "brightness_low": 0,
+                  "brightness_high": 43
+                },
+                "mean_laplacian_var": 285.38,
+                "mean_brightness": 178.061
+              }
+            },
+            "first_severity_reject_over_50pct": null
+          },
+          "jpeg": {
+            "severities": {
+              "q40": {
+                "reject_rate": 0.01,
+                "rejected": 2,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 1,
+                  "brightness_low": 0,
+                  "brightness_high": 1
+                },
+                "mean_laplacian_var": 268.877,
+                "mean_brightness": 124.594
+              },
+              "q20": {
+                "reject_rate": 0.01,
+                "rejected": 2,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 1,
+                  "brightness_low": 1,
+                  "brightness_high": 1
+                },
+                "mean_laplacian_var": 276.192,
+                "mean_brightness": 124.538
+              },
+              "q10": {
+                "reject_rate": 0.01,
+                "rejected": 2,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 0,
+                  "brightness_low": 1,
+                  "brightness_high": 1
+                },
+                "mean_laplacian_var": 270.933,
+                "mean_brightness": 124.547
+              }
+            },
+            "first_severity_reject_over_50pct": null
+          }
+        },
+        "phase1_collapse_response": {
+          "downscale_s32_reject_rate": 1.0,
+          "blur_k15_reject_rate": 0.65,
+          "blur_k9_reject_rate": 0.08
+        },
+        "collapse_requirement_pass": false
+      },
+      "5%": {
+        "gate_values": {
+          "sharp": 38.58795037069321,
+          "bri_lo": 66.40406005859376,
+          "bri_hi": 175.0193212890625,
+          "min_dim": 640.0
+        },
+        "clean_false_reject_rate": 0.09,
+        "clean_rejected": 18,
+        "per_transform": {
+          "blur": {
+            "severities": {
+              "k3": {
+                "reject_rate": 0.42,
+                "rejected": 84,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 82,
+                  "brightness_low": 5,
+                  "brightness_high": 6
+                },
+                "mean_laplacian_var": 62.686,
+                "mean_brightness": 124.554
+              },
+              "k5": {
+                "reject_rate": 0.775,
+                "rejected": 155,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 155,
+                  "brightness_low": 5,
+                  "brightness_high": 6
+                },
+                "mean_laplacian_var": 28.583,
+                "mean_brightness": 124.528
+              },
+              "k9": {
+                "reject_rate": 1.0,
+                "rejected": 200,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 200,
+                  "brightness_low": 5,
+                  "brightness_high": 6
+                },
+                "mean_laplacian_var": 7.944,
+                "mean_brightness": 124.527
+              },
+              "k15": {
+                "reject_rate": 1.0,
+                "rejected": 200,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 200,
+                  "brightness_low": 5,
+                  "brightness_high": 6
+                },
+                "mean_laplacian_var": 3.257,
+                "mean_brightness": 124.529
+              }
+            },
+            "first_severity_reject_over_50pct": "k5"
+          },
+          "downscale": {
+            "severities": {
+              "s128": {
+                "reject_rate": 1.0,
+                "rejected": 200,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 200,
+                  "brightness_low": 5,
+                  "brightness_high": 6
+                },
+                "mean_laplacian_var": 8.932,
+                "mean_brightness": 124.427
+              },
+              "s64": {
+                "reject_rate": 1.0,
+                "rejected": 200,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 200,
+                  "brightness_low": 5,
+                  "brightness_high": 6
+                },
+                "mean_laplacian_var": 2.298,
+                "mean_brightness": 124.405
+              },
+              "s32": {
+                "reject_rate": 1.0,
+                "rejected": 200,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 200,
+                  "brightness_low": 5,
+                  "brightness_high": 6
+                },
+                "mean_laplacian_var": 1.704,
+                "mean_brightness": 124.399
+              },
+              "s16": {
+                "reject_rate": 1.0,
+                "rejected": 200,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 200,
+                  "brightness_low": 5,
+                  "brightness_high": 6
+                },
+                "mean_laplacian_var": 1.464,
+                "mean_brightness": 124.398
+              }
+            },
+            "first_severity_reject_over_50pct": "s128"
+          },
+          "darken": {
+            "severities": {
+              "x0.6": {
+                "reject_rate": 0.43,
+                "rejected": 86,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 35,
+                  "brightness_low": 65,
+                  "brightness_high": 0
+                },
+                "mean_laplacian_var": 135.219,
+                "mean_brightness": 74.331
+              },
+              "x0.4": {
+                "reject_rate": 0.985,
+                "rejected": 197,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 111,
+                  "brightness_low": 187,
+                  "brightness_high": 0
+                },
+                "mean_laplacian_var": 60.938,
+                "mean_brightness": 49.427
+              },
+              "x0.25": {
+                "reject_rate": 1.0,
+                "rejected": 200,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 177,
+                  "brightness_low": 200,
+                  "brightness_high": 0
+                },
+                "mean_laplacian_var": 24.577,
+                "mean_brightness": 30.771
+              }
+            },
+            "first_severity_reject_over_50pct": "x0.4"
+          },
+          "brighten": {
+            "severities": {
+              "g1.5": {
+                "reject_rate": 0.205,
+                "rejected": 41,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 11,
+                  "brightness_low": 1,
+                  "brightness_high": 36
+                },
+                "mean_laplacian_var": 320.905,
+                "mean_brightness": 150.077
+              },
+              "g2.0": {
+                "reject_rate": 0.405,
+                "rejected": 81,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 12,
+                  "brightness_low": 0,
+                  "brightness_high": 79
+                },
+                "mean_laplacian_var": 293.365,
+                "mean_brightness": 166.591
+              },
+              "g2.5": {
+                "reject_rate": 0.62,
+                "rejected": 124,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 14,
+                  "brightness_low": 0,
+                  "brightness_high": 124
+                },
+                "mean_laplacian_var": 285.38,
+                "mean_brightness": 178.061
+              }
+            },
+            "first_severity_reject_over_50pct": "g2.5"
+          },
+          "jpeg": {
+            "severities": {
+              "q40": {
+                "reject_rate": 0.09,
+                "rejected": 18,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 9,
+                  "brightness_low": 5,
+                  "brightness_high": 6
+                },
+                "mean_laplacian_var": 268.877,
+                "mean_brightness": 124.594
+              },
+              "q20": {
+                "reject_rate": 0.09,
+                "rejected": 18,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 9,
+                  "brightness_low": 5,
+                  "brightness_high": 6
+                },
+                "mean_laplacian_var": 276.192,
+                "mean_brightness": 124.538
+              },
+              "q10": {
+                "reject_rate": 0.085,
+                "rejected": 17,
+                "n": 200,
+                "gate_trips": {
+                  "resolution": 0,
+                  "sharpness": 8,
+                  "brightness_low": 5,
+                  "brightness_high": 6
+                },
+                "mean_laplacian_var": 270.933,
+                "mean_brightness": 124.547
+              }
+            },
+            "first_severity_reject_over_50pct": null
+          }
+        },
+        "phase1_collapse_response": {
+          "downscale_s32_reject_rate": 1.0,
+          "blur_k15_reject_rate": 1.0,
+          "blur_k9_reject_rate": 1.0
+        },
+        "collapse_requirement_pass": true
+      }
+    },
+    "sharp_percentile_sensitivity_cal_only": {
+      "p01": {
+        "sharp_min": 3.1531,
+        "clean_frr": 0.01,
+        "per_key_reject_rate": {
+          "blur/k3": 0.015,
+          "blur/k5": 0.035,
+          "blur/k9": 0.075,
+          "blur/k15": 0.615,
+          "downscale/s128": 0.055,
+          "downscale/s64": 0.945,
+          "downscale/s32": 1.0,
+          "downscale/s16": 1.0,
+          "darken/x0.6": 0.005,
+          "darken/x0.4": 0.035,
+          "darken/x0.25": 0.435,
+          "brighten/g1.5": 0.03,
+          "brighten/g2.0": 0.085,
+          "brighten/g2.5": 0.215,
+          "jpeg/q40": 0.01,
+          "jpeg/q20": 0.01,
+          "jpeg/q10": 0.01
+        }
+      },
+      "p02": {
+        "sharp_min": 7.7924,
+        "clean_frr": 0.01,
+        "per_key_reject_rate": {
+          "blur/k3": 0.05,
+          "blur/k5": 0.1,
+          "blur/k9": 0.635,
+          "blur/k15": 0.955,
+          "downscale/s128": 0.575,
+          "downscale/s64": 1.0,
+          "downscale/s32": 1.0,
+          "downscale/s16": 1.0,
+          "darken/x0.6": 0.035,
+          "darken/x0.4": 0.065,
+          "darken/x0.25": 0.505,
+          "brighten/g1.5": 0.03,
+          "brighten/g2.0": 0.085,
+          "brighten/g2.5": 0.22,
+          "jpeg/q40": 0.015,
+          "jpeg/q20": 0.01,
+          "jpeg/q10": 0.01
+        }
+      },
+      "p05": {
+        "sharp_min": 37.0127,
+        "clean_frr": 0.05,
+        "per_key_reject_rate": {
+          "blur/k3": 0.39,
+          "blur/k5": 0.76,
+          "blur/k9": 1.0,
+          "blur/k15": 1.0,
+          "downscale/s128": 0.99,
+          "downscale/s64": 1.0,
+          "downscale/s32": 1.0,
+          "downscale/s16": 1.0,
+          "darken/x0.6": 0.17,
+          "darken/x0.4": 0.54,
+          "darken/x0.25": 0.925,
+          "brighten/g1.5": 0.08,
+          "brighten/g2.0": 0.11,
+          "brighten/g2.5": 0.23,
+          "jpeg/q40": 0.05,
+          "jpeg/q20": 0.05,
+          "jpeg/q10": 0.045
+        }
+      },
+      "p10": {
+        "sharp_min": 69.7792,
+        "clean_frr": 0.09,
+        "per_key_reject_rate": {
+          "blur/k3": 0.705,
+          "blur/k5": 0.955,
+          "blur/k9": 1.0,
+          "blur/k15": 1.0,
+          "downscale/s128": 1.0,
+          "downscale/s64": 1.0,
+          "downscale/s32": 1.0,
+          "downscale/s16": 1.0,
+          "darken/x0.6": 0.44,
+          "darken/x0.4": 0.795,
+          "darken/x0.25": 0.965,
+          "brighten/g1.5": 0.135,
+          "brighten/g2.0": 0.165,
+          "brighten/g2.5": 0.275,
+          "jpeg/q40": 0.135,
+          "jpeg/q20": 0.11,
+          "jpeg/q10": 0.075
+        }
+      }
+    },
+    "collapse_requirement": {
+      "threshold": ">=0.9 rejection for downscale-s32 and blur-k15",
+      "pass_1pct_target": false,
+      "pass_5pct_target": true
+    }
+  },
+  "failures": [],
+  "evidence": [
+    "quality_gate/thresholds.json",
+    "quality_gate/degradation_grid.png"
+  ],
+  "confidence": 0.9,
+  "limitations": [
+    "Race note: no thresholds.json existed when agent-071 started, so one was self-fitted on CALIBRATION; agent-070 then published its own (pooled n=3016). agent-071 restored agent-070's thresholds.json (rebuilt from id_quality_stats.json, values verified against agent-070.json at published 2-decimal precision) and all reported rates use the agent-070 gates.",
+    "All ID images are exactly 640x640, so the min_dimension gate never fires on real or downscale-upscaled data (outputs re-upscaled to 640); resolution loss is detected only via sharpness. The gate as specified cannot catch a natively small-but-sharp image below 640px.",
+    "JPEG artifacts are largely invisible to sharpness/brightness gates at all tested qualities (rejection <= ~8%); if compressed captures must be screened, a blockiness metric is needed.",
+    "Darken/brighten mid-severities mostly pass the 1% gates \u2014 moderate exposure shifts preserve usable information; whether that tolerance is desired is a policy decision.",
+    "Degradations are synthetic and deterministic; real-world capture degradation may differ."
+  ]
+}

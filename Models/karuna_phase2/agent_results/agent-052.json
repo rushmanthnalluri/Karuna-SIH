@@ -1,0 +1,43 @@
+{
+ "agent_id": "agent-052",
+ "task": "EXP-006: architecture scale-up yolov8n-cls -> yolov8s-cls on datasets/train_clean (seed=42, 3 epochs, imgsz=128, batch=32) via experiments/run_train.py; VALIDATION-only eval; train-vs-val overfitting check; CPU latency benchmark vs baseline.",
+ "status": "completed",
+ "timestamp": "2026-08-25T11:37:00Z",
+ "samples_evaluated": 428,
+ "findings": [
+  "EXP-006 (yolov8s-cls) val_top1=0.8388, val_macroF1=0.7923 on VALIDATION (n=428), up from EXP-002 (yolov8n-cls, same data) 0.7991/0.7149: +3.97pt top1, +7.74pt macroF1.",
+  "Weak-class recalls improved vs EXP-002: Fungal_infections 0.4375 (was 0.25), Hypersensitivity 0.6452 (was 0.4194); demodicosis recall 1.0, ringworm 0.9528, Healthy 0.8986, Dermatitis 0.7816.",
+  "vs EXP-003 (yolov8n-cls on datasets/train_bal, 0.8388/0.8066): EXP-006 ties top1 but is 1.43pt lower on macroF1; EXP-003 keeps far better weak-class recall (Fungal 0.50, Hypersensitivity 0.9032). Capacity scale-up helps but does not beat data balancing.",
+  "Overfitting check (results.csv, epoch 3): train/loss 0.5025 vs val/loss 0.2676 (train>val, no memorization); internal-val top1 0.9018 vs canonical VALIDATION top1 0.8388. EXP-002 had train/loss 0.6326 vs val/loss 0.6535. Extra s capacity is being used productively, not for memorization.",
+  "CPU single-image latency (10-image sample from datasets/train_clean/ringworm, 640x640, 2 passes after 5 warmups, median): EXP-006 best.pt 131.4ms vs models/baseline/skin_classifier_original.pt 104.6ms -> +26.8ms (~1.26x slower). Ratio replicated at 1.28x on an independent VALIDATION-image sample (66.3 vs 51.7ms); absolute ms inflated/noisy because the concurrent EXP-004 training lane was saturating CPU during benchmarking.",
+  "Training duration 3849.6s (~64min) vs EXP-002 736s (nano); registry.json updated by runner."
+ ],
+ "metrics": {
+  "val_top1": 0.8388,
+  "val_macroF1": 0.7923,
+  "n_val": 428,
+  "per_class_recall": {"Dermatitis": 0.7816, "Fungal_infections": 0.4375, "Healthy": 0.8986, "Hypersensitivity": 0.6452, "demodicosis": 1.0, "ringworm": 0.9528},
+  "per_class_f1": {"Dermatitis": 0.8293, "Fungal_infections": 0.5676, "Healthy": 0.8552, "Hypersensitivity": 0.6667, "demodicosis": 0.9721, "ringworm": 0.8632},
+  "delta_vs_EXP002": {"val_top1": 0.0397, "val_macroF1": 0.0774, "Fungal_infections_recall": 0.1875, "Hypersensitivity_recall": 0.2258},
+  "delta_vs_EXP003": {"val_top1": 0.0, "val_macroF1": -0.0143, "Fungal_infections_recall": -0.0625, "Hypersensitivity_recall": -0.258},
+  "train_val_gap_epoch3": {"train_loss": 0.5025, "val_loss": 0.2676, "internal_val_top1": 0.9018, "canonical_val_top1": 0.8388},
+  "latency_ms_median": {"EXP-006_yolov8s": 131.4, "baseline_original": 104.6, "delta": 26.8, "ratio": 1.26, "sample": "datasets/train_clean/ringworm first-10 (640x640), 2 passes, 5 warmups", "replicated_ratio_validation_sample": 1.28, "caveat": "measured under CPU contention from concurrent EXP-004 training lane"},
+  "training_duration_s": 3849.6,
+  "checkpoint_sha256": "148838d940666ae94ac1a49a883b0b168d6db3ad9539740dd1f9299055dfb856"
+ },
+ "failures": [],
+ "evidence": [
+  "experiments/EXP-006/record.json",
+  "experiments/EXP-006/train/results.csv",
+  "experiments/EXP-006/train/weights/best.pt",
+  "experiments/registry.json",
+  "experiments/EXP-002/record.json",
+  "experiments/EXP-003/record.json"
+ ],
+ "confidence": 0.9,
+ "limitations": [
+  "3-epoch budget only; s-architecture may not be fully converged (warmup_epochs=3 spans the whole run).",
+  "Latency measured on shared CPU with default torch threads while the concurrent EXP-004 training lane was active; absolute ms vary with load (relative ratio ~1.26-1.28x is the robust figure).",
+  "VALIDATION-only selection; holdouts untouched per protocol."
+ ]
+}

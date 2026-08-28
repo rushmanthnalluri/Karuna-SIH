@@ -1,0 +1,50 @@
+{
+ "agent_id": "agent-065",
+ "task": "Wave-3 error analysis: cross-agent consistency audit of 20 wave-2 robustness fragments (agent_results/robustness_<t>.json) and their 20 prediction files (agent_results/predictions_<t>.jsonl), including verification of KARUNA-OOS-0032 arm handling after its post-wave-2 repair to OOD in predictions.jsonl",
+ "status": "completed",
+ "timestamp": "2026-08-24T17:27:34Z",
+ "samples_evaluated": 33,
+ "findings": [
+  "All 20 robustness fragments pass core internal-consistency checks: transform name == filename stem, n_processed=33, per_image has exactly 33 unique image_ids matching the canonical baseline set, all result_before labels match predictions.jsonl final_prediction exactly (33/33 per fragment), all conf_before values match baseline within 4-decimal rounding, overall/in_dist/OOD flip rates recompute exactly from each fragment's own per_image top1_changed flags (with the denominators noted below), healthy_flip_counts (or *_count scalar variants) recompute exactly, correctness structures (correctness_in_dist / in_dist_accuracy / correct_counts / correct_flips) recompute exactly, mean_conf_delta / mean_abs_conf_delta recompute within rounding tolerance, n_errors=0 and errors fields empty everywhere, and flipped_images lists (color-shift, over-expose) match per_image flips exactly.",
+  "All 20 predictions_<t>.jsonl files are valid: exactly 33 lines each, every line valid JSON with status='ok' and error=null, image_id transform tag ('__<t>__s1') matches the filename, and the 33 parent image_ids match the baseline set. No missing or extra files; every robustness_<t>.json has a matching predictions_<t>.jsonl.",
+  "Cross-file check (fragment result_after/conf_after vs predictions_<t>.jsonl top1_label/top1_conf): all 20 transforms agree on labels for all 33 images (660/660); confidences agree exactly in 16 fragments and within 4-decimal rounding in 4 fragments (brightness-up, downscale-32, over-expose, perspective-tilt).",
+  "KARUNA-OOS-0032 handling is consistent in 16/20 fragments: per_image labels its eval_arm as null (14 fragments) or 'unknown' (3: gaussian-blur, gaussian-noise, perspective-tilt, all with explanatory notes), and it is excluded from arm-rate denominators (OOD flip rates use denominator 30; arm-count fields n_arm_null / n_unknown_arm / arm_sizes correctly account for it and sum to 33; jpeg-q10's nested unknown_arm flip rate of 1.0 matches its per_image flip of 0032). This matches the assignment's expectation: at wave-2 runtime baseline predictions.jsonl still had eval_arm=null for 0032 (confirmed by in-fragment notes); the repair to OOD happened afterwards.",
+  "MINOR INCONSISTENCY (not hallucination): 4 fragments — downscale-32, downscale-64, jpeg-q30, over-expose — label 0032's per_image eval_arm as null yet include it in their OOD flip-rate calculation (denominator 31): downscale-32 states 0.7419 (=23/31 incl. the 0032 flip; its arm-labelled OOD subset gives 22/30=0.7333) and n_ood=31 vs 30 OOD-labelled entries in its own per_image; downscale-64 states 0.677419 (=21/31 incl. 0032 flip; arm-labelled gives 20/30=0.6667); jpeg-q30 states 0.129 (=4/31; arm-labelled 4/30=0.1333) with n_ood=31; over-expose states 0.2903 (=9/31; arm-labelled 9/30=0.3000) with n_ood=31. Their stated OOD rates are arithmetically correct for a 31-image OOD arm (which coincidentally agrees with the later arm repair), but contradict their own per_image arm labels and, for 3 of them, their stated n_ood. Their overall flip rates (flips/33) are correct.",
+  "ROUNDING ARTIFACT (cosmetic, not an error): brightness-up, downscale-32, and perspective-tilt store conf_before/conf_after rounded to 4 decimals but conf_delta rounded from full precision, so conf_delta differs from (conf_after - conf_before) by exactly ±0.0001 on 9, 9, and 6 images respectively. over-expose rounds confidences to 4dp and omits per-image conf_delta entirely. No label or flip-count is affected.",
+  "Schema heterogeneity observed across fragments (different wave-2 agents): overall flip rate stored as top1_flip_rate_overall, top1_flip_rate (scalar), or top1_flip_rate (nested dict with overall/in_dist/OOD[/unknown_arm]); OOD key spelled top1_flip_rate_OOD or top1_flip_rate_ood; per-image id key image_id or parent_image_id; correctness reported as correctness_in_dist, in_dist_accuracy, correct_counts, correct_flips, or in_dist_accuracy_before/after; three fragments (brightness-down, occlusion-25, rotate-180) omit an OOD-specific rate key but nest it under top1_flip_rate.OOD — all nested values recompute correctly with denominator 30.",
+  "No evidence of agent hallucination: every numeric claim in every fragment was reproducible from that fragment's own per_image records and from the canonical baseline/prediction files; no invented images, no impossible counts, no mismatched transform names."
+ ],
+ "metrics": {
+  "fragments_audited": 20,
+  "prediction_files_audited": 20,
+  "fragments_passing_all_checks": 16,
+  "fragments_with_minor_internal_inconsistency": 4,
+  "fragments_with_hallucination_indicators": 0,
+  "prediction_files_with_33_lines_all_status_ok": 20,
+  "prediction_files_invalid": 0,
+  "per_image_records_checked": 660,
+  "result_before_labels_matching_baseline": "660/660",
+  "result_after_labels_matching_prediction_files": "660/660",
+  "flip_rates_recomputed_exactly": "20/20 overall, 20/20 in_dist, 16/20 OOD (4/20 OOD rates use a 31-image denominator inconsistent with their own per_image arm labels)",
+  "fragments_rounding_confidences_to_4dp": ["brightness-up", "downscale-32", "over-expose", "perspective-tilt"],
+  "fragments_with_0032_arm_null": 17,
+  "fragments_with_0032_arm_unknown": 3,
+  "fragments_excluding_0032_from_arm_rates": 16,
+  "fragments_including_0032_in_ood_rate_despite_null_arm_label": {"downscale-32": {"stated_ood_rate": 0.7419, "recomputed_30": 0.733333, "recomputed_31": 0.741935, "0032_flipped": true, "n_ood_stated": 31, "n_ood_in_per_image": 30}, "downscale-64": {"stated_ood_rate": 0.677419, "recomputed_30": 0.666667, "recomputed_31": 0.677419, "0032_flipped": true, "n_ood_stated": null, "n_ood_in_per_image": 30}, "jpeg-q30": {"stated_ood_rate": 0.129, "recomputed_30": 0.133333, "recomputed_31": 0.129032, "0032_flipped": false, "n_ood_stated": 31, "n_ood_in_per_image": 30}, "over-expose": {"stated_ood_rate": 0.2903, "recomputed_30": 0.3, "recomputed_31": 0.290323, "0032_flipped": false, "n_ood_stated": 31, "n_ood_in_per_image": 30}},
+  "conf_delta_rounding_artifacts_max_abs_diff": 0.0001
+ },
+ "failures": [],
+ "evidence": [
+  "karuna-oos-evaluation/agent_results/robustness_*.json (20 fragments; per_image deltas recomputed against top-level summaries)",
+  "karuna-oos-evaluation/agent_results/predictions_*.jsonl (20 files; line counts, status fields, image_id tags, parent-id sets)",
+  "karuna-oos-evaluation/predictions.jsonl (canonical baseline used as the before-reference; current eval_arm of KARUNA-OOS-0032 = OOD confirmed)",
+  "In-fragment notes documenting 0032 handling: robustness_gaussian-noise.json 'note', robustness_perspective-tilt.json 'unknown_arm_note', robustness_jpeg-q10.json 'notes'"
+ ],
+ "confidence": 0.97,
+ "limitations": [
+  "This is a deterministic internal-consistency audit (exact arithmetic recomputation), not a statistical test; no power caveats apply to the consistency verdicts themselves, though the underlying flip rates rest on n=33 (in-dist n=2) and should not be over-interpreted.",
+  "Fragments were written by ~10+ different wave-2 agents with heterogeneous schemas; checks were applied after key-name normalization, so an unobserved key alias carrying additional claims could in principle escape recomputation (all documented keys were checked).",
+  "conf_before/conf_after agreement with baseline/prediction files was verified to 1e-6 (unrounded fragments) or 6e-5 (4dp-rounded fragments); sub-rounding provenance of the rounded values was not re-derived from the model.",
+  "I did not re-run any model inference; the audit validates arithmetic and cross-file consistency, not the correctness of the derived images or the transforms themselves."
+ ]
+}

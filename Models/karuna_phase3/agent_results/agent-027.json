@@ -1,0 +1,44 @@
+{
+  "agent_id": "agent-027",
+  "objective": "Generate marked synthetic hard negatives (aggressive crops, watermark/banner overlays, screenshot-style insets) from train_clean only, for the Unsupported-class negative pool targeting crop-confusion and watermark OOD residual categories.",
+  "inputs": [
+    "karuna_phase2/datasets/train_clean/<class>/ (READ-ONLY, 6 classes, 2584 images)",
+    "P3/curation/curation_pipeline.md (protocol context)"
+  ],
+  "changes": [
+    "Created datasets/synthetic_negatives/{crops,watermarks,screenshots}/ with 180 synthetic JPEGs",
+    "Created datasets/synthetic_negatives_manifest.json (per-file sha256, source_image, params, seed)",
+    "Added deterministic generator script datasets/agent027_synth_negatives.py (seed 42)"
+  ],
+  "artifacts": [
+    "datasets/synthetic_negatives/crops/ (80 files)",
+    "datasets/synthetic_negatives/watermarks/ (60 files)",
+    "datasets/synthetic_negatives/screenshots/ (40 files)",
+    "datasets/synthetic_negatives_manifest.json",
+    "datasets/agent027_synth_negatives.py"
+  ],
+  "metrics": {
+    "crops": 80,
+    "watermarks": 60,
+    "screenshots": 40,
+    "total": 180,
+    "unique_source_images": 180,
+    "crop_area_frac_range": [0.3018, 0.5956],
+    "banner_height_frac_range": [0.1543, 0.2474],
+    "watermark_positions": {"top": 32, "bottom": 28},
+    "unique_captions": 35,
+    "visual_samples_verified": 6
+  },
+  "seed": 42,
+  "dataset_version": "synthetic_negatives_v1",
+  "model_version": "n/a",
+  "evaluation_version": "n/a",
+  "risks": [
+    "Synthetics derive from train_clean class images; they are marked Unsupported-class negatives in the manifest and must not be relabeled into any disease class.",
+    "Screenshots reuse a small caption vocabulary (35 unique of 40) - limited text diversity by design.",
+    "train_clean Healthy still contains non-closeup photos (pre-curation); a few synthetics may inherit full-body content - acceptable for an Unsupported negative."
+  ],
+  "conclusion": "180 deterministic (seed 42) synthetic negatives generated from distinct train_clean sources (80 crops / 60 watermarks / 40 screenshots), stratified ~13/10/7 per class; 6 samples visually verified; manifest with per-file sha256, source lineage, and params written. No eval/validation/calibration/holdout data touched; train_clean only read, never modified.",
+  "status": "completed",
+  "timestamp": "2026-08-26T06:07:03Z"
+}

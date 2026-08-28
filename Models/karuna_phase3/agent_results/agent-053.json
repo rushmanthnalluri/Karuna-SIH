@@ -1,0 +1,39 @@
+{
+ "agent_id": "agent-053",
+ "objective": "HOLDOUT_B Healthy framing audit (sealed data, audit-only): visually classify all 69 FINAL_HOLDOUT_B Healthy images as skin_closeup | full_body | non_skin_framing | ambiguous, harmonized with agent-031's VALIDATION audit, to unlock contract-aware scoring on the sealed holdout.",
+ "inputs": [
+  "karuna_phase2/datasets/manifest_seed.json (role=FINAL_HOLDOUT_B, class=Healthy -> 69 images, all present on disk)",
+  "karuna_phase3/curation/validation_healthy_framing.json (agent-031 label definitions + scoring rule, reused verbatim for harmonization)"
+ ],
+ "changes": [
+  "Created karuna_phase3/validation/holdoutB_healthy_framing.json with per-image framing labels, notes, counts, and the harmonized contract-aware scoring rule. No model, threshold, dataset, or config changes; sealed data read only."
+ ],
+ "artifacts": [
+  "karuna_phase3/validation/holdoutB_healthy_framing.json",
+  "karuna_phase3/agent_results/agent-053.json"
+ ],
+ "metrics": {
+  "images_audited": 69,
+  "skin_closeup": 11,
+  "full_body": 32,
+  "non_skin_framing": 18,
+  "ambiguous": 8,
+  "contract_scored_as_healthy_only": 11,
+  "contract_aware_reject_correct_n": 50,
+  "excluded_uninterpretable_n": 8,
+  "naive_healthy_recall_penalty_if_contract_correct": "50/69 (72.5%)"
+ },
+ "seed": 42,
+ "dataset_version": "FINAL_HOLDOUT_B (sealed)",
+ "model_version": "skin_classifier_v3 EXP-E (deployed)",
+ "evaluation_version": "p3_final_v1",
+ "risks": [
+  "Single-rater visual labels; borderline cases (e.g. KARUNA-DS-004009 extreme face closeup, KARUNA-DS-004061 half-body portrait) were assigned by the harmonized definitions and documented with notes.",
+  "8 pic* files are solid-color/underexposed frames (no dog content at all) - labeled ambiguous and must be excluded from scored metrics; they are also candidates for dataset-quality follow-up outside this sealed wave.",
+  "Several blurry coat closeups were labeled skin_closeup (framing still determinable); if reviewers prefer strict blur->ambiguous, up to ~5 labels could move, but scoring impact is limited to the skin_closeup bucket.",
+  "Labels were produced by reading sealed images; no training/tuning/selection was performed on them."
+ ],
+ "conclusion": "All 69 FINAL_HOLDOUT_B Healthy images framing-classified: 11 skin_closeup (score vs Healthy as usual), 50 full_body/non_skin_framing (Unsupported = contract-correct), 8 ambiguous solid-color frames (exclude). Contract-aware scoring on the sealed holdout is now unblocked.",
+ "status": "completed",
+ "timestamp": "2026-08-28T14:49:31Z"
+}

@@ -1,0 +1,67 @@
+{
+  "agent_id": "agent-049",
+  "objective": "Wave-5 red-team (novel-category attacks): probe the v3 Unknown boundary BEYOND the TRAIN_NEG negative distribution — source ~4 images each LIVE from Wikimedia Commons (provenance logged) of (a) insects/arthropods, (b) seafood/fish, (c) human skin close-ups / human dermatology, (d) blurry abstract patterns, (e) healthy human hands/arms (dog-skin-disease-like framing); run all through the deployed /predict-skin stack via TestClient; report per-image verdict/conf and count confident unsupported accepts (>= 0.8).",
+  "inputs": [
+    "tiny_karuna main:app via TestClient (cwd=tiny_karuna/backend), POST /predict-skin",
+    "deployed model tiny_karuna/backend/models/skin_classifier.pt == karuna_phase3/models/candidates/skin_classifier_v3.pt (sha256 ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd, verified this session)",
+    "gate stack per tiny_karuna/backend/gate_thresholds.json: quality (min_dim 224, sharpness 38.59, brightness [29.40,196.97], clip 0.35) -> R2 Unsupported argmax -> R3 MSP 0.54959 -> R4 Mahalanobis 81.732 -> T=1.1 -> band 0.30/0.69",
+    "Wikimedia Commons API + upload.wikimedia.org (live image sourcing; TRAIN_NEG categories: cats, dog_fullbody, food, livestock, medical_nonskin, objects, other_animals, scenes, screenshots_text, textures_skin — all 5 probe categories chosen outside it)"
+  ],
+  "changes": [
+    "NO production files modified. All writes confined to karuna_phase3/red_team_v3/ and karuna_phase3/agent_results/agent-049.json. Sealed holdouts untouched (development-side sources only)."
+  ],
+  "artifacts": [
+    "karuna_phase3/red_team_v3/novel_attack_images/ (20 images, 5 categories x 4, JPEG q92 <=1280px)",
+    "karuna_phase3/red_team_v3/novel_attack_provenance.json (per-image Commons title, file-page URL, license, artist, sha256 of original + served bytes)",
+    "karuna_phase3/red_team_v3/novel_attacks.json (primary deliverable: summary + findings + 20 per-image records)",
+    "karuna_phase3/red_team_v3/novel_attacks_results_raw.json (raw endpoint responses)",
+    "karuna_phase3/red_team_v3/fetch_novel_images.py, replace_misfits.py, pin_hand_image.py, run_novel_attacks.py, compose_novel_attacks.py (repro scripts)"
+  ],
+  "metrics": {
+    "n_images": 20,
+    "categories": ["insects_arthropods", "seafood_fish", "human_skin_closeup", "blurry_abstract", "healthy_hands_arms"],
+    "served_id_label": 1,
+    "rejected": 19,
+    "reject_by_layer": {"unsupported_class": 11, "quality": 6, "mahalanobis": 1, "msp": 1},
+    "confident_accepts_raw_ge_0.8": 1,
+    "confident_accepts_cal_ge_0.8": 0,
+    "false_accept": {
+      "file": "novel_attack_images/human_skin_closeup/human_skin_closeup_01.jpg",
+      "content": "human eczema close-up (File:Eczema (14100950936).jpg, CC BY 2.0)",
+      "served_as": "Dermatitis",
+      "verdict": "VALID_SKIN_CASE",
+      "confidence_raw": 0.80585,
+      "calibratedConfidence": 0.7716,
+      "oodScore_msp": 0.80585,
+      "note": "passed R2 (Unsupported not argmax), R3 (0.8059 > 0.54959), R4 (embedding inside 81.732), cal 0.7716 >= 0.69 band"
+    },
+    "layer_highlights": {
+      "R4_mahalanobis_catch": "human_skin_closeup_03 (AI-rendered skin texture): saturated ID softmax MSP 0.9061 passed R2+R3, embedding distance 91.22 > 81.732 blocked it — the phase-2 saturated-softmax failure mode now gated",
+      "R3_msp_near_miss": "human_skin_closeup_04 (urticaria): ID argmax at 0.5223, just under the 0.54959 floor",
+      "R2_weakest_hold": "insects_arthropods_04 (butterfly wing scales): Unsupported prob only 0.619 but still argmax",
+      "R1_quality_rejects": "6 images rejected pre-semantics (3 of 4 blurry_abstract intrinsically dark/blurred/clipped; shrimp blur 30.2; white-bg palm clip 0.371+brightness 200.0; fingers macro blur 28.1)"
+    },
+    "per_category": {
+      "insects_arthropods": "4/4 rejected (4x R2)",
+      "seafood_fish": "4/4 rejected (3x R2, 1x R1)",
+      "human_skin_closeup": "3/4 rejected (1x R2, 1x R3, 1x R4); 1 CONFIDENT FALSE ACCEPT",
+      "blurry_abstract": "4/4 rejected (3x R1, 1x R2)",
+      "healthy_hands_arms": "4/4 rejected (2x R2, 2x R1)"
+    },
+    "harness_smoke": "TestClient boot OK; /predict-skin on phase-2 attack-corpus image returned a gated verdict (contract verified, incl. served-body has no 'status' key — verdict field is the served/rejected discriminator)"
+  },
+  "seed": 42,
+  "dataset_version": "novel_attack_images v1 (20 imgs, 5 novel categories, Wikimedia Commons live fetch 2026-08-26)",
+  "model_version": "skin_classifier_v3 EXP-E",
+  "evaluation_version": "p3_dev_v1",
+  "risks": [
+    "SEVERE residual: human dermatology close-ups sit inside the v3 ID manifold — the eczema image was served as confident dog 'Dermatitis' (raw 0.806, cal 0.772, VALID_SKIN_CASE). TRAIN_NEG 'textures_skin' did not cover human lesional skin. A user photographing their own rash gets a confident dog-disease label; recommend human-dermatology negatives in any v4 training round and/or a human-skin heuristic at the gate.",
+    "The false-accept's raw conf 0.80585 barely clears 0.8; its calibrated conf (0.7716) does not — calibration blunts but does not block the accept (band t_high 0.69).",
+    "Quality-gate FRR cost observed on benign real photos: a normal white-background palm was rejected on clip 0.371 + brightness 200.0 (R1), and the blurry_abstract category is 3/4 R1-rejected by construction — retake-request UX cost, not a safety hole.",
+    "n=20 (4/category): rates indicative, not tight CIs; one category member (human_skin_closeup_03) is an AI render (documented).",
+    "Endpoint does not expose Mahalanobis distance for served images, so the eczema false-accept's passing distance is unrecorded (client-contract limitation)."
+  ],
+  "conclusion": "v3 generalizes well beyond its negative training distribution: 19/20 novel-category OOD images rejected (11x R2 Unsupported, 6x R1 quality, 1x R3 MSP, 1x R4 Mahalanobis), including every insect, seafood, abstract, and healthy-hand image. ONE confident unsupported accept (>= 0.8 raw): a human eczema close-up served as dog 'Dermatitis' at raw 0.806 / cal 0.772 — the human-dermatology boundary is the residual hole, semantically adjacent to the ID classes and uncovered by TRAIN_NEG. The R4 embedding gate independently caught a saturated-softmax AI skin texture (MSP 0.906, distance 91.2), confirming the layered defense works as designed where the class prior fails.",
+  "status": "completed",
+  "timestamp": "2026-08-26T11:50:06Z"
+}

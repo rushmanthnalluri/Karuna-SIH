@@ -1,0 +1,45 @@
+{
+  "agent_id": "agent-018",
+  "objective": "Acquire ~60 everyday-object OOD-negative images from Wikimedia Commons (Tools, Furniture, Household objects, Toys, Electronics) with full JSONL provenance for phase-3 training (70%) and dev-side safety evaluation (30%).",
+  "inputs": [
+    "Wikimedia Commons API categorymembers + imageinfo extmetadata (CC-licensed/public-domain content only)",
+    "karuna_phase2/datasets/manifest_seed.json (4315 entries; FINAL_HOLDOUT_B sealed, never read)",
+    "datasets/contamination_check.py (agent-012)"
+  ],
+  "changes": [
+    "Created datasets/ood_negatives/objects/fetch_objects.py: Commons categorymembers -> imageinfo extmetadata (license/artist/thumburl width=640) -> validated RGB jpg (PIL-decodable, >=20KB decoded pixels), 1 req+/2s rate, 6 retries with 429-aware backoff, 90s per-URL budget, incremental JSONL provenance append, resumable.",
+    "Category:Electronics holds almost no direct files; fetched Electronics images from its subcategory 'Consumer electronics' (recorded under the assigned 'Electronics' label).",
+    "Downloaded 60 images (12 per category) into datasets/ood_negatives/objects/ with provenance_objects.jsonl {id, source_url, title, license, artist, download_utc, sha256, bytes, width, height, category}.",
+    "Titles matching dog/animal/skin/medical keywords were excluded pre-download; 6-image visual spot-check confirmed genuine object content."
+  ],
+  "artifacts": [
+    "datasets/ood_negatives/objects/*.jpg (60 images)",
+    "datasets/ood_negatives/objects/provenance_objects.jsonl (60 records)",
+    "datasets/ood_negatives/objects/fetch_objects.py",
+    "datasets/ood_negatives/objects/contamination_report.json",
+    "datasets/ood_negatives/objects/.phash_cache_ref.json (reference pHash cache for agent-024 reuse)"
+  ],
+  "metrics": {
+    "n_images": 60,
+    "target_range": "55-70",
+    "per_category": {"Tools": 12, "Furniture": 12, "Household objects": 12, "Toys": 12, "Electronics": 12},
+    "total_bytes": 10977442,
+    "aggregate_sha256": "8b701e425a846c43d3e357cdd6ec9b093770d1e4d8ec2d80baf7a4f02bd9f879",
+    "licenses": {"CC BY-SA 4.0": 36, "CC0": 11, "CC BY 2.0": 4, "CC BY 4.0": 2, "CC BY-SA 3.0": 2, "No restrictions": 2, "CC BY-SA 2.0": 1, "CC BY-SA 2.5": 1, "Public domain": 1},
+    "provenance_integrity": "60/60 records: all fields present, sha256/bytes/dimensions match files, no duplicate sha256, all licenses CC/PD",
+    "contamination_gate": {"verdict": "PASS", "exact_vs_reference": 0, "exact_within_corpus": 0, "near_vs_reference": 0, "near_within_corpus": 0, "phash_threshold": 8, "reference_phash_roles": "all except sealed FINAL_HOLDOUT_B"}
+  },
+  "seed": 42,
+  "dataset_version": "ood_negatives/objects v1.0.0 (aggregate_sha256 8b701e42...)",
+  "model_version": "n/a (no model trained)",
+  "evaluation_version": "contamination_check.py 1.0.0",
+  "risks": [
+    "Shared-IP HTTP 429 throttling from Wikimedia slowed acquisition; mitigated with backoff/retries and resumable script.",
+    "Category:Electronics was nearly empty of direct files; 'Consumer electronics' subcategory used instead (documented in fetch_objects.py).",
+    "Binary-safe title filter may drop a few valid images (e.g. titles containing 'cat'); acceptable given abundant supply.",
+    "Commons license metadata is uploader-supplied; LicenseShortName trusted as-is."
+  ],
+  "conclusion": "60/60 everyday-object OOD negatives acquired across all 5 assigned categories with complete provenance and a clean contamination gate (PASS, 0 collisions vs phase-2 and within corpus). Sealed holdouts untouched.",
+  "status": "completed",
+  "timestamp": "2026-08-25T17:56:10Z"
+}

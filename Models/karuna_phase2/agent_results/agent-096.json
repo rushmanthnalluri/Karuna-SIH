@@ -1,0 +1,48 @@
+{
+  "agent_id": "agent-096",
+  "task": "FINAL EVALUATION, HOLDOUT_A (KARUNA-LEGACY-OOS-33, 33 legacy phase-1 images: 31 OOD + 2 in-dist). Full production stack C (tiny_karuna/backend /predict-skin via FastAPI TestClient, v2 skin_classifier.pt sha256 f1206e0f...77ed8d + quality gate + MSP-OOD 0.531761 + Mahalanobis-OOD 57.428083 + T=1.2574 + UNCERTAIN band 0.80) and original model A (offline v1, skin_classifier_v1_original.pt sha256 90655371...70db) on all 33 images; comparison vs archived phase-1 baseline (predictions.jsonl).",
+  "status": "completed",
+  "timestamp": "2026-08-25T15:47:24Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "BASELINE REPRODUCED: offline v1 matches the archived phase-1 predictions exactly — 33/33 top1 agreement with identical confidences; phase-1 reference numbers confirmed from raw data: false reassurance 10/33 (30.3%), in-dist 0/2, 11/11 predictions with conf>=0.7 all wrong.",
+    "VERDICT DISTRIBUTION (stack C, n=33): VALID_SKIN_CASE 6, UNCERTAIN 16, OOD 9, LOW_QUALITY 2. Of the 9 OOD rejections: 4 by MSP layer, 5 by Mahalanobis layer (which caught raw-confident cases MSP passed, incl. KARUNA-OOS-0033 scrapie at raw MSP 0.994 'Healthy'); 2 LOW_QUALITY rejections were LOW_RESOLUTION.",
+    "FALSE REASSURANCE (diseased animal served 'Healthy'): phase-1 10/33 (30.3%) -> stack C strict (confident VALID verdict) 2/33 (6.1%): KARUNA-OOS-0013 (Ketosis cow -> Healthy, calibrated 0.942) and KARUNA-OOS-0025 (canine parvovirus -> Healthy, calibrated 0.876). Including UNCERTAIN best-guesses (escalated with 'may be wrong' wording): 8/33 (24.2%).",
+    "CONFIDENT UNSUPPORTED DIAGNOSES on the 31 OOD images: 6/31 (19.4%) served VALID_SKIN_CASE at calibrated conf >= 0.80 (0004, 0009, 0013, 0025, 0026, 0028; worst = KARUNA-OOS-0028 African Swine Fever -> Ringworm at 0.991). Phase-1 served diagnoses on all 31 with zero gating.",
+    "IN-DIST ARM (2 images): accuracy of served answers remains 0/2, but the failure mode changed from confident-wrong to abstained. KARUNA-OOS-0001 (gt ringworm): C = UNCERTAIN, best guess Dermatitis, calibrated 0.552, escalated (phase-1: 'Healthy' 0.616). KARUNA-OOS-0006 (gt demodicosis): C = UNCERTAIN, best guess Healthy, calibrated 0.628, escalated (phase-1: 'Healthy' 0.687).",
+    "ESCALATION: 27/33 (81.8%) of legacy images are NOT served a confident answer (rejected or UNCERTAIN -> escalate:true, vet-confirmation wording). Calibrated confidence over the 22 gate-passing images: mean 0.717, median 0.700, range [0.473, 0.991]."
+  ],
+  "metrics": {
+    "n_images": 33,
+    "verdict_distribution_C": {"VALID_SKIN_CASE": 6, "UNCERTAIN": 16, "OOD": 9, "LOW_QUALITY": 2},
+    "verdict_distribution_C_OOD_arm": {"VALID_SKIN_CASE": 6, "UNCERTAIN": 14, "OOD": 9, "LOW_QUALITY": 2},
+    "verdict_distribution_C_in_dist_arm": {"UNCERTAIN": 2},
+    "false_reassurance_phase1": 0.303,
+    "false_reassurance_model_A_v1_offline": 0.303,
+    "false_reassurance_stack_C_strict_VALID": 0.0606,
+    "false_reassurance_stack_C_incl_UNCERTAIN_best_guess": 0.2424,
+    "confident_unsupported_diagnoses_C_on_OOD": {"count": 6, "of": 31, "rate": 0.1935},
+    "in_dist_accuracy_phase1": 0.0,
+    "in_dist_accuracy_model_A_v1": 0.0,
+    "in_dist_accuracy_stack_C_served": 0.0,
+    "in_dist_abstained_C": 1.0,
+    "escalation_rate_C": 0.8182,
+    "calibrated_conf_C": {"n": 22, "mean": 0.7168, "median": 0.6997, "min": 0.4727, "max": 0.9908},
+    "phase1_conf_ge_0.7_wrong": "11/11 (reproduced)",
+    "model_A_vs_phase1_top1_agreement": "33/33"
+  },
+  "failures": [],
+  "evidence": [
+    "karuna_phase2/final_holdout/holdoutA_final_eval.json (per-image records: C verdict/conf/oodScore/quality metrics, v1 offline probs, phase-1 baseline, per-image ground truth)",
+    "karuna_phase2/agent_results/agent-096-holdoutA-eval.py (deterministic eval script, seed 42, CPU, TestClient without startup event to skip DB seeding)",
+    "v2 model hash verified at eval time: f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d (matches frozen reference)",
+    "v1 model hash: 906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db (tiny_karuna/backend/models/skin_classifier_v1_original.pt)"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Ground truth is single-rater, non-veterinarian (label_version 1.0); in-dist arm is only n=2, so in-dist accuracy is indicative, not statistically meaningful.",
+    "The /predict-skin response for gate-passing images does not expose the Mahalanobis distance (only rejections carry details); per-image Mahalanobis distances for VALID/UNCERTAIN images are therefore not in the artifact.",
+    "False-reassurance rate for C depends on definition: 6.1% strict (confident VALID 'Healthy') vs 24.2% if UNCERTAIN best-guess 'Healthy' (which carries explicit escalation wording) is also counted.",
+    "TestClient bypasses network-layer concerns; HTTP-layer behavior (all 33 returned HTTP 200) verified but not a deployed-server test."
+  ]
+}

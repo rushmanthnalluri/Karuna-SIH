@@ -1,0 +1,54 @@
+{
+  "agent_id": "agent-082",
+  "task": "Bias & Distribution Analysis - identify missing and underrepresented categories in the 33-image OOS evaluation set and state the measurement risk each gap creates for the final report",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:14:46Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "GAP 1 - No healthy controls (0/33 Healthy ground truth). Every animal is diseased, so the Healthy class has zero positive instances. Risk: specificity / true-negative rate is unmeasurable; Healthy-class precision and recall are undefined; the observed 10/33 (30.3%) top-1 'Healthy' predictions can only be counted as false-reassurance errors under the all-diseased assumption, and the complementary 'correct Healthy identification' rate can never be observed. The final report cannot state how often the model correctly reassures vs falsely reassures in a mixed population.",
+    "GAP 2 - 4 of 6 model classes have zero confirmed cases: Dermatitis 0, Fungal_infections 0, Hypersensitivity 0, Healthy 0. Only ringworm (n=1) and demodicosis (n=1) are represented. Risk: per-class sensitivity/precision is unmeasurable for 4/6 classes; 24/33 (72.7%) of baseline top-1 predictions (Healthy 10, Dermatitis 9, Hypersensitivity 5) landed in classes with no confirmed instance, so the report can describe the prediction distribution but cannot convert most of it into validated class-level error rates.",
+    "GAP 3 - In-dist arm n=2, and both cases carry documented label ambiguity (acceptable_classes overlap: {ringworm,demodicosis} and {demodicosis,ringworm}). Risk: in-dist accuracy has an extremely wide Wilson 95% CI (2/2 -> approx [0.34, 1.00]; 1/2 -> approx [0.09, 0.91]); the two cases are mutually confusable by design, so even a 'correct' in-dist result cannot distinguish true class discrimination from credit given via the acceptable-class fallback. No livestock in-dist case exists - in-dist claims apply to cat/dog skin disease only.",
+    "GAP 4 - No videos: all 33 evaluation files are static images (31 JPEG, 1 WEBP, 1 PNG-free set after excluding 2 label-key screenshots). Risk: temporal robustness, frame-to-frame consistency, and video-deployment behavior are entirely unmeasured; any production claim about video or live-camera use is extrapolation beyond the evidence.",
+    "GAP 5 - No authentic low-quality field shots. Pixel dimensions (measured via PIL, manifest has bytes only): median 0.20 MP, range 0.045-2.80 MP; 29/33 < 0.5 MP; 7/33 < 0.1 MP; 9/33 < 20 KB. Ten images cluster tightly at ~199,600-199,999 px, consistent with batch-downscaled web/stock thumbnails, not camera originals; no EXIF/capture metadata. Risk: images are low-resolution but curated (centered subjects, clean framing). Field degradations - motion blur, backlighting, occlusion, distance, mud, dirty lens - are absent, so robustness conclusions rest on Wave-2 synthetic transforms rather than organic field conditions; real-world field performance is likely overestimated.",
+    "GAP 6 - Single image per condition: 33 images cover 33 distinct animal-condition instances; no condition, animal, or lesion appears twice; no multi-view or repeat captures. Risk: image-level, animal-level, and condition-level variance are fully confounded; intra-condition variability and test-retest agreement across views are unmeasurable; bootstrap/CI procedures treat n=33 as independent although effective diversity is one shot per condition.",
+    "GAP 7 - Species imbalance. Overall: cat 9, dog 7, cattle (cow 5 + buffalo 4) 9, pig 5, sheep 3. Sheep (n=3) and New-folder dogs (n=3) are underrepresented; the assignment's '5 pigs vs 3 dogs/sheep' holds within the New-folder source. Companion animals 16 vs livestock 17 is superficially balanced, but the in-dist arm is 1 cat + 1 dog - zero livestock - while livestock contributes 17/31 OOD images. Risk: OOD behavior is dominated by livestock systemic diseases the model was never meant to handle, while skin-disease performance is evidenced only on companion animals; species-stratified skin-class accuracy is unmeasurable for all livestock species.",
+    "GAP 8 - OOD-arm composition bias: ~24/31 OOD images are systemic or non-dermatologic diseases (viral, metabolic, orthopedic, prion) in which visible skin may be normal; only ~7-9 OOD images show actual skin/surface lesions (2 paw wounds, 2 ear infections, erysipelas, FMD, foot rot, +/- lameness). Risk: the evaluation conflates animal-level disease with skin-level disease - an OOD image of a parvovirus dog with visually normal skin makes a 'Healthy' top-1 label ambiguous (false reassurance at animal level, arguably correct at skin level), inflating or deflating the false-reassurance metric depending on interpretation. Near-OOD dermatologic confounders are too few (single digits) for a separate measurable rate.",
+    "GAP 9 - Missing metadata and label-provenance limitations: no age, sex, breed, body-site, severity grade, capture device, geography, or timestamp for any image. Karuna labels derive from a label-key screenshot read visually by one orchestrator; New-folder labels derive from filenames. Risk: subgroup fairness analyses (breed, age, body site) are impossible; label noise is unquantified (no second reader, no inter-rater reliability), and single-reader visual verification leaves gt_skin_class itself open to the same ambiguity the acceptable_classes field documents.",
+    "GAP 10 - Missing species/conditions entirely: no poultry, equine, caprine (goat), rabbit, or wildlife; no endemic skin-lesion OOD controls (e.g., dermatophilosis, mange in livestock, lumpy skin disease) that would stress the dermatologic decision boundary. Risk: OOD detection is tested mainly against obviously non-skin presentations; the hardest realistic case - a true skin disease outside the 6 classes - is nearly untested (erysipelas and foot rot are the closest, n~2)."
+  ],
+  "metrics": {
+    "total_eligible_images": 33,
+    "eval_arm_counts": {"in_dist": 2, "OOD": 31},
+    "healthy_controls": 0,
+    "confirmed_cases_per_model_class": {"Dermatitis": 0, "Fungal_infections": 0, "Healthy": 0, "Hypersensitivity": 0, "demodicosis": 1, "ringworm": 1},
+    "classes_with_zero_confirmed_cases": 4,
+    "in_dist_cases_with_label_ambiguity": 2,
+    "video_files": 0,
+    "static_image_files": 33,
+    "image_formats": {"JPEG": 31, "WEBP": 1, "PNG_excluded_label_keys": 2},
+    "conditions_with_single_image_only": 33,
+    "species_counts": {"cat": 9, "dog": 7, "cow": 5, "buffalo": 4, "pig": 5, "sheep": 3},
+    "species_counts_new_folder_only": {"cow": 5, "buffalo": 4, "cat": 5, "dog": 3, "pig": 5, "sheep": 3},
+    "companion_vs_livestock": {"companion_cat_dog": 16, "livestock_cow_buffalo_pig_sheep": 17},
+    "livestock_in_dist": 0,
+    "image_pixels": {"min": 45080, "median": 199836, "max": 2797568, "n_below_0p5MP": 29, "n_below_0p1MP": 7, "n_below_20KB": 9, "n_clustered_near_0p2MP": 10},
+    "ood_with_visible_skin_lesions_approx": 8,
+    "ood_systemic_or_non_skin_approx": 23,
+    "baseline_predictions_in_classes_with_no_confirmed_cases": 24,
+    "exif_or_capture_metadata_fields": 0
+  },
+  "failures": [],
+  "evidence": [
+    "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/ground_truth.json",
+    "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/dataset_manifest_seed.json",
+    "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/predictions.jsonl (baseline top-1 distribution from Wave-1 context)",
+    "Pixel dimensions measured read-only from oos_images/ via PIL (agent-computed, 2026-08-24T17:14Z)"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Gap identification is structural (what the set lacks); quantifying how much each gap biases final metrics is not possible without additional data.",
+    "The visible-skin-lesion subclassification of OOD images (~8 with lesions) is an approximate count from ground-truth condition descriptions, not an independent visual re-review of all 31 OOD images.",
+    "With n=33 overall and in-dist n=2, none of the representation counts support statistical inference; all are descriptive. Wilson CI for in-dist accuracy spans most of [0,1].",
+    "The ~0.2 MP resolution cluster is circumstantial evidence of web-thumbnail sourcing; no URL provenance exists to confirm it."
+  ]
+}

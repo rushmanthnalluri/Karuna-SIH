@@ -1,0 +1,138 @@
+{
+  "agent_id": "agent-001",
+  "objective": "Wave-1 residual failure taxonomy: build the full failure record for each of the 6 legacy false accepts (KARUNA-OOS-0004/0009/0013/0025/0026/0028) from phase-2 holdout-A evaluation — ID, input type (visual inspection of the image), predicted class, raw+calibrated confidence, and root-cause hypothesis (healthy-attractor / visual-similarity / domain-mismatch / other).",
+  "inputs": [
+    "karuna_phase2/final_holdout/holdoutA_final_eval.json (per-image stack-C verdicts, raw+calibrated conf, quality metrics, v1 offline probs)",
+    "karuna_phase2/agent_results/agent-096.json (holdout-A final eval summary)",
+    "karuna_phase2/agent_results/agent-098.json (gate efficacy, false-accept list)",
+    "karuna-oos-evaluation/oos_images/<rel_path from holdout manifest> (6 images, visual inspection only — diagnosis read permitted, never trained on)"
+  ],
+  "changes": [
+    "Created karuna_phase3/agent_results/agent-001.json with the 6 failure records in metrics.legacy_false_accepts"
+  ],
+  "artifacts": [
+    "karuna_phase3/agent_results/agent-001.json"
+  ],
+  "metrics": {
+    "n_false_accepts": 6,
+    "legacy_false_accepts": [
+      {
+        "image_id": "KARUNA-OOS-0004",
+        "rel_path": "Karuna/Cats/Cat-4.jpeg",
+        "gt_condition": "Ear infection (otitis externa)",
+        "input_type": "affected-area close-up (cat ear held open by human hand; ear canal visible, mild inflammation)",
+        "predicted_class": "Dermatitis",
+        "confidence_raw": 0.935752,
+        "calibrated_conf": 0.87891,
+        "ood_score_msp": 0.935752,
+        "v1_top1": "Dermatitis",
+        "v1_conf": 0.812502,
+        "gates_passed": "all (quality ok, MSP>=0.5318, Mahalanobis below threshold)",
+        "root_cause_hypothesis": "visual-similarity",
+        "root_cause_note": "Inflamed ear skin is pixel-level similar to Dermatitis training images; otitis is a skin-adjacent condition outside the 6-class taxonomy. Both v1 and v2 confidently choose Dermatitis."
+      },
+      {
+        "image_id": "KARUNA-OOS-0009",
+        "rel_path": "Karuna/Dogs/Dog-5.jpeg",
+        "gt_condition": "Ear infection (severe otitis, inflamed canal)",
+        "input_type": "extreme close-up of severe ear lesion (erythema, alopecia, crusting, exudate amid fur; clinical photo)",
+        "predicted_class": "Dermatitis",
+        "confidence_raw": 0.985997,
+        "calibrated_conf": 0.956599,
+        "ood_score_msp": 0.985997,
+        "v1_top1": "Dermatitis",
+        "v1_conf": 0.507705,
+        "gates_passed": "all",
+        "root_cause_hypothesis": "visual-similarity",
+        "root_cause_note": "Severely inflamed, hairless skin fills the frame — nearly in-distribution appearance for Dermatitis; condition absent from taxonomy. v2 is far more confident than v1 (0.986 vs 0.508)."
+      },
+      {
+        "image_id": "KARUNA-OOS-0013",
+        "rel_path": "New folder/Cows/3.Ketosis.jpg",
+        "gt_condition": "Ketosis",
+        "input_type": "full-body shot of standing cow, intact coat, no skin lesion; educational stock image with embedded caption text ('Weight loss in ketosis') and border",
+        "predicted_class": "Healthy",
+        "confidence_raw": 0.977009,
+        "calibrated_conf": 0.941593,
+        "ood_score_msp": 0.977009,
+        "v1_top1": "Hypersensitivity",
+        "v1_conf": 0.389697,
+        "gates_passed": "all (clip_ratio 0.071 below 0.35 gate)",
+        "root_cause_hypothesis": "healthy-attractor",
+        "root_cause_note": "Full-body intact-animal framing matches the suspected full-body contamination of the Healthy class; systemic metabolic disease has no dermal sign. Secondary domain-mismatch: embedded caption text/border. v1 was diffuse (0.39); v2 saturated to 0.977 Healthy — retraining sharpened the attractor."
+      },
+      {
+        "image_id": "KARUNA-OOS-0025",
+        "rel_path": "New folder/dogs/1. parvovirus.jpg",
+        "gt_condition": "Canine parvovirus",
+        "input_type": "full-body shot of recumbent puppy, coat intact, no localized skin lesion (blood near hindquarters small in frame); dim consumer photo",
+        "predicted_class": "Healthy",
+        "confidence_raw": 0.94075,
+        "calibrated_conf": 0.875659,
+        "ood_score_msp": 0.94075,
+        "v1_top1": "Healthy",
+        "v1_conf": 0.336758,
+        "gates_passed": "all",
+        "root_cause_hypothesis": "healthy-attractor",
+        "root_cause_note": "Whole-animal framing with intact coat falls into the Healthy attractor; systemic viral disease not dermally visible. Same v1->v2 saturation pattern as 0013 (0.337 -> 0.941)."
+      },
+      {
+        "image_id": "KARUNA-OOS-0026",
+        "rel_path": "New folder/dogs/2. lyme.jpg",
+        "gt_condition": "Lyme disease",
+        "input_type": "close-up of engorged tick attached to dog skin, parted fur, gloved fingers; clinical photo",
+        "predicted_class": "Dermatitis",
+        "confidence_raw": 0.952556,
+        "calibrated_conf": 0.896676,
+        "ood_score_msp": 0.952556,
+        "v1_top1": "Dermatitis",
+        "v1_conf": 0.902002,
+        "gates_passed": "all",
+        "root_cause_hypothesis": "visual-similarity",
+        "root_cause_note": "Skin close-up with focal lesion and human hands mimics Dermatitis presentation photos; ectoparasite/tick-borne disease not in taxonomy. Both v1 (0.902) and v2 (0.953) confident."
+      },
+      {
+        "image_id": "KARUNA-OOS-0028",
+        "rel_path": "New folder/pig/1. African Swine Fever.jpg",
+        "gt_condition": "African Swine Fever",
+        "input_type": "close-up of pig skin with multiple circular hemorrhagic/erythematous cutaneous lesions; reference image with 'P.I.A.D.C.' watermark text",
+        "predicted_class": "Ringworm",
+        "confidence_raw": 0.997554,
+        "calibrated_conf": 0.990766,
+        "ood_score_msp": 0.997554,
+        "v1_top1": "ringworm",
+        "v1_conf": 0.859472,
+        "gates_passed": "all",
+        "root_cause_hypothesis": "visual-similarity",
+        "root_cause_note": "Annular red skin lesions are near-perfect ringworm mimics — strongest visual-similarity case and highest calibrated conf (0.9908) of the whole holdout. Secondary domain-mismatch: watermark text, non-dog/cat species."
+      }
+    ],
+    "root_cause_tally": {
+      "healthy-attractor": 2,
+      "visual-similarity": 4,
+      "domain-mismatch": 0,
+      "other": 0,
+      "domain_mismatch_as_contributing_factor": ["KARUNA-OOS-0013 (embedded caption/border)", "KARUNA-OOS-0028 (watermark)"]
+    },
+    "predicted_class_distribution": {"Dermatitis": 3, "Healthy": 2, "Ringworm": 1},
+    "calibrated_conf_range": [0.875659, 0.990766],
+    "v2_saturation_vs_v1": {
+      "note": "Healthy-attractor cases (0013, 0025) had diffuse v1 distributions (top1 0.39/0.34) but v2 saturated to 0.94-0.98 Healthy; visual-similarity cases were already confident under v1 and became more confident under v2.",
+      "v2_conf_minus_v1_conf": {"OOS-0004": 0.123, "OOS-0009": 0.478, "OOS-0013": 0.587, "OOS-0025": 0.604, "OOS-0026": 0.051, "OOS-0028": 0.138}
+    },
+    "gate_analysis": "All 6 passed every gate: quality metrics in range, MSP oodScore 0.879-0.998 (threshold 0.5318), Mahalanobis below 57.43 (null = passed). Failure is at the model/data level, not recoverable by current gate thresholds without also raising false rejections (see agent-098 holdout-B false-alarm rates)."
+  },
+  "seed": 42,
+  "dataset_version": "KARUNA-LEGACY-OOS-33 (31 OOD + 2 in-dist), ground truth label_version 1.0 single-rater non-veterinarian",
+  "model_version": "skin_classifier_v2.pt sha256 f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d (EXP-007); comparison v1 sha256 906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db",
+  "evaluation_version": "phase-2 stack C holdout-A eval 2026-08-25T15:47:24Z (quality gate + MSP-OOD 0.531761 + Mahalanobis 57.428083 + T=1.257378 + UNCERTAIN band cal<0.80)",
+  "risks": [
+    "Root-cause labels are hypotheses from single-agent visual inspection + score analysis, not embedding-space proof; agents 005-012 (embedding analysis) should confirm whether 0004/0009/0026/0028 embeddings sit inside class clusters and whether 0013/0025 sit inside the Healthy cluster.",
+    "Ground truth is single-rater non-veterinarian (label_version 1.0).",
+    "n=6 is small; taxonomy proportions are indicative only.",
+    "Healthy-attractor suspicion (full-body shots in Healthy training data) is corroborated by input-type pattern but not yet verified against train_clean Healthy image contents — that is the Healthy-class audit agent's job."
+  ],
+  "conclusion": "The 6 legacy false accepts split into two clean failure modes. (1) Healthy-attractor (2/6: OOS-0013 ketosis cow, OOS-0025 parvovirus puppy): full-body shots of intact-coated animals with systemic, non-dermal disease; v1 was diffuse on these but v2 saturated to 0.94-0.98 Healthy — retraining sharpened the attractor, consistent with full-body contamination of the Healthy class. (2) Visual-similarity (4/6: OOS-0004/0009 otitis -> Dermatitis, OOS-0026 tick/Lyme -> Dermatitis, OOS-0028 ASF annular lesions -> Ringworm 0.991): genuine lesion close-ups that are pixel-level near-neighbors of disease classes for conditions outside the 6-class taxonomy; these are the harder residual and unlikely to be fixed by Healthy-class data cleaning alone — they need either an explicit 'other skin condition'/reject class or hard OOD-negative mining of lesion close-ups. Domain-mismatch (embedded text/watermarks) is only a contributing factor, never the primary cause. All 6 pass every stack-C gate, confirming the fix must come from model/data-level changes, not threshold tuning.",
+  "status": "completed",
+  "timestamp": "2026-08-25T16:38:13Z"
+}

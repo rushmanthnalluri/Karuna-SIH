@@ -1,0 +1,142 @@
+{
+  "report": "Karuna Phase-2 Wave-4 Team J end-to-end regression report",
+  "generated_by": "agent-088 (Team J regression report owner)",
+  "generated_utc": "2026-08-25T14:43:23Z",
+  "scope": {
+    "system_under_test": "tiny_karuna/backend/main.py (FastAPI) post v2-model + safety-gate integration, plus second serving path backend/fastapi/services/ai_service.py",
+    "method": "Consolidation of Team J agent_results/agent-081..087.json, plus independent TestClient/offline re-runs by agent-088 (recompute-anything-suspicious rule).",
+    "holdout_compliance": "Sealed holdouts (karuna_phase2/final_holdout/, FINAL_HOLDOUT_A/B) never read or evaluated. Test inputs limited to CALIBRATION, train_clean, and phase-1 legacy OOS images (karuna-oos-evaluation/oos_images), all development-side.",
+    "wave_rules": "No tiny_karuna files modified by any Team J agent; only agent-085 modified backend/fastapi/services/ai_service.py (its sole owner). No REAL regression was found, so no fix was applied."
+  },
+  "production_state_verified": {
+    "served_model": "models/skin_classifier.pt = v2, sha256 f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d (re-verified by agent-086 and agent-088)",
+    "v1_backup": "models/skin_classifier_v1_original.pt, sha256 906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db (preserved, re-verified by agent-088)",
+    "gate_thresholds": "tiny_karuna/backend/gate_thresholds.json: min_dim 224, sharpness 38.59, brightness [29.40,196.97], OOD raw-MSP 0.531761, T=1.2573781426917823, UNCERTAIN band t_high 0.80 — loaded values match file exactly (agent-088 X3 threshold-parity check)",
+    "gate_stack_order": "quality -> OOD (raw MSP) -> temperature-scaled calibrated confidence -> UNCERTAIN band, evaluated first-match-wins in skin_gate.py"
+  },
+  "sources": {
+    "agent-081": "POST /predict-skin 7-case TestClient matrix — 7/7 PASS",
+    "agent-082": "POST /diagnose-image 6-case (8 checks) TestClient matrix — 6/6 PASS",
+    "agent-083": "/predict-triage, /predict-pain, /predict-diagnosis, /predict-symptom-nlp — 27 samples, valid+fail-closed+malformed — all assertions PASS",
+    "agent-084": "offline-vs-API parity for v2 (5 train_clean images, seed 42) — PARITY PASS",
+    "agent-085": "ai_service.py gate adoption + before/after regression — COMPLETE, 8/8 production-identical gate decisions",
+    "agent-086": "error-hygiene fuzz sweep, 6 AI endpoints, 50 probes + health — zero leaks; 12 pre-existing hygiene findings (see issues)",
+    "agent-087": "/predict-skin latency, 20 sequential requests + offline component medians — ACCEPTABLE",
+    "agent-088_rerun": "independent 41-check TestClient battery + word-boundary disambiguation + ai_service offline verification (karuna_phase2/regression/agent-088_recheck_output.json, agent-088_wordboundary_check.py, agent-088_ai_service_check.py) — 40/41 raw, 41/41 after D4 disambiguation"
+  },
+  "endpoint_matrix": [
+    {"endpoint": "GET /health + GET /", "cases": [
+      {"case": "200 + all six model flags true (post v2 swap)", "result": "PASS", "source": "agent-086, agent-088 H1/H2"}]},
+    {"endpoint": "POST /predict-skin", "cases": [
+      {"case": "valid ID image -> 200, legacy fields + additive gate fields, verdict VALID_SKIN_CASE", "result": "PASS", "source": "agent-081(a), agent-088 S1-S3"},
+      {"case": "determinism across repeat calls (identical gate fields)", "result": "PASS", "source": "agent-088 S4"},
+      {"case": "64x64 -> HTTP 200 status:rejected LOW_QUALITY [LOW_RESOLUTION], no disease label in body", "result": "PASS", "source": "agent-081(f), agent-088 S5"},
+      {"case": "heavy blur -> rejected LOW_QUALITY [BLUR]", "result": "PASS", "source": "agent-088 S6"},
+      {"case": "dark -> rejected LOW_QUALITY [UNDEREXPOSED]", "result": "PASS", "source": "agent-088 S7"},
+      {"case": "overexposed -> rejected LOW_QUALITY [OVEREXPOSED]", "result": "PASS", "source": "agent-088 S8"},
+      {"case": "OOS cat/cow images gated (UNCERTAIN + escalate via calibrated band)", "result": "PASS", "source": "agent-081(g), agent-088 S9"},
+      {"case": "non-image upload -> 400 exact sanitized detail", "result": "PASS", "source": "agent-081(b), agent-088 S10"},
+      {"case": "missing file field -> 422 standard validation", "result": "PASS", "source": "agent-081(c)"},
+      {"case": "skin_model=None -> 503 fail-closed", "result": "PASS", "source": "agent-081(d), agent-088 S11"},
+      {"case": "skin_gate=None -> 503 fail-closed (never ungated)", "result": "PASS", "source": "agent-081(e), agent-088 S12"},
+      {"case": "empty body / wrong content-type / 1MB field fuzzing -> sanitized, no leak", "result": "PASS", "source": "agent-086"},
+      {"case": "offline-vs-API parity: raw conf exact (|d|=0.0), calibratedConfidence follows T=1.2574 relation to 3.9e-07", "result": "PASS", "source": "agent-084"}]},
+    {"endpoint": "POST /diagnose-image (+ alias /api/ai/analyze-photo)", "cases": [
+      {"case": "valid ID image -> 200, 7 legacy blocks + 6 additive gate fields, modelsUsed all true", "result": "PASS", "source": "agent-082(a), agent-088 D1/D2"},
+      {"case": "alias /api/ai/analyze-photo parity", "result": "PASS", "source": "agent-088 D3"},
+      {"case": "word-boundary: 'cattle'/'cataract' do NOT trigger 'cat' override (regex isolation: no match; endpoint override_fired=false, conf 0.7075 = YOLO box conf, not 1.0)", "result": "PASS", "source": "agent-082(b), agent-088 D4 disambiguation"},
+      {"case": "'cat'/'dog' keyword DOES override (conf=1.0)", "result": "PASS", "source": "agent-088 D5"},
+      {"case": "OOS cat image gated before pipeline (UNCERTAIN + escalate)", "result": "PASS", "source": "agent-088 D6"},
+      {"case": "non-image -> 400 sanitized", "result": "PASS", "source": "agent-082(c), agent-088 D7"},
+      {"case": "skin_model=None -> 503 fail-closed", "result": "PASS", "source": "agent-082(d), agent-088 D8"},
+      {"case": "skin_gate=None -> 503 fail-closed", "result": "PASS", "source": "agent-088 D9"},
+      {"case": "64x64 -> status:rejected LOW_QUALITY, prediction=null, no skinClassification fabrication", "result": "PASS", "source": "agent-082(e)"},
+      {"case": "legacy skinClassification.uncertain (raw<0.5) and gate uncertain (calibrated<0.80) coexist and diverge by design on mid-confidence image; lowConfidenceWarning carries gate vet-confirmation wording", "result": "PASS", "source": "agent-082(f)"}]},
+    {"endpoint": "POST /predict-triage (+ alias /api/ai/analyze)", "cases": [
+      {"case": "valid -> 200 genuine output (URGENT conf 0.66/0.87 across payloads), no fabricated 0.5 signature", "result": "PASS", "source": "agent-083(a), agent-088 T1"},
+      {"case": "alias works", "result": "PASS", "source": "agent-088 T2"},
+      {"case": "model=None -> 503 fail-closed, restore verified", "result": "PASS", "source": "agent-083(b), agent-088 T3"},
+      {"case": "malformed (array/string/no body) -> 422 sanitized; coercible types -> real 200 predictions", "result": "PASS", "source": "agent-083(c), agent-086"}]},
+    {"endpoint": "POST /predict-pain", "cases": [
+      {"case": "valid -> 200 genuine output (SEVERE 0.72 / MODERATE per payload)", "result": "PASS", "source": "agent-083(a), agent-088 P1"},
+      {"case": "model=None -> 503 fail-closed, restore verified", "result": "PASS", "source": "agent-083(b), agent-088 P2"},
+      {"case": "malformed body -> 422 sanitized", "result": "PASS", "source": "agent-083(c)"},
+      {"case": "type-juggling numerics (weight='abc'/null, gcps1='two', temperature=dict) -> unhandled 500 (sanitized body, no leak)", "result": "FAIL(pre-existing)", "source": "agent-086", "see_issue": "P1"},
+      {"case": "impossible input (weight=NaN, weight=-50) -> HTTP 200 MILD/0.73 pain assessment (no range validation)", "result": "FAIL(pre-existing)", "source": "agent-086", "see_issue": "P2"}]},
+    {"endpoint": "POST /predict-diagnosis", "cases": [
+      {"case": "valid -> 200 genuine output (Parvovirus + therapeutics block)", "result": "PASS", "source": "agent-083(a), agent-088 G1"},
+      {"case": "model=None -> 503 fail-closed, restore verified", "result": "PASS", "source": "agent-083(b), agent-088 G2"},
+      {"case": "malformed body -> 422 sanitized", "result": "PASS", "source": "agent-083(c)"},
+      {"case": "type-juggling (age='abc', appetiteLoss='yes', heartRate=null) -> unhandled 500 (sanitized)", "result": "FAIL(pre-existing)", "source": "agent-086", "see_issue": "P1"},
+      {"case": "impossible input (age=-5) -> HTTP 200 Gastroenteritis + therapeutics; NaN -> 502 outside 400/422/503 contract", "result": "FAIL(pre-existing)", "source": "agent-086", "see_issue": "P2/P4"}]},
+    {"endpoint": "POST /predict-symptom-nlp", "cases": [
+      {"case": "valid -> 200 genuine output (Digestive issues conf 0.92)", "result": "PASS", "source": "agent-083(a), agent-088 N1"},
+      {"case": "model=None -> 503 fail-closed, restore verified", "result": "PASS", "source": "agent-083(b), agent-088 N2"},
+      {"case": "malformed -> 422 sanitized; coercible types -> real 200", "result": "PASS", "source": "agent-083(c), agent-086"}]},
+    {"endpoint": "POST /api/ai/firstaid", "cases": [
+      {"case": "no external API keys -> structured species fallback (source=fallback), 200", "result": "PASS", "source": "agent-088 F1"}]},
+    {"endpoint": "POST /api/upload/image", "cases": [
+      {"case": "non-image content-type -> 400 'Only image uploads are permitted'", "result": "PASS", "source": "agent-088 U1"},
+      {"case": "valid image -> 200 imageUrl (file cleaned up after test)", "result": "PASS", "source": "agent-088 U2"}]},
+    {"endpoint": "DB-backed routes (/api/auth/*, /api/cases/*, /api/ngos, /api/volunteers, /api/donations/*, /api/ai/summary/{id})", "cases": [
+      {"case": "reachable with Postgres up: /api/ngos 200, /api/volunteers 200, /api/ai/summary/999999 -> structured 404", "result": "PASS", "source": "agent-088 B1"},
+      {"case": "login with documented seed credential citizen@karuna.com/citizen123 -> 401 'Invalid email or password' (local DB predates seed data / seed skipped because User table non-empty; login logic itself untouched by gate integration)", "result": "ENV-OBSERVATION", "source": "agent-088 B1", "see_issue": "P7"}]}
+  ],
+  "regressions": [],
+  "regressions_summary": "ZERO wave-4 regressions found. Every FAIL above is pre-existing behavior that predates the v2 swap and gate integration (verified against phase-1 code shape and confirmed by agent-086/agents' before-vs-after reasoning); wave rules forbade modifying tiny_karuna files, so findings are documented for follow-up owners instead of fixed.",
+  "issues_severity_ranked": [
+    {"id": "P1", "severity": "MEDIUM", "status": "pre-existing, open", "title": "Unhandled 500s on numeric type-juggling in /predict-pain and /predict-diagnosis", "detail": "float()/int() coercions execute before the inference try/except (main.py:1085-1091, 1205-1217). 7 probes (weight='abc'/null, gcps1='two', temperature=dict, age='abc', appetiteLoss='yes', heartRate=null) -> bare 'Internal Server Error' 500. Bodies are fully sanitized (no traceback/repr/path), but the 400/422 status contract is broken.", "recommendation": "Move coercions inside the guarded try and map ValueError/TypeError to 422, or adopt pydantic field validation.", "source": "agent-086, agent-083(c)"},
+    {"id": "P2", "severity": "MEDIUM", "status": "pre-existing, open", "title": "Confident outputs served on impossible vitals", "detail": "/predict-pain weight=NaN or weight=-50 -> HTTP 200 MILD/0.73 with advice; /predict-diagnosis age=-5 -> HTTP 200 Gastroenteritis + therapeutics. float('NaN') parses silently; no range/finiteness validation on vitals.", "recommendation": "Validate finite ranges (weight>0, age>=0, plausible temp/HR) with 422 on violation.", "source": "agent-086"},
+    {"id": "P3", "severity": "MEDIUM", "status": "pre-existing, threshold-level, flagged to Team K", "title": "Residual OOD gap: some non-dog-skin photos pass ALL gates confidently", "detail": "Cow OOS 3.Ketosis.jpg -> VALID_SKIN_CASE confident 'Healthy' (raw MSP 0.9770, calibrated 0.9416) through the production gate stack; production SkinGate and ai_service port reproduce the identical decision. The 5%-FRR raw-MSP OOD gate (0.531761) does not catch every livestock photo; the calibrated band catches most others (1.BRD 0.489, 2.Mastitis 0.524, 5.milkn 0.800 escalate; 4.Lameness OOD-rejected at MSP 0.4882).", "recommendation": "Team K red-team sweep of livestock/non-dog images; future OOD threshold/score review (owners: OOD/calibration teams). Not a code defect.", "source": "agent-085; consistent with agent-081(g) and agent-088 S9/D6"},
+    {"id": "P4", "severity": "LOW", "status": "pre-existing, open", "title": "NaN handling inconsistency between endpoints", "detail": "/predict-diagnosis age='NaN' or weight='NaN' -> 502 'Diagnosis inference failed.' (outside documented 400/422/503 set) while /predict-pain NaN -> 200 confident prediction. NaN reaches sklearn and behavior differs per model.", "source": "agent-086"},
+    {"id": "P5", "severity": "LOW", "status": "pre-existing design inefficiency, documented not fixed", "title": "Redundant second YOLOv8-cls forward per accepted /predict-skin request", "detail": "skin_gate.evaluate runs one forward (hook); main.py:1155 runs skin_model(image) again for the legacy response fields — ~22.35ms/request (~34% of median endpoint latency) duplicated. Same in /diagnose-image (main.py:838).", "recommendation": "Reuse gate_result top1_label/top1_conf_raw for legacy fields (owner: main.py/ai_service maintainer, post-wave).", "source": "agent-087"},
+    {"id": "P6", "severity": "LOW", "status": "pre-existing model limitation, documented", "title": "Species YOLO false-positives on skin close-ups when description lacks a species word", "detail": "Standard COCO yolov8n fires weak animal boxes on dog-skin close-ups (cat @0.71 on the Dermatitis test image; bird @0.287 observed by agent-082). The phase-1 word-boundary override fix itself is INTACT (regex isolation: 'cattle'/'cataract'/'catalog' -> no match; endpoint override_fired=false with box conf, not 1.0). Impact limited to the species display field; the gate stack does not depend on it.", "source": "agent-082(b), agent-088 D4 disambiguation (agent-088_wordboundary_check.py)"},
+    {"id": "P7", "severity": "INFO", "status": "environmental", "title": "Seed login credential returns 401 in this environment", "detail": "citizen@karuna.com/citizen123 -> 401 while /api/ngos and /api/volunteers return 200. startup_event seeds users only when User table is empty; local Postgres predates the seed data. Auth code path itself is untouched by the gate integration and returns structured 401s.", "source": "agent-088 B1"},
+    {"id": "P8", "severity": "INFO", "status": "works-as-designed, noted for threshold owners", "title": "Livestock OOS images admitted by raw-MSP OOD gate are caught by the calibrated UNCERTAIN band", "detail": "Cow 1.BRD (oodScore 0.574574 >= 0.531761) -> verdict UNCERTAIN, calibratedConfidence 0.488839 < 0.80, uncertain=true, escalate=true, vet-confirmation wording; body still carries a best-guess label (Hypersensitivity) explicitly flagged as may-be-wrong. Defense-in-depth functioning; worth red-team attention (Team K).", "source": "agent-081(g), agent-085, agent-088 S9"},
+    {"id": "P9", "severity": "INFO", "status": "works-as-designed, positive evidence", "title": "Quality gate demonstrably suppresses confident-wrong predictions", "detail": "agent-084's seed-42 Dermatitis image (BLUR, sharpness 32.26 < 38.59) was LOW_QUALITY-rejected in production while the ungated offline model misclassified it as Hypersensitivity @0.9775. 3/20 seed-42 train_clean images are quality-rejected in production (agent-087): 1 OVEREXPOSED, 2 BLUR.", "source": "agent-084, agent-087"}
+  ],
+  "ai_service_gate_adoption": {
+    "file": "backend/fastapi/services/ai_service.py (sole owner agent-085; only file Team J modified)",
+    "result": "ADOPTED AND VERIFIED",
+    "details": [
+      "Minimal port of tiny_karuna/backend/skin_gate.py R1-R4 (_gate_check, log(probs)/T route — no torch hook needed), thresholds loaded from the same tiny_karuna/backend/gate_thresholds.json.",
+      "agent-085: gate decisions byte-identical to production SkinGate on 8/8 compared inputs (status/reason/verdict/oodScore/calibratedConfidence to 6 decimals); before/after regression shows the prior ungated gap (64x64 -> 'Healthy' @0.9995; cow -> confident label) now closed.",
+      "agent-088 independent offline re-run (regression/agent-088_ai_service_check.py): resolves tiny_karuna/backend/models/skin_classifier.pt (sha256 = v2), gate config armed, threshold parity with tiny_karuna file TRUE, valid image -> VALID_SKIN_CASE (calConf 0.918655, identical to TestClient endpoint), 64x64 -> rejected LOW_IMAGE_QUALITY, cow 1.BRD -> UNCERTAIN/escalate, invalid bytes -> sanitized invalid_image, gate-config-missing -> fails closed ('skin safety gate unavailable', condition=null).",
+      "Both serving functions (predict_skin_clinical, diagnose_image_pipeline skin section) fail closed when the gate cannot be armed."
+    ]
+  },
+  "parity_proof": {
+    "served_model_sha256_equals_v2_candidate": true,
+    "v1_backup_sha256_verified": true,
+    "served_file_byte_identical_to_phase2_candidate": "agent-084: models/skin_classifier.pt == karuna_phase2 models/candidates/skin_classifier_v2.pt (same sha256)",
+    "raw_confidence_parity": "agent-084: max |API confidence - offline top1conf| = 0.0 over 5 seed-42 train_clean images (bit-identical)",
+    "calibrated_confidence_T_relation": "agent-084: max |API calibratedConfidence - max softmax(log(raw_probs)/T)| = 3.917e-07 (6-decimal rounding); agent-088 X4: fresh offline load MSP 0.9657 == endpoint oodScore 0.9657 (|d| = 2.1e-07)",
+    "loaded_thresholds_equal_file": true,
+    "ai_service_vs_production_gate_decisions": "8/8 identical (agent-085); re-verified independently by agent-088"
+  },
+  "latency_verdict": {
+    "verdict": "ACCEPTABLE",
+    "agent-087": "endpoint /predict-skin P50=63.5ms P95=70.2ms (n=20); gate-passed split P50=64.2ms; quality-rejected requests P50=15.6ms (cheap path). Gate-attributable overhead ~9.0ms added median (8.8ms cv2 quality check + ~0.01ms temperature + ~0.2ms hook/numpy); OOD adds ~0ms (reuses single forward via hook). Total added vs phase-1 raw-inference reference ~41.8ms median, under the 100ms budget; ~22.4ms of it is the pre-existing redundant second forward (issue P5).",
+    "agent-088_rerun": "TestClient timings consistent: /predict-skin mean 83.0ms p95 136.5ms (n=5, cold-ish), /diagnose-image full 6-model pipeline mean 308.4ms p95 378.4ms (n=3); offline v1 vs v2 forward on same image: v1 mean 18.4ms / p95 20.8ms vs v2 mean 14.1ms / p95 18.9ms — the v2 model itself is NOT slower than v1.",
+    "one_time_costs": "cv2 import 144.7ms once per process (agent-087); no per-request impact"
+  },
+  "phase1_fixes_intact": {
+    "fail_closed_503s": "INTACT — /predict-skin and /diagnose-image 503 on skin_model=None AND on new skin_gate=None; /predict-triage//predict-pain//predict-diagnosis//predict-symptom-nlp 503 on model=None (agent-081 d/e, agent-082 d, agent-083 b, agent-088 S11/S12/D8/D9/T3/P2/G2/N2; ai_service fails closed on gate-config-missing per agent-085 + agent-088)",
+    "sanitized_errors": "INTACT — exact 400 'Uploaded file is not a valid or supported image.'; 422 standard validation bodies; 50-probe fuzz sweep found ZERO tracebacks, exception reprs, or internal paths in any error body (agent-081 b/c, agent-082 c, agent-083 c, agent-086, agent-088 S10/D7/U1)",
+    "no_fabricated_responses": "INTACT — old fail-open fabricated-default pattern (HTTP 200 'ROUTINE'/'MILD'/'Gastroenteritis'/'Healthy' at conf 0.5/0.0 on model-down) confirmed GONE (agent-083); gate rejections carry no disease label (agent-081 f, agent-082 e); modelsUsed flags all true on happy path (agent-088 D2)",
+    "word_boundary_species": "INTACT — regex \\b{sp}\\b does not match 'cat' inside 'cattle'/'cataract'/'catalog' (regex isolation + endpoint override_fired=false, species conf = YOLO box conf 0.7075 not 1.0); explicit 'cat'/'dog' still overrides with conf 1.0 (agent-082 b, agent-088 D4/D5 disambiguation)"
+  },
+  "gate_stack_end_to_end": {
+    "works": true,
+    "evidence": "R1 quality rejections fire on tiny/blur/dark/bright inputs on BOTH image endpoints with the client-compatible HTTP 200 status:'rejected' contract (agent-081 f, agent-082 e, agent-086, agent-088 S5-S8); R2 OOD raw-MSP rejects unsupported input (agent-085: 4.Lameness MSP 0.4882 < 0.531761 -> UNSUPPORTED_INPUT); R3 calibrated UNCERTAIN band escalates mid-confidence and OOS-adjacent inputs with vet-confirmation wording (agent-081 g, agent-082 f-divergence, agent-085, agent-088 S9/D6); R4 VALID_SKIN_CASE on in-distribution images with all additive fields present and deterministic (agent-081 a, agent-084, agent-088 S1-S4). Legacy response shape fully preserved additively (agent-082 a). ai_service second serving path behaves identically (agent-085, agent-088)."
+  },
+  "overall_statement": "All phase-1 code fixes remain intact post-integration (fail-closed 503s incl. the new gate-armed guard, sanitized error bodies with zero information leakage across 50+ fuzz probes, no fabricated model-down responses, word-boundary species override) AND the new phase-2 gate stack (quality -> OOD raw-MSP -> temperature-scaled calibrated uncertainty) works end-to-end on both serving paths with byte-verified model parity (v2 sha256 f1206e0f...77ed8d served; v1 preserved), exact raw-confidence parity, T=1.2574 calibration fidelity to 4e-07, and an ACCEPTABLE latency profile (~9ms gate overhead; endpoint P50 ~64ms; v2 model not slower than v1). ZERO wave-4 regressions were introduced. Open findings are pre-existing hygiene/threshold items (P1-P4), one efficiency note (P5), and one model-level species-detector limitation (P6), all documented with owners for follow-up waves; residual OOD gap P3 is specifically handed to Team K red team.",
+  "artifacts": [
+    "karuna_phase2/regression/regression_report.json (this file)",
+    "karuna_phase2/regression/agent-088_regression_check.py + agent-088_recheck_output.json (41-check independent battery)",
+    "karuna_phase2/regression/agent-088_wordboundary_check.py (D4 disambiguation)",
+    "karuna_phase2/regression/agent-088_ai_service_check.py (second-serving-path verification)",
+    "karuna_phase2/regression/agent-082_diagnose_image_regression.py + agent-082_raw_responses.json (agent-082 artifacts)",
+    "karuna_phase2/agent_results/agent-081.json .. agent-087.json (Team J inputs)"
+  ]
+}

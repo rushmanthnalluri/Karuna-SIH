@@ -1,0 +1,48 @@
+{
+ "agent_id": "agent-030",
+ "objective": "EXP-C (Wave 3b-1, lane 3): combined data strategy — 7-class model trained on curated train_curated_v3 (6 ID classes oversampled to 736 each, deterministic seed-42 duplication) + ALL 777 unsupported_pool negatives as the Unsupported class. Build datasets/exp_c_train + manifest, train via experiments/run_train_p3.py (4 epochs, imgsz 128, batch 32, seed 42), evaluate on phase-2 VALIDATION + EVAL_NEG + 27-case safety panel.",
+ "inputs": [
+  "datasets/train_curated_v3/<class> (TRAIN_CURATED_v3: Dermatitis 461, Fungal_infections 284, Healthy 66, Hypersensitivity 168, demodicosis 568, ringworm 736; copy-only source)",
+  "datasets/unsupported_pool/external/<category>/* (520) + datasets/unsupported_pool/healthy_non_skin/<reason>/* (257) = 777 negatives (unsupported_pool_v1, copy-only source)",
+  "karuna_phase2/datasets/train_bal_spec.json (deterministic duplication algorithm, agent-042: base=736//n verbatim copies, remainder=736%n to first files of random.Random(42)-shuffled sorted list, '<stem>__seed42_dup<k><ext>', shutil.copy2)",
+  "experiments/run_train_p3.py (hygiene config pre-set, policy augs, seed 42)"
+ ],
+ "changes": [
+  "Built datasets/exp_c_train/: 6 ID classes x736 (copy0 keeps original name; k>=1 __seed42_dup<k>; per-class remainder selection with fresh random.Random(42), verified on disk against recomputation) + Unsupported/ 777 flat copies (no collisions, all .jpg). Total 5193 files.",
+  "Wrote datasets/exp_c_train_manifest.json (EXP_C_TRAIN_v1): per-class counts, Unsupported composition (external 520 per-category + healthy_non_skin 257 per-reason), per-class + tree aggregate sha256 f275d45866703cc70b9dc54fba2af1edf6cb244a3577f1ccda3b45be87743bd7.",
+  "Trained EXP-C via experiments/run_train_p3.py --exp EXP-C --data datasets/exp_c_train --epochs 4 --imgsz 128 --batch 32 (background; ultralytics auto-split exp_c_train_split 80/20, same as EXP-A/B lanes); record.json + registry_p3.json written by the runner.",
+  "Sealed data (final_holdout/, FINAL_HOLDOUT_B, EVAL_NEG images, safety_panel.json) never read or trained on; selection-relevant evaluation is VALIDATION + dev-side safety sets only."
+ ],
+ "artifacts": [
+  "datasets/exp_c_train/ (5193 files, 7 classes)",
+  "datasets/exp_c_train_manifest.json",
+  "experiments/EXP-C/record.json + experiments/EXP-C/train/weights/best.pt (sha256 f33e99124a597403c002f81b1d4cfd4a05a85411e63956a06fb60d072547942e)",
+  "experiments/registry_p3.json (EXP-C entry)",
+  "agent_results/agent-030.json"
+ ],
+ "metrics": {
+  "id": {"n": 428, "top1": 0.7523, "macroF1": 0.7543,
+   "per_class_recall": {"Dermatitis": 0.7816, "Fungal_infections": 0.7292, "Healthy": 0.1304, "Hypersensitivity": 0.8387, "demodicosis": 0.9885, "ringworm": 0.9245},
+   "id_false_reject_to_unsupported": 63,
+   "high_conf_error_ge0.9": {"n": 308, "wrong": 56, "rate": 0.1818}},
+  "safety_evalneg": {"n": 222, "caught_unsupported": 205, "catch_rate": 0.9234,
+   "confident_accepts": 9, "confident_accept_rate": 0.0405,
+   "weakest_categories": {"textures_skin": "9/15 caught, 3 conf-accepts", "other_animals": "16/19, 2", "cats": "28/31, 2"}},
+  "safety_panel": {"n": 27, "confident_false_accepts": 8,
+   "false_accept_ids": ["cat_01", "crop_09_ringworm_59pct.jpg", "crop_30_ringworm_59pct.jpg", "crop_31_Dermatitis_42pct.jpg", "rot90_16_Healthy.jpg", "v1_oos_08", "v1_oos_25", "v1_oos_27"]},
+  "training_duration_s": 1330.7
+ },
+ "seed": 42,
+ "dataset_version": "EXP_C_TRAIN_v1",
+ "model_version": "EXP-C best.pt sha256:f33e99124a597403c002f81b1d4cfd4a05a85411e63956a06fb60d072547942e",
+ "evaluation_version": "p3_dev_v1",
+ "risks": [
+  "Healthy recall collapsed to 0.1304 (9/69) despite 11x oversampling of its 66 unique images — curation moved non-skin Healthy images into the Unsupported pool, so the boundary shifted: VALIDATION Healthy images are now largely rejected (63 ID images total false-rejected to Unsupported). ID/safety trade-off is this experiment's central tension.",
+  "High-conf (>=0.9) ID error rate 0.1818 (56/308) — overconfident errors persist.",
+  "textures_skin remains the hardest EVAL_NEG category (3 of 9 confident accepts).",
+  "8/27 safety-panel confident false accepts, incl. 3 legacy v1_oos cases and ringworm/dermatitis crops."
+ ],
+ "conclusion": "Combined curation+negatives strategy delivers strong negative rejection (EVAL_NEG catch 0.9234, conf-accept 0.0405) and best-in-wave demodicosis/ringworm/hypersensitivity recalls, but at a clear ID cost (top1 0.7523, macroF1 0.7543) driven by Healthy-recall collapse to 0.13 and 63 ID false-rejects to Unsupported. The 66-image curated Healthy class is too small/similar to healthy_non_skin negatives to hold its own class boundary under 11x duplication.",
+ "status": "completed",
+ "timestamp": "2026-08-26T06:54:00Z"
+}

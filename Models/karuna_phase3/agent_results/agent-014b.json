@@ -1,0 +1,39 @@
+{
+  "agent_id": "agent-014b",
+  "objective": "Top up datasets/ood_negatives/cats/ from 8 to ~90 images via Wikimedia Commons with provenance and sha256-dedupe.",
+  "inputs": [
+    "karuna_phase3/datasets/ood_negatives/cats/images/ (existing corpus)",
+    "karuna_phase3/datasets/ood_negatives/cats/cats_provenance.jsonl",
+    "karuna_phase3/datasets/ood_negatives/cats/cats_contamination_report.json",
+    "karuna_phase3/agent_results/agent-014.json"
+  ],
+  "changes": [
+    "No downloads performed: assignment premise (8 images) was stale — wave-1 agent-014 had already grown the corpus to 105 images (>= ~90 target) with full provenance, title filtering, and a PASS contamination gate vs phase-2 splits.",
+    "Independently re-verified integrity: 105/105 files present, sha256 matches provenance record, PIL RGB-decodable, pixel dimensions match records, all 105 sha256 unique (no intra-corpus duplicates).",
+    "Added zero files; appended zero provenance records; existing corpus left untouched."
+  ],
+  "artifacts": [
+    "karuna_phase3/agent_results/agent-014b.json"
+  ],
+  "metrics": {
+    "n_images_before": 105,
+    "n_images_after": 105,
+    "n_downloaded": 0,
+    "n_sha256_mismatch": 0,
+    "n_undecodable": 0,
+    "n_unique_sha256": 105,
+    "target_min": 90,
+    "contamination_gate_verdict": "PASS"
+  },
+  "seed": 42,
+  "dataset_version": "ood_negatives_v1",
+  "model_version": "n/a",
+  "evaluation_version": "n/a",
+  "risks": [
+    "Category mix is Kittens-heavy (87/105); acceptable for OOD negatives but noted.",
+    "Further top-up unnecessary and would overshoot the ~90 target."
+  ],
+  "conclusion": "Cats OOD-negative corpus already satisfied the ~90-image objective at 105 verified, deduplicated, license-tracked images; no action required beyond verification.",
+  "status": "completed",
+  "timestamp": "2026-08-26T03:59:50Z"
+}

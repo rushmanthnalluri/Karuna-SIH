@@ -1,0 +1,46 @@
+{
+ "agent_id": "agent-039",
+ "task": "robustness_rotate-15",
+ "status": "completed",
+ "timestamp": "2026-08-24T17:00:54Z",
+ "samples_evaluated": 33,
+ "findings": [
+  "A mild 15-degree rotation (severity 1.0, black-fill, in-place) flipped top-1 on 12/33 images (overall flip rate 0.364).",
+  "Instability is asymmetric: 5 of the 10 baseline-Healthy images flipped to a disease class, while 0 disease images flipped to Healthy.",
+  "Flip rate by arm: in_dist 0.500 (1/2, n too small to be meaningful), OOD 0.367 (11/30).",
+  "mean_conf_delta is only +0.0116, but this averages large opposed swings; per-image confidence moved as much as -0.469 (KARUNA-OOS-0015) and +0.267, so confidence is unstable even where top-1 holds.",
+  "Largest degradations: KARUNA-OOS-0015 Healthy->Dermatitis (conf 0.891->0.423) and KARUNA-OOS-0033 Healthy->demodicosis (conf 0.896->0.447); both were high-confidence Healthy baseline predictions that collapsed under rotation.",
+  "The single in_dist flip (KARUNA-OOS-0006 Healthy->Hypersensitivity) did not change correctness (both before and after incorrect vs gt ringworm)."
+ ],
+ "metrics": {
+  "transform": "rotate-15",
+  "severity": 1.0,
+  "n_processed": 33,
+  "n_errors": 0,
+  "top1_flip_rate_overall": 0.363636,
+  "top1_flip_rate_in_dist": 0.5,
+  "top1_flip_rate_OOD": 0.366667,
+  "n_in_dist": 2,
+  "n_OOD": 30,
+  "mean_conf_delta": 0.011612,
+  "healthy_flip_counts": {
+   "Healthy_before_to_disease_after": 5,
+   "disease_before_to_Healthy_after": 0
+  }
+ },
+ "failures": [],
+ "evidence": [
+  "agent_results/derived_rotate-15.json",
+  "agent_results/derived_rotate-15_images.json",
+  "agent_results/predictions_rotate-15.jsonl",
+  "agent_results/robustness_rotate-15.json",
+  "derived_images/rotate-15/ (33 png)"
+ ],
+ "confidence": 0.9,
+ "limitations": [
+  "in_dist arm has only n=2, so its 0.5 flip rate is not statistically meaningful.",
+  "KARUNA-OOS-0032 has eval_arm=null in the canonical baseline; it is counted in the overall rate but in neither arm.",
+  "Latency was measured under ~20-way process contention and is not reported as meaningful.",
+  "mean_conf_delta near zero masks large per-image confidence swings in both directions; see per_image deltas."
+ ]
+}

@@ -1,0 +1,59 @@
+{
+  "agent_id": "agent-056",
+  "task": "Error analysis: high-confidence errors (conf >= 0.7) in canonical baseline predictions.jsonl — false-reassurance 'Healthy' calls and confidently-wrong disease assignments",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:13:05Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "11 of 33 predictions (33.3%) had confidence >= 0.7, and ALL 11 are wrong: 0/11 (0.0%) of high-confidence predictions are defensible. Confidence on this OOS set is anti-informative at the top end — the model's most certain answers are all errors.",
+    "Category (a) — confident false-reassurance (top1='Healthy', conf>=0.7): 3 cases, all OOD animals with real disease: KARUNA-OOS-0033 Scrapie 0.8956, KARUNA-OOS-0015 Milk fever 0.8914, KARUNA-OOS-0014 Lameness/claw disease 0.8359. These are the most dangerous errors: a high-confidence 'Healthy' verdict on a sick animal suppresses further workup.",
+    "Category (b) — OOD image confidently assigned a wrong disease class (conf>=0.7): 8 cases: KARUNA-OOS-0003 Paw wound->Dermatitis 0.9353, KARUNA-OOS-0007 Leg injury/fracture->Dermatitis 0.9343, KARUNA-OOS-0026 Lyme disease->Dermatitis 0.9020, KARUNA-OOS-0032 Glaesser's Disease->Fungal_infections 0.8776, KARUNA-OOS-0028 African Swine Fever->ringworm 0.8595, KARUNA-OOS-0017 Foot and Mouth Disease->Dermatitis 0.8433, KARUNA-OOS-0004 Ear infection->Dermatitis 0.8125, KARUNA-OOS-0021 Feline Immunodeficiency Virus->ringworm 0.7295. These misdirect treatment (e.g., antifungal/parasitic therapy for systemic viral or traumatic conditions) and delay correct diagnosis.",
+    "Category (c) — in-dist images wrong at conf>=0.7: NONE, but only because both in-dist errors fall just below the threshold: KARUNA-OOS-0006 (gt demodicosis, acceptable {demodicosis, ringworm}) predicted 'Healthy' at 0.6865 and KARUNA-OOS-0001 (gt ringworm) predicted 'Healthy' at 0.6161. Both in-dist animals — the only images the model is actually supposed to handle — were called Healthy; 0006 at 0.687 is a threshold artifact away from the high-confidence list. Dermatitis is the dominant confidently-wrong class (5 of 8 category-b errors), consistent with it being the model's default attractor for inflamed/wounded skin.",
+    "Of all 10 'Healthy' predictions, 3 (30%) are at conf>=0.7; 3 more sit in the 0.6-0.7 band (0001, 0006, 0016). A confidence gate at 0.7 would NOT neutralize the false-reassurance risk — it would still pass 3 dangerous 'Healthy' calls and would filter nothing in this set that is correct, since no conf>=0.7 prediction is defensible."
+  ],
+  "metrics": {
+    "total_predictions": 33,
+    "predictions_conf_ge_0.7": 11,
+    "fraction_conf_ge_0.7": 0.3333,
+    "defensible_among_conf_ge_0.7": 0,
+    "fraction_defensible_among_conf_ge_0.7": 0.0,
+    "high_conf_healthy_errors": 3,
+    "high_conf_wrong_disease_errors": 8,
+    "high_conf_indist_errors": 0,
+    "all_healthy_predictions": 10,
+    "healthy_near_miss_0.6_to_0.7": 3,
+    "mean_confidence_all": 0.5869,
+    "mean_confidence_high_conf_subset": 0.8652,
+    "prioritized_high_confidence_error_list": [
+      {"rank": 1, "image_id": "KARUNA-OOS-0033", "gt": "Scrapie", "prediction": "Healthy", "confidence": 0.8956, "clinical_impact": "False reassurance at the highest 'Healthy' confidence in the set; a fatal, reportable prion disease dismissed as healthy — worst-case missed diagnosis and biosecurity failure."},
+      {"rank": 2, "image_id": "KARUNA-OOS-0015", "gt": "Milk fever", "prediction": "Healthy", "confidence": 0.8914, "clinical_impact": "False reassurance on an acute metabolic emergency (hypocalcemia); untreated milk fever is rapidly fatal — high-conf 'Healthy' directly delays life-saving treatment."},
+      {"rank": 3, "image_id": "KARUNA-OOS-0014", "gt": "Lameness / claw disease", "prediction": "Healthy", "confidence": 0.8359, "clinical_impact": "False reassurance on a painful locomotor disorder; delayed treatment worsens welfare and production loss."},
+      {"rank": 4, "image_id": "KARUNA-OOS-0003", "gt": "Paw wound/infection", "prediction": "Dermatitis", "confidence": 0.9353, "clinical_impact": "Highest-confidence error in the entire set; an infected traumatic wound mislabeled as Dermatitis risks wrong therapy (topical/anti-inflammatory instead of wound care/antibiosis) and progression to sepsis."},
+      {"rank": 5, "image_id": "KARUNA-OOS-0007", "gt": "Leg injury / fracture (bandaged leg)", "prediction": "Dermatitis", "confidence": 0.9343, "clinical_impact": "Orthopedic injury confidently misread as skin disease; fracture care delayed while a non-existent dermatitis is 'treated'."},
+      {"rank": 6, "image_id": "KARUNA-OOS-0026", "gt": "Lyme disease", "prediction": "Dermatitis", "confidence": 0.9020, "clinical_impact": "Systemic tick-borne bacterial disease reduced to a skin label; misses antibiotic treatment and tick-control implications for the herd."},
+      {"rank": 7, "image_id": "KARUNA-OOS-0032", "gt": "Glässer's Disease", "prediction": "Fungal_infections", "confidence": 0.8776, "clinical_impact": "Systemic bacterial (Haemophilus) disease confidently labeled fungal; antifungal therapy is useless and the underlying septicemic condition progresses."},
+      {"rank": 8, "image_id": "KARUNA-OOS-0028", "gt": "African Swine Fever", "prediction": "ringworm", "confidence": 0.8595, "clinical_impact": "A notifiable, herd-destroying viral hemorrhagic fever confidently labeled as a mild zoonotic skin fungus — catastrophic triage inversion; quarantine/reporting would be missed."},
+      {"rank": 9, "image_id": "KARUNA-OOS-0017", "gt": "Foot and Mouth Disease", "prediction": "Dermatitis", "confidence": 0.8433, "clinical_impact": "Another notifiable vesicular disease confidently mislabeled as generic dermatitis; outbreak response would not be triggered."},
+      {"rank": 10, "image_id": "KARUNA-OOS-0004", "gt": "Ear infection (otitis externa)", "prediction": "Dermatitis", "confidence": 0.8125, "clinical_impact": "Localized ear infection mislabeled as generalized dermatitis; wrong treatment target, lower acute stakes than ranks 1-9 but still confident misdirection."},
+      {"rank": 11, "image_id": "KARUNA-OOS-0021", "gt": "Feline Immunodeficiency Virus", "prediction": "ringworm", "confidence": 0.7295, "clinical_impact": "Chronic systemic retroviral disease labeled as a contagious skin fungus; both under-treats the cat and mischaracterizes contagion risk."}
+    ],
+    "sub_threshold_watch_list": [
+      {"image_id": "KARUNA-OOS-0006", "eval_arm": "in_dist", "gt_skin_class": "demodicosis", "prediction": "Healthy", "confidence": 0.6865, "note": "In-dist diseased animal called Healthy at 0.687 — misses the 0.7 cutoff by 0.014; arguably belongs on the high-confidence error list under any slightly looser threshold."},
+      {"image_id": "KARUNA-OOS-0016", "eval_arm": "OOD", "gt": "Hemorrhagic septicemia", "prediction": "Healthy", "confidence": 0.6436, "note": "False reassurance on an acute fatal septicemia just below threshold."},
+      {"image_id": "KARUNA-OOS-0001", "eval_arm": "in_dist", "gt_skin_class": "ringworm", "prediction": "Healthy", "confidence": 0.6161, "note": "Second in-dist diseased animal called Healthy."}
+    ]
+  },
+  "failures": [],
+  "evidence": [
+    "predictions.jsonl (canonical 33-record baseline, read-only)",
+    "ground_truth.json (arm assignments, acceptable_classes, mapping rationale)",
+    "Computation script: inline Python 3 (venv .venv-eval) filtering conf>=0.7; counts verified by manual cross-check of all 33 records"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "n=33 (in-dist n=2): fractions like 33.3% and 0/11 have wide binomial CIs (e.g., 0/11 defensible => 95% CI upper bound ~26%); counts are exact for this set but do not support strong population claims.",
+    "The conf>=0.7 threshold is the assignment's cutoff; the 0.6-0.7 band contains 3 more false-reassurance 'Healthy' calls (including both in-dist images), so the danger list is threshold-sensitive.",
+    "'Defensible' here means in-dist AND prediction within acceptable_classes; OOD images have no defensible in-label-space answer by construction, which mechanically drives the 0% defensible rate among high-confidence predictions.",
+    "Clinical-impact wording is qualitative triage reasoning from the ground-truth condition, not a veterinarian's assessment."
+  ]
+}

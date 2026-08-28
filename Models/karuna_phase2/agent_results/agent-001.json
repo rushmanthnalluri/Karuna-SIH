@@ -1,0 +1,1961 @@
+{
+ "agent_id": "agent-001",
+ "task": "Exact-duplicate detection across all 4315 dataset images: group by manifest_seed.json sha256 AND independently re-hash every file; identify cross-split leakage and hash mismatches.",
+ "status": "completed",
+ "timestamp": "2026-08-25T07:14:05Z",
+ "samples_evaluated": 4315,
+ "findings": [
+  "All 4315 files re-hashed (SHA-256, full-file); 0 mismatches vs manifest_seed.json and 0 byte-size mismatches. Seed manifest hashes are trustworthy.",
+  "78 exact-duplicate groups found (identical byte content), covering 160 images = 82 redundant copies (3.7% of dataset is duplicate content). Seed-based and recomputed groupings are identical.",
+  "LEAKAGE CONFIRMED: 28 duplicate groups span TRAIN and evaluation splits (13 TRAIN/VALIDATION, 8 TRAIN/CALIBRATION, 7 TRAIN/FINAL_HOLDOUT_B). 30 TRAIN images have byte-identical copies in eval splits; 28 eval-split images are affected (13 VALIDATION, 8 CALIBRATION, 7 FINAL_HOLDOUT_B).",
+  "Leakage is concentrated in Hypersensitivity (14 groups) and Fungal_infections (13 groups), plus 1 Dermatitis group.",
+  "5 additional duplicate groups cross non-train split boundaries (3 CALIBRATION/VALIDATION, 1 FINAL_HOLDOUT_B/VALIDATION, 1 CALIBRATION/FINAL_HOLDOUT_B) \u2014 inflate agreement between eval splits.",
+  "No duplicate group mixes different class labels (0 cross-class groups); all duplicates are same-class, consistent with augmentation/resize copies already present in the source Kaggle dataset.",
+  "Remaining 45 duplicate groups are within-TRAIN only (redundancy, not leakage)."
+ ],
+ "metrics": {
+  "total_entries": 4315,
+  "files_rehashed": 4315,
+  "files_missing": 0,
+  "hash_mismatches_vs_seed": 0,
+  "byte_size_mismatches_vs_seed": 0,
+  "duplicate_groups": 78,
+  "duplicate_images_total": 160,
+  "redundant_duplicate_copies": 82,
+  "cross_role_duplicate_groups": 33,
+  "leakage_groups_train_vs_eval": 28,
+  "leakage_train_images_involved": 30,
+  "leakage_eval_images_involved": 28,
+  "leakage_by_role": {
+   "TRAIN": 30,
+   "VALIDATION": 13,
+   "CALIBRATION": 8,
+   "FINAL_HOLDOUT_B": 7
+  },
+  "leakage_groups_by_split_pair": {
+   "TRAIN/VALIDATION": 13,
+   "TRAIN/CALIBRATION": 8,
+   "TRAIN/FINAL_HOLDOUT_B": 7
+  },
+  "leakage_groups_by_class": {
+   "Hypersensitivity": 14,
+   "Fungal_infections": 13,
+   "Dermatitis": 1
+  },
+  "non_train_cross_split_groups": 5,
+  "non_train_cross_split_pairs": {
+   "CALIBRATION/VALIDATION": 3,
+   "FINAL_HOLDOUT_B/VALIDATION": 1,
+   "CALIBRATION/FINAL_HOLDOUT_B": 1
+  },
+  "cross_class_duplicate_groups": 0,
+  "within_train_only_duplicate_groups": 45,
+  "leakage_groups_full": [
+   {
+    "sha256": "f90b8beca0f8ca2e48c1c0a44fb0bbe8ca7fb745f750734e3b638e184d1b96ff",
+    "roles": [
+     "CALIBRATION",
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-000809",
+      "rel": "train/Fungal_infections/fungal2_jpg.rf.bb1db0bca73f0c1c6ff93008e92a841c.jpg",
+      "class": "Fungal_infections",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-000810",
+      "rel": "train/Fungal_infections/fungal2_jpg.rf.ce8d63329b3ef8b460b3a6cb430eae52.jpg",
+      "class": "Fungal_infections",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003262",
+      "rel": "valid/Fungal_infections/fungal2_jpg.rf.4828542fde44ca3433d59ed97ead9af9.jpg",
+      "class": "Fungal_infections",
+      "role": "CALIBRATION"
+     }
+    ]
+   },
+   {
+    "sha256": "ccae494642ec86e46b0ea94cba31bc2015a19d933f2686e0d971da1c60ca7063",
+    "roles": [
+     "FINAL_HOLDOUT_B",
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-001588",
+      "rel": "train/Hypersensitivity/Hypersensitivity_1_jpg.rf.10dbf8b193fb24c3ae93e7e7d160f6ab.jpg",
+      "class": "Hypersensitivity",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-001593",
+      "rel": "train/Hypersensitivity/Hypersensitivity_1_jpg.rf.dfdfa25ba95ae011accc8e1b4ac582bf.jpg",
+      "class": "Hypersensitivity",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-004093",
+      "rel": "test/Hypersensitivity/Hypersensitivity_1_jpg.rf.f415ba6336b66717bcc4f60395263ecb.jpg",
+      "class": "Hypersensitivity",
+      "role": "FINAL_HOLDOUT_B"
+     }
+    ]
+   },
+   {
+    "sha256": "9710e1700e532f7706b4acd4100bbc28f3a13a86f4f05754dec4485bef0b3496",
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Dermatitis"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-000058",
+      "rel": "train/Dermatitis/1000010656_x16_jpg.rf.e28a3fcbd365cba18399d2b3649daae5.jpg",
+      "class": "Dermatitis",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003042",
+      "rel": "valid/Dermatitis/1000010656_x16_jpg.rf.61d2fc959efdd131b4e1f74094d17282.jpg",
+      "class": "Dermatitis",
+      "role": "VALIDATION"
+     }
+    ]
+   },
+   {
+    "sha256": "46da4ab8fa3ff59485e0e115e227c5182f05c5875b46adc5aec5590db87431a5",
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-000715",
+      "rel": "train/Fungal_infections/Fungal1_png_jpg.rf.45c1a6483a5eab8314746dbe8db8bc65.jpg",
+      "class": "Fungal_infections",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003232",
+      "rel": "valid/Fungal_infections/Fungal1_png_jpg.rf.9b18452c41b564168042f87a0e3d46c7.jpg",
+      "class": "Fungal_infections",
+      "role": "VALIDATION"
+     }
+    ]
+   },
+   {
+    "sha256": "51087711f775524f7c71772535de693c728b33002749e37c522b2403c9ffbb17",
+    "roles": [
+     "FINAL_HOLDOUT_B",
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-000731",
+      "rel": "train/Fungal_infections/Fungal3_png_jpg.rf.47fe1ecc36935ec8a12a0ee428aad05f.jpg",
+      "class": "Fungal_infections",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003977",
+      "rel": "test/Fungal_infections/Fungal3_png_jpg.rf.a6c24cd69cdd23099bc38e3c1fd5f1a2.jpg",
+      "class": "Fungal_infections",
+      "role": "FINAL_HOLDOUT_B"
+     }
+    ]
+   },
+   {
+    "sha256": "0686a69ae12d9a525181d11c6659abed63d585aca0b5687dad2d088b3f760e9c",
+    "roles": [
+     "CALIBRATION",
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-000735",
+      "rel": "train/Fungal_infections/Fungal4_png_jpg.rf.2aea16b37d5cc4562af6f404536ae520.jpg",
+      "class": "Fungal_infections",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003238",
+      "rel": "valid/Fungal_infections/Fungal4_png_jpg.rf.0dad8d0036f3eb4f6990406f511cd225.jpg",
+      "class": "Fungal_infections",
+      "role": "CALIBRATION"
+     }
+    ]
+   },
+   {
+    "sha256": "8b1c3ff2fae27f913bb52c0352b8642392c0a2ae5fbf7d429114ac10fa4a097a",
+    "roles": [
+     "CALIBRATION",
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-000746",
+      "rel": "train/Fungal_infections/Fungal_2_jpg.rf.62097bd258806354b1982c5f56302ef1.jpg",
+      "class": "Fungal_infections",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003241",
+      "rel": "valid/Fungal_infections/Fungal_2_jpg.rf.a7f496804be1d69761d4d7447661cab5.jpg",
+      "class": "Fungal_infections",
+      "role": "CALIBRATION"
+     }
+    ]
+   },
+   {
+    "sha256": "4b65d4b464bd838317256d8a7e9cb50ba345bd6e8f6719faa6506447cf9836e8",
+    "roles": [
+     "CALIBRATION",
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-000757",
+      "rel": "train/Fungal_infections/Fungal_Image_1_jpg.rf.4b82247743aa709488ee6dfb66707e37.jpg",
+      "class": "Fungal_infections",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003243",
+      "rel": "valid/Fungal_infections/Fungal_Image_1_jpg.rf.19f058cabb229a781a3f840034c60e71.jpg",
+      "class": "Fungal_infections",
+      "role": "CALIBRATION"
+     }
+    ]
+   },
+   {
+    "sha256": "29e4728f8134dfbb768520861cadc6d8f10ed41475817806d73ea0346cd6c5e7",
+    "roles": [
+     "FINAL_HOLDOUT_B",
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-000764",
+      "rel": "train/Fungal_infections/Fungal_Image_2_jpg.rf.b644295e8e39029e86b8baa11240a128.jpg",
+      "class": "Fungal_infections",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003983",
+      "rel": "test/Fungal_infections/Fungal_Image_2_jpg.rf.25655b4fcb175f94b153078530fcb944.jpg",
+      "class": "Fungal_infections",
+      "role": "FINAL_HOLDOUT_B"
+     }
+    ]
+   },
+   {
+    "sha256": "dd7b2dfa45b4a1b5430e82cd59bf0d619e7de1a12bfc41b10ac93337f0ea087a",
+    "roles": [
+     "CALIBRATION",
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-000786",
+      "rel": "train/Fungal_infections/fung4_jpg.rf.59a888b1d799d5bc568ecc84856393ed.jpg",
+      "class": "Fungal_infections",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003258",
+      "rel": "valid/Fungal_infections/fung4_jpg.rf.2306ab4e95b2c9717cf79f60ffbe5be4.jpg",
+      "class": "Fungal_infections",
+      "role": "CALIBRATION"
+     }
+    ]
+   },
+   {
+    "sha256": "e344a171de68b487cbf3bf789451c32ef80aa142705833fecc5910f5c253d24d",
+    "roles": [
+     "FINAL_HOLDOUT_B",
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-000793",
+      "rel": "train/Fungal_infections/fung5_jpg.rf.841bee9f4e53f1b14499b6d63b3dd575.jpg",
+      "class": "Fungal_infections",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003987",
+      "rel": "test/Fungal_infections/fung5_jpg.rf.fe46c9756b31d9ff524f8d02568d2d83.jpg",
+      "class": "Fungal_infections",
+      "role": "FINAL_HOLDOUT_B"
+     }
+    ]
+   },
+   {
+    "sha256": "6004a023377bcda0814e5655127ca7204fa2479e2bd9e70901395149226d50d7",
+    "roles": [
+     "CALIBRATION",
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-000866",
+      "rel": "train/Fungal_infections/pic63_jpg.rf.6451aa07df65ebf741d8e0f5dc54232d.jpg",
+      "class": "Fungal_infections",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003282",
+      "rel": "valid/Fungal_infections/pic63_jpg.rf.7b9ac50b076d6da39d1000c313507d4c.jpg",
+      "class": "Fungal_infections",
+      "role": "CALIBRATION"
+     }
+    ]
+   },
+   {
+    "sha256": "e40be976d078e3c5702af44970e2a20a494e7ef301923b599c1fd0b4703fdc56",
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-000875",
+      "rel": "train/Fungal_infections/pic68_jpg.rf.d1448735dac13d24d5c8194dce5ed4cb.jpg",
+      "class": "Fungal_infections",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003285",
+      "rel": "valid/Fungal_infections/pic68_jpg.rf.bac900586b8d91c3655a4825edf602f7.jpg",
+      "class": "Fungal_infections",
+      "role": "VALIDATION"
+     }
+    ]
+   },
+   {
+    "sha256": "b65246b865fbc79293925a940bcdbf34f7622dbf450480b32d65d5c37cd2453b",
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-000898",
+      "rel": "train/Fungal_infections/pic80_jpg.rf.db4c18e0575f576cc1ceee46e6a8f97f.jpg",
+      "class": "Fungal_infections",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003290",
+      "rel": "valid/Fungal_infections/pic80_jpg.rf.a844273dbe1e7942d3a595aad8639c5f.jpg",
+      "class": "Fungal_infections",
+      "role": "VALIDATION"
+     }
+    ]
+   },
+   {
+    "sha256": "6628769c6af7e6d2f4d8dcd8e642cde10f120c8798d05704dfbfd8eee26eecf9",
+    "roles": [
+     "CALIBRATION",
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-000911",
+      "rel": "train/Fungal_infections/pic87_jpg.rf.0f63ab7893d95f598fc33136e0788ac9.jpg",
+      "class": "Fungal_infections",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003291",
+      "rel": "valid/Fungal_infections/pic87_jpg.rf.fc46a18ddfe72a49761228d3a4f556fb.jpg",
+      "class": "Fungal_infections",
+      "role": "CALIBRATION"
+     }
+    ]
+   },
+   {
+    "sha256": "13cd0128082143b0ac0e0392b4e1a61c213be44c8301146439543809bc47ca46",
+    "roles": [
+     "CALIBRATION",
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-001485",
+      "rel": "train/Hypersensitivity/B9781416056638000070_f007-006-9781416056638_jpg.rf.31b7769b06b0c2f8b48eeb90b7973114.jpg",
+      "class": "Hypersensitivity",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003449",
+      "rel": "valid/Hypersensitivity/B9781416056638000070_f007-006-9781416056638_jpg.rf.c952b944b4b022b0cdf2e7b1567462ee.jpg",
+      "class": "Hypersensitivity",
+      "role": "CALIBRATION"
+     }
+    ]
+   },
+   {
+    "sha256": "2aaef51cdd697ab4c0ceed5980d2aaf05055e018bc866b28afd9912ec4c4ba97",
+    "roles": [
+     "FINAL_HOLDOUT_B",
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-001487",
+      "rel": "train/Hypersensitivity/B9781416056638000070_f007-007-9781416056638_jpg.rf.7c92a1add5f73e7e2e145ac2c64f4273.jpg",
+      "class": "Hypersensitivity",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-004081",
+      "rel": "test/Hypersensitivity/B9781416056638000070_f007-007-9781416056638_jpg.rf.dc62fa02953661a6579c40f70102c09b.jpg",
+      "class": "Hypersensitivity",
+      "role": "FINAL_HOLDOUT_B"
+     }
+    ]
+   },
+   {
+    "sha256": "150c75c6a4449cedfe2afb05b39efbd87fb8ce0ddfef11e7b88b8906d9517457",
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-001511",
+      "rel": "train/Hypersensitivity/B9781416056638000070_f007-019-9781416056638_jpg.rf.7e9d186e13c92cc86ecc483764ed570d.jpg",
+      "class": "Hypersensitivity",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003455",
+      "rel": "valid/Hypersensitivity/B9781416056638000070_f007-019-9781416056638_jpg.rf.f28e73bdf47b7660e3280f91d1381701.jpg",
+      "class": "Hypersensitivity",
+      "role": "VALIDATION"
+     }
+    ]
+   },
+   {
+    "sha256": "a1ac1a27fa954c6724d6fee2ef0e12e1bc9690fed6d5c10ad642372a0221b696",
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-001521",
+      "rel": "train/Hypersensitivity/B9781416056638000070_f007-025-9781416056638_jpg.rf.692d53e32b1c20377b9085565bbd649c.jpg",
+      "class": "Hypersensitivity",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003458",
+      "rel": "valid/Hypersensitivity/B9781416056638000070_f007-025-9781416056638_jpg.rf.be520eb2fa2bec7becbecdba8abc3b17.jpg",
+      "class": "Hypersensitivity",
+      "role": "VALIDATION"
+     }
+    ]
+   },
+   {
+    "sha256": "2103758f5469c0891d3acbe69c0592489bdb1695d1a3ee887ad433e0eb68d912",
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-001537",
+      "rel": "train/Hypersensitivity/B9781416056638000070_f007-032-9781416056638_jpg.rf.b86a8763c456b15aa751af9274112b6b.jpg",
+      "class": "Hypersensitivity",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003462",
+      "rel": "valid/Hypersensitivity/B9781416056638000070_f007-032-9781416056638_jpg.rf.b68f6e6a9c8b8f1338836eda097cf33e.jpg",
+      "class": "Hypersensitivity",
+      "role": "VALIDATION"
+     }
+    ]
+   },
+   {
+    "sha256": "0b3814f3af2ed5f938af8e5597bea82e29aded057a8533222781d3c90da22c91",
+    "roles": [
+     "FINAL_HOLDOUT_B",
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-001538",
+      "rel": "train/Hypersensitivity/B9781416056638000070_f007-033-9781416056638_jpg.rf.8412bf6fa4b148ca9ed405c5322ecfe9.jpg",
+      "class": "Hypersensitivity",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-004086",
+      "rel": "test/Hypersensitivity/B9781416056638000070_f007-033-9781416056638_jpg.rf.19592f8c79528d8a7cb42795eea3c6fd.jpg",
+      "class": "Hypersensitivity",
+      "role": "FINAL_HOLDOUT_B"
+     }
+    ]
+   },
+   {
+    "sha256": "aa3934ff03305f76ebd18288ad2ee666219ff6ef1ea11e2a90873c62882b9146",
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-001544",
+      "rel": "train/Hypersensitivity/B9781416056638000070_f007-036-9781416056638_jpg.rf.a04787d1bbc7626a63c5a854d7336f78.jpg",
+      "class": "Hypersensitivity",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003463",
+      "rel": "valid/Hypersensitivity/B9781416056638000070_f007-036-9781416056638_jpg.rf.d08b41b82082642b9493c3b3c0c35092.jpg",
+      "class": "Hypersensitivity",
+      "role": "VALIDATION"
+     }
+    ]
+   },
+   {
+    "sha256": "985e17c8a010ac585509096c9bdfb1ee8d84f8e411ce3c4da0cc433da36df22b",
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-001559",
+      "rel": "train/Hypersensitivity/B9781416056638000070_f007-042-9781416056638_jpg.rf.1d66184217e452817111e9bd8ab01b7e.jpg",
+      "class": "Hypersensitivity",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003466",
+      "rel": "valid/Hypersensitivity/B9781416056638000070_f007-042-9781416056638_jpg.rf.801ce9d7a0eb5d6a89b42eaee4b00c42.jpg",
+      "class": "Hypersensitivity",
+      "role": "VALIDATION"
+     }
+    ]
+   },
+   {
+    "sha256": "34b377604b748aa46d93878e971d4da1218f2f43165d125560dac9636b7a2231",
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-001564",
+      "rel": "train/Hypersensitivity/B9781416056638000070_f007-043-9781416056638_jpg.rf.ddf9dfcb8257be8bf2fa3c64608ae9ec.jpg",
+      "class": "Hypersensitivity",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003467",
+      "rel": "valid/Hypersensitivity/B9781416056638000070_f007-043-9781416056638_jpg.rf.6792d9da4aeebf6faad3b86f47b7f521.jpg",
+      "class": "Hypersensitivity",
+      "role": "VALIDATION"
+     }
+    ]
+   },
+   {
+    "sha256": "827edb9b00440dc1f4cb81a61cebdfd697127993fd1e23aa21f6a5485e35d714",
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-001567",
+      "rel": "train/Hypersensitivity/B9781416056638000070_f007-046-9781416056638_jpg.rf.664f8301631c324299e273811e080745.jpg",
+      "class": "Hypersensitivity",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003470",
+      "rel": "valid/Hypersensitivity/B9781416056638000070_f007-046-9781416056638_jpg.rf.99ed574e352fd4c6fb398ffb637544b2.jpg",
+      "class": "Hypersensitivity",
+      "role": "VALIDATION"
+     }
+    ]
+   },
+   {
+    "sha256": "5f737a6c7980840345b5222644b1465cb9a1064780eeb9092d1950d79b0e95a5",
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-001589",
+      "rel": "train/Hypersensitivity/Hypersensitivity_1_jpg.rf.1c3c9718bcdd236845b4cb55b31d0dfa.jpg",
+      "class": "Hypersensitivity",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003480",
+      "rel": "valid/Hypersensitivity/Hypersensitivity_1_jpg.rf.a103dec30a80380f4bb68834c8249509.jpg",
+      "class": "Hypersensitivity",
+      "role": "VALIDATION"
+     }
+    ]
+   },
+   {
+    "sha256": "09546220bfbc912377ed1b53b45a8cf9455c8efe5ff29ba655f3a0cef92f073a",
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-001628",
+      "rel": "train/Hypersensitivity/hs2_jpg.rf.22bf9fc778278e58ed1843771a7bbf01.jpg",
+      "class": "Hypersensitivity",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-003490",
+      "rel": "valid/Hypersensitivity/hs2_jpg.rf.9bf7532642c93d406eb5366d8925ad31.jpg",
+      "class": "Hypersensitivity",
+      "role": "VALIDATION"
+     }
+    ]
+   },
+   {
+    "sha256": "16c6bb21a1787d2c143c928e2c094499239ada0d74893a63e84781f94e1a134f",
+    "roles": [
+     "FINAL_HOLDOUT_B",
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "members": [
+     {
+      "image_id": "KARUNA-DS-001635",
+      "rel": "train/Hypersensitivity/hs5_jpg.rf.81715e7b8b56a0178f377a3ce1aef938.jpg",
+      "class": "Hypersensitivity",
+      "role": "TRAIN"
+     },
+     {
+      "image_id": "KARUNA-DS-004098",
+      "rel": "test/Hypersensitivity/hs5_jpg.rf.0fb7d2afbdcdc610abfc65bfa089d818.jpg",
+      "class": "Hypersensitivity",
+      "role": "FINAL_HOLDOUT_B"
+     }
+    ]
+   }
+  ],
+  "all_duplicate_groups": [
+   {
+    "sha256": "f90b8beca0f8ca2e48c1c0a44fb0bbe8ca7fb745f750734e3b638e184d1b96ff",
+    "count": 3,
+    "roles": [
+     "CALIBRATION",
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000809",
+     "KARUNA-DS-000810",
+     "KARUNA-DS-003262"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "ccae494642ec86e46b0ea94cba31bc2015a19d933f2686e0d971da1c60ca7063",
+    "count": 3,
+    "roles": [
+     "FINAL_HOLDOUT_B",
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001588",
+     "KARUNA-DS-001593",
+     "KARUNA-DS-004093"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "04842d9a2482ca1083fad7656bc884a0cbc9172e48a7ba58be71e52e067d5bd2",
+    "count": 3,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001616",
+     "KARUNA-DS-001617",
+     "KARUNA-DS-001620"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "15ec673b693c1b896810325602295cec38636511366dbb31fce21fadd98967d2",
+    "count": 3,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001623",
+     "KARUNA-DS-001624",
+     "KARUNA-DS-001625"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "a3bbdb7e2cf04904e32cbea2f3654f96355ca5c78d0ab6a3e32be4e2cec5fcee",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Dermatitis"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000037",
+     "KARUNA-DS-000038"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "9710e1700e532f7706b4acd4100bbc28f3a13a86f4f05754dec4485bef0b3496",
+    "count": 2,
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Dermatitis"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000058",
+     "KARUNA-DS-003042"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "46da4ab8fa3ff59485e0e115e227c5182f05c5875b46adc5aec5590db87431a5",
+    "count": 2,
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000715",
+     "KARUNA-DS-003232"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "7b6c286abf2a94f62078a1e02e94b68148a671b2ab6c75edc44d519c5ce303b9",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000716",
+     "KARUNA-DS-000719"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "c524b3855f06bd8efde8b286a11f596fec58bdba4d5c9817931fb96d77b36b2b",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000722",
+     "KARUNA-DS-000729"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "69baf6bb8d03c83758de76446920e55263677c11292b4ad5bf585f4e663068b2",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000723",
+     "KARUNA-DS-000728"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "51087711f775524f7c71772535de693c728b33002749e37c522b2403c9ffbb17",
+    "count": 2,
+    "roles": [
+     "FINAL_HOLDOUT_B",
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000731",
+     "KARUNA-DS-003977"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "4eb4207ebc6850c51fcb602460b2c171ae6e171e36ba9b96754a47070a72b390",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000734",
+     "KARUNA-DS-000737"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "0686a69ae12d9a525181d11c6659abed63d585aca0b5687dad2d088b3f760e9c",
+    "count": 2,
+    "roles": [
+     "CALIBRATION",
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000735",
+     "KARUNA-DS-003238"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "ab005633decddfc780195d51c5b8359593710084f571e7dfd4841e546ad8d6e5",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000738",
+     "KARUNA-DS-000741"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "8b1c3ff2fae27f913bb52c0352b8642392c0a2ae5fbf7d429114ac10fa4a097a",
+    "count": 2,
+    "roles": [
+     "CALIBRATION",
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000746",
+     "KARUNA-DS-003241"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "e55e8dd266c99896604429de069f20b389f5083b14c6049ec61078bc435a163d",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000753",
+     "KARUNA-DS-000759"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "4b65d4b464bd838317256d8a7e9cb50ba345bd6e8f6719faa6506447cf9836e8",
+    "count": 2,
+    "roles": [
+     "CALIBRATION",
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000757",
+     "KARUNA-DS-003243"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "25934668420abf6b9ec84e3a19e77d29986de1b0527c4f56a755935631966461",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000760",
+     "KARUNA-DS-000761"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "29e4728f8134dfbb768520861cadc6d8f10ed41475817806d73ea0346cd6c5e7",
+    "count": 2,
+    "roles": [
+     "FINAL_HOLDOUT_B",
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000764",
+     "KARUNA-DS-003983"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "3b6f0c7b0649aeb9538b7f1fce841ef5d49fdd3cc9d067043be3a30f1c8fe129",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000772",
+     "KARUNA-DS-000774"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "77bce438e1d51435ae16450d217d9b01e470965258c2ae0bcdaffddc9e897056",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000781",
+     "KARUNA-DS-000782"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "dd7b2dfa45b4a1b5430e82cd59bf0d619e7de1a12bfc41b10ac93337f0ea087a",
+    "count": 2,
+    "roles": [
+     "CALIBRATION",
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000786",
+     "KARUNA-DS-003258"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "e344a171de68b487cbf3bf789451c32ef80aa142705833fecc5910f5c253d24d",
+    "count": 2,
+    "roles": [
+     "FINAL_HOLDOUT_B",
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000793",
+     "KARUNA-DS-003987"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "534c6f09b0df8eb2f27e62aecb63dbfe4ce1101b5225e51ca91ae20576181288",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000797",
+     "KARUNA-DS-000804"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "b33633ba1b23b805573d8056e1b046905d08c79a8c247456f617d3338eb670b2",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000798",
+     "KARUNA-DS-000803"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "c65c03b2a2db7d8fb0bcb3e5d0e7beefa2c9b1103987af9a4cf6d405dec8a2d0",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000815",
+     "KARUNA-DS-000820"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "56d89fad777361960e481a55fb42f85ebb8e199992ae657e4848618a4f91e43d",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000816",
+     "KARUNA-DS-000818"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "81e337baca4f29b083c9f08526f3930d0bb18f3571e18f1fce22893b2618a340",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000850",
+     "KARUNA-DS-000851"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "d66b3744a14767b46a75ed396605b86cf5b83cf0bf56d1a48a994744c3070ef9",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000854",
+     "KARUNA-DS-000855"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "5da40c7549a37b41a8f83edcb9e23094de4712b12595bebee809463826cf793f",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000856",
+     "KARUNA-DS-000858"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "6004a023377bcda0814e5655127ca7204fa2479e2bd9e70901395149226d50d7",
+    "count": 2,
+    "roles": [
+     "CALIBRATION",
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000866",
+     "KARUNA-DS-003282"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "78a53aca7bb481a8301bce181cb6596c18f417457bd80f0186f32f3a5e3b99f5",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000870",
+     "KARUNA-DS-000871"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "e40be976d078e3c5702af44970e2a20a494e7ef301923b599c1fd0b4703fdc56",
+    "count": 2,
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000875",
+     "KARUNA-DS-003285"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "f525e9106f71bcc49b12ffc69c769647c0051bd0ba6893bc2dad0bac9fdb30de",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000881",
+     "KARUNA-DS-000882"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "9068a781867cac17447ff7f0f998d949df13bc2cdd2e7e220f22b6b4f5f6046c",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000883",
+     "KARUNA-DS-000884"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "f55667dc5ad1c08ca0ea2dda68daacd7174bbe1bb431c036f8e65a7875936cc6",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000886",
+     "KARUNA-DS-000887"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "485554899a93d83210b6b730078953c60167ced96bc7745dc6c70e0bec819ea0",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000889",
+     "KARUNA-DS-000890"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "56bda3056d116c6309261f09d7f430d6e3d0fc39135bfa47c550e4925f99e79a",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000891",
+     "KARUNA-DS-000892"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "b65246b865fbc79293925a940bcdbf34f7622dbf450480b32d65d5c37cd2453b",
+    "count": 2,
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000898",
+     "KARUNA-DS-003290"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "0ff5a53c5d0ba1b3a1d51fb31fdac4ddf3869383ae34598ae00e883a5c50833e",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000900",
+     "KARUNA-DS-000902"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "9671c1cab8f96d8858373a959af736877174163a9c491c8af90e63121c8049e0",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000904",
+     "KARUNA-DS-000905"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "6628769c6af7e6d2f4d8dcd8e642cde10f120c8798d05704dfbfd8eee26eecf9",
+    "count": 2,
+    "roles": [
+     "CALIBRATION",
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000911",
+     "KARUNA-DS-003291"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "1ee87d9536e594d5919011b35f989cf18302d3df1b164c6c1edc7b6be240afca",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-000914",
+     "KARUNA-DS-000915"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "625667462b6a05b0216266bc2f47f93484d7800e7c14a39a878c7b965f1348d6",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001475",
+     "KARUNA-DS-001476"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "cff7f5797370910e7a68ba4c2870e40f58afb2877747b3eb6de7bbb9291ce414",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001481",
+     "KARUNA-DS-001482"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "13cd0128082143b0ac0e0392b4e1a61c213be44c8301146439543809bc47ca46",
+    "count": 2,
+    "roles": [
+     "CALIBRATION",
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001485",
+     "KARUNA-DS-003449"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "2aaef51cdd697ab4c0ceed5980d2aaf05055e018bc866b28afd9912ec4c4ba97",
+    "count": 2,
+    "roles": [
+     "FINAL_HOLDOUT_B",
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001487",
+     "KARUNA-DS-004081"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "01bda451dfb52c9e9e6b02a919090ead63728700d12d9c807edf5f4a3f62779e",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001493",
+     "KARUNA-DS-001496"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "eeb20b84ff4693e65aadc2d9b7fc0168737fbf7c588463d941b62f1eaa2b2960",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001497",
+     "KARUNA-DS-001498"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "0f9890a8c6b7b7a8f98f8f370d2cfd0c23941a3b9b32f1373b5bcda45c7a297d",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001500",
+     "KARUNA-DS-001501"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "a890ea50830e404358f68e2623409010d07bf5fe4d3d2d68db3512912a8399f6",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001509",
+     "KARUNA-DS-001510"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "150c75c6a4449cedfe2afb05b39efbd87fb8ce0ddfef11e7b88b8906d9517457",
+    "count": 2,
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001511",
+     "KARUNA-DS-003455"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "2b464aa5d98558cec858234f5bc0e876e7965f699b3a1cfa9b1505e4a41e0358",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001517",
+     "KARUNA-DS-001518"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "a1ac1a27fa954c6724d6fee2ef0e12e1bc9690fed6d5c10ad642372a0221b696",
+    "count": 2,
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001521",
+     "KARUNA-DS-003458"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "999173ca6d51aaf9fd5d3b5446d6bfb12cb2465dd5e79de9c38c28fe248895f5",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001532",
+     "KARUNA-DS-001533"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "2103758f5469c0891d3acbe69c0592489bdb1695d1a3ee887ad433e0eb68d912",
+    "count": 2,
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001537",
+     "KARUNA-DS-003462"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "0b3814f3af2ed5f938af8e5597bea82e29aded057a8533222781d3c90da22c91",
+    "count": 2,
+    "roles": [
+     "FINAL_HOLDOUT_B",
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001538",
+     "KARUNA-DS-004086"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "ed2337de19af3c09ad057f6a0958c26024bc3ade0bf1af4cf296a990560501ac",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001541",
+     "KARUNA-DS-001542"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "aa3934ff03305f76ebd18288ad2ee666219ff6ef1ea11e2a90873c62882b9146",
+    "count": 2,
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001544",
+     "KARUNA-DS-003463"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "720eff430ac6c63adf5cd94913d4cdcbe415527cabada81d5bd149e71963f290",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001545",
+     "KARUNA-DS-001546"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "9ff0fdf8db7c6cd9667dc450f4d2c5d543a3cc29fe4e4b1de53ecea36771a430",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001547",
+     "KARUNA-DS-001548"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "8b81eb51cf4a5b6efc7c57424918f9952ab7e698fda02729c13e617f3f5942ee",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001556",
+     "KARUNA-DS-001557"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "985e17c8a010ac585509096c9bdfb1ee8d84f8e411ce3c4da0cc433da36df22b",
+    "count": 2,
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001559",
+     "KARUNA-DS-003466"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "34b377604b748aa46d93878e971d4da1218f2f43165d125560dac9636b7a2231",
+    "count": 2,
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001564",
+     "KARUNA-DS-003467"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "827edb9b00440dc1f4cb81a61cebdfd697127993fd1e23aa21f6a5485e35d714",
+    "count": 2,
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001567",
+     "KARUNA-DS-003470"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "5f737a6c7980840345b5222644b1465cb9a1064780eeb9092d1950d79b0e95a5",
+    "count": 2,
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001589",
+     "KARUNA-DS-003480"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "cc2fce21699d7a51c5b795daaffb351ff10436ca51c8084883c64918a25635d2",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001595",
+     "KARUNA-DS-001603"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "6ddda5814b1447e8d2fe9874d4aa03a4496f953b9f9d29d85805acaa1bcad383",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001600",
+     "KARUNA-DS-001602"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "e80a719866627187e6e34ca37e3f2a63d1f39ebdd4ecb0d9c8ffca46092e3dd4",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001601",
+     "KARUNA-DS-001605"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "09546220bfbc912377ed1b53b45a8cf9455c8efe5ff29ba655f3a0cef92f073a",
+    "count": 2,
+    "roles": [
+     "TRAIN",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001628",
+     "KARUNA-DS-003490"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "0b2cfaa92ff45c435f4f7c4e5b4d26f9b6d2b71994a4531f50d92c39fc9423e7",
+    "count": 2,
+    "roles": [
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001632",
+     "KARUNA-DS-001633"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "16c6bb21a1787d2c143c928e2c094499239ada0d74893a63e84781f94e1a134f",
+    "count": 2,
+    "roles": [
+     "FINAL_HOLDOUT_B",
+     "TRAIN"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-001635",
+     "KARUNA-DS-004098"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "b9bda9b34e0a5c9371a904465faf164c3ac25cee2e2ad625efad8e0beb382de8",
+    "count": 2,
+    "roles": [
+     "CALIBRATION",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-003248",
+     "KARUNA-DS-003249"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "7818f93bf02acb12bc68b1d928c0c322930085bfb3661c4511f9ab5ac244bf2f",
+    "count": 2,
+    "roles": [
+     "CALIBRATION",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-003286",
+     "KARUNA-DS-003287"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "837f9264b0fac7d6a9b509c674623fcbb5dc1a51c8e7cf1671dc032978124da4",
+    "count": 2,
+    "roles": [
+     "FINAL_HOLDOUT_B",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Fungal_infections"
+    ],
+    "image_ids": [
+     "KARUNA-DS-003293",
+     "KARUNA-DS-004002"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "cff94e59a01e506f1d9c7c09d076d26645c2bb1c64b2df317bf2c2e9ec01d0ce",
+    "count": 2,
+    "roles": [
+     "CALIBRATION"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-003456",
+     "KARUNA-DS-003457"
+    ],
+    "cross_role": false
+   },
+   {
+    "sha256": "7e3c4b3d2c01377ab94a267dd731a8cf93b6c22c151ff321cbdaf1aaf07b77f8",
+    "count": 2,
+    "roles": [
+     "CALIBRATION",
+     "VALIDATION"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-003472",
+     "KARUNA-DS-003473"
+    ],
+    "cross_role": true
+   },
+   {
+    "sha256": "78fe0eed7edc56d7d579bab4a8b145f4467d6f5ed147b799ec583c0f67099e88",
+    "count": 2,
+    "roles": [
+     "CALIBRATION",
+     "FINAL_HOLDOUT_B"
+    ],
+    "classes": [
+     "Hypersensitivity"
+    ],
+    "image_ids": [
+     "KARUNA-DS-003485",
+     "KARUNA-DS-004095"
+    ],
+    "cross_role": true
+   }
+  ]
+ },
+ "failures": [],
+ "evidence": [
+  "karuna_phase2/datasets/manifest_seed.json (read-only)",
+  "Independent full-file SHA-256 re-hash of all 4315 files under karuna_phase2/datasets/raw/extracted/ (read-only)",
+  "agent_results/_tmp_agent001_dedup.py (hashing/grouping script), _tmp_agent001_result.json (raw intermediate)"
+ ],
+ "confidence": 1.0,
+ "limitations": [
+  "Exact byte-duplicate detection only; near-duplicates (re-encoded, resized, augmented variants with different bytes) are NOT covered here and require perceptual hashing (other agents).",
+  "FINAL_HOLDOUT_A (33 legacy phase-1 images) not included in manifest_seed.json; overlap of holdout-A with the 4315 dataset images not assessed by this agent.",
+  "Leakage counts are content-level (byte-identical); role assignment per manifest_seed.json was taken as ground truth."
+ ]
+}

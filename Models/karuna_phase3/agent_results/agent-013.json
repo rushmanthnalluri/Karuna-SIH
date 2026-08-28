@@ -1,0 +1,46 @@
+{
+  "agent_id": "agent-013",
+  "objective": "Build datasets/commons_fetch.py: a rate-limited, provenance-recording Wikimedia Commons downloader for the Phase-3 OOD-negative corpus (category listing -> extmetadata license/artist -> Special:FilePath width=640 download -> PIL verification -> RGB JPEG + JSONL provenance).",
+  "inputs": [
+    "Wikimedia Commons API (action=query, list=categorymembers, cmtype=file, maxlag=5, format=json)",
+    "Commons imageinfo extmetadata (LicenseShortName, Artist)",
+    "https://commons.wikimedia.org/wiki/Special:FilePath/<title>?width=640",
+    "Category:Domestic cats (demo)"
+  ],
+  "changes": [
+    "Created datasets/commons_fetch.py with CommonsFetcher class: paged categorymembers listing, per-file imageinfo/extmetadata provenance, thumbnail download, PIL decodability + RGB conversion + >=20KB decoded-pixel check, JSONL provenance append, resume-aware file numbering, exact-phash within-category dedup (imagehash, optional), and __main__ demo (default: 3 files from Category:Domestic cats; CLI: commons_fetch.py \"Category:X\" N).",
+    "Politeness: custom User-Agent 'KarunaMLResearch/1.0 educational (contact: ...)', >=1s between requests per endpoint (API vs FilePath tracked separately), 3 retries with exponential backoff (2/4/8s), honors server Retry-After header on HTTP 429, maxlag=5 on API calls, fully sequential (no parallelism).",
+    "Fixed slugify to strip file extension from saved filenames.",
+    "Ran demo: saved 3 verified RGB JPEGs to datasets/ood_negatives/Domestic_cats/ with datasets/ood_negatives/Domestic_cats_provenance.jsonl; manually replaced one near-duplicate pick (cropped vs uncropped variants of the same Commons photo) with a distinct image."
+  ],
+  "artifacts": [
+    "datasets/commons_fetch.py",
+    "datasets/ood_negatives/Domestic_cats/001_20220523-FPAC-PJK-0283_TONED_cropped_2026.jpg",
+    "datasets/ood_negatives/Domestic_cats/003_A_domestic_kitten.jpg",
+    "datasets/ood_negatives/Domestic_cats/004_A_trip_to_Bar_U_Ranch_Alberta_Canada_I_have_been_past_here_m.jpg",
+    "datasets/ood_negatives/Domestic_cats_provenance.jsonl",
+    "agent_results/agent-013.json"
+  ],
+  "metrics": {
+    "demo_files_saved": 3,
+    "provenance_records": 3,
+    "licenses": ["Public domain", "CC BY-SA 4.0", "CC BY 2.0"],
+    "all_sha256_verified": true,
+    "all_rgb_pil_decodable": true,
+    "http_429_encountered": true,
+    "retry_after_header_honored": true
+  },
+  "seed": 42,
+  "dataset_version": "ood_negatives.demo.v1",
+  "model_version": "n/a",
+  "evaluation_version": "n/a",
+  "risks": [
+    "Commons API aggressively rate-limits per-IP (observed HTTP 429 with Retry-After: 22 even at <=1 req/s when the IP is warm); acquisition agents should keep 1 req/s, honor Retry-After, and expect back-off pauses on large fetches.",
+    "Within-batch dedup is exact-phash only; cropped/rescaled near-duplicates of the same source photo (observed in Category:Domestic cats listing order) are NOT caught -- agent-024's contamination_check.py must enforce near-dup rejection.",
+    "Special:FilePath may return larger-than-640px thumbnails (observed 960px); sizes vary per file.",
+    "Category listing order includes curated/featured variants first, so small fetches can cluster on a single subject; acquisition agents should fetch from diverse categories."
+  ],
+  "conclusion": "commons_fetch.py is complete and verified end-to-end: the __main__ demo downloaded 3 licensed, PIL-verified RGB JPEGs from Category:Domestic cats with complete JSONL provenance (id, source_url, title, license, artist, download_utc, sha256, bytes, width, height, category), all hashes re-verified after write. No sealed holdouts touched; no ID-domain (dog skin disease) content downloaded; no phase-2 files modified.",
+  "status": "completed",
+  "timestamp": "2026-08-25T17:15:29Z"
+}

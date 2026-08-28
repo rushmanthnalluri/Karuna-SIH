@@ -1,0 +1,123 @@
+{
+  "agent_id": "agent-018",
+  "task": "HOLDOUT_B label sanity: visual inspection of a class-stratified seed-42 random sample of 40 FINAL_HOLDOUT_B images (test/, N=433); flag questionable labels without modifying anything",
+  "status": "completed",
+  "timestamp": "2026-08-25T07:17:50Z",
+  "samples_evaluated": 40,
+  "findings": [
+    "Sampling: deterministic seed 42 (random.Random(42)), stratified proportional allocation across the 433 FINAL_HOLDOUT_B images: Dermatitis 6/66, Fungal_infections 5/54, Healthy 6/69, Hypersensitivity 3/29, demodicosis 9/100, ringworm 11/115.",
+    "Overall label quality in the sample is good: 30/40 (75%) images show content fully consistent with their class label; no confirmed mislabel found.",
+    "1 image (KARUNA-DS-003992, Fungal_infections) is visually uninterpretable (near-uniform dark blue/black frame, no discernible dog or lesion) - its label cannot be verified and it should be excluded or replaced in any evaluation.",
+    "1 image (KARUNA-DS-003954, Fungal_infections) shows a puppy with generalized truncal alopecia and pink skin, visually more suggestive of generalized demodicosis than a fungal infection - possible mislabel, needs expert re-review.",
+    "2 demodicosis images (KARUNA-DS-004190, KARUNA-DS-004192) carry source filenames 'scabies_117/118'; scabies (Sarcoptes) is a different etiology from demodicosis (Demodex) - taxonomy conflation risk worth confirming at dataset level.",
+    "KARUNA-DS-003918 (Dermatitis) contains embedded text overlay 'Dixie came in with moist dermatitis...(aka hotspots)' - label is corroborated, but the text leaks the label into pixels (leakage risk for any model trained/evaluated on it).",
+    "3 Healthy images (KARUNA-DS-004006, KARUNA-DS-004014, KARUNA-DS-004032) are not contradicted but are quality-degraded (heavy blur/overexposure or dense speckle noise), making skin health formally unverifiable.",
+    "KARUNA-DS-004072 (Hypersensitivity) puppy facial/muzzle crusting is ambiguous (differential: juvenile cellulitis, demodicosis) - hypersensitivity plausible but uncertain.",
+    "All 11 sampled ringworm images were consistent (classic annular/erythematous lesions); all Dermatitis and demodicosis lesion images were visually consistent with their labels."
+  ],
+  "metrics": {
+    "holdout_b_total": 433,
+    "sample_size": 40,
+    "sampling_seed": 42,
+    "stratified_allocation": {"Dermatitis": 6, "Fungal_infections": 5, "Healthy": 6, "Hypersensitivity": 3, "demodicosis": 9, "ringworm": 11},
+    "labels_consistent": 30,
+    "labels_flagged": 10,
+    "flags_uninterpretable_image": 1,
+    "flags_possible_mislabel": 1,
+    "flags_taxonomy_conflation": 2,
+    "flags_unverifiable_quality": 4,
+    "flags_label_leakage_text_overlay": 1,
+    "flags_ambiguous_presentation": 1,
+    "estimated_max_label_error_rate_sample": 0.05
+  },
+  "failures": [],
+  "evidence": [
+    {
+      "image_id": "KARUNA-DS-003992",
+      "rel": "test/Fungal_infections/pic33_jpg.rf.76b2c815648b1680ee71a9ccb0125f85.jpg",
+      "current_label": "Fungal_infections",
+      "recommended_action": "exclude_or_replace_image",
+      "reason": "Frame is near-uniform dark blue/black; no dog, skin, or lesion discernible. Label cannot be verified or refuted; unusable as a final-test item.",
+      "confidence": 0.9
+    },
+    {
+      "image_id": "KARUNA-DS-003954",
+      "rel": "test/Fungal_infections/1670_jpg.rf.e89395960abf7ab97270a0435c27f967.jpg",
+      "current_label": "Fungal_infections",
+      "recommended_action": "expert_relabel_review",
+      "reason": "Puppy with generalized truncal alopecia and pinkish skin; appearance more consistent with generalized demodicosis (or other parasitic mange) than a fungal infection; no annular lesions, scaling foci or crust typical of dermatophytosis visible.",
+      "confidence": 0.4
+    },
+    {
+      "image_id": "KARUNA-DS-004190",
+      "rel": "test/demodicosis/scabies_117_png_jpg.rf.e5687cf11e1c7324fa7fb6b242428497.jpg",
+      "current_label": "demodicosis",
+      "recommended_action": "confirm_class_taxonomy",
+      "reason": "Source filename says 'scabies' (Sarcoptes scabiei), a different mite/etiology than Demodex. Lesions (crusting, alopecia, hyperpigmentation) fit mange generally; if dataset intentionally conflates manges this should be documented, otherwise relabel.",
+      "confidence": 0.5
+    },
+    {
+      "image_id": "KARUNA-DS-004192",
+      "rel": "test/demodicosis/scabies_118_png_jpg.rf.3cb85ebdd9648ffe76ee87600445a5c4.jpg",
+      "current_label": "demodicosis",
+      "recommended_action": "confirm_class_taxonomy",
+      "reason": "Same as scabies_117: filename indicates scabies, not demodicosis; visually mange-consistent but etiology conflicts with class name.",
+      "confidence": 0.5
+    },
+    {
+      "image_id": "KARUNA-DS-004129",
+      "rel": "test/demodicosis/2024-05-13-134130_3_jpg.rf.a9626f14a97791c0b73b1baa97eeb972.jpg",
+      "current_label": "demodicosis",
+      "recommended_action": "expert_review_low_priority",
+      "reason": "Paw close-up with essentially normal-looking skin/coat and at most very mild discoloration; no clear alopecia, crusting or comedones visible - label unverifiable from image content.",
+      "confidence": 0.35
+    },
+    {
+      "image_id": "KARUNA-DS-003918",
+      "rel": "test/Dermatitis/May-is-allergy-awareness-month-here-at-The-Shot-Spot_00016_jpg.rf.ab33519bec2147795d67705246a70d39.jpg",
+      "current_label": "Dermatitis",
+      "recommended_action": "keep_label_mask_or_crop_text",
+      "reason": "Label corroborated by lesion (moist dermatitis/hotspot), but burned-in text overlay literally states the diagnosis ('moist dermatitis...(aka hotspots)') - label leakage into pixels if used for training or evaluation.",
+      "confidence": 0.8
+    },
+    {
+      "image_id": "KARUNA-DS-004006",
+      "rel": "test/Healthy/HEALTHY_011_jpg.rf.5c585c02d91d034ec1a7ff50cb5a15b5.jpg",
+      "current_label": "Healthy",
+      "recommended_action": "replace_or_accept_quality_flag",
+      "reason": "Extremely blurry, overexposed fur close-up; no lesion visible and nothing contradicts Healthy, but skin health cannot actually be verified at this quality.",
+      "confidence": 0.5
+    },
+    {
+      "image_id": "KARUNA-DS-004014",
+      "rel": "test/Healthy/HEALTHY_032_jpg.rf.d3c1a8d9dc983a8a23f3ea7d87b67d40.jpg",
+      "current_label": "Healthy",
+      "recommended_action": "replace_or_accept_quality_flag",
+      "reason": "Heavily blurred full-body shot; dog appears normal but fine skin detail is destroyed, so Healthy is unverifiable.",
+      "confidence": 0.45
+    },
+    {
+      "image_id": "KARUNA-DS-004032",
+      "rel": "test/Healthy/dogs_020_jpg.rf.00066c546bd8cb0262c715147b061dc5.jpg",
+      "current_label": "Healthy",
+      "recommended_action": "replace_or_accept_quality_flag",
+      "reason": "Dense speckle/'snow' noise overlaid across the entire frame; puppy appears healthy and label is plausible, but the corruption impedes verification and could shift model behavior.",
+      "confidence": 0.5
+    },
+    {
+      "image_id": "KARUNA-DS-004072",
+      "rel": "test/Hypersensitivity/1048_jpg.rf.099da1b7bc36b9279e0e6679f0931be2.jpg",
+      "current_label": "Hypersensitivity",
+      "recommended_action": "expert_review_low_priority",
+      "reason": "Puppy with muzzle crusting and a periocular lesion; differential includes juvenile cellulitis or early demodicosis as well as hypersensitivity - class assignment plausible but not visually confirmable.",
+      "confidence": 0.3
+    }
+  ],
+  "confidence": 0.75,
+  "limitations": [
+    "I am an AI vision inspector, not a veterinarian; flags are visual-plausibility assessments, not diagnoses - final adjudication needs a veterinary dermatology expert.",
+    "Sample is 40/433 (9.2%); findings estimate sample-level, not population-level, error rates.",
+    "Class definitions overlap visually (fungal vs demodicosis vs dermatitis end-stages); borderline calls are flagged at low confidence rather than asserted as errors.",
+    "Augmentation artifacts (rotation/black borders from roboflow 'rf' preprocessing) were ignored when judging labels."
+  ]
+}

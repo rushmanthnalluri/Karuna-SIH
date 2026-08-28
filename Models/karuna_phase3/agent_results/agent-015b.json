@@ -1,0 +1,48 @@
+{
+  "agent_id": "agent-015b",
+  "objective": "Top up datasets/ood_negatives/livestock/ to ~90 images (cattle, horses, goats, sheep, pigs incl. mastitis-adjacent dairy framing) from Wikimedia Commons with sha256-dedupe and JSONL provenance.",
+  "inputs": [
+    "karuna_phase3/datasets/ood_negatives/livestock/images/ (40 pre-existing images: 24 cattle, 15 goats, 1 horse)",
+    "karuna_phase3/datasets/ood_negatives/livestock/provenance.jsonl",
+    "karuna_phase3/datasets/ood_negatives/livestock/commons_fetch_livestock.py (agent-015 recipe/schema)"
+  ],
+  "changes": [
+    "Assignment premise (7 images) was stale: corpus already held 40 verified images from agent-015 resumes.",
+    "Wrote commons_fetch_livestock_015b.py (same recipe as agent-015: UA header, AIMD >=1 req/sec honoring Retry-After, batched imageinfo, 960px thumbs, PIL-verify, >=20KB decoded, RGB jpg q90, sha256-dedupe vs existing provenance, ID-domain title blocklist, seed 42).",
+    "Downloaded 54 new images: +4 cattle (incl. Category:Dairy cattle for udder/mastitis-adjacent hard negatives), +14 horses, +5 goats, +16 sheep, +15 pigs.",
+    "Fixed pig source: Category:Domestic pigs has 0 direct file members; switched to Category:Pigs + Category:Sus scrofa domesticus after API check.",
+    "Appended 54 records to provenance.jsonl (identical schema); verified 94 files <-> 94 records 1:1, all sha256 unique, all PIL RGB-decodable, zero dups vs pre-existing 40."
+  ],
+  "artifacts": [
+    "karuna_phase3/datasets/ood_negatives/livestock/images/ (94 jpg total)",
+    "karuna_phase3/datasets/ood_negatives/livestock/provenance.jsonl (94 records)",
+    "karuna_phase3/datasets/ood_negatives/livestock/commons_fetch_livestock_015b.py",
+    "karuna_phase3/datasets/ood_negatives/livestock/fetch_summary_015b.json",
+    "karuna_phase3/datasets/ood_negatives/livestock/fetch_015b.log",
+    "karuna_phase3/agent_results/agent-015b.json"
+  ],
+  "metrics": {
+    "n_images_before": 40,
+    "n_images_after": 94,
+    "n_downloaded": 54,
+    "per_species": {"cattle": 28, "horse": 15, "goat": 20, "sheep": 16, "pig": 15},
+    "n_sha256_dup": 0,
+    "n_undecodable": 0,
+    "skipped_license": 2,
+    "skipped_title_blocklist": 13,
+    "http_429_errors": 6,
+    "provenance_file_match": "94/94"
+  },
+  "seed": 42,
+  "dataset_version": "ood_negatives_v1",
+  "model_version": "n/a",
+  "evaluation_version": "n/a",
+  "risks": [
+    "Heavy Commons 429 throttling (shared swarm IP) caused multi-hour fetch with AIMD backoff; all quotas still met.",
+    "No dog-skin-disease close-up content included by design (ID-domain guard); titles hinting at disease/vet/slaughter were blocklist-skipped.",
+    "Leftover pool_cache_horse.json from agent-015 left untouched (not mine to delete)."
+  ],
+  "conclusion": "Livestock OOD-negative corpus brought from 40 to 94 verified, deduplicated, license-tracked images across all five species, satisfying the ~90 target with visual variety (full body, faces, dairy/udder framing).",
+  "status": "completed",
+  "timestamp": "2026-08-26T04:44:08Z"
+}

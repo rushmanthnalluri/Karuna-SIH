@@ -1,0 +1,60 @@
+{
+  "agent_id": "agent-025",
+  "objective": "Build TRAIN_CURATED_v3: apply Healthy-class curation per curation_pipeline.md using healthy_audit_part{1,2,3}.json (349 images, harmonized labels), quarantine Dermatitis text-overlay/watermark images (agent-009 evidence + label_audit spot-check), emit versioned manifest with per-file sha256; train_clean untouched.",
+  "inputs": [
+    "karuna_phase2/datasets/train_clean/<6 classes>/ (READ-ONLY, 2584 imgs; Dermatitis 479, Fungal_infections 284, Healthy 349, Hypersensitivity 168, demodicosis 568, ringworm 736)",
+    "karuna_phase3/curation/curation_pipeline.md (decision rules R1-R7)",
+    "karuna_phase3/curation/healthy_audit_part1.json (agent-004, idx 1-117), part2.json (agent-005, 118-233), part3.json (agent-006, 234-349)",
+    "karuna_phase3/agent_results/agent-009.json + karuna_phase3/embedding/agent009/agent009_neighbors.json (Dermatitis text-overlay evidence)",
+    "karuna_phase2/datasets/label_audit.json (Dermatitis TRAIN flags)",
+    "karuna_phase2/datasets/train_clean_files.json (image_id->path + frozen sha256)"
+  ],
+  "changes": [
+    "No changes to karuna_phase2 (train_clean verified byte-identical: all 2584 sha256 re-hashed against train_clean_files.json, 0 mismatches). No training. No sealed-holdout or EVAL_NEG access.",
+    "Label harmonization across the 3 audits (documented in manifest.label_harmonization_map): full_body/animal_full_body->full_body; non_skin_framing/animal_closeup(head-face)/animal_vet_exam/skin_closeup_screen->non_skin_framing; skin_closeup/fur_texture->skin_closeup; animal_vet_exam+possible_lesion flag->mislabeled_suspect; screen_photo_blank->unusable. DEVIATION from assignment example: animal_closeup mapped to non_skin_framing, not skin_closeup, because part3 defines it as 'animal head/face fills frame' (= part1/2 face-portrait non_skin_framing); keeping head portraits as Healthy would defeat the curation purpose.",
+    "Healthy decisions: skin_closeup->keep (49, unflagged); ambiguous->keep flagged_ambiguous (16); mislabeled_suspect->keep in place, pending_vet_review (1: vet-skin-issues...jpg, possible lesion, label unchanged pending vet adjudication); full_body+non_skin_framing->moved to datasets/curated_out_healthy/ (257, Unsupported-pool candidates, ood_relevance=attractor_risk); unusable->datasets/quarantine_v3/Healthy/ (26 screen_photo_blank). 'Move' = copy + exclusion; nothing deleted.",
+    "Dermatitis: spot-checked 45 candidates (28 top-flagged Dermatitis TRAIN from label_audit.json present in train_clean + 17 agent-009 evidence neighbors) via 2 contact sheets + 8 full-res re-checks; quarantined 18 clear text/banner/watermark cases to datasets/quarantine_v3/Dermatitis/ (6 Kinemaster watermark, 6 yellow 'fleas and manges' caption, 3 Shot-Spot logo + 'Dixie' caption, 3 'Every time we thought...' caption). Borderline-but-clean frames (Chance series, hotspot-*, OIP-*, non-text Shot-Spot frames) KEPT.",
+    "Built datasets/train_curated_v3/<6 classes>/ (copies): Dermatitis 461, Fungal_infections 284, Healthy 66, Hypersensitivity 168, demodicosis 568, ringworm 736 = 2283 images.",
+    "Wrote datasets/train_curated_v3_manifest.json (dataset_id TRAIN_CURATED_v3, base TRAIN_CLEAN_v2, class distribution, kept/moved/quarantined counts, label map, 2584 per-file sha256 records, 367-row curation_log with filename/decision/reason/review_status, base + output aggregate sha256)."
+  ],
+  "artifacts": [
+    "karuna_phase3/datasets/train_curated_v3/<6 classes>/ (2283 files)",
+    "karuna_phase3/datasets/curated_out_healthy/ (257 files)",
+    "karuna_phase3/datasets/quarantine_v3/Healthy/ (26 files), karuna_phase3/datasets/quarantine_v3/Dermatitis/ (18 files)",
+    "karuna_phase3/datasets/train_curated_v3_manifest.json",
+    "karuna_phase3/curation/agent025_build_train_curated_v3.py (deterministic builder, seed 42)",
+    "karuna_phase3/curation/agent025_sheets/derm_sheet_{0,1}.png + agent025_derm_spotcheck_list.json (spot-check evidence)",
+    "karuna_phase3/agent_results/agent-025.json"
+  ],
+  "metrics": {
+    "train_curated_v3_total": 2283,
+    "class_distribution": {"Dermatitis": 461, "Fungal_infections": 284, "Healthy": 66, "Hypersensitivity": 168, "demodicosis": 568, "ringworm": 736},
+    "healthy_source": 349,
+    "healthy_kept_unflagged": 49,
+    "healthy_kept_flagged_ambiguous": 16,
+    "healthy_kept_pending_vet_review": 1,
+    "healthy_moved_curated_out": 257,
+    "healthy_quarantined": 26,
+    "dermatitis_quarantined_text_overlay": 18,
+    "dermatitis_spot_checked": 45,
+    "quarantine_v3_total": 44,
+    "files_accounted_total": 2584,
+    "train_clean_hash_mismatches": 0,
+    "manifest_aggregate_sha256": "9eb1f429d3ee63ebd5769ae0b91b99015803f7256e96b930c4b01667e2d7c539",
+    "base_aggregate_sha256": "bb450dfa93354a96a74895d93242d52548d44bb8ba6bb24bf70e8acbb34a8b02"
+  },
+  "seed": 42,
+  "dataset_version": "TRAIN_CURATED_v3 (base TRAIN_CLEAN_v2)",
+  "model_version": "n/a",
+  "evaluation_version": "n/a",
+  "risks": [
+    "Label-harmonization deviation: animal_closeup->non_skin_framing (10 images) instead of the assignment's example skin_closeup; documented in manifest. If the orchestrator prefers the example mapping, 10 head-portrait images would be kept as Healthy instead of moved out.",
+    "Healthy kept set is small (66) and heavily near-duplicated (rf.* augmentation variants, ~50+ unique scenes per audits); class balance vs other classes (284-736) is now extreme - trainers must use class weights/resampling.",
+    "1 mislabeled_suspect (vet-skin-issues...jpg, possible lesion) remains in curated Healthy pending vet adjudication per R3; downstream may exclude it if adjudication lags.",
+    "Dermatitis text-overlay quarantine covers only clear cases in the 45-image spot-check (audit-flagged + agent-009 evidence); other unflagged video-frame series frames may carry faint/small watermarks not caught.",
+    "curated_out_healthy (257) contains near-duplicate augmentation variants; Unsupported-pool builders should dedupe before use."
+  ],
+  "conclusion": "TRAIN_CURATED_v3 built and verified: Healthy reduced 349->66 skin-closeup-only positives (49 clean + 16 ambiguous-flagged + 1 pending vet review), 257 attractor-source images moved to curated_out_healthy as Unsupported-pool candidates, 26 blank screen-photos + 18 Dermatitis text/watermark images quarantined (excluded, not deleted). All 2584 source files accounted for across pools; train_clean byte-identical (sha256-verified); manifest with per-file and aggregate sha256 emitted. No training performed.",
+  "status": "completed",
+  "timestamp": "2026-08-26T06:18:50Z"
+}

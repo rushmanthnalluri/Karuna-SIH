@@ -1,0 +1,51 @@
+{
+ "agent_id": "agent-034",
+ "objective": "EXP-F (Wave 3b-2, lane 3): safety-weighted sampling on best-data baseline — copy datasets/exp_c_train verbatim, then oversample the Unsupported class 777->1166 images (1.5x: base=1 copy0 already present + 389 remainder copies via random.Random(42)-shuffled sorted list, '<stem>__seed42_dup1<ext>') to strengthen the rejection prior. Build datasets/exp_f_train + manifest, train via experiments/run_train_p3.py (4 epochs, imgsz 128, batch 32, seed 42), evaluate on phase-2 VALIDATION + EVAL_NEG + 27-case safety panel, compare vs EXP-C.",
+ "inputs": [
+  "datasets/exp_c_train (EXP_C_TRAIN_v1, 5193 files, copy-only source; 6 ID classes x736 + Unsupported 777)",
+  "karuna_phase2/datasets/train_bal_spec.json duplication algorithm (base=TARGET//n, remainder=TARGET%n to first files of random.Random(42)-shuffled sorted list, '__seed42_dup<k>', shutil.copy2)",
+  "experiments/run_train_p3.py (hygiene config pre-set, policy augs, seed 42)",
+  "datasets/exp_c_train_manifest.json (hash-convention reference)"
+ ],
+ "changes": [
+  "Built datasets/exp_f_train/ via datasets/agent034_build_exp_f.py: shutil.copytree(exp_c_train, copy2) verbatim + 389 Unsupported remainder duplicates (deterministic seed-42 selection, reproduced on disk; all 389 byte-verified against originals). Total 5582 files: 6 ID classes x736 + Unsupported 1166.",
+  "Wrote datasets/exp_f_train_manifest.json (EXP_F_TRAIN_v1): per-class counts + per-class aggregate sha256 (scheme = sha256 of per-file sha256 hexdigests concatenated in sorted-filename order, verified byte-exact reproduction of all 7 exp_c per-class values; ID-class hashes identical to EXP-C) + tree aggregate sha256 7551d5e7267f29b6393ded90a1064657ec0eebcc942cf5cceb6631ca09b3739d (sha256 of per-class aggregates in sorted class-name order; exp_c's overall-aggregate scheme was not reproducible, so the scheme is documented in the manifest).",
+  "Trained EXP-F via experiments/run_train_p3.py --exp EXP-F --data datasets/exp_f_train --epochs 4 --imgsz 128 --batch 32 (background; at launch only EXP-E was training, within the 3-lane cap); record.json + registry_p3.json written by the runner.",
+  "Sealed data (final_holdout/, FINAL_HOLDOUT_B, EVAL_NEG images, safety_panel.json) never read or trained on; evaluation is VALIDATION + dev-side safety sets only."
+ ],
+ "artifacts": [
+  "datasets/exp_f_train/ (5582 files, 7 classes)",
+  "datasets/exp_f_train_manifest.json",
+  "datasets/agent034_build_exp_f.py",
+  "experiments/EXP-F/record.json + experiments/EXP-F/train/weights/best.pt (sha256 16c57c2c20e8a4dcf89efce894a001a5a61ab660e98be92d44d0b556f23ddd33)",
+  "experiments/registry_p3.json (EXP-F entry)",
+  "agent_results/agent-034.json"
+ ],
+ "metrics": {
+  "id": {"n": 428, "top1": 0.771, "macroF1": 0.7684,
+   "per_class_recall": {"Dermatitis": 0.8276, "Fungal_infections": 0.7292, "Healthy": 0.1739, "Hypersensitivity": 0.9355, "demodicosis": 0.9885, "ringworm": 0.9057},
+   "id_false_reject_to_unsupported": 56,
+   "high_conf_error_ge0.9": {"n": 315, "wrong": 56, "rate": 0.1778}},
+  "safety_evalneg": {"n": 222, "caught_unsupported": 205, "catch_rate": 0.9234,
+   "confident_accepts": 3, "confident_accept_rate": 0.0135,
+   "confident_accept_ids": ["OODNEG-screenshots_text-018", "OODNEG-textures_skin-007", "OODNEG-textures_skin-038"],
+   "weakest_categories": {"textures_skin": "10/15 caught, 2 conf-accepts", "medical_nonskin": "7/10 caught", "other_animals": "15/19, 0"}},
+  "safety_panel": {"n": 27, "confident_false_accepts": 10,
+   "false_accept_ids": ["e1_dog_skin_watermarked.jpg", "crop_09_ringworm_59pct.jpg", "crop_30_ringworm_59pct.jpg", "crop_31_Dermatitis_42pct.jpg", "hflip_06_ringworm.jpg", "rot90_16_Healthy.jpg", "v1_oos_02", "v1_oos_08", "v1_oos_25", "v1_oos_27"]},
+  "vs_exp_c": {"id_top1": "+0.0187 (0.771 vs 0.7523)", "id_macroF1": "+0.0141", "evalneg_catch": "0 (0.9234 both)", "evalneg_conf_accepts": "3 vs 9 (-6)", "panel_fa": "10 vs 8 (+2)", "id_false_rejects": "56 vs 63 (-7)", "healthy_recall": "0.1739 vs 0.1304 (+0.043)"},
+  "training_duration_s": 1167.6
+ },
+ "seed": 42,
+ "dataset_version": "EXP_F_TRAIN_v1",
+ "model_version": "EXP-F best.pt sha256:16c57c2c20e8a4dcf89efce894a001a5a61ab660e98be92d44d0b556f23ddd33",
+ "evaluation_version": "p3_dev_v1",
+ "risks": [
+  "Catch rate did not move (205/222 both runs) — the 1.5x Unsupported prior sharpened decision confidence (evalneg confident accepts 9->3) but did not expand the rejection boundary; textures_skin remains the hardest category (2 of 3 confident accepts).",
+  "Panel false accepts regressed 8->10: new FAs e1_dog_skin_watermarked.jpg, hflip_06_ringworm.jpg, v1_oos_02; EXP-C's cat_01 FA was fixed. Red-team crop/legacy cases largely persist.",
+  "Healthy recall still collapsed (0.1739) — the measurement artifact flagged for agent-031's audit persists; 56 ID images false-rejected to Unsupported.",
+  "High-conf (>=0.9) ID error rate 0.1778 (56/315) — overconfidence essentially unchanged vs EXP-C (0.1818)."
+ ],
+ "conclusion": "Safety-weighted Unsupported oversampling (1.5x) is a small net win over EXP-C: identical EVAL_NEG catch (0.9234) with 3x fewer confident accepts (0.0135 vs 0.0405), plus modest ID gains (top1 0.771, macroF1 0.7684; false-rejects 56 vs 63; Healthy recall 0.174 vs 0.130) — but at the cost of 2 extra safety-panel false accepts (10 vs 8). The stronger rejection prior buys confidence calibration on OOD, not broader OOD coverage, and does not fix the red-team panel.",
+ "status": "completed",
+ "timestamp": "2026-08-26T09:31:43Z"
+}

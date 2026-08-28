@@ -1,0 +1,65 @@
+{
+  "agent_id": "agent-061",
+  "task": "Failure Taxonomy owner: define failure taxonomy (categories, counts, severity/frequency ranks, transform reproducibility, clinical impact) and produce consolidated failure_analysis.json with Severity x Frequency x Confidence x ProductionImpact prioritization",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:28:40Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "Defined 6 non-exclusive failure categories; full taxonomy, per-image map (33 images), transform summary (20 transforms) and prioritization written to karuna-oos-evaluation/failure_analysis.json.",
+    "false_reassurance_Healthy_on_diseased (severity 5): 10/33 baseline (30.3%); 248/660 (37.6%) of all transform-condition predictions are 'Healthy' on an all-diseased set; net drift toward 'Healthy' under degradation (91 disease->Healthy flips vs 48 reverse).",
+    "OOD_forced_into_label_space (severity 4): 31/31 OOD-arm images (93.9% of eval set) forced into the 6-class space; zero abstentions in 620/620 OOD transform-runs; reportable diseases silently relabeled (ASF->ringworm @0.86, FMD->Dermatitis @0.84).",
+    "high_confidence_wrong (severity 4): 11/33 baseline at conf>=0.70 (all OOD); 264/660 (40.0%) transform-runs >=0.70; degradation inflates confidence (downscale-32 mean 0.938 on all-wrong outputs).",
+    "transform_instability_collapse (severity 5): downscale-32 causes total collapse - 33/33 -> 'Healthy', 23 flips, mean conf 0.938 (min 0.611); dose-response: downscale-64 27/33, gaussian-blur 19/33; not triggered by photometric transforms.",
+    "low_confidence_uncertainty (severity 2): 11/33 baseline <0.40; 110/660 transform-runs <0.40; most transform-unstable images (flips 14-15/20) are low-conf baseline cases.",
+    "in_dist_misclassification (severity 5): 2/2 in-dist wrong, both -> 'Healthy' (KARUNA-OOS-0001 gt ringworm @0.616; KARUNA-OOS-0006 gt demodicosis @0.687); 0/42 in-dist evaluations (2 baseline + 40 transform) ever produced an acceptable class.",
+    "Prioritization tiers: Critical = in_dist_misclassification (500), transform_instability_collapse (500), OOD_forced_into_label_space (500), false_reassurance_Healthy_on_diseased (375); High = high_confidence_wrong (240); Medium = low_confidence_uncertainty (48).",
+    "Contradiction/schema issues spotted in wave-2 artifacts: KARUNA-OOS-0032 has eval_arm=null in all 20 robustness_*.json per_image records (OOD in predictions.jsonl); brightness-down/occlusion-25/over-expose use 'parent_image_id' instead of 'image_id'; summary key names differ across robustness reports (top1_flip_rate vs top1_flip_rate_overall; healthy_flip_counts key variants)."
+  ],
+  "metrics": {
+    "n_baseline_images": 33,
+    "n_in_dist": 2,
+    "n_ood": 31,
+    "n_transform_conditions": 20,
+    "n_transform_runs": 660,
+    "category_counts_baseline": {
+      "false_reassurance_Healthy_on_diseased": 10,
+      "OOD_forced_into_label_space": 31,
+      "high_confidence_wrong": 11,
+      "transform_instability_collapse_downscale32": 33,
+      "low_confidence_uncertainty": 11,
+      "in_dist_misclassification": 2
+    },
+    "healthy_share_of_transform_runs": 0.3758,
+    "disease_to_Healthy_flips_total": 91,
+    "Healthy_to_disease_flips_total": 48,
+    "downscale32": {"healthy_after": 33, "top1_flip_rate": 0.697, "mean_conf_after": 0.9381, "min_conf_after": 0.6107},
+    "downscale64": {"healthy_after": 27, "mean_conf_after": 0.8001},
+    "gaussian_blur": {"healthy_after": 19, "mean_conf_after": 0.7351},
+    "in_dist_correct_evaluations_out_of_42": 0,
+    "high_conf_ge_0.7_transform_runs": "264/660",
+    "low_conf_lt_0.4_transform_runs": "110/660",
+    "prioritization_scores": {
+      "in_dist_misclassification": 500,
+      "transform_instability_collapse": 500,
+      "OOD_forced_into_label_space": 500,
+      "false_reassurance_Healthy_on_diseased": 375,
+      "high_confidence_wrong": 240,
+      "low_confidence_uncertainty": 48
+    }
+  },
+  "failures": [],
+  "evidence": [
+    "karuna-oos-evaluation/failure_analysis.json (consolidated deliverable, valid JSON, 6 categories + 6-row prioritization + 33-image failure map + 20-transform summary)",
+    "karuna-oos-evaluation/predictions.jsonl (canonical baseline, 33 records)",
+    "karuna-oos-evaluation/ground_truth.json",
+    "karuna-oos-evaluation/agent_results/robustness_*.json (20 transform reports, schema-normalized during aggregation)"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "n=33 total and in-dist n=2: all rates are descriptive, not statistically powered; no CIs reported by design.",
+    "No healthy controls in the eval set, so 'Healthy'-class specificity is unmeasurable; false-reassurance rate is one-sided by construction.",
+    "OOD 'wrongness' is structural (no valid class exists), not per-image verified; correct=null by design on the OOD arm.",
+    "Each transform evaluated once per image; transform reproducibility is cross-transform comparison, not repeated sampling.",
+    "Categories are non-exclusive; category counts sum to more than 33 intentionally (overlap matrix documented in failure_analysis.json)."
+  ]
+}

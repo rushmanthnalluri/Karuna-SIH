@@ -1,0 +1,48 @@
+{
+ "agent_id": "agent-071",
+ "task": "Statistical Validation (robustness aggregation) + robustness_report.json owner: aggregate all 20 wave-2 robustness transforms into EVAL/robustness_report.json with per-transform flip rates (overall/OOD/in-dist), mean conf delta, disease->Healthy vs Healthy->disease flips, damage ranking, per-class fragility, and KARUNA-OOS-0032 arm-repair accounting",
+ "status": "completed",
+ "timestamp": "2026-08-24T17:25:09Z",
+ "samples_evaluated": 660,
+ "findings": [
+  "Wrote final deliverable EVAL/robustness_report.json aggregating all 20 transforms x 33 images. All metrics were independently recomputed from primary data (baseline predictions.jsonl joined with raw agent_results/predictions_<t>.jsonl), then cross-validated against the 20 heterogeneous per-agent robustness_<t>.json summaries.",
+  "Most damaging transform: downscale-32 (flip rate 0.697 overall / 0.742 OOD / 0.0 in-dist). It produces near-total class collapse to Healthy: 23 of 23 flips are disease->Healthy, 0 reverse, while mean confidence INCREASES +0.351 (overconfident false reassurance - worst-case safety failure, as expected).",
+  "2nd/3rd most damaging: downscale-64 (0.636, 17 d2H, conf +0.213) and gaussian-blur (0.576, 10 d2H, conf +0.148) - same collapse-to-Healthy pattern with confidence inflation.",
+  "Most benign: tie at 0.121 flip rate between jpeg-q30 (1 d2H / 2 H2d) and contrast-up (3 d2H / 0 H2d). jpeg-q30 is the safest overall (lowest disease->Healthy count).",
+  "Per-class fragility (flips / opportunities across all 20 transforms): demodicosis 0.75 (15/20, but baseline n=1 - no power), Hypersensitivity 0.58 (58/100), Fungal_infections 0.45 (27/60), ringworm 0.40 (40/100), Dermatitis 0.317 (57/180), Healthy 0.24 (48/200). Healthy is the most STABLE class - the model's Healthy bias is sticky under degradation, so baseline false-reassurance errors rarely self-correct.",
+  "Direction asymmetry is the headline safety signal: across all 20 transforms, 96 disease->Healthy flips vs 48 Healthy->disease flips; the top-3 damaging transforms are almost purely one-directional toward Healthy.",
+  "In-dist arm (n=2, both baseline-mispredicted as Healthy): 6 transforms (center-crop-60, low-light, perspective-tilt, rotate-15, rotate-90, rotate-180) flip exactly one in-dist image, all Healthy->disease. rotate-180 flips KARUNA-OOS-0006 to ringworm, which is in its acceptable set - a wrong->right correction. In-dist n=2 means these rates (0.0/0.5) are anecdotal only.",
+  "KARUNA-OOS-0032 arm repair confirmed and applied: wave-2 per_image rows carry eval_arm=null for 0032; canonical baseline assigns OOD. My rates use the repaired n_OOD=31. 10 of 20 per-agent summaries computed OOD flip rates with denominator 30 (excluding 0032), which fully explains all 10 cross-validation discrepancies (e.g. center-crop-60 OOD 0.5667 vs repaired 0.5484). Overall flip rates, d2H/H2d counts, and conf deltas matched in all 20 files - no agent computation errors found.",
+  "center-crop-60 is the only transform with 0 disease->Healthy flips but 8 Healthy->disease flips (net reduction of false reassurance) - aggressive cropping breaks the Healthy attractor rather than feeding it."
+ ],
+ "metrics": {
+  "transforms_aggregated": 20,
+  "images_per_transform": 33,
+  "most_damaging_transform": "downscale-32",
+  "most_damaging_flip_rate_overall": 0.697,
+  "most_damaging_disease_to_Healthy": 23,
+  "most_benign_transform": "jpeg-q30",
+  "most_benign_flip_rate_overall": 0.1212,
+  "total_disease_to_Healthy_flips_all_transforms": 96,
+  "total_Healthy_to_disease_flips_all_transforms": 48,
+  "per_class_fragility": {"demodicosis": 0.75, "Hypersensitivity": 0.58, "Fungal_infections": 0.45, "ringworm": 0.40, "Dermatitis": 0.3167, "Healthy": 0.24},
+  "transforms_with_in_dist_flip": 6,
+  "validation_discrepancies": 10,
+  "discrepancies_all_explained_by_0032_arm_denominator": true
+ },
+ "failures": [],
+ "evidence": [
+  "karuna-oos-evaluation/robustness_report.json",
+  "karuna-oos-evaluation/predictions.jsonl",
+  "karuna-oos-evaluation/agent_results/robustness_<20 transforms>.json",
+  "karuna-oos-evaluation/agent_results/predictions_<20 transforms>.jsonl"
+ ],
+ "confidence": 0.95,
+ "limitations": [
+  "n=33 total; in-dist arm n=2, so in-dist flip rates are granular (0/0.5/1.0) with no statistical power.",
+  "OOD flip-rate differences between transforms smaller than ~10 percentage points are within sampling noise at n=31.",
+  "demodicosis fragility (0.75) rests on a single baseline image.",
+  "Each transform was evaluated at one fixed severity; no dose-response information.",
+  "Did not re-run the model; aggregation trusts the wave-2 raw prediction files, which did cross-validate cleanly against per-image summaries."
+ ]
+}

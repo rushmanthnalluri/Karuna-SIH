@@ -1,0 +1,50 @@
+{
+  "agent_id": "agent-087",
+  "task": "Team J (Wave 4): measure uncontended single-request latency of /predict-skin after gate integration (TestClient, process-local) on 20 sequential valid dog-skin images from train_clean (seed 42); report P50/P95/mean; quantify overhead of quality check (cv2 Laplacian) + OOD scoring + temperature vs phase-1 reference (~13-24ms median raw inference); measure one-time cv2 import cost; verdict on <100ms added median.",
+  "status": "completed",
+  "timestamp": "2026-08-25T14:25:16Z",
+  "samples_evaluated": 20,
+  "findings": [
+    "Endpoint latency (TestClient, warm, sequential): all-20 P50=63.5ms, P95=70.2ms, mean=57.8ms; gate-passed full-pipeline requests (n=17) P50=64.2ms, P95=71.2ms, mean=65.0ms; quality-rejected requests (n=3) P50=15.6ms (reject path skips inference).",
+    "Offline component medians on same 20 images: raw model forward 22.35ms (consistent with phase-1 reference 13-24ms); cv2 quality check (cvtColor+Laplacian var+brightness mean on 640x640) 8.8ms; temperature scaling (numpy softmax over 6 logits) 0.01ms (negligible); full gate.evaluate 31.35ms.",
+    "Gate stack overhead itself = gate.evaluate (31.35) - raw forward (22.35) = ~9.0ms added median: ~8.8ms quality check + ~0.01ms temperature + ~0.2ms hook/numpy. OOD scoring adds ~0ms because it reuses the gate's single forward pass via the forward hook (no extra inference).",
+    "Total endpoint overhead vs phase-1 raw-inference reference: 64.16 - 22.35 = ~41.8ms added median (vs 13-24ms reference band: ~40-51ms). Breakdown of the ~41.8ms: ~9.0ms genuine gate work + ~22.4ms redundant SECOND model forward (main.py:1155 runs skin_model(image) again after skin_gate.evaluate already ran one forward inside gate) + ~10.4ms PIL decode/multipart/JSON/TestClient handling.",
+    "cv2 import cost: 144.7ms one-time in a fresh interpreter (process startup only; zero per-request impact).",
+    "Verdict: ACCEPTABLE. Gate-attributable overhead (~9ms median) is far under the 100ms budget; even total endpoint overhead (~42ms added median vs phase-1 reference) is under 100ms. Absolute median of ~64ms per full-pipeline request is fine for an interactive screening API.",
+    "Inefficiency documented (NOT fixed - no tiny_karuna modifications allowed in Wave 4): /predict-skin performs two identical YOLOv8-cls forwards per accepted request (one inside skin_gate.evaluate, one at main.py:1155). Deduplicating would save ~22ms/request (~34% of median latency). Candidate follow-up for the ai_service/main.py owner.",
+    "Side observation for quality-gate owners: 3/20 (15%) seed-42 train_clean images were rejected LOW_QUALITY in production (1 OVEREXPOSED brightness=203.1>196.97; 1 BLUR sharpness=20.1<38.59; 1 BLUR+UNDEREXPOSED sharpness=2.6, brightness=15.4). All 20 requests returned HTTP 200 with gate verdicts; additive fields (verdict/quality/oodScore/calibratedConfidence/uncertain/escalate) present; no 500/503 fail-open behavior observed."
+  ],
+  "metrics": {
+    "endpoint_all20_ms": {"n": 20, "mean": 57.78, "p50": 63.5, "p95": 70.19, "min": 15.1, "max": 76.84},
+    "endpoint_gate_passed_ms": {"n": 17, "mean": 65.02, "p50": 64.16, "p95": 71.24, "min": 58.12, "max": 76.84},
+    "endpoint_quality_rejected_ms": {"n": 3, "mean": 16.72, "p50": 15.55, "p95": 19.11, "min": 15.1, "max": 19.5},
+    "offline_quality_check_ms": {"n": 20, "mean": 8.76, "p50": 8.8, "p95": 10.52, "min": 6.74, "max": 10.58},
+    "offline_raw_model_forward_ms": {"n": 20, "mean": 21.83, "p50": 22.35, "p95": 26.61, "min": 16.03, "max": 28.43},
+    "offline_gate_evaluate_total_ms": {"n": 20, "mean": 28.5, "p50": 31.35, "p95": 42.61, "min": 6.72, "max": 42.64},
+    "offline_temperature_scaling_ms": {"n": 50, "mean": 0.01, "p50": 0.01, "p95": 0.01, "min": 0.01, "max": 0.05},
+    "gate_overhead_added_median_ms": 9.0,
+    "redundant_second_forward_median_ms": 22.35,
+    "request_handling_overhead_median_ms": 10.46,
+    "total_added_vs_phase1_reference_median_ms": 41.81,
+    "phase1_reference_median_ms": [13, 24],
+    "cv2_import_ms_one_time": 144.7,
+    "overhead_acceptable_under_100ms_added_median": true,
+    "http_200_count": 20,
+    "verdicts": {"VALID_SKIN_CASE": 17, "LOW_QUALITY": 3},
+    "endpoint_per_request_ms": [64.2, 69.8, 67.5, 60.9, 69.2, 19.5, 60.7, 63.6, 76.8, 64.5, 62.7, 63.4, 15.6, 15.1, 58.1, 65.9, 69.4, 61.5, 64.5, 62.8]
+  },
+  "failures": [],
+  "evidence": [
+    "Measured via fastapi.testclient.TestClient against tiny_karuna/backend/main.py app (cwd=D:/Karuna_Full_Project/tiny_karuna/backend), python=D:/Karuna_Full_Project/Models/.venv-eval/Scripts/python.exe, CPU-only, torch 2.13.0+cpu, cv2 5.0.0.",
+    "Inputs: 20 images sampled with random.Random(42).sample from all 6 train_clean classes (pool=2584 files; e.g. Dermatitis/hotspot-79, Fungal_infections/FUNGAL-INFECTION_026, ringworm/R7_png). 3 warmup requests excluded. No holdout data touched.",
+    "Production model under test: models/skin_classifier.pt v2 (sha256 f1206e0f...77ed8d per gate_thresholds.json); gates from gate_thresholds.json (min_dim 224, sharpness 38.59, brightness [29.40,196.97], OOD MSP 0.531761, T=1.2573781426917823, uncertain band t_high 0.80).",
+    "Per-request timings and split stats reproduced twice (two independent runs agreed: run1 all-20 P50 ~63ms; run2 reported above)."
+  ],
+  "confidence": 0.9,
+  "limitations": [
+    "Process-local TestClient: excludes real network/TLS/uvicorn worker overhead; absolute ms will differ in deployed serving.",
+    "n=20 samples: P95 is interpolated and sensitive to the single 76.8ms max; CPU-only timings are machine-specific.",
+    "3/20 sampled images took the cheap rejection path; full-pipeline latency is best represented by the gate-passed split (P50=64.16ms).",
+    "Latency measured warm (3 warmup requests + model pre-warm); cold-start cost (model load + first-request JIT) not in scope."
+  ]
+}

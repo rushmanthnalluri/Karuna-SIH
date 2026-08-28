@@ -1,0 +1,51 @@
+{
+  "agent_id": "agent-025",
+  "task": "Team C - demodicosis weakness deep-dive: visual comparison vs Dermatitis/Hypersensitivity, original-model fit check on TRAIN demodicosis, class visual-coherence assessment (TRAIN images only)",
+  "status": "completed",
+  "timestamp": "2026-08-25T07:17:26Z",
+  "samples_evaluated": 660,
+  "findings": [
+    "ROOT CAUSE IS NOT UNDERFITTING: the original model fits its own TRAIN demodicosis almost perfectly - 96/100 top-1 on 100 seed-42-random TRAIN images (top-3 contains demodicosis for 100/100), mean top-1 confidence 0.911, mean P(demodicosis)=0.906. Phase-1's 'near-dead' demodicosis is therefore a domain-gap/generalization failure, not a training-fit or class-size failure (588 images, 2nd largest class).",
+    "MODEL MEMORIZED SOURCE STYLES: the single phone-photo series '2024-05-13' (152/588 = 25.9% of the class) is classified 152/152 as demodicosis at mean conf 0.984; the 65 'scabies'-named files are 64/65 at 0.955. The model learned bulk-source/background signatures, which will not transfer to real-world photos.",
+    "CLASS IS NOT VISUALLY DISTINCTIVE: in the seed-42 sample of 15 TRAIN images, demodicosis presents as chronic alopecia, crusting, lichenification and hyperpigmentation - gross appearance that substantially overlaps chronic Dermatitis (acute moist hot-spot lesions) and Hypersensitivity (facial/ear/ventral erythema). Demodicosis is a microscopy (skin-scraping) diagnosis with no unique gross visual signature, so photo-only separation from the other two classes is intrinsically hard.",
+    "LABEL NOISE: 65/588 (11.1%) TRAIN demodicosis filenames contain 'scabies' (sarcoptic mange - a different disease from Demodex/demodicosis), strongly suggesting mislabeled bulk imports.",
+    "SOURCE CONCENTRATION: demodicosis TRAIN = 152 '2024-05-13' phone series + 122 '1-N-' series + 98 'Pxx' series + 26 'D1xx' series + 65 scabies-named + 125 other. A handful of bulk sources dominate; several sampled images were low-signal (blurry fur-only, comb/clippers in frame, no visible lesion).",
+    "LOW-LEVEL DIVERSITY IS NORMAL: mean pairwise pHash Hamming distance on 50-image seed-42 samples is demodicosis 29.7, Dermatitis 30.4, Hypersensitivity 30.5 (max 64) - demodicosis is not less pixel-diverse than the comparison classes; the homogeneity is at content/source level.",
+    "CROSS-CLASS STYLE CUES ELSEWHERE: Dermatitis TRAIN contains 193/546 web-screenshot files ('HOT-SPOT-IN-DOG...' / 'May-is-allergy-awareness-month', some with burned-in text, KINEMASTER watermarks, upside-down rotations); Hypersensitivity TRAIN contains 97/230 textbook figure scans ('B9781416056638...') plus an intradermal skin-test grid. Class-specific photographic styles the model can latch onto will vanish in real deployment images.",
+    "Misclassifications within TRAIN were rare and low-confidence (ringworm 3x @0.479, Fungal_infections 1x @0.516), i.e. the model is confidently right on its own distribution and has no calibrated uncertainty about out-of-distribution demodicosis."
+  ],
+  "metrics": {
+    "train_demodicosis_pool": 588,
+    "inference_sample_n": 100,
+    "inference_seed": 42,
+    "top1_distribution": {"demodicosis": 96, "ringworm": 3, "Fungal_infections": 1},
+    "train_self_accuracy_top1": 0.96,
+    "demodicosis_in_top3": 1.0,
+    "mean_top1_confidence": 0.9114,
+    "std_top1_confidence": 0.1521,
+    "mean_prob_demodicosis": 0.9059,
+    "subset_scabies_named": {"n": 65, "top1_demodicosis": 64, "mean_conf": 0.955},
+    "subset_phone_series_2024_05_13": {"n": 152, "top1_demodicosis": 152, "mean_conf": 0.984},
+    "subset_remainder_first150_sorted": {"n": 150, "top1_demodicosis": 140, "mean_conf": 0.86},
+    "phash_mean_pairwise_hamming_n50_each": {"demodicosis": 29.73, "Dermatitis": 30.4, "Hypersensitivity": 30.52},
+    "filename_prefix_counts_demodicosis_train": {"2024-05-13_phone_series": 152, "other": 125, "1-N-_series": 122, "Pxx_series": 98, "scabies_named": 65, "D1xx_series": 26},
+    "dermatitis_train_webscreenshot_files": 193,
+    "hypersensitivity_train_textbook_scan_files": 97,
+    "visual_sample_per_class": 15,
+    "visual_sample_seed": 42
+  },
+  "failures": [],
+  "evidence": [
+    "models/baseline/skin_classifier_original.pt (sha256 906553718e...79e970db), ultralytics classify task, names {0:Dermatitis,1:Fungal_infections,2:Healthy,3:Hypersensitivity,4:demodicosis,5:ringworm}",
+    "Inference: PIL RGB -> YOLO.predict on 100 random.Random(42).sample of 588 TRAIN demodicosis from datasets/manifest_seed.json",
+    "Visual: 5x3 montages (seed-42 samples, 15/class) of demodicosis vs Dermatitis vs Hypersensitivity inspected via ReadMediaFile; demodicosis sample included 'scabies_126_png_jpg.rf.9afa5d54...' and several low-signal fur-only frames",
+    "pHash diversity and filename-prefix analysis computed from manifest_seed.json TRAIN entries only (no holdout/validation/calibration images used)"
+  ],
+  "confidence": 0.9,
+  "limitations": [
+    "Visual coherence assessment is based on 15 images per class (seed 42); subjective but corroborated by filename/source analysis over the full class.",
+    "Filename prefixes are a proxy for image provenance, not ground truth; 'scabies' naming indicates likely mislabeling but images were not re-diagnosed.",
+    "Model was run on TRAIN images it was trained on, so high fit is expected - the diagnostic value is in contrasting this with phase-1 deployment failure (domain gap), not in measuring generalization.",
+    "No holdout, validation, or calibration images were used; no retraining or thresholding performed."
+  ]
+}

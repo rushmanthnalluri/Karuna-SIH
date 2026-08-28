@@ -1,0 +1,56 @@
+{
+ "agent_id": "agent-026",
+ "objective": "Build the external portion of the Unsupported class (520 TRAIN_NEG images from the OOD corpus) into datasets/unsupported_pool/external/<category>/, then incorporate agent-025's curated_out_healthy as unsupported_pool/healthy_non_skin/<moved-reason>/, and emit datasets/unsupported_pool_manifest.json.",
+ "inputs": [
+  "datasets/ood_corpus_split.json (train ids, seed 42)",
+  "datasets/ood_corpus_manifest.json (paths, categories, sha256)",
+  "datasets/curated_out_healthy/ (agent-025 output, 257 images)",
+  "datasets/train_curated_v3_manifest.json (agent-025 curation_log, per-file R2 moved-reasons)"
+ ],
+ "changes": [
+  "Copied 520 TRAIN_NEG images to datasets/unsupported_pool/external/<category>/ (10 category subdirs); every copied file sha256-verified against ood_corpus_manifest.json (520/520 match). Sources copied, never moved.",
+  "Wrote datasets/unsupported_pool/external_manifest.json (per-file sha256, per-category counts, aggregate sha256).",
+  "Copied 257 curated_out_healthy images to datasets/unsupported_pool/healthy_non_skin/ split by moved-reason from train_curated_v3_manifest.json curation_log: full_body/=165, non_skin_framing/=92. Filename set asserted equal to the 257 R2-moved records (0 missing, 0 extra).",
+  "Wrote datasets/unsupported_pool_manifest.json {per-source counts, total 777, aggregate sha256, note}.",
+  "Helper scripts: datasets/agent026_build_external.py, datasets/agent026_copy_healthy.py."
+ ],
+ "artifacts": [
+  "datasets/unsupported_pool/external/ (520 files)",
+  "datasets/unsupported_pool/external_manifest.json",
+  "datasets/unsupported_pool/healthy_non_skin/ (257 files)",
+  "datasets/unsupported_pool_manifest.json",
+  "agent_results/agent-026.json"
+ ],
+ "metrics": {
+  "external_total": 520,
+  "external_per_category": {
+   "cats": 74,
+   "dog_fullbody": 105,
+   "food": 47,
+   "livestock": 66,
+   "medical_nonskin": 22,
+   "objects": 42,
+   "other_animals": 46,
+   "scenes": 41,
+   "screenshots_text": 42,
+   "textures_skin": 35
+  },
+  "healthy_non_skin_total": 257,
+  "healthy_non_skin_per_reason": {"full_body": 165, "non_skin_framing": 92},
+  "pool_total": 777,
+  "external_sha256_verified": "520/520",
+  "pool_aggregate_sha256": "afa8b10bca561f6e032a466d3352a6fc67c89c11b101dc664ee1d0ecb1bbce62"
+ },
+ "seed": 42,
+ "dataset_version": "unsupported_pool_v1",
+ "model_version": "n/a",
+ "evaluation_version": "n/a",
+ "risks": [
+  "EVAL_NEG (222 ids) untouched and sealed; not copied anywhere in this pool.",
+  "healthy_non_skin reason labels inherit agent-025's R2 audit reasons; no independent re-review performed.",
+  "unsupported_pool is a data pool only — split strategy for 7th-class train/eval is a later-wave decision."
+ ],
+ "conclusion": "Unsupported pool external portion built and hash-verified (520 OOD TRAIN_NEG across 10 categories); healthy_non_skin portion integrated (257 curated non-skin Healthy images: 165 full_body, 92 non_skin_framing). Combined manifest written: 777 total files, per-source counts and aggregate sha256 recorded.",
+ "status": "completed",
+ "timestamp": "2026-08-26T06:20:36Z"
+}

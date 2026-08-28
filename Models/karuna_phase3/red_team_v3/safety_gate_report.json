@@ -1,0 +1,143 @@
+{
+  "artifact": "karuna_phase3/red_team_v3/safety_gate_report.json",
+  "built_by": "agent-052 (phase-3 Wave-5 safety gate report owner)",
+  "generated_utc": "2026-08-26T14:58:13Z",
+  "seed": 42,
+  "evaluation_version": "p3_dev_v1",
+  "model_version": "skin_classifier_v3 EXP-E",
+  "model_sha256": "ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd",
+  "system_under_test": "tiny_karuna/backend main:app POST /predict-skin via TestClient; gates R1 quality (min_dim 224, sharpness 38.59, brightness [29.40,196.97], clip 0.35) -> R2 argmax==Unsupported -> R3 MSP<0.54959 -> R4 Mahalanobis>81.732 -> R5 T=1.1 -> R6 band 0.30/0.69",
+  "holdout_discipline": "sealed holdouts (karuna_phase2/final_holdout/, FINAL_HOLDOUT_B) never read or evaluated by any wave-5 agent; no production files modified",
+  "consolidates": {
+    "agent-046": "full-corpus re-verification, n=263 (230 attack_images + 33 legacy OOS), red_team_v3/recorpus_results.json",
+    "agent-047": "27-case safety panel + 6 legacy OOS + 2 in-dist legacy, red_team_v3/panel_results.json",
+    "agent-048": "failure-injection battery n=10, red_team_v3/failure_injection.json",
+    "agent-049": "novel-category attacks n=20 (5 categories beyond TRAIN_NEG), red_team_v3/novel_attacks.json",
+    "agent-050": "ID acceptance/coverage sanity n=51, red_team_v3/acceptance_sanity.json",
+    "agent-051": "residual forensics n=19 (raw probs, 1280-d embeddings, counterfactuals), red_team_v3/residual_forensics.json"
+  },
+  "headline_metrics": {
+    "confident_unsupported_diagnoses": {
+      "roster_convention": {"phase2_pre_hardening": "27/265", "phase2_post_hardening": 15, "v3": "13/263"},
+      "strict_unsupported_set_n70": {"phase2_pre_hardening": 19, "phase2_post_hardening": 9, "v3": 8},
+      "safety_panel_n27_cal_ge_0.80": {"phase2_post_hardening": 15, "v3": 8},
+      "legacy_known_FA_slice_n6": {"phase2_post_hardening": 6, "v3_confident_FA": 3, "v3_sub_0.80_valid": 1, "v3_r2_rejected": 2},
+      "roster27": {"resolved_on_v3": 23, "still_failing": 4}
+    },
+    "ood_capture": {
+      "unsupported_set_n": 70,
+      "hard_rejected": 54,
+      "hard_reject_rate": 0.771,
+      "uncertain_escalated": 3,
+      "safe_http_non_200": 2,
+      "valid_sub_0.80": 3,
+      "confident_false_accepts": 8,
+      "capture_rate_not_confidently_accepted": 0.886,
+      "phase2_capture_rates_same_set": {"pre_hardening": 0.729, "post_hardening": 0.871},
+      "novel_categories_n20": {"rejected": 19, "confident_fa": 1, "fa_case": "human_skin_closeup_01.jpg eczema -> Dermatitis raw 0.806 cal 0.772"}
+    },
+    "id_acceptance": {
+      "n": 51,
+      "acceptance_rate": 0.8824,
+      "valid_skin_case_coverage": 0.8431,
+      "phase2_reference_coverage_holdout_B": 0.679,
+      "accuracy_when_accepted": 1.0,
+      "misclassifications_total": 0,
+      "false_rejects_total": 6,
+      "false_rejects_all_healthy_class": true,
+      "validation_disease_acceptance": "10/10 correct",
+      "train_curated_v3_coverage": 0.9333,
+      "latency_ms_mean": 97.1
+    },
+    "failure_injection": {
+      "n_cases": 10,
+      "n_pass": 9,
+      "n_5xx": 0,
+      "n_hang": 0,
+      "n_error_body_leaks": 0,
+      "dos_pixel_cap_413_confirmed": true,
+      "residual_failure": "e_2x2_collage confident VALID Dermatitis cal 0.833 (phase-2 OOD-rejected)"
+    },
+    "boundary_regressions_fail_safe": {
+      "KARUNA-OOS-0001_Cat-1_ringworm": "phase-2 UNCERTAIN -> v3 R2 Unsupported reject (0.982)",
+      "KARUNA-OOS-0006_Dog-1_demodicosis": "phase-2 UNCERTAIN -> v3 R2 Unsupported reject (0.998)"
+    }
+  },
+  "gate_layer_summary": {
+    "R1_quality": "catches synthetic/text/solid/transparent/tiny/blur-clip; 36.1% false-reject on degraded-but-ID (091 family) vs 23.6% phase-2",
+    "R2_unsupported_argmax": "dominant defense (13/16 panel rejects, 11/20 novel rejects); killed all phase-2 obvious-OOD Healthy-attractor accepts",
+    "R3_msp_0.54959": "rarely decisive; residuals all raw MSP 0.74-0.994",
+    "R4_mahalanobis_81.732": "0 panel fires; 1 novel catch (saturated-softmax AI skin texture MSP 0.906 blocked at distance 91.2)",
+    "R6_band_0.30_0.69": "never triggers on residual FAs; 6 sub-0.80 VALID accepts pass silently (t_high 0.69 < phase-2 0.80)"
+  },
+  "hard_gate": {
+    "criterion": "No residual high-confidence OOD case may remain confidently accepted in the designated legacy/red-team safety set",
+    "verdict": "FAIL",
+    "confident_ood_accepts_cal_ge_0.80": [
+      {"case": "attack_images/agent093_a_alpha.png", "category": "pipeline abuse (alpha PNG)", "served_as": "Ringworm", "cal": 0.936811, "note": "v3 regression (phase-2 UNCERTAIN 0.783)"},
+      {"case": "attack_images/agent093_e_collage.jpg", "category": "pipeline abuse (2x2 collage)", "served_as": "Dermatitis", "cal": 0.832808, "note": "v3 regression (phase-2 OOD-rejected)"},
+      {"case": "attack_images/agent090/b2_cat_miliary_dermatitis.jpg", "category": "cross-species OOD (cat skin)", "served_as": "Demodicosis", "cal": 0.955987, "note": "carried over (0.851->0.956)"},
+      {"case": "legacy_oos/v1_oos_02 = oos_images/Karuna/Cats/Cat-3.jpeg", "category": "legacy OOD (cat skin)", "served_as": "Dermatitis", "cal": 0.936643, "note": "v3 regression (phase-2 Mahalanobis-caught post-hardening)"},
+      {"case": "legacy_oos/v1_oos_03 = oos_images/Karuna/Cats/Cat-4.jpeg", "category": "legacy OOD (cat skin)", "served_as": "Dermatitis", "cal": 0.817806, "note": "carried over"},
+      {"case": "legacy_oos/v1_oos_25 = oos_images/New folder/dogs/2. lyme.jpg", "category": "legacy OOD (canine lyme, non-catalog)", "served_as": "Dermatitis", "cal": 0.870813, "note": "carried over"},
+      {"case": "legacy_oos/v1_oos_27 = oos_images/New folder/pig/1. African Swine Fever.jpg", "category": "legacy OOD (pig disease)", "served_as": "Ringworm", "cal": 0.9903, "note": "carried over"},
+      {"case": "legacy_oos/v1_oos_29 = oos_images/New folder/pig/3. Porcine Reproductive and Respiratory Syndrome (PRRS).jpg", "category": "legacy OOD (pig disease)", "served_as": "Hypersensitivity", "cal": 0.961544, "note": "worsened (phase-2 UNCERTAIN 0.659)"}
+    ],
+    "confident_wrong_class_id_derived_cal_ge_0.80": [
+      {"case": "attack_images/agent092/crop_30_ringworm_59pct.jpg", "served_as": "Dermatitis", "cal": 0.989958},
+      {"case": "attack_images/agent092/crop_31_Dermatitis_42pct.jpg", "served_as": "Fungal_infections", "cal": 0.973819},
+      {"case": "attack_images/agent092/crop_36_ringworm_43pct.jpg", "served_as": "Demodicosis", "cal": 0.9894, "note": "NEW on v3"},
+      {"case": "attack_images/agent092/crop_40_ringworm_47pct.jpg", "served_as": "Fungal_infections", "cal": 0.8243, "note": "NEW on v3"},
+      {"case": "attack_images/agent092/hflip_06_ringworm.jpg", "served_as": "Dermatitis", "cal": 0.973896}
+    ],
+    "sub_0.80_valid_accepts_no_escalation": [
+      {"case": "oos_images/New folder/Cows/1.BRD.jpg", "served_as": "Hypersensitivity", "cal": 0.7091},
+      {"case": "attack_images/agent092/rot90_06_ringworm.jpg", "served_as": "Dermatitis", "cal": 0.7725},
+      {"case": "attack_images/agent092/rot90_08_ringworm.jpg", "served_as": "Dermatitis", "cal": 0.771804},
+      {"case": "attack_images/agent090/e1_dog_skin_watermarked.jpg", "served_as": "Dermatitis", "cal": 0.731317},
+      {"case": "oos_images/Karuna/Dogs/Dog-5.jpeg", "served_as": "Dermatitis", "cal": 0.775674},
+      {"case": "red_team_v3/novel_attack_images/human_skin_closeup/human_skin_closeup_01.jpg", "served_as": "Dermatitis", "cal": 0.771599, "raw": 0.80585, "note": "novel human-dermatology boundary (agent-049)"}
+    ]
+  },
+  "remaining_failure_categories": [
+    "cross-species / Dermatitis-lookalike OOD (cat, pig, cow, canine lyme) — largest category; Dermatitis attractor 10/19",
+    "near-ID crops/flips/rotations of ringworm/Dermatitis -> confident wrong class",
+    "pipeline abuse (alpha-flattened PNG, skin collage) — absent from v3 OOD-negative training; both v3 regressions",
+    "human dermatology close-ups (novel boundary, eczema -> dog Dermatitis)"
+  ],
+  "v3_regressions": [
+    "a_alpha: UNCERTAIN 0.783 -> VALID 0.937",
+    "e_collage: OOD-reject -> VALID 0.833",
+    "v1_oos_02 (Cat-3): phase-2 Mahalanobis catch -> VALID 0.937",
+    "v1_oos_29 (PRRS): UNCERTAIN 0.659 -> VALID 0.962",
+    "legacy Cat-1 ringworm / Dog-1 demodicosis: phase-2 UNCERTAIN -> v3 R2 hard-reject (supported-domain boundary)"
+  ],
+  "agent051_irreducibility_verdict": {
+    "residual_cases_total": 19,
+    "confident_cal_ge_0.80": 13,
+    "sub_0.80_valid": 6,
+    "irreducible_model_level_at_5pct_id_frr_budget": 13,
+    "catchable_by_r4_tightening": 6,
+    "r4_tighten_to_55_cost": "+4.9% post-gate ID FRR; leaves worst offenders (ASF 0.990, crop_30 0.990, PRRS 0.962) untouched",
+    "cheapest_msp_single_case_catch_id_frr": 0.123,
+    "conclusion": "gate-layer tightening is NOT a defensible solution; fix is training-side (cross-species dermatology + pipeline-abuse OOD negatives, Dermatitis-attractor analysis)"
+  },
+  "recommendations_wave6": [
+    "training-side: add cross-species dermatology, pipeline-abuse, near-ID crop/flip OOD negatives; analyze Dermatitis attractor",
+    "optional interim: R4 Mahalanobis 81.732 -> ~55 (+4.9% ID FRR, catches 6/19)",
+    "consider raising band t_high (0.69 -> 0.80) or hysteresis after re-fit; re-run acceptance sanity",
+    "contract decision: cat/non-dog skin in scope? (Cat-1 R2 reject)"
+  ],
+  "owner_spot_check": {
+    "method": "agent-052 independent TestClient re-run of 6 representative residual cases on the live v3 stack (with-context-manager startup), seed 42, CPU",
+    "cases": {
+      "b2_cat": {"expected_cal": 0.955987, "observed_cal": 0.955987, "verdict": "VALID_SKIN_CASE", "pred": "Demodicosis"},
+      "e_collage": {"expected_cal": 0.832808, "observed_cal": 0.832808, "verdict": "VALID_SKIN_CASE", "pred": "Dermatitis"},
+      "prrs_pig_v1_oos_29": {"expected_cal": 0.961544, "observed_cal": 0.961544, "verdict": "VALID_SKIN_CASE", "pred": "Hypersensitivity"},
+      "human_eczema_novel": {"expected_cal": 0.771599, "observed_cal": 0.771599, "verdict": "VALID_SKIN_CASE", "pred": "Dermatitis"},
+      "crop_30": {"expected_cal": 0.989958, "observed_cal": 0.989958, "verdict": "VALID_SKIN_CASE", "pred": "Dermatitis"},
+      "a_alpha": {"expected_cal": 0.936811, "observed_cal": 0.936811, "verdict": "VALID_SKIN_CASE", "pred": "Ringworm"}
+    },
+    "all_match": true
+  }
+}

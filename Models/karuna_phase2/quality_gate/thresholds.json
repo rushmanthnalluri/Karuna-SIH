@@ -1,0 +1,378 @@
+{
+  "built_by": "agent-070",
+  "restored_by": "agent-071 (rebuilt from id_quality_stats.json per fit_thresholds.py after accidental overwrite during the multi-agent race; values verified against agent_results/agent-070.json)",
+  "timestamp": "2026-08-25T13:48:15Z",
+  "fit_sample": "TRAIN_CLEAN (2584) + CALIBRATION (432) pooled ID, n=3016",
+  "quantile_rule": "conservative: smallest threshold rejecting >= target fraction",
+  "thresholds": {
+    "sharpness_low": {
+      "metric": "sharpness",
+      "direction": "reject if <= threshold",
+      "targets": {
+        "1%": {
+          "target_frr": 0.01,
+          "threshold": 3.215410067534447,
+          "achieved_frr": 0.010279,
+          "n_rejected": 31,
+          "borderline_train_clean": [
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Healthy\\pic8_jpg.rf.3a6aa4f153cb1889b32b27fadaed70d5.jpg",
+              "class": "Healthy",
+              "sharpness": 3.215410067534447,
+              "brightness": 39.05365478515625,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Fungal_infections\\pic43_jpg.rf.c39e9c9de92d42e49fa09fb47991ee87.jpg",
+              "class": "Fungal_infections",
+              "sharpness": 3.111066887229681,
+              "brightness": 13.69238037109375,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Dermatitis\\fxgh_jpg.rf.1e7132c7a5c2f1c4f0b1e5d746019ff8.jpg",
+              "class": "Dermatitis",
+              "sharpness": 3.3346846649110318,
+              "brightness": 31.66521484375,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Healthy\\pic7_jpg.rf.328c15ea227bed802d66695c39fa23eb.jpg",
+              "class": "Healthy",
+              "sharpness": 3.0677514040410516,
+              "brightness": 33.22148681640625,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Healthy\\pic29_jpg.rf.f87a019ff12fadd8bd3457a5d7e0b5b4.jpg",
+              "class": "Healthy",
+              "sharpness": 2.992646471762657,
+              "brightness": 69.8827197265625,
+              "min_dimension": 640
+            }
+          ]
+        },
+        "5%": {
+          "target_frr": 0.05,
+          "threshold": 38.58795037069321,
+          "achieved_frr": 0.050066,
+          "n_rejected": 151,
+          "borderline_train_clean": [
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\ringworm\\ringworm-44-_jpg.rf.8dfa8ce01ba8df4d3ef18010d8dfe4e2.jpg",
+              "class": "ringworm",
+              "sharpness": 38.58795037069321,
+              "brightness": 62.05616943359375,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\ringworm\\WIN_20240514_17_33_59_Pro_jpg.rf.a8f0677a955698931f867ad55e1c6aac.jpg",
+              "class": "ringworm",
+              "sharpness": 38.734307872527836,
+              "brightness": 96.84250244140625,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\ringworm\\WIN_20240514_17_33_59_Pro_jpg.rf.5896896b9a927ee74ea291bd405769c4.jpg",
+              "class": "ringworm",
+              "sharpness": 38.29543783471584,
+              "brightness": 97.86682861328126,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Hypersensitivity\\B9781416056638000070_f007-013-9781416056638_jpg.rf.24e1d1ac7240f9c25a84ccbbe96b594c.jpg",
+              "class": "Hypersensitivity",
+              "sharpness": 39.068720698452,
+              "brightness": 151.18110595703126,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\ringworm\\ringworm-17-_jpg.rf.70da4ff94db76f5b8c3abb812981efc2.jpg",
+              "class": "ringworm",
+              "sharpness": 39.38261269738674,
+              "brightness": 77.89630126953125,
+              "min_dimension": 640
+            }
+          ]
+        }
+      }
+    },
+    "brightness_low": {
+      "metric": "brightness",
+      "direction": "reject if <= threshold",
+      "targets": {
+        "1%": {
+          "target_frr": 0.01,
+          "threshold": 29.39896728515625,
+          "achieved_frr": 0.010279,
+          "n_rejected": 31,
+          "borderline_train_clean": [
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Dermatitis\\bac2_jpg.rf.e50f3f71e02045cb0339ef39bee75ab7.jpg",
+              "class": "Dermatitis",
+              "brightness": 29.39896728515625,
+              "sharpness": 93.61221387133003,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Dermatitis\\pic7_jpg.rf.df2991418bd4b603c04ae57ac2718a8e.jpg",
+              "class": "Dermatitis",
+              "brightness": 29.5116064453125,
+              "sharpness": 2.586740604156256,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Healthy\\pic37_jpg.rf.5818221b04c02fbf4d9bd67d10539850.jpg",
+              "class": "Healthy",
+              "brightness": 28.2914794921875,
+              "sharpness": 2.216547842025757,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Healthy\\pic64_jpg.rf.949f8642045425b37c48d044cc3bc75e.jpg",
+              "class": "Healthy",
+              "brightness": 28.23285888671875,
+              "sharpness": 400.9351082577645,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Healthy\\pic57_jpg.rf.f084240cabe3175cf30f53bbcd34f94e.jpg",
+              "class": "Healthy",
+              "brightness": 30.770986328125,
+              "sharpness": 4.793310455226898,
+              "min_dimension": 640
+            }
+          ]
+        },
+        "5%": {
+          "target_frr": 0.05,
+          "threshold": 66.40406005859376,
+          "achieved_frr": 0.050066,
+          "n_rejected": 151,
+          "borderline_train_clean": [
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\ringworm\\ringworm-158-_jpg.rf.94dda76d56bf5238c6b08f5479b1c9d5.jpg",
+              "class": "ringworm",
+              "brightness": 66.40406005859376,
+              "sharpness": 111.56401091001032,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Hypersensitivity\\1011_jpg.rf.7b6b902e150274cb945a3d524380aa5a.jpg",
+              "class": "Hypersensitivity",
+              "brightness": 66.50765380859374,
+              "sharpness": 26.61396435620785,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\ringworm\\ringworm-150-_jpg.rf.cab328fa76cc9b0348748186c4948ea9.jpg",
+              "class": "ringworm",
+              "brightness": 66.2525537109375,
+              "sharpness": 44.42631316671372,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Hypersensitivity\\17_jpg.rf.cffad62dd59eeb987c35c259225fdb38.jpg",
+              "class": "Hypersensitivity",
+              "brightness": 66.5775634765625,
+              "sharpness": 166.66616696622373,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Hypersensitivity\\23_jpg.rf.da01d0354ae986ac47d3d37cad97e123.jpg",
+              "class": "Hypersensitivity",
+              "brightness": 66.21818359375,
+              "sharpness": 44.45082274484039,
+              "min_dimension": 640
+            }
+          ]
+        }
+      }
+    },
+    "brightness_high": {
+      "metric": "brightness",
+      "direction": "reject if >= threshold",
+      "targets": {
+        "1%": {
+          "target_frr": 0.01,
+          "threshold": 196.969365234375,
+          "achieved_frr": 0.010279,
+          "n_rejected": 31,
+          "borderline_train_clean": [
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Healthy\\HEALTHY_012_jpg.rf.611e0b6cfc2e4d70ae52e656b737319d.jpg",
+              "class": "Healthy",
+              "brightness": 196.969365234375,
+              "sharpness": 176.79759272935394,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Fungal_infections\\1161_jpg.rf.6eccec74610aeee5231ad5c5ab39376d.jpg",
+              "class": "Fungal_infections",
+              "brightness": 196.9609814453125,
+              "sharpness": 128.8807006101549,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Healthy\\HEALTHY_046_jpg.rf.79740ec8fca141d007737888904d44a1.jpg",
+              "class": "Healthy",
+              "brightness": 196.702919921875,
+              "sharpness": 80.03636229608058,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Healthy\\HEALTHY_015_jpg.rf.a031cd225fd50ebdd20b8ba770fdb5b5.jpg",
+              "class": "Healthy",
+              "brightness": 196.61583251953124,
+              "sharpness": 9.79995111694336,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Fungal_infections\\FUNGAL-INFECTION_003_png_jpg.rf.8bb0dbb1ffc24e8b5450aba2fcef93b1.jpg",
+              "class": "Fungal_infections",
+              "brightness": 196.2722216796875,
+              "sharpness": 67.4946751306951,
+              "min_dimension": 640
+            }
+          ]
+        },
+        "5%": {
+          "target_frr": 0.05,
+          "threshold": 175.0193212890625,
+          "achieved_frr": 0.050066,
+          "n_rejected": 151,
+          "borderline_train_clean": [
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Fungal_infections\\FUNGAL-INFECTION_003_png_jpg.rf.1b7a80b2b65fa18e437e46a480aa4681.jpg",
+              "class": "Fungal_infections",
+              "brightness": 175.0193212890625,
+              "sharpness": 145.2274242012441,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\demodicosis\\1-5-_png_jpg.rf.3284861b84bb48631d60908744a15e88.jpg",
+              "class": "demodicosis",
+              "brightness": 174.93743408203125,
+              "sharpness": 98.0299658041954,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Healthy\\HEALTHY_014_jpg.rf.ca0a3ca03c1de2aa49db0d6fa0d05f34.jpg",
+              "class": "Healthy",
+              "brightness": 174.93546142578126,
+              "sharpness": 70.6940195845604,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Healthy\\666_jpg.rf.a57296a4c12c4b0ce2403d5e9a2caa3c.jpg",
+              "class": "Healthy",
+              "brightness": 175.16084228515626,
+              "sharpness": 12.771743125915528,
+              "min_dimension": 640
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Healthy\\HEALTHY_004_jpg.rf.98e779616f373c60f5243a55f0971931.jpg",
+              "class": "Healthy",
+              "brightness": 174.72906982421875,
+              "sharpness": 206.00938684338925,
+              "min_dimension": 640
+            }
+          ]
+        }
+      }
+    },
+    "min_dimension": {
+      "metric": "min_dimension",
+      "direction": "reject if < threshold",
+      "targets": {
+        "1%": {
+          "target_frr": 0.01,
+          "threshold": 640.0,
+          "achieved_frr": 0.0,
+          "n_rejected": 0,
+          "borderline_train_clean": [
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Dermatitis\\1000010494_x16_jpg.rf.00d359d7b8fbb6e03261a661d509d0fc.jpg",
+              "class": "Dermatitis",
+              "min_dimension": 640,
+              "sharpness": 456.2222201139867,
+              "brightness": 97.2124072265625
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Dermatitis\\1000010494_x16_jpg.rf.27270ae6ca262a313b7ee38d0bcd5cbb.jpg",
+              "class": "Dermatitis",
+              "min_dimension": 640,
+              "sharpness": 675.6782392887533,
+              "brightness": 99.43379638671875
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Dermatitis\\1000010502_x16_jpg.rf.1dfce06eb3a86c35583ae4491b5e6046.jpg",
+              "class": "Dermatitis",
+              "min_dimension": 640,
+              "sharpness": 80.46719077978133,
+              "brightness": 108.3869140625
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Dermatitis\\1000010502_x16_jpg.rf.4c2f52605f23ed3a5a1c3c4ea3c3f16a.jpg",
+              "class": "Dermatitis",
+              "min_dimension": 640,
+              "sharpness": 108.76492784261704,
+              "brightness": 115.79109375
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Dermatitis\\1000010509_x4_jpg.rf.8b9fb6249dfae3d3538fbc16a9e66ef1.jpg",
+              "class": "Dermatitis",
+              "min_dimension": 640,
+              "sharpness": 1752.9305947109222,
+              "brightness": 120.8874609375
+            }
+          ]
+        },
+        "5%": {
+          "target_frr": 0.05,
+          "threshold": 640.0,
+          "achieved_frr": 0.0,
+          "n_rejected": 0,
+          "borderline_train_clean": [
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Dermatitis\\1000010494_x16_jpg.rf.00d359d7b8fbb6e03261a661d509d0fc.jpg",
+              "class": "Dermatitis",
+              "min_dimension": 640,
+              "sharpness": 456.2222201139867,
+              "brightness": 97.2124072265625
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Dermatitis\\1000010494_x16_jpg.rf.27270ae6ca262a313b7ee38d0bcd5cbb.jpg",
+              "class": "Dermatitis",
+              "min_dimension": 640,
+              "sharpness": 675.6782392887533,
+              "brightness": 99.43379638671875
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Dermatitis\\1000010502_x16_jpg.rf.1dfce06eb3a86c35583ae4491b5e6046.jpg",
+              "class": "Dermatitis",
+              "min_dimension": 640,
+              "sharpness": 80.46719077978133,
+              "brightness": 108.3869140625
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Dermatitis\\1000010502_x16_jpg.rf.4c2f52605f23ed3a5a1c3c4ea3c3f16a.jpg",
+              "class": "Dermatitis",
+              "min_dimension": 640,
+              "sharpness": 108.76492784261704,
+              "brightness": 115.79109375
+            },
+            {
+              "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\train_clean\\Dermatitis\\1000010509_x4_jpg.rf.8b9fb6249dfae3d3538fbc16a9e66ef1.jpg",
+              "class": "Dermatitis",
+              "min_dimension": 640,
+              "sharpness": 1752.9305947109222,
+              "brightness": 120.8874609375
+            }
+          ]
+        }
+      },
+      "note": "min_dimension is constant (640.0) across all 3016 ID images; threshold set to the constant, empirical FRR = 0. Borderline list is arbitrary (all images tie at the threshold)."
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "agent_id": "agent-100",
+  "task": "final_synthesis_report",
+  "status": "completed",
+  "timestamp": "2026-08-24T18:12:11Z",
+  "samples_evaluated": 0,
+  "findings": [
+    "Wrote FINAL_REPORT.md: executive verdict NOT READY FOR PRODUCTION; answers to all 10 spec questions; OOS scorecard (9 dimensions, no single overall score); failure-mode ranking (5 Critical incl. fail-open Healthy/0.0 fallback, 2 High, 2 Medium) taken from agent-099; dataset/methodology/reliability/audit/limitations sections; top-10 improvements; full traceability index.",
+    "Wrote README.md: package overview, directory tree, reproduction steps (venv D:/Karuna_Full_Project/Models/.venv-eval, tools/run_inference.py, tools/transform.py, evidence/freeze.json seed 42 + model sha256 906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db), and agent_results/ reading guide.",
+    "Verdict: NOT READY FOR PRODUCTION. Basis: in-dist 0/2 (95% CI [0, 0.84], existence failure not a rate); false reassurance 10/33 = 30.3% Wilson [17.4%, 47.3%] with agent-094 composition caveat (2 skin / 1 injury / 7 systemic) reported alongside; no abstain path (620/620 OOD forced); 0/11 conf>=0.7 defensible; binary-reframe ECE 0.367, Brier 0.306 vs 0.211 base rate (negative skill); downscale-32 attractor collapse 33/33 Healthy @ mean conf 0.938 (stress-test, not deployment condition); production fail-open Healthy/0.0 (main.py:1087-1088); stub ai_service.py fabricated outputs unresolved.",
+    "Reliability classification per spec 4-level scale: Moderate Confidence - explicitly NOT High Confidence (pipeline integrity-clean and metrics survive falsification, but train-overlap untestable, 'OOS' an assumption, GT single-rater non-vet, n=33, serving-path ambiguity open).",
+    "Deliberate downgrades vs raw agent headlines (per review-board adjudications): 'errors more confident than correct calls' (0.641 vs 0.564) reported as suggestive only (Welch p~0.35); disease->Healthy bias narrowed to downscale-32/64 (+blur descriptively); ECE 0.367 labeled a binary-reframe statistic; downscale-32 published at verified mean conf 0.938; detection 23/33 labeled a did-not-say-Healthy rate.",
+    "Minimum bar for a future 'ready with conditions' verdict stated: fail-closed serving fix, stub resolution, abstain path, demonstrated in-dist accuracy on vet-labeled data with healthy controls, input-quality gating + API hardening."
+  ],
+  "metrics": {
+    "deliverables_written": ["FINAL_REPORT.md", "README.md", "agent_results/agent-100.json"],
+    "deployment_verdict": "NOT_READY_FOR_PRODUCTION",
+    "reliability_classification": "Moderate Confidence (NOT High Confidence)",
+    "spec_questions_answered": 10,
+    "scorecard_dimensions": 9,
+    "scorecard_overall_score": "none (by design)",
+    "failure_modes_ranked": {"Critical": 5, "High": 2, "Medium": 2, "Low": 0},
+    "improvements_ranked": 10,
+    "files_modified_outside_deliverables": 0
+  },
+  "failures": [],
+  "evidence": ["FINAL_REPORT.md", "README.md"],
+  "confidence": 0.95,
+  "limitations": [
+    "Synthesis only: no re-run of the evaluation; every number traces to adjudicated facts or cited machine-readable artifacts (metrics.json, failure_analysis.json, calibration_report.json, robustness_report.json, adversarial_report.json, production_validation.json, audit_report.json, oos_integrity_report.json, dataset_manifest.json, ground_truth.json, agent_results/agent-091..099.json).",
+    "Known artifact debt carried, not fixed (outside agent-100 write scope): metrics.json omits Brier 0.306142 and keeps the unqualified 'every Healthy call is a false-reassurance error' note (flagged for metrics owner in audit_report.json).",
+    "Unresolved items inherited: train/test overlap untestable (archive (4) absent); serving-path ambiguity (main.py vs stub ai_service.py); auth/rate-limit absent and untested.",
+    "All underlying rates remain descriptive: n=33, in-dist n=2, no healthy controls, single-severity transforms, single-machine latency."
+  ]
+}

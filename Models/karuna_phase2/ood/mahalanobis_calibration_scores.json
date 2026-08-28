@@ -1,0 +1,3898 @@
+{
+ "generated_utc": "2026-08-25T13:29:50Z",
+ "generated_by": "agent-060",
+ "model": "models/candidates/skin_classifier_v2.pt",
+ "model_sha256": "f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d",
+ "method": "min class-conditional Mahalanobis distance (shared cov, Ledoit-Wolf) on 1280-d embeddings",
+ "n": 432,
+ "scores": [
+  {
+   "image_id": "KARUNA-DS-003024",
+   "distance": 58.368249,
+   "distance_sq": 3406.852519,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003028",
+   "distance": 43.646326,
+   "distance_sq": 1905.001805,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003029",
+   "distance": 51.91925,
+   "distance_sq": 2695.608479,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003030",
+   "distance": 44.341382,
+   "distance_sq": 1966.158165,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003031",
+   "distance": 46.766868,
+   "distance_sq": 2187.13995,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003032",
+   "distance": 54.283105,
+   "distance_sq": 2946.655512,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003033",
+   "distance": 55.936459,
+   "distance_sq": 3128.887468,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003034",
+   "distance": 50.611087,
+   "distance_sq": 2561.482148,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003035",
+   "distance": 41.077495,
+   "distance_sq": 1687.360582,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003043",
+   "distance": 50.497346,
+   "distance_sq": 2549.98197,
+   "y_true": "Dermatitis",
+   "y_pred": "ringworm",
+   "correct": false,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003044",
+   "distance": 46.682818,
+   "distance_sq": 2179.285468,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003045",
+   "distance": 51.589827,
+   "distance_sq": 2661.510231,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003046",
+   "distance": 46.310287,
+   "distance_sq": 2144.642664,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003047",
+   "distance": 48.098554,
+   "distance_sq": 2313.470945,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003049",
+   "distance": 53.535425,
+   "distance_sq": 2866.04168,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003051",
+   "distance": 41.478779,
+   "distance_sq": 1720.489103,
+   "y_true": "Dermatitis",
+   "y_pred": "ringworm",
+   "correct": false,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003052",
+   "distance": 49.110867,
+   "distance_sq": 2411.87721,
+   "y_true": "Dermatitis",
+   "y_pred": "ringworm",
+   "correct": false,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003054",
+   "distance": 42.978037,
+   "distance_sq": 1847.111652,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003057",
+   "distance": 50.322403,
+   "distance_sq": 2532.344234,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003058",
+   "distance": 52.345994,
+   "distance_sq": 2740.103038,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003060",
+   "distance": 40.363112,
+   "distance_sq": 1629.180778,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003062",
+   "distance": 47.960534,
+   "distance_sq": 2300.212859,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003063",
+   "distance": 45.438078,
+   "distance_sq": 2064.618912,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003068",
+   "distance": 38.525254,
+   "distance_sq": 1484.195208,
+   "y_true": "Dermatitis",
+   "y_pred": "ringworm",
+   "correct": false,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003069",
+   "distance": 51.097261,
+   "distance_sq": 2610.930095,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003070",
+   "distance": 42.887313,
+   "distance_sq": 1839.321583,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003071",
+   "distance": 45.750544,
+   "distance_sq": 2093.112321,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003073",
+   "distance": 40.388665,
+   "distance_sq": 1631.244289,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003078",
+   "distance": 48.598575,
+   "distance_sq": 2361.82154,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003079",
+   "distance": 46.500712,
+   "distance_sq": 2162.316192,
+   "y_true": "Dermatitis",
+   "y_pred": "ringworm",
+   "correct": false,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003080",
+   "distance": 39.997406,
+   "distance_sq": 1599.792511,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003081",
+   "distance": 33.676013,
+   "distance_sq": 1134.073846,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003082",
+   "distance": 35.646905,
+   "distance_sq": 1270.701849,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003085",
+   "distance": 50.923152,
+   "distance_sq": 2593.16745,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003090",
+   "distance": 33.153508,
+   "distance_sq": 1099.155087,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003091",
+   "distance": 33.202853,
+   "distance_sq": 1102.429427,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003093",
+   "distance": 40.623232,
+   "distance_sq": 1650.246986,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003094",
+   "distance": 49.316672,
+   "distance_sq": 2432.134095,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003096",
+   "distance": 34.763791,
+   "distance_sq": 1208.521174,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003098",
+   "distance": 40.123371,
+   "distance_sq": 1609.884872,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003100",
+   "distance": 45.558005,
+   "distance_sq": 2075.531824,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003102",
+   "distance": 40.606599,
+   "distance_sq": 1648.895918,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003103",
+   "distance": 34.73957,
+   "distance_sq": 1206.837753,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003104",
+   "distance": 40.717945,
+   "distance_sq": 1657.951065,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003105",
+   "distance": 34.392104,
+   "distance_sq": 1182.816808,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003107",
+   "distance": 42.241894,
+   "distance_sq": 1784.377647,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003108",
+   "distance": 39.742454,
+   "distance_sq": 1579.462653,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003109",
+   "distance": 38.080986,
+   "distance_sq": 1450.161463,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003110",
+   "distance": 34.629352,
+   "distance_sq": 1199.19203,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003111",
+   "distance": 36.631233,
+   "distance_sq": 1341.847259,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003112",
+   "distance": 43.048257,
+   "distance_sq": 1853.152455,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003113",
+   "distance": 42.359273,
+   "distance_sq": 1794.308013,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003114",
+   "distance": 48.947086,
+   "distance_sq": 2395.817262,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003119",
+   "distance": 35.234576,
+   "distance_sq": 1241.475321,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003120",
+   "distance": 39.749418,
+   "distance_sq": 1580.016268,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003121",
+   "distance": 44.621515,
+   "distance_sq": 1991.079591,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003125",
+   "distance": 56.451911,
+   "distance_sq": 3186.818208,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003127",
+   "distance": 50.171331,
+   "distance_sq": 2517.162467,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003129",
+   "distance": 48.378436,
+   "distance_sq": 2340.473099,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003130",
+   "distance": 45.028624,
+   "distance_sq": 2027.576977,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003131",
+   "distance": 48.776139,
+   "distance_sq": 2379.111746,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003132",
+   "distance": 55.598699,
+   "distance_sq": 3091.215284,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003133",
+   "distance": 59.221628,
+   "distance_sq": 3507.20122,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003136",
+   "distance": 53.962759,
+   "distance_sq": 2911.979382,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003137",
+   "distance": 44.32068,
+   "distance_sq": 1964.322633,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003140",
+   "distance": 42.434938,
+   "distance_sq": 1800.723957,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003144",
+   "distance": 37.573295,
+   "distance_sq": 1411.752469,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003151",
+   "distance": 44.032521,
+   "distance_sq": 1938.862865,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003152",
+   "distance": 32.111832,
+   "distance_sq": 1031.169769,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003153",
+   "distance": 40.589488,
+   "distance_sq": 1647.506554,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003159",
+   "distance": 43.998947,
+   "distance_sq": 1935.907369,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003162",
+   "distance": 50.277832,
+   "distance_sq": 2527.86038,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003166",
+   "distance": 51.335059,
+   "distance_sq": 2635.288315,
+   "y_true": "Dermatitis",
+   "y_pred": "Hypersensitivity",
+   "correct": false,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003167",
+   "distance": 50.207743,
+   "distance_sq": 2520.817445,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003171",
+   "distance": 43.926447,
+   "distance_sq": 1929.532728,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003172",
+   "distance": 32.980328,
+   "distance_sq": 1087.70206,
+   "y_true": "Dermatitis",
+   "y_pred": "demodicosis",
+   "correct": false,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003174",
+   "distance": 37.640623,
+   "distance_sq": 1416.816534,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003175",
+   "distance": 54.120208,
+   "distance_sq": 2928.996909,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003177",
+   "distance": 60.195584,
+   "distance_sq": 3623.508297,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003182",
+   "distance": 47.713579,
+   "distance_sq": 2276.585585,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003183",
+   "distance": 38.989633,
+   "distance_sq": 1520.191454,
+   "y_true": "Dermatitis",
+   "y_pred": "ringworm",
+   "correct": false,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003185",
+   "distance": 31.188026,
+   "distance_sq": 972.692973,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003186",
+   "distance": 43.109557,
+   "distance_sq": 1858.433923,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003189",
+   "distance": 42.811556,
+   "distance_sq": 1832.829317,
+   "y_true": "Dermatitis",
+   "y_pred": "Hypersensitivity",
+   "correct": false,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003190",
+   "distance": 43.061709,
+   "distance_sq": 1854.310802,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003191",
+   "distance": 34.192632,
+   "distance_sq": 1169.136066,
+   "y_true": "Dermatitis",
+   "y_pred": "Dermatitis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003195",
+   "distance": 56.39269,
+   "distance_sq": 3180.135436,
+   "y_true": "Dermatitis",
+   "y_pred": "Healthy",
+   "correct": false,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003197",
+   "distance": 20.384968,
+   "distance_sq": 415.546926,
+   "y_true": "Dermatitis",
+   "y_pred": "Healthy",
+   "correct": false,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003198",
+   "distance": 62.187489,
+   "distance_sq": 3867.283726,
+   "y_true": "Fungal_infections",
+   "y_pred": "Healthy",
+   "correct": false,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003200",
+   "distance": 50.528512,
+   "distance_sq": 2553.130512,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003201",
+   "distance": 38.484801,
+   "distance_sq": 1481.079882,
+   "y_true": "Fungal_infections",
+   "y_pred": "Healthy",
+   "correct": false,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003202",
+   "distance": 50.921482,
+   "distance_sq": 2592.997327,
+   "y_true": "Fungal_infections",
+   "y_pred": "Healthy",
+   "correct": false,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003205",
+   "distance": 55.792333,
+   "distance_sq": 3112.784371,
+   "y_true": "Fungal_infections",
+   "y_pred": "Healthy",
+   "correct": false,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003206",
+   "distance": 47.969878,
+   "distance_sq": 2301.109217,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003208",
+   "distance": 42.755777,
+   "distance_sq": 1828.056442,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003212",
+   "distance": 39.305581,
+   "distance_sq": 1544.928724,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003213",
+   "distance": 48.86662,
+   "distance_sq": 2387.946561,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003214",
+   "distance": 40.800716,
+   "distance_sq": 1664.698456,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003215",
+   "distance": 43.523547,
+   "distance_sq": 1894.299104,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003219",
+   "distance": 38.812955,
+   "distance_sq": 1506.445458,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003223",
+   "distance": 44.949461,
+   "distance_sq": 2020.45402,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003225",
+   "distance": 39.412191,
+   "distance_sq": 1553.320821,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003226",
+   "distance": 53.438906,
+   "distance_sq": 2855.716711,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003227",
+   "distance": 39.981942,
+   "distance_sq": 1598.555654,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003228",
+   "distance": 46.556762,
+   "distance_sq": 2167.53211,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003229",
+   "distance": 45.518898,
+   "distance_sq": 2071.97008,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003230",
+   "distance": 52.967057,
+   "distance_sq": 2805.509114,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003231",
+   "distance": 42.269665,
+   "distance_sq": 1786.724549,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003235",
+   "distance": 44.419737,
+   "distance_sq": 1973.113049,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003237",
+   "distance": 55.533304,
+   "distance_sq": 3083.947862,
+   "y_true": "Fungal_infections",
+   "y_pred": "demodicosis",
+   "correct": false,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003238",
+   "distance": 48.465513,
+   "distance_sq": 2348.905932,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003241",
+   "distance": 29.689754,
+   "distance_sq": 881.481514,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003243",
+   "distance": 52.091046,
+   "distance_sq": 2713.477036,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003245",
+   "distance": 43.662613,
+   "distance_sq": 1906.423745,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003249",
+   "distance": 41.941429,
+   "distance_sq": 1759.083427,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003252",
+   "distance": 46.163688,
+   "distance_sq": 2131.086051,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003254",
+   "distance": 36.885491,
+   "distance_sq": 1360.539474,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003255",
+   "distance": 38.943983,
+   "distance_sq": 1516.63379,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003257",
+   "distance": 36.382078,
+   "distance_sq": 1323.655579,
+   "y_true": "Fungal_infections",
+   "y_pred": "Dermatitis",
+   "correct": false,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003258",
+   "distance": 40.753021,
+   "distance_sq": 1660.808724,
+   "y_true": "Fungal_infections",
+   "y_pred": "demodicosis",
+   "correct": false,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003259",
+   "distance": 36.341356,
+   "distance_sq": 1320.694134,
+   "y_true": "Fungal_infections",
+   "y_pred": "Dermatitis",
+   "correct": false,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003260",
+   "distance": 39.365239,
+   "distance_sq": 1549.622045,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003262",
+   "distance": 41.713868,
+   "distance_sq": 1740.0468,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003264",
+   "distance": 43.638202,
+   "distance_sq": 1904.29266,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003265",
+   "distance": 17.475496,
+   "distance_sq": 305.392966,
+   "y_true": "Fungal_infections",
+   "y_pred": "Healthy",
+   "correct": false,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003266",
+   "distance": 20.065199,
+   "distance_sq": 402.612194,
+   "y_true": "Fungal_infections",
+   "y_pred": "Healthy",
+   "correct": false,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003267",
+   "distance": 15.18923,
+   "distance_sq": 230.712706,
+   "y_true": "Fungal_infections",
+   "y_pred": "Healthy",
+   "correct": false,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003268",
+   "distance": 33.889645,
+   "distance_sq": 1148.508012,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003270",
+   "distance": 17.875758,
+   "distance_sq": 319.542721,
+   "y_true": "Fungal_infections",
+   "y_pred": "Healthy",
+   "correct": false,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003275",
+   "distance": 16.903979,
+   "distance_sq": 285.744517,
+   "y_true": "Fungal_infections",
+   "y_pred": "Healthy",
+   "correct": false,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003277",
+   "distance": 33.849854,
+   "distance_sq": 1145.812615,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003278",
+   "distance": 39.173696,
+   "distance_sq": 1534.578424,
+   "y_true": "Fungal_infections",
+   "y_pred": "ringworm",
+   "correct": false,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003281",
+   "distance": 33.93201,
+   "distance_sq": 1151.381273,
+   "y_true": "Fungal_infections",
+   "y_pred": "Hypersensitivity",
+   "correct": false,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003282",
+   "distance": 39.900984,
+   "distance_sq": 1592.088547,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003286",
+   "distance": 37.422873,
+   "distance_sq": 1400.471414,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003288",
+   "distance": 49.567869,
+   "distance_sq": 2456.973627,
+   "y_true": "Fungal_infections",
+   "y_pred": "Dermatitis",
+   "correct": false,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003291",
+   "distance": 46.714441,
+   "distance_sq": 2182.239022,
+   "y_true": "Fungal_infections",
+   "y_pred": "Fungal_infections",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003295",
+   "distance": 51.082629,
+   "distance_sq": 2609.434987,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003300",
+   "distance": 63.452957,
+   "distance_sq": 4026.277715,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003301",
+   "distance": 52.180749,
+   "distance_sq": 2722.830603,
+   "y_true": "Healthy",
+   "y_pred": "Dermatitis",
+   "correct": false,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003302",
+   "distance": 57.630287,
+   "distance_sq": 3321.250019,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003303",
+   "distance": 42.43258,
+   "distance_sq": 1800.523841,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003305",
+   "distance": 48.945864,
+   "distance_sq": 2395.697576,
+   "y_true": "Healthy",
+   "y_pred": "Fungal_infections",
+   "correct": false,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003310",
+   "distance": 60.939539,
+   "distance_sq": 3713.627412,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003314",
+   "distance": 53.517229,
+   "distance_sq": 2864.093828,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003315",
+   "distance": 55.173554,
+   "distance_sq": 3044.121018,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003318",
+   "distance": 60.580713,
+   "distance_sq": 3670.022765,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003319",
+   "distance": 50.662013,
+   "distance_sq": 2566.639591,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003321",
+   "distance": 49.730522,
+   "distance_sq": 2473.124865,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003322",
+   "distance": 47.097857,
+   "distance_sq": 2218.208134,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003325",
+   "distance": 45.14309,
+   "distance_sq": 2037.898564,
+   "y_true": "Healthy",
+   "y_pred": "Dermatitis",
+   "correct": false,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003326",
+   "distance": 81.511103,
+   "distance_sq": 6644.059914,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003328",
+   "distance": 48.551764,
+   "distance_sq": 2357.273828,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003331",
+   "distance": 32.01599,
+   "distance_sq": 1025.023606,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003332",
+   "distance": 34.776583,
+   "distance_sq": 1209.410697,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003335",
+   "distance": 50.514155,
+   "distance_sq": 2551.679859,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003337",
+   "distance": 46.440584,
+   "distance_sq": 2156.727834,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003344",
+   "distance": 71.3378,
+   "distance_sq": 5089.081707,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003346",
+   "distance": 54.813286,
+   "distance_sq": 3004.496318,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003348",
+   "distance": 52.133613,
+   "distance_sq": 2717.913598,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003349",
+   "distance": 58.665135,
+   "distance_sq": 3441.598109,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003353",
+   "distance": 60.568937,
+   "distance_sq": 3668.596148,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003355",
+   "distance": 55.433729,
+   "distance_sq": 3072.89827,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003356",
+   "distance": 45.881254,
+   "distance_sq": 2105.08947,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003357",
+   "distance": 47.072954,
+   "distance_sq": 2215.86299,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003359",
+   "distance": 55.055174,
+   "distance_sq": 3031.072181,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003360",
+   "distance": 56.629155,
+   "distance_sq": 3206.861215,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003361",
+   "distance": 54.929063,
+   "distance_sq": 3017.201929,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003362",
+   "distance": 38.987273,
+   "distance_sq": 1520.007465,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003364",
+   "distance": 49.800214,
+   "distance_sq": 2480.061272,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003366",
+   "distance": 57.010493,
+   "distance_sq": 3250.196351,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003367",
+   "distance": 50.401314,
+   "distance_sq": 2540.292424,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003369",
+   "distance": 45.223884,
+   "distance_sq": 2045.199722,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003370",
+   "distance": 53.969203,
+   "distance_sq": 2912.674893,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003371",
+   "distance": 50.99766,
+   "distance_sq": 2600.761331,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003375",
+   "distance": 58.60073,
+   "distance_sq": 3434.045516,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003377",
+   "distance": 53.833568,
+   "distance_sq": 2898.052998,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003379",
+   "distance": 51.040167,
+   "distance_sq": 2605.098661,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003382",
+   "distance": 54.840824,
+   "distance_sq": 3007.515969,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003383",
+   "distance": 43.572455,
+   "distance_sq": 1898.558802,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003384",
+   "distance": 47.025135,
+   "distance_sq": 2211.363278,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003385",
+   "distance": 62.825201,
+   "distance_sq": 3947.005934,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003386",
+   "distance": 51.914953,
+   "distance_sq": 2695.16232,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003388",
+   "distance": 49.858156,
+   "distance_sq": 2485.835718,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003389",
+   "distance": 52.9377,
+   "distance_sq": 2802.400119,
+   "y_true": "Healthy",
+   "y_pred": "ringworm",
+   "correct": false,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003390",
+   "distance": 55.675937,
+   "distance_sq": 3099.809981,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003392",
+   "distance": 52.617839,
+   "distance_sq": 2768.63699,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003394",
+   "distance": 54.745232,
+   "distance_sq": 2997.040383,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003395",
+   "distance": 55.966501,
+   "distance_sq": 3132.249273,
+   "y_true": "Healthy",
+   "y_pred": "Fungal_infections",
+   "correct": false,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003397",
+   "distance": 63.450826,
+   "distance_sq": 4026.007373,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003399",
+   "distance": 48.677216,
+   "distance_sq": 2369.471382,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003400",
+   "distance": 52.938725,
+   "distance_sq": 2802.508563,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003401",
+   "distance": 52.01522,
+   "distance_sq": 2705.583071,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003410",
+   "distance": 50.188717,
+   "distance_sq": 2518.907336,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003413",
+   "distance": 59.674354,
+   "distance_sq": 3561.028485,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003416",
+   "distance": 52.506895,
+   "distance_sq": 2756.973984,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003417",
+   "distance": 56.154099,
+   "distance_sq": 3153.282856,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003418",
+   "distance": 52.559332,
+   "distance_sq": 2762.483355,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003419",
+   "distance": 48.802285,
+   "distance_sq": 2381.663021,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003421",
+   "distance": 46.544989,
+   "distance_sq": 2166.435962,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003423",
+   "distance": 44.834661,
+   "distance_sq": 2010.146804,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003425",
+   "distance": 60.499231,
+   "distance_sq": 3660.156922,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003426",
+   "distance": 65.77963,
+   "distance_sq": 4326.959725,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003427",
+   "distance": 30.707059,
+   "distance_sq": 942.923486,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003429",
+   "distance": 26.380422,
+   "distance_sq": 695.926664,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003431",
+   "distance": 14.138183,
+   "distance_sq": 199.88821,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003433",
+   "distance": 17.371458,
+   "distance_sq": 301.767552,
+   "y_true": "Healthy",
+   "y_pred": "Healthy",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003434",
+   "distance": 47.362168,
+   "distance_sq": 2243.174946,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003436",
+   "distance": 43.600392,
+   "distance_sq": 1900.994153,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Dermatitis",
+   "correct": false,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003438",
+   "distance": 43.997626,
+   "distance_sq": 1935.791074,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003440",
+   "distance": 44.904688,
+   "distance_sq": 2016.430968,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003441",
+   "distance": 42.733074,
+   "distance_sq": 1826.115642,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003442",
+   "distance": 56.732242,
+   "distance_sq": 3218.547236,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003443",
+   "distance": 44.378473,
+   "distance_sq": 1969.448839,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003444",
+   "distance": 43.424096,
+   "distance_sq": 1885.652075,
+   "y_true": "Hypersensitivity",
+   "y_pred": "ringworm",
+   "correct": false,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003445",
+   "distance": 56.779716,
+   "distance_sq": 3223.93613,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003447",
+   "distance": 39.377157,
+   "distance_sq": 1550.560494,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003449",
+   "distance": 37.943632,
+   "distance_sq": 1439.719178,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003453",
+   "distance": 32.455367,
+   "distance_sq": 1053.35084,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003456",
+   "distance": 40.98591,
+   "distance_sq": 1679.844829,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003457",
+   "distance": 40.98591,
+   "distance_sq": 1679.844829,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003460",
+   "distance": 46.692041,
+   "distance_sq": 2180.146696,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003461",
+   "distance": 38.189835,
+   "distance_sq": 1458.463502,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003468",
+   "distance": 32.557245,
+   "distance_sq": 1059.974212,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003469",
+   "distance": 30.015445,
+   "distance_sq": 900.926936,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003471",
+   "distance": 57.428083,
+   "distance_sq": 3297.984707,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003473",
+   "distance": 42.599811,
+   "distance_sq": 1814.743878,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003475",
+   "distance": 37.61029,
+   "distance_sq": 1414.53391,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003478",
+   "distance": 33.305037,
+   "distance_sq": 1109.225478,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003479",
+   "distance": 38.804922,
+   "distance_sq": 1505.821937,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003482",
+   "distance": 35.992223,
+   "distance_sq": 1295.440107,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003483",
+   "distance": 34.228609,
+   "distance_sq": 1171.597683,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003485",
+   "distance": 29.805598,
+   "distance_sq": 888.373681,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003486",
+   "distance": 41.861966,
+   "distance_sq": 1752.424229,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003488",
+   "distance": 45.547199,
+   "distance_sq": 2074.547348,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003493",
+   "distance": 40.723453,
+   "distance_sq": 1658.399613,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003494",
+   "distance": 37.864834,
+   "distance_sq": 1433.745628,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Hypersensitivity",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003495",
+   "distance": 13.983698,
+   "distance_sq": 195.543813,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Healthy",
+   "correct": false,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003496",
+   "distance": 18.872654,
+   "distance_sq": 356.177082,
+   "y_true": "Hypersensitivity",
+   "y_pred": "Healthy",
+   "correct": false,
+   "nearest_class": "Healthy"
+  },
+  {
+   "image_id": "KARUNA-DS-003497",
+   "distance": 39.509878,
+   "distance_sq": 1561.030441,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003504",
+   "distance": 33.592469,
+   "distance_sq": 1128.453975,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003506",
+   "distance": 43.988938,
+   "distance_sq": 1935.026633,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003507",
+   "distance": 33.705058,
+   "distance_sq": 1136.030904,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003508",
+   "distance": 37.73706,
+   "distance_sq": 1424.08573,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003514",
+   "distance": 39.155498,
+   "distance_sq": 1533.15306,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003518",
+   "distance": 45.332268,
+   "distance_sq": 2055.014494,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003519",
+   "distance": 37.215839,
+   "distance_sq": 1385.018678,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003523",
+   "distance": 44.90873,
+   "distance_sq": 2016.793996,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003524",
+   "distance": 43.095943,
+   "distance_sq": 1857.260289,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003526",
+   "distance": 50.146307,
+   "distance_sq": 2514.652073,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003528",
+   "distance": 57.84079,
+   "distance_sq": 3345.556975,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003529",
+   "distance": 56.932987,
+   "distance_sq": 3241.364953,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003533",
+   "distance": 24.95534,
+   "distance_sq": 622.768999,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003535",
+   "distance": 44.464623,
+   "distance_sq": 1977.102698,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003538",
+   "distance": 38.320419,
+   "distance_sq": 1468.454534,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003542",
+   "distance": 34.755332,
+   "distance_sq": 1207.933103,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003545",
+   "distance": 30.858632,
+   "distance_sq": 952.255168,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003546",
+   "distance": 32.582546,
+   "distance_sq": 1061.622279,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003547",
+   "distance": 36.964912,
+   "distance_sq": 1366.404727,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003548",
+   "distance": 29.901075,
+   "distance_sq": 894.074259,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003550",
+   "distance": 34.954114,
+   "distance_sq": 1221.790111,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003552",
+   "distance": 27.962873,
+   "distance_sq": 781.922247,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003553",
+   "distance": 31.022795,
+   "distance_sq": 962.41379,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003556",
+   "distance": 45.003543,
+   "distance_sq": 2025.31891,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003557",
+   "distance": 45.385636,
+   "distance_sq": 2059.855989,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003562",
+   "distance": 38.548846,
+   "distance_sq": 1486.013542,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003563",
+   "distance": 32.379317,
+   "distance_sq": 1048.42018,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003564",
+   "distance": 40.307827,
+   "distance_sq": 1624.720879,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003567",
+   "distance": 33.537954,
+   "distance_sq": 1124.794357,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003568",
+   "distance": 38.590719,
+   "distance_sq": 1489.243614,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003569",
+   "distance": 43.793168,
+   "distance_sq": 1917.841544,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003571",
+   "distance": 48.00775,
+   "distance_sq": 2304.74402,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003572",
+   "distance": 35.622045,
+   "distance_sq": 1268.930058,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003573",
+   "distance": 36.881448,
+   "distance_sq": 1360.24124,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003574",
+   "distance": 45.276807,
+   "distance_sq": 2049.989274,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003575",
+   "distance": 38.558634,
+   "distance_sq": 1486.768238,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003576",
+   "distance": 36.314603,
+   "distance_sq": 1318.75042,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003577",
+   "distance": 44.82147,
+   "distance_sq": 2008.964183,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003578",
+   "distance": 42.038579,
+   "distance_sq": 1767.242145,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003580",
+   "distance": 44.019968,
+   "distance_sq": 1937.757622,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003581",
+   "distance": 30.417548,
+   "distance_sq": 925.227216,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003582",
+   "distance": 34.402029,
+   "distance_sq": 1183.499582,
+   "y_true": "demodicosis",
+   "y_pred": "ringworm",
+   "correct": false,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003583",
+   "distance": 31.786099,
+   "distance_sq": 1010.356104,
+   "y_true": "demodicosis",
+   "y_pred": "ringworm",
+   "correct": false,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003585",
+   "distance": 51.241923,
+   "distance_sq": 2625.734717,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003586",
+   "distance": 46.658218,
+   "distance_sq": 2176.989293,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003590",
+   "distance": 46.743696,
+   "distance_sq": 2184.973116,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003591",
+   "distance": 47.401212,
+   "distance_sq": 2246.874901,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003592",
+   "distance": 45.567506,
+   "distance_sq": 2076.397571,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003594",
+   "distance": 46.224595,
+   "distance_sq": 2136.713212,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003595",
+   "distance": 38.650161,
+   "distance_sq": 1493.834939,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003597",
+   "distance": 34.917672,
+   "distance_sq": 1219.243836,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003598",
+   "distance": 48.131653,
+   "distance_sq": 2316.655976,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003599",
+   "distance": 42.052013,
+   "distance_sq": 1768.371772,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003600",
+   "distance": 39.780934,
+   "distance_sq": 1582.522721,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003601",
+   "distance": 42.812429,
+   "distance_sq": 1832.904091,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003603",
+   "distance": 50.065293,
+   "distance_sq": 2506.533556,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003607",
+   "distance": 38.160827,
+   "distance_sq": 1456.248693,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003608",
+   "distance": 49.658851,
+   "distance_sq": 2466.001447,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003612",
+   "distance": 48.285641,
+   "distance_sq": 2331.503165,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003613",
+   "distance": 44.08208,
+   "distance_sq": 1943.229812,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003617",
+   "distance": 36.668878,
+   "distance_sq": 1344.606627,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003619",
+   "distance": 37.105115,
+   "distance_sq": 1376.789567,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003626",
+   "distance": 35.687688,
+   "distance_sq": 1273.611078,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003627",
+   "distance": 39.318263,
+   "distance_sq": 1545.925799,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003628",
+   "distance": 38.06158,
+   "distance_sq": 1448.683843,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003630",
+   "distance": 36.203178,
+   "distance_sq": 1310.670121,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003634",
+   "distance": 39.176261,
+   "distance_sq": 1534.779447,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003635",
+   "distance": 36.09051,
+   "distance_sq": 1302.524908,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003637",
+   "distance": 39.157495,
+   "distance_sq": 1533.309444,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003638",
+   "distance": 37.601278,
+   "distance_sq": 1413.856127,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003641",
+   "distance": 29.457022,
+   "distance_sq": 867.716123,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003642",
+   "distance": 29.84108,
+   "distance_sq": 890.490054,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003644",
+   "distance": 34.265366,
+   "distance_sq": 1174.115288,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003645",
+   "distance": 35.796832,
+   "distance_sq": 1281.413178,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003646",
+   "distance": 62.491844,
+   "distance_sq": 3905.23061,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003649",
+   "distance": 41.733518,
+   "distance_sq": 1741.686525,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003651",
+   "distance": 34.191948,
+   "distance_sq": 1169.08932,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003652",
+   "distance": 36.331242,
+   "distance_sq": 1319.959168,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003654",
+   "distance": 37.207726,
+   "distance_sq": 1384.414898,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003656",
+   "distance": 39.393782,
+   "distance_sq": 1551.87003,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003659",
+   "distance": 42.946671,
+   "distance_sq": 1844.416567,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003661",
+   "distance": 49.298306,
+   "distance_sq": 2430.322961,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003662",
+   "distance": 37.045044,
+   "distance_sq": 1372.33527,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003664",
+   "distance": 46.133949,
+   "distance_sq": 2128.341262,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003665",
+   "distance": 48.733466,
+   "distance_sq": 2374.950715,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "demodicosis"
+  },
+  {
+   "image_id": "KARUNA-DS-003667",
+   "distance": 56.913099,
+   "distance_sq": 3239.100804,
+   "y_true": "demodicosis",
+   "y_pred": "demodicosis",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003672",
+   "distance": 36.239031,
+   "distance_sq": 1313.26738,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003675",
+   "distance": 37.271735,
+   "distance_sq": 1389.182195,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003676",
+   "distance": 46.077439,
+   "distance_sq": 2123.1304,
+   "y_true": "ringworm",
+   "y_pred": "Dermatitis",
+   "correct": false,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003677",
+   "distance": 52.679663,
+   "distance_sq": 2775.146925,
+   "y_true": "ringworm",
+   "y_pred": "Dermatitis",
+   "correct": false,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003678",
+   "distance": 40.505366,
+   "distance_sq": 1640.684656,
+   "y_true": "ringworm",
+   "y_pred": "Dermatitis",
+   "correct": false,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003680",
+   "distance": 42.93578,
+   "distance_sq": 1843.481237,
+   "y_true": "ringworm",
+   "y_pred": "Dermatitis",
+   "correct": false,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003681",
+   "distance": 45.036279,
+   "distance_sq": 2028.266443,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003683",
+   "distance": 41.663802,
+   "distance_sq": 1735.872437,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003684",
+   "distance": 41.967094,
+   "distance_sq": 1761.236985,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003688",
+   "distance": 39.64668,
+   "distance_sq": 1571.85927,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003691",
+   "distance": 33.909036,
+   "distance_sq": 1149.822726,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003692",
+   "distance": 43.998122,
+   "distance_sq": 1935.834742,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003696",
+   "distance": 47.674096,
+   "distance_sq": 2272.819437,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003698",
+   "distance": 37.355745,
+   "distance_sq": 1395.45166,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003700",
+   "distance": 44.068883,
+   "distance_sq": 1942.066489,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003702",
+   "distance": 35.83887,
+   "distance_sq": 1284.424634,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003703",
+   "distance": 31.155309,
+   "distance_sq": 970.653309,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003705",
+   "distance": 39.869006,
+   "distance_sq": 1589.537646,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003709",
+   "distance": 29.617705,
+   "distance_sq": 877.208453,
+   "y_true": "ringworm",
+   "y_pred": "Dermatitis",
+   "correct": false,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003710",
+   "distance": 40.889158,
+   "distance_sq": 1671.923267,
+   "y_true": "ringworm",
+   "y_pred": "Dermatitis",
+   "correct": false,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003712",
+   "distance": 46.079854,
+   "distance_sq": 2123.352938,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003713",
+   "distance": 47.072351,
+   "distance_sq": 2215.806239,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003717",
+   "distance": 32.91703,
+   "distance_sq": 1083.530869,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003719",
+   "distance": 22.976474,
+   "distance_sq": 527.918372,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003721",
+   "distance": 30.306415,
+   "distance_sq": 918.478771,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003722",
+   "distance": 29.56439,
+   "distance_sq": 874.053176,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003725",
+   "distance": 31.200002,
+   "distance_sq": 973.440151,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003726",
+   "distance": 32.070987,
+   "distance_sq": 1028.548217,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003727",
+   "distance": 34.659248,
+   "distance_sq": 1201.263441,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003728",
+   "distance": 29.071247,
+   "distance_sq": 845.137415,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003732",
+   "distance": 33.400076,
+   "distance_sq": 1115.56507,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003734",
+   "distance": 30.41389,
+   "distance_sq": 925.004735,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003735",
+   "distance": 36.187383,
+   "distance_sq": 1309.526699,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003736",
+   "distance": 33.559849,
+   "distance_sq": 1126.263472,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003737",
+   "distance": 35.010733,
+   "distance_sq": 1225.751416,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003740",
+   "distance": 39.986395,
+   "distance_sq": 1598.911808,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003742",
+   "distance": 49.486551,
+   "distance_sq": 2448.918749,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003744",
+   "distance": 35.003266,
+   "distance_sq": 1225.228665,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003746",
+   "distance": 35.162939,
+   "distance_sq": 1236.432291,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003747",
+   "distance": 39.789953,
+   "distance_sq": 1583.240326,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003750",
+   "distance": 46.353386,
+   "distance_sq": 2148.636363,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003751",
+   "distance": 42.960369,
+   "distance_sq": 1845.59333,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003754",
+   "distance": 33.673721,
+   "distance_sq": 1133.919504,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003757",
+   "distance": 35.875033,
+   "distance_sq": 1287.017964,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003758",
+   "distance": 38.774186,
+   "distance_sq": 1503.437462,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003759",
+   "distance": 40.879006,
+   "distance_sq": 1671.093091,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003760",
+   "distance": 38.382178,
+   "distance_sq": 1473.191567,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003761",
+   "distance": 33.708737,
+   "distance_sq": 1136.278921,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003762",
+   "distance": 32.285034,
+   "distance_sq": 1042.323418,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003765",
+   "distance": 42.496253,
+   "distance_sq": 1805.931516,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003768",
+   "distance": 36.86064,
+   "distance_sq": 1358.706762,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003769",
+   "distance": 40.141397,
+   "distance_sq": 1611.331768,
+   "y_true": "ringworm",
+   "y_pred": "Fungal_infections",
+   "correct": false,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003770",
+   "distance": 32.086424,
+   "distance_sq": 1029.538578,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003771",
+   "distance": 35.435199,
+   "distance_sq": 1255.653305,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003774",
+   "distance": 35.793299,
+   "distance_sq": 1281.16022,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003777",
+   "distance": 29.903995,
+   "distance_sq": 894.248898,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003778",
+   "distance": 33.905973,
+   "distance_sq": 1149.614991,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003780",
+   "distance": 45.080491,
+   "distance_sq": 2032.250686,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003782",
+   "distance": 35.903445,
+   "distance_sq": 1289.057367,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003787",
+   "distance": 43.597016,
+   "distance_sq": 1900.699799,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003789",
+   "distance": 42.826592,
+   "distance_sq": 1834.116979,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003790",
+   "distance": 40.860622,
+   "distance_sq": 1669.590425,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003791",
+   "distance": 40.298227,
+   "distance_sq": 1623.947094,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003792",
+   "distance": 36.651092,
+   "distance_sq": 1343.302581,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003793",
+   "distance": 38.294093,
+   "distance_sq": 1466.437587,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003795",
+   "distance": 40.798944,
+   "distance_sq": 1664.553812,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003801",
+   "distance": 42.154128,
+   "distance_sq": 1776.970501,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003807",
+   "distance": 41.224216,
+   "distance_sq": 1699.43597,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003808",
+   "distance": 33.37568,
+   "distance_sq": 1113.93599,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003809",
+   "distance": 35.112738,
+   "distance_sq": 1232.904377,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003810",
+   "distance": 51.262285,
+   "distance_sq": 2627.821846,
+   "y_true": "ringworm",
+   "y_pred": "Dermatitis",
+   "correct": false,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003815",
+   "distance": 44.557582,
+   "distance_sq": 1985.378143,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003818",
+   "distance": 42.142129,
+   "distance_sq": 1775.959041,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003821",
+   "distance": 46.153679,
+   "distance_sq": 2130.162095,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003822",
+   "distance": 38.679627,
+   "distance_sq": 1496.113546,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003823",
+   "distance": 48.230711,
+   "distance_sq": 2326.201456,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003825",
+   "distance": 39.088529,
+   "distance_sq": 1527.913116,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "Fungal_infections"
+  },
+  {
+   "image_id": "KARUNA-DS-003830",
+   "distance": 37.91277,
+   "distance_sq": 1437.378104,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003831",
+   "distance": 42.18349,
+   "distance_sq": 1779.446795,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003833",
+   "distance": 30.652477,
+   "distance_sq": 939.574373,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003835",
+   "distance": 38.850165,
+   "distance_sq": 1509.335319,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003836",
+   "distance": 33.458369,
+   "distance_sq": 1119.462484,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003840",
+   "distance": 39.59344,
+   "distance_sq": 1567.64052,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003842",
+   "distance": 48.285018,
+   "distance_sq": 2331.442924,
+   "y_true": "ringworm",
+   "y_pred": "Dermatitis",
+   "correct": false,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003843",
+   "distance": 31.193278,
+   "distance_sq": 973.020615,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003844",
+   "distance": 59.535608,
+   "distance_sq": 3544.488598,
+   "y_true": "ringworm",
+   "y_pred": "Dermatitis",
+   "correct": false,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003845",
+   "distance": 56.290039,
+   "distance_sq": 3168.568494,
+   "y_true": "ringworm",
+   "y_pred": "Dermatitis",
+   "correct": false,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003848",
+   "distance": 34.808618,
+   "distance_sq": 1211.639897,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003850",
+   "distance": 31.665077,
+   "distance_sq": 1002.677084,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003853",
+   "distance": 40.420821,
+   "distance_sq": 1633.842756,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003854",
+   "distance": 36.200886,
+   "distance_sq": 1310.504114,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003855",
+   "distance": 45.224584,
+   "distance_sq": 2045.263039,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003859",
+   "distance": 31.947545,
+   "distance_sq": 1020.645655,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003861",
+   "distance": 45.156134,
+   "distance_sq": 2039.076457,
+   "y_true": "ringworm",
+   "y_pred": "Hypersensitivity",
+   "correct": false,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003862",
+   "distance": 36.948798,
+   "distance_sq": 1365.213638,
+   "y_true": "ringworm",
+   "y_pred": "Hypersensitivity",
+   "correct": false,
+   "nearest_class": "Hypersensitivity"
+  },
+  {
+   "image_id": "KARUNA-DS-003863",
+   "distance": 57.186336,
+   "distance_sq": 3270.277054,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003866",
+   "distance": 46.967543,
+   "distance_sq": 2205.950142,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003867",
+   "distance": 47.468009,
+   "distance_sq": 2253.211912,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003868",
+   "distance": 38.322618,
+   "distance_sq": 1468.623021,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003870",
+   "distance": 39.832916,
+   "distance_sq": 1586.661183,
+   "y_true": "ringworm",
+   "y_pred": "Dermatitis",
+   "correct": false,
+   "nearest_class": "Dermatitis"
+  },
+  {
+   "image_id": "KARUNA-DS-003873",
+   "distance": 33.886781,
+   "distance_sq": 1148.313904,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003874",
+   "distance": 38.955686,
+   "distance_sq": 1517.545482,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003876",
+   "distance": 50.924827,
+   "distance_sq": 2593.338031,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003879",
+   "distance": 27.135458,
+   "distance_sq": 736.333058,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003880",
+   "distance": 40.584132,
+   "distance_sq": 1647.071782,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  },
+  {
+   "image_id": "KARUNA-DS-003882",
+   "distance": 46.598932,
+   "distance_sq": 2171.460469,
+   "y_true": "ringworm",
+   "y_pred": "ringworm",
+   "correct": true,
+   "nearest_class": "ringworm"
+  }
+ ]
+}

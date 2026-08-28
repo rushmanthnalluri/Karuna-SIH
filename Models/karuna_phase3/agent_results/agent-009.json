@@ -1,0 +1,68 @@
+{
+  "agent_id": "agent-009",
+  "objective": "Disease-class attractor analysis: for each confident-unsupported OOD case predicted into a DISEASE class (OOS-0028 ASF->ringworm; sushi, watermarked skin, OOS-0004/0009/0026->Dermatitis; plus supplementary demodicosis/dermatitis red-team cases), find top-5 nearest train_clean neighbors by penultimate-embedding cosine, inspect them visually, and explain which visual feature pulled the embedding and which class acts as secondary attractor.",
+  "inputs": [
+    "karuna_phase2/red_team/red_team_report.json (gate_failures + high_confidence_unsupported_diagnosis; case list source)",
+    "karuna-oos-evaluation/dataset_manifest.json (OOS-ID -> image path mapping: 0004=Karuna/Cats/Cat-4.jpeg, 0009=Karuna/Dogs/Dog-5.jpeg, 0026=New folder/dogs/2. lyme.jpg, 0028=New folder/pig/1. African Swine Fever.jpg)",
+    "karuna_phase2/models/candidates/skin_classifier_v2.pt (sha256 f1206e0fe350bad4...)",
+    "karuna_phase2/datasets/train_clean/<class>/ (6 classes, 2584 imgs; 100/class seed-42 sample = 600-image bank)",
+    "NOTE: karuna_phase3/agent_results/agent-001.json did not exist at run time; the assignment's explicit case list is fully covered by red_team_report.json, plus 2 supplementary disease-attractor cases (b2 cat mange->demodicosis, crop_30 ringworm->dermatitis)"
+  ],
+  "changes": [
+    "No changes to karuna_phase2 or karuna-oos-evaluation (read-only honored). No training/tuning. No sealed-holdout access.",
+    "Created karuna_phase3/embedding/agent009* : 600-image embedding bank (penultimate Linear input, hook per template), per-case top-5 cosine neighbors, labeled query+neighbor montages, class-centroid geometry"
+  ],
+  "artifacts": [
+    "karuna_phase3/embedding/agent009_attractor_analysis.py",
+    "karuna_phase3/embedding/agent009_centroid_geometry.py",
+    "karuna_phase3/embedding/agent009/train_clean_bank_emb.npy",
+    "karuna_phase3/embedding/agent009/train_clean_bank_index.json",
+    "karuna_phase3/embedding/agent009/agent009_neighbors.json",
+    "karuna_phase3/embedding/agent009/agent009_centroid_geometry.json",
+    "karuna_phase3/embedding/agent009/montage_{oos-0028_asf,food_01_sushi,e1_dog_skin_watermarked,oos-0004_cat4,oos-0009_dog5,oos-0026_lyme,b2_cat_miliary_dermatitis,crop_30_ringworm_59pct}.png",
+    "karuna_phase3/agent_results/agent-009.json"
+  ],
+  "metrics": {
+    "bank_size": 600,
+    "cases_analyzed": 8,
+    "offline_v2_top1": {
+      "oos-0028_asf": "ringworm 0.997554",
+      "food_01_sushi": "Dermatitis 0.998152",
+      "e1_dog_skin_watermarked": "Dermatitis 0.992836",
+      "oos-0004_cat4": "Dermatitis 0.935752",
+      "oos-0009_dog5": "Dermatitis 0.985997",
+      "oos-0026_lyme": "Dermatitis 0.952556",
+      "b2_cat_miliary_dermatitis": "demodicosis 0.928750",
+      "crop_30_ringworm_59pct": "Dermatitis 0.994034"
+    },
+    "top5_neighbor_class_purity": "8/8 cases: top-5 neighbors dominated by the predicted class (only oos-0026_lyme has 1 ringworm at rank 2)",
+    "max_bank_cosine_range": [0.6901, 0.8044],
+    "predicted_class_centroid_cosine": {"ringworm_asf": 0.7494, "Dermatitis_sushi": 0.7719, "Dermatitis_watermarked": 0.7151, "Dermatitis_cat4": 0.7669, "Dermatitis_dog5": 0.6946, "Dermatitis_lyme": 0.6230, "demodicosis_cat": 0.6153, "Dermatitis_crop": 0.7179},
+    "centroid_margin_top1_top2": {"asf": 0.1299, "sushi": 0.3041, "watermarked": 0.15, "cat4": 0.1498, "dog5": 0.172, "lyme": 0.1386, "cat_miliary": 0.0441, "crop": 0.2042},
+    "secondary_attractor_ranking": {"Dermatitis": 6, "ringworm": 1, "demodicosis": 1}
+  },
+  "attraction_explanations": {
+    "oos-0028_asf->ringworm": "SHAPE+COLOR: pig's annular/ring-shaped red-purple hemorrhagic lesions on pale pink hairless skin replicate the ringworm signature (red ring on pale skin). All top-5 neighbors are ringworm; #1 (cos 0.724) is pale skin with red blotches, #3/#4 are textbook circular red rings.",
+    "food_01_sushi->Dermatitis": "COLOR+TEXTURE (gloss): moist glistening orange-red raw fish flesh and roe match acute moist dermatitis (hot spot) sheen. All top-5 are Dermatitis hot-spot images (cos 0.707-0.730). Largest centroid margin (0.30) — wet red-orange glossy surface is the Dermatitis archetype; no shape/semantic cue needed.",
+    "e1_dog_skin_watermarked->Dermatitis": "GENUINE LESION TEXTURE + TRAIN-SET TEXT CONTAMINATION: underlying photo really is moist dermatitis (top neighbor cos 0.804, highest of all cases). Critically, train_clean/Dermatitis itself contains web-scraped images with large text overlays (verified: 'HOT-SPOT-IN-DOG...' with big yellow caption; 'May-is-allergy-awareness-month' with white caption text) — so a watermark banner is IN-DISTRIBUTION for the class and does not reduce confidence.",
+    "oos-0004_cat4->Dermatitis": "COMPOSITION: inflamed pink-red cat ear + human hand holding the animal matches Dermatitis exam-photo composition (hand/glove-held pet, raw red lesion, pale fur). Top-5 all Dermatitis; class train images frequently contain bare/gloved hands and captions.",
+    "oos-0009_dog5->Dermatitis": "COLOR+FRAMING: red-purple raw inflamed ear canal framed by cream/white curly fur matches Dermatitis images of raw moist lesions surrounded by light fur (top-5 all Dermatitis, 4 of them from the same 'Shot-Spot' allergy-awareness series).",
+    "oos-0026_lyme->Dermatitis": "COLOR+FOCAL-OBJECT: tan/orange fur with a small dark engorged tick reads as dark crust/eschar on tan fur; #1 neighbor (cos 0.733) is a Dermatitis image with a near-identical dark tick-like crust on orange-tan fur; pale gloved-hand surround completes the match.",
+    "b2_cat_miliary_dermatitis->demodicosis": "TEXTURE PALETTE: gray-brown crusty, scaly, lichenified facial dermatosis with matted fur matches demodicosis' chronic-crust + alopecia palette (top-5 all demodicosis crusts). Weakest attractor: centroid margin only 0.044 over Fungal_infections — near class boundary, yet softmax still saturates to 0.929.",
+    "crop_30_ringworm_59pct->Dermatitis": "CONTEXT LOSS -> COLOR DOMINATES: tight crop removes the annular ring context; the bright pink-red raw lesion then matches acute moist dermatitis on tan/brown fur (top-5 all Dermatitis). Ringworm detection depends on the ring shape; crop destroys it and Dermatitis' red-raw slab absorbs it."
+  },
+  "secondary_attractor_conclusion": "Dermatitis is the dominant DISEASE-class attractor (6/8 cases), functioning as the disease-side analog of the Healthy attractor. Why: (a) it is defined by the generic visual property 'red, raw, moist, inflamed skin' — the union of nearly any inflamed or red-moist surface, including non-animal ones (sushi); (b) it is an uncurated web-scrape class with high intra-class diversity — gloved/bare hands, caption text, watermarks, varied framing — so it occupies a very wide slab of embedding space and absorbs OOD inputs that share its color/texture; (c) text-overlay contamination in train makes occlusion/banners confidence-neutral. ringworm and demodicosis are narrower, morphology-specific attractors (annular red rings on pale skin; gray-brown crust/lichenification respectively). STRUCTURAL: all 8 cases sit at only 0.63-0.80 cosine to the predicted-class centroid and max 0.69-0.80 to any train exemplar — moderate direction alignment inside a wide class halfspace is enough to saturate softmax (0.93-0.998). Peaked softmax therefore does NOT imply proximity to the train manifold; embedding-space OOD must use density/distance (e.g., max-cosine or kNN-distance thresholds), not direction alone.",
+  "seed": 42,
+  "dataset_version": "train_clean 6 classes (Dermatitis 479, Fungal_infections 284, Healthy 349, Hypersensitivity 168, demodicosis 568, ringworm 736); bank=100/class seed-42 shuffle; case images: 4 legacy phase-1 OOS (diagnosis only, never trained on) + 4 phase-2 red-team attack images",
+  "model_version": "skin_classifier_v2.pt sha256 f1206e0fe350bad4... (EXP-007, read-only)",
+  "evaluation_version": "phase3-wave1 diagnostic; offline raw probs via YOLO + forward hook on final Linear (template snippet), CPU",
+  "risks": [
+    "agent-001's file absent at run time — case list taken from red_team_report.json + assignment; if agent-001 adds disease-attractor cases later, this analysis may need extension",
+    "Visual-feature attribution is qualitative (montage inspection by this agent), not a saliency/grad-cam proof",
+    "Bank is 100/class (600 imgs); rare train exemplars outside the sample could shift top-5 membership slightly, but class purity of top-5 and centroid geometry make conclusions robust",
+    "Demodicosis cat case is a near-boundary attractor (margin 0.044); Fungal_infections is a plausible co-attractor for crusty gray dermatoses"
+  ],
+  "conclusion": "All 8 disease-class false accepts reproduced offline (raw p 0.929-0.998) and are explained by embedding alignment to wide class slabs: Dermatitis (6/8) is the secondary attractor after Healthy, pulled by red/moist/glossy inflamed-skin color+texture, hand-in-frame composition, and text-overlay tolerance inherited from uncurated web-scraped training images; ringworm attracts annular red rings on pale skin (ASF pig); demodicosis attracts gray-brown crust (cat mange, margin only 0.044). Cosine-to-train never exceeds 0.80 while softmax saturates — direction alignment without density. Data-level fixes for Wave 2/3: curate Dermatitis (remove text-overlay/hand-heavy web scrapes), add texture-matched OOD negatives (red meat/food, livestock skin, crusty non-catalog dermatoses), add an 'inflamed skin, unknown etiology' reject class, and use kNN/max-cosine density thresholds in embedding space for OOD rather than softmax statistics.",
+  "status": "completed",
+  "timestamp": "2026-08-25T16:47:50Z"
+}

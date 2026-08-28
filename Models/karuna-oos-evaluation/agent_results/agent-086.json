@@ -1,0 +1,48 @@
+{
+  "agent_id": "agent-086",
+  "task": "Reproducibility & Integrity: prove/disprove that tools/run_inference.py replicates the production skin inference path (tiny_karuna/backend/main.py /predict-skin and /diagnose-image)",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:15:13Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "Model artifact identity PROVEN: sha256 of D:/Karuna_Full_Project/tiny_karuna/backend/models/skin_classifier.pt == EVAL/models_eval/skin_classifier.pt == 906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db (2,973,960 bytes both).",
+    "End-to-end behavioral equivalence PROVEN: re-ran all 33 baseline images through the PRODUCTION .pt file using the exact production call pattern (PIL Image.open(...).convert('RGB') -> model(img) -> r.probs.top1/top1conf/names). 33/33 top-1 labels identical to EVAL/predictions.jsonl; max |top1conf diff| = 4.737e-07, max |per-class prob diff| = 4.979e-07 (pure float32 rounding at the 6-decimal storage boundary).",
+    "Image loading equivalent: production uses Image.open(io.BytesIO(upload_bytes)).convert('RGB') (main.py:771 and :1086); eval uses Image.open(path).convert('RGB') (run_inference.py:44). Same PIL decoder, same RGB conversion; identical pixel input for identical file bytes.",
+    "Preprocessing identical: NEITHER path does any manual preprocessing; both rely on ultralytics internal transforms. Observed inference shape (1,3,128,128) — model imgsz=128 — in the reproduction run, matching what the eval runner produces.",
+    "Model invocation identical: main.py loads skin_model = YOLO(skin_path) once at startup (main.py:166-170); eval loads YOLO(abspath(model)) once (run_inference.py:36). Both call model(image) with default predict kwargs (no imgsz/conf/device overrides anywhere in either file).",
+    "Result extraction equivalent: production iterates `for r in results: if r.probs is not None: ... break` (main.py:1092-1097 and :806-811); eval takes results[0] and checks r.probs is None (run_inference.py:48-57). For a single-image call ultralytics returns exactly one Results, so both read the same object. Both use r.probs.top1, r.probs.top1conf, r.names[idx].",
+    "Class names identical and in expected order: {0:'Dermatitis', 1:'Fungal_infections', 2:'Healthy', 3:'Hypersensitivity', 4:'demodicosis', 5:'ringworm'} — matches the canonical baseline probs keys exactly.",
+    "/predict-skin (main.py:1081-1110) and the skin block inside /diagnose-image (main.py:800-811) are character-for-character the same inference logic; the eval tool replicates both.",
+    "DIFFERENCE (cosmetic, post-prediction only): production formats the label for display — skin_condition.replace('_',' ').capitalize() and a CLINICAL_SKIN lookup (main.py:1099-1102, :813-817) — so the API returns e.g. 'Fungal infections'; the eval records the raw class name 'Fungal_infections'. No effect on the predicted class or confidence.",
+    "DIFFERENCE (failure semantics, integrity-relevant): production silently returns skinClass='Healthy', confidence=0.0 whenever skin_model is None or r.probs is None (defaults at main.py:1087-1088, :801-802). The eval records status='error' instead. In production, any model-load failure or non-classification result is masked as a Healthy prediction — a false-reassurance failure mode the eval correctly does NOT reproduce.",
+    "DIFFERENCE (no observed effect): eval pins seeds and torch.use_deterministic_algorithms(True, warn_only=True) (run_inference.py:27-28); production does not. Empirically irrelevant here — label agreement 33/33, conf drift <=5e-7.",
+    "DIFFERENCE (reporting only): production returns the raw float32 confidence; eval rounds conf and probs to 6 decimals (run_inference.py:54,57). Max induced discrepancy 5e-7, confirmed empirically."
+  ],
+  "metrics": {
+    "model_sha256": "906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db",
+    "model_bytes": 2973960,
+    "hash_match_eval_vs_production": true,
+    "images_rechecked": 33,
+    "top1_label_mismatches_vs_baseline": 0,
+    "max_top1conf_abs_diff": 4.737e-07,
+    "max_per_class_prob_abs_diff": 4.979e-07,
+    "inference_imgsz_observed": 128,
+    "class_names": ["Dermatitis", "Fungal_infections", "Healthy", "Hypersensitivity", "demodicosis", "ringworm"],
+    "behavioral_differences_found": 4,
+    "behavioral_differences_affecting_predictions": 0
+  },
+  "failures": [],
+  "evidence": [
+    "sha256sum of both .pt files (identical)",
+    "tiny_karuna/backend/main.py:166-170 (model load), :771 + :800-811 (/diagnose-image skin block), :1081-1110 (/predict-skin)",
+    "tools/run_inference.py:27-61 (seed pinning, load, inference, extraction)",
+    "Re-run of all 33 manifest images via production .pt + production call pattern: checked=33 label_mismatches=0 max_top1conf_diff=4.737e-07 max_prob_diff=4.979e-07"
+  ],
+  "confidence": 0.97,
+  "limitations": [
+    "Equivalence verified against the code as written on disk; a running production server with different environment (torch/ultralytics/Pillow versions, GPU vs CPU) could drift, though the eval venv versions were not diffed against production's requirements file.",
+    "BytesIO-vs-file-path loading assumed equivalent for identical bytes (true for PIL); not fuzz-tested across corrupt/truncated uploads.",
+    "The production 'Healthy on failure' default was identified by code reading, not by inducing a live failure.",
+    "n=33 single re-run; float32 nondeterminism bounds (<=5e-7) are empirical, not guaranteed across hardware."
+  ]
+}

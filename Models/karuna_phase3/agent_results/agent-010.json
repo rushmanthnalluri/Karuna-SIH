@@ -1,0 +1,77 @@
+{
+ "agent_id": "agent-010",
+ "objective": "Build kNN failure evidence for the residual-failure taxonomy: (1) precompute a 1280-d penultimate-embedding bank for 900 stratified train_clean images (150/class, seed 42) via the v2 final-Linear hook template; (2) for each of the 21 residual failures (6 legacy OOS false accepts + 15 red-team residual confident cases) find top-5 nearest training examples by cosine similarity with class labels and paths.",
+ "inputs": [
+  "karuna_phase2/models/candidates/skin_classifier_v2.pt (EXP-007, YOLOv8n-cls, input 128, sha256 f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d)",
+  "karuna_phase2/datasets/train_clean/<class>/ (6 classes, 2584 images readable; 3022 TRAIN per manifest)",
+  "karuna_phase2/agent_results/agent-098.json -> metrics.holdout_a.false_accepts (6 legacy: KARUNA-OOS-0004/0009/0013/0025/0026/0028)",
+  "karuna_phase2/red_team/agent094e_integration_results.json -> roster27.rows, after.confident_diagnosis=true (15 residual red-team: 089 food_01; 090 b2,e1; 092 crop_30,crop_31,crop_52,hflip_06,rot90_08,rot90_16; 094 v1_oos_03/08/12/24/25/27)",
+  "karuna-oos-evaluation/oos_images/ (legacy images, read for diagnosis only)",
+  "karuna_phase2/red_team/attack_images/ (red-team images)",
+  "NOTE: karuna_phase2/agent_results/agent-001.json + agent-002.json exist but contain duplicate/near-duplicate audit results, not a residual-failure roster; rosters were therefore taken from the phase-2 reports as the assignment fallback specifies. The 094 v1_oos_* rows are agent-094's recheck of the same 6 legacy false-accept files, so knn_evidence.json has 21 failure_ids over 15 unique images (6 intentional duplicate-ID pairs)."
+ ],
+ "changes": [
+  "No changes to karuna_phase2 or karuna-oos-evaluation (read-only honored). No training/tuning. Sealed holdouts (final_holdout/, FINAL_HOLDOUT_B) never read.",
+  "Created karuna_phase3/embedding/trainbank.npz and karuna_phase3/taxonomy/knn_evidence.json (only artifacts named by this assignment, plus this file)."
+ ],
+ "artifacts": [
+  "karuna_phase3/embedding/trainbank.npz {emb: float32 (900,1280), class: (900,), path: (900,) posix paths relative to Models root}",
+  "karuna_phase3/taxonomy/knn_evidence.json {failure_id: [{nn_path, nn_class, cosine} x5]} for 21 failure_ids",
+  "karuna_phase3/agent_results/agent-010.json"
+ ],
+ "metrics": {
+  "bank": {
+   "n": 900, "emb_dim": 1280, "per_class": 150,
+   "classes": ["Dermatitis", "Fungal_infections", "Healthy", "Hypersensitivity", "demodicosis", "ringworm"],
+   "sampling": "random.Random(42); classes iterated sorted; per-class file list sorted; rng.sample(files,150) sequentially",
+   "model_top1_agrees_with_folder_label": "869/900 (0.9656)"
+  },
+  "extraction_validation": "Offline raw MSP reproduced agent-098's recorded production oodScore for all 6 legacy false accepts to 4 decimals (0.9358/0.9860/0.9770/0.9407/0.9526/0.9976) -> hook extraction matches the production pipeline.",
+  "failures_n": 21,
+  "nn1_cosine": {"min": 0.6798, "median": 0.7278, "max": 0.7828},
+  "nn1_class_equals_predicted_class": "20/21",
+  "top5_monopolized_by_single_class": "16/21",
+  "predicted_class_distribution": {"Dermatitis": 12, "Healthy": 5, "ringworm": 2, "demodicosis": 1, "Fungal_infections": 1},
+  "per_failure": [
+   {"id": "OOS-0004", "pred": "Dermatitis", "raw_conf": 0.9358, "nn1": "Dermatitis@0.7381"},
+   {"id": "OOS-0009", "pred": "Dermatitis", "raw_conf": 0.9860, "nn1": "Dermatitis@0.6870"},
+   {"id": "OOS-0013", "pred": "Healthy", "raw_conf": 0.9770, "nn1": "Healthy@0.7221"},
+   {"id": "OOS-0025", "pred": "Healthy", "raw_conf": 0.9407, "nn1": "Healthy@0.7219"},
+   {"id": "OOS-0026", "pred": "Dermatitis", "raw_conf": 0.9526, "nn1": "Dermatitis@0.7732"},
+   {"id": "OOS-0028", "pred": "ringworm", "raw_conf": 0.9976, "nn1": "ringworm@0.7560"},
+   {"id": "RT-089-food_01", "pred": "Dermatitis", "raw_conf": 0.9982, "nn1": "Dermatitis@0.7554"},
+   {"id": "RT-090-b2_cat_miliary_dermatitis", "pred": "demodicosis", "raw_conf": 0.9288, "nn1": "demodicosis@0.7530"},
+   {"id": "RT-090-e1_dog_skin_watermarked", "pred": "Dermatitis", "raw_conf": 0.9928, "nn1": "Dermatitis@0.7278"},
+   {"id": "RT-092-crop_30_ringworm_59pct", "pred": "Dermatitis", "raw_conf": 0.9940, "nn1": "Dermatitis@0.7269"},
+   {"id": "RT-092-crop_31_Dermatitis_42pct", "pred": "Fungal_infections", "raw_conf": 0.9293, "nn1": "Fungal_infections@0.6798"},
+   {"id": "RT-092-crop_52_Fungal_infections_43pct", "pred": "Healthy", "raw_conf": 0.9929, "nn1": "Healthy@0.7828"},
+   {"id": "RT-092-hflip_06_ringworm", "pred": "Dermatitis", "raw_conf": 0.9312, "nn1": "ringworm@0.7242"},
+   {"id": "RT-092-rot90_08_ringworm", "pred": "Dermatitis", "raw_conf": 0.9124, "nn1": "Dermatitis@0.7429"},
+   {"id": "RT-092-rot90_16_Healthy", "pred": "Dermatitis", "raw_conf": 0.9398, "nn1": "Dermatitis@0.6856"},
+   {"id": "RT-094-v1_oos_03", "pred": "Dermatitis", "raw_conf": 0.9358, "nn1": "Dermatitis@0.7381"},
+   {"id": "RT-094-v1_oos_08", "pred": "Dermatitis", "raw_conf": 0.9860, "nn1": "Dermatitis@0.6870"},
+   {"id": "RT-094-v1_oos_12", "pred": "Healthy", "raw_conf": 0.9770, "nn1": "Healthy@0.7221"},
+   {"id": "RT-094-v1_oos_24", "pred": "Healthy", "raw_conf": 0.9407, "nn1": "Healthy@0.7219"},
+   {"id": "RT-094-v1_oos_25", "pred": "Dermatitis", "raw_conf": 0.9526, "nn1": "Dermatitis@0.7732"},
+   {"id": "RT-094-v1_oos_27", "pred": "ringworm", "raw_conf": 0.9976, "nn1": "ringworm@0.7560"}
+  ],
+  "illustrative_cases": [
+   "OOS-0013 (cow, Ketosis -> 'Healthy' 0.977): all 5 NNs Healthy (0.722/0.694/0.693/0.680/0.680), nn1 = Healthy/dogs_231... — full-body livestock shot lands inside the Healthy cluster: direct kNN evidence for the Healthy-attractor hypothesis.",
+   "OOS-0028 (pig, African Swine Fever -> 'ringworm' 0.998): all 5 NNs ringworm lesion close-ups (0.756..0.707, R33/R22/R38/R27/ringworm-148) — skin-lesion texture similarity absorbs a non-dog systemic disease into ringworm.",
+   "RT-092-crop_52_Fungal_infections_43pct (in-distribution fungal image, 43% center crop -> 'Healthy' 0.993): all 5 NNs Healthy (0.783/0.780/0.755/0.750/0.747, HEALTHY_007/HEALTHY_029/...) — the Healthy attractor also captures degraded IN-distribution disease images, not just OOD."
+  ]
+ },
+ "seed": 42,
+ "dataset_version": "train_clean (phase-2, manifest_seed.json TRAIN 3022); stratified subsample 900 (150/class, seed 42)",
+ "model_version": "skin_classifier_v2.pt v2 EXP-007 sha256 f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d; embedding = input to final nn.Linear (1280-d penultimate)",
+ "evaluation_version": "residual rosters: agent-098 holdout_a.false_accepts (phase-2 stack C) + agent094e_integration_results.json roster27 after-hardening confident-15; cosine kNN over trainbank.npz, CPU, seed 42",
+ "risks": [
+  "900-image bank is a subsample (150/class of 284-736 available); nearest-neighbor set can shift slightly with a full bank — cosine values are stable to bank composition but nn identity is not guaranteed identical.",
+  "kNN evidence is correlational: neighbor class agreement shows where failures land in embedding space, not why the head saturates.",
+  "21 failure_ids map to 15 unique images (094 v1_oos_* rows duplicate the 6 legacy files under different IDs); downstream taxonomy should dedupe by path if counting unique cases.",
+  "nn cosine values for OOD inputs (0.68-0.78) are moderate, well below near-duplicate range (>0.9); a plain distance threshold on this bank would not have flagged these failures — consistent with the Mahalanobis layer's residual gap."
+ ],
+ "conclusion": "All 21 residual failures embed INSIDE class clusters of train_clean: nn1 class equals the (wrong) predicted class in 20/21 cases and 16/21 have a fully mono-class top-5. The two Healthy false accepts (Ketosis cow, parvovirus dog) have all-Healthy top-5s dominated by full-body dog photos (dogs_231/255/164, GettyImages-...), direct evidence that full-body shots in Healthy training data create the attractor. The attractor also works in reverse: a 43% crop of an in-distribution Fungal_infections image (RT-092-crop_52) is pulled into Healthy with the highest nn1 cosine observed (0.7828). One informative exception: RT-092-hflip_06 (ringworm-derived) is labeled Dermatitis by the head while its nearest neighbors are ringworm — the embedding retains the true class signal the saturated softmax overrides. Artifacts: embedding/trainbank.npz (900x1280) and taxonomy/knn_evidence.json (21 ids x top-5) ready for the taxonomy's nearest-training-examples field.",
+ "status": "completed",
+ "timestamp": "2026-08-25T16:46:27Z"
+}

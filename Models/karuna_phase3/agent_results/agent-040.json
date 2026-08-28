@@ -1,0 +1,43 @@
+{
+ "agent_id": "agent-040",
+ "objective": "Winner reproducibility check (Wave 3c-2): poll for models/candidates/skin_classifier_v3.pt, then independently re-evaluate it (own eval loop, no run_train_p3, no record.json numbers) on VALIDATION (428) strict top1/macroF1, EVAL_NEG (222) catch rate + confident-accept rate, and 27-case safety panel FA count; compare against experiments/EXP-E/record.json to rounding.",
+ "inputs": [
+  "karuna_phase3/models/candidates/skin_classifier_v3.pt (sha256 ce80390c...f5cbd, appeared within 1 min of polling)",
+  "karuna_phase3/experiments/EXP-E/record.json (reference numbers)",
+  "karuna_phase2/datasets/manifest_seed.json (VALIDATION 428, eval-only)",
+  "karuna_phase3/datasets/ood_corpus_split.json + ood_corpus_manifest.json (EVAL_NEG 222, eval-only)",
+  "karuna_phase3/datasets/safety_panel.json (27 cases, eval-only)"
+ ],
+ "changes": [
+  "No code or data changed. Wrote experiments/reproducibility_v3.json (per-metric match report) and this agent file.",
+  "Verified candidate checkpoint is byte-identical (sha256) to EXP-E train/weights/best.pt.",
+  "Ran independent eval loop (PIL RGB, ultralytics predict defaults, CPU torch 2.13.0/ultralytics 8.4.127) over all 677 eval images; resolved EVAL_NEG manifest paths relative to P3 root (they are stored relative)."
+ ],
+ "artifacts": [
+  "karuna_phase3/experiments/reproducibility_v3.json"
+ ],
+ "metrics": {
+  "checkpoint_sha256_match_exp_e": true,
+  "validation_top1": {"expected": 0.785, "observed": 0.785, "match": true},
+  "validation_macroF1": {"expected": 0.7806, "observed": 0.7806, "match": true},
+  "validation_false_reject_to_unsupported": {"expected": 58, "observed": 58, "match": true},
+  "evalneg_catch_rate": {"expected": 0.9414, "observed": 0.9414, "match": true},
+  "evalneg_confident_accept_rate": {"expected": 0.027, "observed": 0.027, "match": true},
+  "evalneg_confident_accept_ids_match": true,
+  "safety_panel_confident_false_accepts": {"expected": 9, "observed": 9, "match": true},
+  "safety_panel_false_accept_ids_match": true,
+  "all_metrics_match": true,
+  "inference_seconds_cpu": 134.2
+ },
+ "seed": 42,
+ "dataset_version": "phase-2 manifest_seed.json VALIDATION (428); ood_corpus_split.json eval (222); safety_panel.json (27)",
+ "model_version": "skin_classifier_v3.pt = EXP-E best.pt (exp_c_train, 7-class, seed 42, sha256 ce80390c...f5cbd)",
+ "evaluation_version": "p3_dev_v1",
+ "risks": [
+  "Reproducibility verified on CPU inference only; GPU inference could differ in last-decimal confidences for borderline conf>=0.8 cases (none observed near threshold boundary issues here since all ids/counts matched exactly).",
+  "Result confirms the record numbers are reproducible for this checkpoint; it does not by itself prove training-level reproducibility (retraining from scratch) — that is covered by multi-seed agents 038/039."
+ ],
+ "conclusion": "REPRODUCED. All 7 compared metrics plus both id lists match experiments/EXP-E/record.json exactly to recorded rounding: VALIDATION top1 0.785, macroF1 0.7806, false-rejects 58; EVAL_NEG catch 0.9414 (209/222), confident-accept 0.027 (6/222, same 6 ids); safety panel 9 confident FAs (same 9 ids). Candidate is sha256-identical to the EXP-E checkpoint. Verdict: PASS.",
+ "status": "completed",
+ "timestamp": "2026-08-26T09:58:09Z"
+}

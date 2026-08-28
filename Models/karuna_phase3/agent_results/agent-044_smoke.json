@@ -1,0 +1,220 @@
+{
+  "seed": 42,
+  "endpoint": "/predict-skin",
+  "cases": {
+    "a_valid_ringworm": {
+      "image": "D:/Karuna_Full_Project/Models\\karuna_phase3\\datasets\\train_curated_v3\\ringworm\\436770000_474575525363319_4064234022423729288_n_jpg.rf.233bba8382e6599c0a09247052d31248.jpg",
+      "http": 200,
+      "body": {
+        "skinClass": "Ringworm",
+        "confidence": 0.9931858777999878,
+        "uncertain": false,
+        "lowConfidenceWarning": null,
+        "inputQualityWarning": null,
+        "message": "Identified skin condition: Ringworm (Microsporum canis Infestation).",
+        "verdict": "VALID_SKIN_CASE",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 640,
+            "height": 640,
+            "min_dim": 640,
+            "sharpness": 225.19571411988736,
+            "brightness": 139.933330078125,
+            "clip_ratio": 0.0
+          }
+        },
+        "oodScore": 0.993186,
+        "calibratedConfidence": 0.988701,
+        "escalate": false
+      },
+      "ok": true
+    },
+    "b_cat": {
+      "image": "D:/Karuna_Full_Project/Models\\karuna_phase3\\datasets\\ood_negatives\\cats\\images\\cats-0103.jpg",
+      "http": 200,
+      "body": {
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "verdict": "OOD",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 960,
+            "height": 626,
+            "min_dim": 626,
+            "sharpness": 560.2552650034854,
+            "brightness": 113.81774993343983,
+            "clip_ratio": 0.003617545260915868
+          }
+        },
+        "oodScore": 0.977401,
+        "calibratedConfidence": null,
+        "uncertain": false,
+        "escalate": false,
+        "prediction": null,
+        "details": {
+          "reject_layer": "unsupported_class",
+          "unsupported_prob": 0.977401,
+          "metrics": {
+            "width": 960,
+            "height": 626,
+            "min_dim": 626,
+            "sharpness": 560.2552650034854,
+            "brightness": 113.81774993343983,
+            "clip_ratio": 0.003617545260915868
+          }
+        },
+        "message": "This tool only supports close-up photos of dog skin conditions. The submitted image appears to be outside that scope \u2014 it may not be a supported dog-skin case \u2014 so no assessment was made. Please submit a clear close-up photo of the affected skin area."
+      },
+      "ok": true
+    },
+    "c_fullbody_healthy": {
+      "image": "D:/Karuna_Full_Project/Models\\karuna_phase3\\datasets\\unsupported_pool\\healthy_non_skin\\full_body\\dogs_137_jpg.rf.92d10211ed534c0db33f530261ce5641.jpg",
+      "http": 200,
+      "body": {
+        "status": "rejected",
+        "reason": "UNSUPPORTED_INPUT",
+        "verdict": "OOD",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 640,
+            "height": 640,
+            "min_dim": 640,
+            "sharpness": 636.2983408364713,
+            "brightness": 139.687353515625,
+            "clip_ratio": 2.44140625e-06
+          }
+        },
+        "oodScore": 0.999986,
+        "calibratedConfidence": null,
+        "uncertain": false,
+        "escalate": false,
+        "prediction": null,
+        "details": {
+          "reject_layer": "unsupported_class",
+          "unsupported_prob": 0.999986,
+          "metrics": {
+            "width": 640,
+            "height": 640,
+            "min_dim": 640,
+            "sharpness": 636.2983408364713,
+            "brightness": 139.687353515625,
+            "clip_ratio": 2.44140625e-06
+          }
+        },
+        "message": "This tool only supports close-up photos of dog skin conditions. The submitted image appears to be outside that scope \u2014 it may not be a supported dog-skin case \u2014 so no assessment was made. Please submit a clear close-up photo of the affected skin area."
+      },
+      "ok": true
+    },
+    "d_64x64": {
+      "http": 200,
+      "body": {
+        "status": "rejected",
+        "reason": "LOW_IMAGE_QUALITY",
+        "verdict": "LOW_QUALITY",
+        "quality": {
+          "passed": false,
+          "failed_checks": [
+            "LOW_RESOLUTION"
+          ],
+          "metrics": {
+            "width": 64,
+            "height": 64,
+            "min_dim": 64,
+            "sharpness": 2509.423474252224,
+            "brightness": 140.183349609375,
+            "clip_ratio": 0.0
+          }
+        },
+        "oodScore": null,
+        "calibratedConfidence": null,
+        "uncertain": false,
+        "escalate": false,
+        "details": {
+          "failed_checks": [
+            "LOW_RESOLUTION"
+          ],
+          "metrics": {
+            "width": 64,
+            "height": 64,
+            "min_dim": 64,
+            "sharpness": 2509.423474252224,
+            "brightness": 140.183349609375,
+            "clip_ratio": 0.0
+          }
+        },
+        "message": "This photo could not be assessed because of image quality (low resolution). Please retake the photo in good lighting, holding the camera steady and close to the affected skin area."
+      },
+      "ok": true
+    },
+    "e_model_none": {
+      "http": 503,
+      "body": {
+        "detail": "Skin classification model is unavailable."
+      },
+      "ok": true
+    },
+    "f_gate_none": {
+      "http": 503,
+      "body": {
+        "detail": "Skin safety gate is unavailable. Image screening is temporarily disabled."
+      },
+      "ok": true
+    },
+    "g_legacy_cow": {
+      "image": "D:/Karuna_Full_Project/Models\\karuna-oos-evaluation\\oos_images\\New folder\\Cows\\1.BRD.jpg",
+      "http": 200,
+      "body": {
+        "skinClass": "Hypersensitivity",
+        "confidence": 0.7365378141403198,
+        "uncertain": false,
+        "lowConfidenceWarning": null,
+        "inputQualityWarning": null,
+        "message": "Identified skin condition: Hypersensitivity (Allergic Pruritus).",
+        "verdict": "VALID_SKIN_CASE",
+        "quality": {
+          "passed": true,
+          "failed_checks": [],
+          "metrics": {
+            "width": 270,
+            "height": 270,
+            "min_dim": 270,
+            "sharpness": 3171.3523577689716,
+            "brightness": 93.91574759945131,
+            "clip_ratio": 0.0008779149519890261
+          }
+        },
+        "oodScore": 0.736538,
+        "calibratedConfidence": 0.709142,
+        "escalate": false
+      },
+      "confident_normal_label": false,
+      "ok": true
+    }
+  },
+  "armed_gate": {
+    "n_classes": 7,
+    "classes": {
+      "0": "Dermatitis",
+      "1": "Fungal_infections",
+      "2": "Healthy",
+      "3": "Hypersensitivity",
+      "4": "Unsupported",
+      "5": "demodicosis",
+      "6": "ringworm"
+    },
+    "unsupported_idx": 4,
+    "ood_msp_threshold": 0.54959,
+    "mahalanobis_threshold": 81.732,
+    "mahalanobis_armed": true,
+    "temperature": 1.1,
+    "t_low": 0.3,
+    "t_high": 0.69
+  },
+  "all_ok": true
+}

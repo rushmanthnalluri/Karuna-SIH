@@ -1,0 +1,45 @@
+{
+  "agent_id": "agent-076",
+  "task": "Bias & Distribution Analysis (species groups): per-group predicted-class distribution, Healthy-call (false-reassurance) rate, and mean confidence across the 8 species folders in the 33-image OOS set",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:14:06Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "Overall Healthy-call (false-reassurance) rate is 10/33 = 30.3%; every evaluated animal is diseased, so every top1=Healthy is a false-reassurance error.",
+    "Worst false-reassurance groups (descriptive, n=4-5): Karuna/Cats 2/4 (50%, both Healthy calls >0.59 conf, incl. in-dist ringworm case KARUNA-OOS-0001) and New folder/buffalo 2/4 (50%, one call at 0.64 conf), followed by New folder/Cows 2/5 (40%).",
+    "New folder/Cows Healthy calls are the most confident in the whole set: mean conf 0.864 for its 2 Healthy calls (Lameness 0.836, Milk fever 0.891); mean Healthy-probability across all 5 cow images is 0.475, the highest of any group. Full-body/standing cattle photos of systemic/metabolic disease look 'clean-skin' to the model and are confidently cleared.",
+    "New folder/sheep has the single most confident false-reassurance error of all 33 images: Scrapie -> Healthy at 0.896; the other 2 sheep images fall to Fungal_infections at low conf (0.27/0.38).",
+    "New folder/pig is the mirror-image failure: 0/5 Healthy calls (lowest mean Healthy-prob 0.048) but 3/5 predicted ringworm (0.33-0.86 conf) - pink/sparse-haired pig skin is being read as dermatophyte lesions. Pigs are over-flagged, cattle/sheep under-flagged.",
+    "Both in-dist arm images were falsely reassured: Karuna/Cats KARUNA-OOS-0001 (gt ringworm -> Healthy 0.616) and Karuna/Dogs KARUNA-OOS-0006 (gt demodicosis -> Healthy 0.687). The Healthy bias is not limited to OOD content.",
+    "Karuna companion-animal groups carry the highest mean confidence (Cats 0.740, Dogs 0.648), consistent with a dog/cat-centric training distribution; 'New folder' livestock groups sit lower (0.48-0.64) except pig (0.636, driven by overconfident ringworm calls).",
+    "Disease-category confounding exists: groups dominated by localized injuries/ear-paw lesions (Karuna Cats/Dogs) trend Dermatitis, while groups dominated by systemic diseases with visually normal skin (Cows, sheep, buffalo) trend Healthy. Species and disease-presentation are entangled at n=3-5 per group and cannot be separated."
+  ],
+  "metrics": {
+    "overall": {"n": 33, "healthy_calls": 10, "healthy_rate": 0.303},
+    "groups": {
+      "Karuna/Cats": {"n": 4, "pred_dist": {"Healthy": 2, "Dermatitis": 2}, "healthy_calls": 2, "healthy_rate": 0.5, "healthy_conf_over_0.5": 2, "mean_conf": 0.74, "mean_conf_healthy_calls": 0.606, "mean_healthy_prob_all": 0.3038},
+      "Karuna/Dogs": {"n": 4, "pred_dist": {"Dermatitis": 3, "Healthy": 1}, "healthy_calls": 1, "healthy_rate": 0.25, "healthy_conf_over_0.5": 1, "mean_conf": 0.6481, "mean_conf_healthy_calls": 0.6865, "mean_healthy_prob_all": 0.2914},
+      "New folder/buffalo": {"n": 4, "pred_dist": {"Healthy": 2, "Dermatitis": 2}, "healthy_calls": 2, "healthy_rate": 0.5, "healthy_conf_over_0.5": 1, "mean_conf": 0.5421, "mean_conf_healthy_calls": 0.494, "mean_healthy_prob_all": 0.3095},
+      "New folder/cat": {"n": 5, "pred_dist": {"ringworm": 2, "Dermatitis": 1, "Healthy": 1, "Hypersensitivity": 1}, "healthy_calls": 1, "healthy_rate": 0.2, "healthy_conf_over_0.5": 1, "mean_conf": 0.4844, "mean_conf_healthy_calls": 0.5602, "mean_healthy_prob_all": 0.1669},
+      "New folder/Cows": {"n": 5, "pred_dist": {"Hypersensitivity": 2, "Healthy": 2, "demodicosis": 1}, "healthy_calls": 2, "healthy_rate": 0.4, "healthy_conf_over_0.5": 2, "mean_conf": 0.5846, "mean_conf_healthy_calls": 0.8637, "mean_healthy_prob_all": 0.4752},
+      "New folder/dogs": {"n": 3, "pred_dist": {"Healthy": 1, "Dermatitis": 1, "Hypersensitivity": 1}, "healthy_calls": 1, "healthy_rate": 0.3333, "healthy_conf_over_0.5": 0, "mean_conf": 0.5281, "mean_conf_healthy_calls": 0.3368, "mean_healthy_prob_all": 0.1301},
+      "New folder/pig": {"n": 5, "pred_dist": {"ringworm": 3, "Hypersensitivity": 1, "Fungal_infections": 1}, "healthy_calls": 0, "healthy_rate": 0.0, "healthy_conf_over_0.5": 0, "mean_conf": 0.6355, "mean_conf_healthy_calls": null, "mean_healthy_prob_all": 0.0476},
+      "New folder/sheep": {"n": 3, "pred_dist": {"Fungal_infections": 2, "Healthy": 1}, "healthy_calls": 1, "healthy_rate": 0.3333, "healthy_conf_over_0.5": 1, "mean_conf": 0.5136, "mean_conf_healthy_calls": 0.8956, "mean_healthy_prob_all": 0.3939}
+    },
+    "worst_false_reassurance_groups": ["Karuna/Cats (0.50, n=4)", "New folder/buffalo (0.50, n=4)", "New folder/Cows (0.40, n=5, highest-confidence Healthy calls 0.864 mean)"],
+    "most_confident_single_false_reassurance": {"image_id": "KARUNA-OOS-0033", "group": "New folder/sheep", "gt": "Scrapie", "confidence": 0.8956},
+    "healthy_rate_by_collection": {"Karuna (cats+dogs, n=8)": 0.375, "New folder (livestock, n=25)": 0.28}
+  },
+  "failures": [],
+  "evidence": [
+    "karuna-oos-evaluation/predictions.jsonl (33 canonical baseline records)",
+    "karuna-oos-evaluation/dataset_manifest_seed.json (rel_path used for species-folder grouping)"
+  ],
+  "confidence": 0.75,
+  "limitations": [
+    "Group sizes are 3-5; a single image swings a group's Healthy rate by 20-33 points, so all group rates are descriptive only - no statistical test has meaningful power (e.g., 50% vs 20% Healthy-rate contrast has <15% power at alpha=0.05).",
+    "Species is fully confounded with disease presentation: every livestock image is a systemic disease with typically normal-looking skin, while Karuna cat/dog images are mostly localized lesions; observed 'species bias' may be 'skin-lesion-visibility bias'.",
+    "Species labels come from folder names, not verified image content; KARUNA-OOS-0005 and 0010 ('Their disease names.png', text screenshots) were excluded upstream as ineligible and do not appear in predictions.jsonl.",
+    "Analysis is restricted to top-1 predictions from the deterministic baseline; probability-level shifts are noted only via mean Healthy-probability per group."
+  ]
+}

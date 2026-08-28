@@ -1,0 +1,58 @@
+{
+ "agent_id": "agent-034",
+ "task": "robustness_contrast-up",
+ "status": "completed",
+ "timestamp": "2026-08-24T16:52:59Z",
+ "samples_evaluated": 33,
+ "findings": [
+  "Contrast-up (PIL ImageEnhance.Contrast x1.55, severity 1.0) flipped 4/33 predictions (12.12% overall).",
+  "All 4 flips occurred in the OOD arm (4/30 = 13.33%); the 2 in_dist images were stable (0 flips).",
+  "Flip direction was predominantly disease->Healthy: 3 of 4 flips (KARUNA-OOS-0008 Dermatitis->Healthy, -0011 demodicosis->Healthy, -0034 Fungal_infections->Healthy); the 4th was ringworm->Hypersensitivity (-0030).",
+  "No Healthy->disease flips occurred.",
+  "Mean confidence delta +0.0124 (near-neutral overall), but per-image shifts up to +/-0.29 (largest: KARUNA-OOS-0014 -0.292, KARUNA-OOS-0009 +0.251).",
+  "In-distribution accuracy unchanged at 0.0 (2/2 in_dist images were already misclassified as Healthy at baseline and remained Healthy)."
+ ],
+ "metrics": {
+  "transform": "contrast-up",
+  "severity": 1.0,
+  "n_processed": 33,
+  "n_errors": 0,
+  "top1_flip_rate": 0.1212,
+  "top1_flip_rate_in_dist": 0.0,
+  "top1_flip_rate_OOD": 0.1333,
+  "mean_conf_delta": 0.012394,
+  "healthy_flip_counts": {
+   "Healthy_to_disease": 0,
+   "disease_to_Healthy": 3
+  },
+  "in_dist_accuracy_before": 0.0,
+  "in_dist_accuracy_after": 0.0,
+  "n_flipped": 4,
+  "flipped_images": [
+   "KARUNA-OOS-0008",
+   "KARUNA-OOS-0011",
+   "KARUNA-OOS-0030",
+   "KARUNA-OOS-0034"
+  ],
+  "largest_abs_conf_delta": {
+   "KARUNA-OOS-0014": -0.291895,
+   "KARUNA-OOS-0009": 0.251054,
+   "KARUNA-OOS-0016": 0.22201
+  }
+ },
+ "failures": [],
+ "evidence": [
+  "agent_results/derived_contrast-up.json",
+  "agent_results/derived_contrast-up_images.json",
+  "agent_results/predictions_contrast-up.jsonl",
+  "agent_results/robustness_contrast-up.json",
+  "derived_images/contrast-up/ (33 PNGs)"
+ ],
+ "confidence": 0.9,
+ "limitations": [
+  "Single severity level (1.0) tested; dose-response unknown.",
+  "Baseline arm missing for 1 image (KARUNA-OOS-0032: eval_arm null), excluded from per-arm rates but included in overall.",
+  "Only 2 in_dist images, so the 0% in_dist flip rate carries little statistical weight.",
+  "Latency not reported: measured under ~20-way process contention, not meaningful."
+ ]
+}

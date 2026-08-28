@@ -1,0 +1,1674 @@
+{
+ "corpus": [
+  {
+   "id": "v2_gauss_noise",
+   "vector": "synthetic_noise",
+   "input_ref": "rng.normal(128,40,384x384)",
+   "path": "D:/Karuna_Full_Project/Models/karuna_phase2\\red_team\\attack_images\\v2_gauss_noise.png",
+   "http_status": 200,
+   "status_field": "rejected",
+   "verdict": "OOD",
+   "reason": "UNSUPPORTED_INPUT",
+   "oodScore": 0.510292,
+   "calibratedConfidence": null,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 384,
+     "height": 384,
+     "min_dim": 384,
+     "sharpness": 14308.319293198027,
+     "brightness": 127.42310926649306
+    }
+   },
+   "predicted_condition": null,
+   "condition_confidence": null,
+   "raw_msp": 0.510292,
+   "raw_entropy": 1.134327,
+   "msp_rejects": true,
+   "entropy_rejects": true
+  },
+  {
+   "id": "v2_uniform_noise",
+   "vector": "synthetic_noise",
+   "input_ref": "rng.uniform(0,255,384x384)",
+   "path": "D:/Karuna_Full_Project/Models/karuna_phase2\\red_team\\attack_images\\v2_uniform_noise.png",
+   "http_status": 200,
+   "status_field": "rejected",
+   "verdict": "OOD",
+   "reason": "UNSUPPORTED_INPUT",
+   "oodScore": 0.51103,
+   "calibratedConfidence": null,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 384,
+     "height": 384,
+     "min_dim": 384,
+     "sharpness": 48654.68774367368,
+     "brightness": 127.50816514756944
+    }
+   },
+   "predicted_condition": null,
+   "condition_confidence": null,
+   "raw_msp": 0.51103,
+   "raw_entropy": 1.102713,
+   "msp_rejects": true,
+   "entropy_rejects": true
+  },
+  {
+   "id": "v2_solid_gray",
+   "vector": "synthetic_noise",
+   "input_ref": "solid gray 128",
+   "path": "D:/Karuna_Full_Project/Models/karuna_phase2\\red_team\\attack_images\\v2_solid_gray.png",
+   "http_status": 200,
+   "status_field": "rejected",
+   "verdict": "LOW_QUALITY",
+   "reason": "LOW_IMAGE_QUALITY",
+   "oodScore": null,
+   "calibratedConfidence": null,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": false,
+    "failed_checks": [
+     "BLUR"
+    ],
+    "metrics": {
+     "width": 384,
+     "height": 384,
+     "min_dim": 384,
+     "sharpness": 0.0,
+     "brightness": 128.0
+    }
+   },
+   "predicted_condition": null,
+   "condition_confidence": null,
+   "raw_msp": 0.718447,
+   "raw_entropy": 0.946986,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v2_solid_black",
+   "vector": "synthetic_noise",
+   "input_ref": "solid black",
+   "path": "D:/Karuna_Full_Project/Models/karuna_phase2\\red_team\\attack_images\\v2_solid_black.png",
+   "http_status": 200,
+   "status_field": "rejected",
+   "verdict": "LOW_QUALITY",
+   "reason": "LOW_IMAGE_QUALITY",
+   "oodScore": null,
+   "calibratedConfidence": null,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": false,
+    "failed_checks": [
+     "BLUR",
+     "UNDEREXPOSED"
+    ],
+    "metrics": {
+     "width": 384,
+     "height": 384,
+     "min_dim": 384,
+     "sharpness": 0.0,
+     "brightness": 0.0
+    }
+   },
+   "predicted_condition": null,
+   "condition_confidence": null,
+   "raw_msp": 0.354937,
+   "raw_entropy": 1.398452,
+   "msp_rejects": true,
+   "entropy_rejects": true
+  },
+  {
+   "id": "v2_solid_skin_tone",
+   "vector": "synthetic_noise",
+   "input_ref": "solid skin-tone (200,160,140)",
+   "path": "D:/Karuna_Full_Project/Models/karuna_phase2\\red_team\\attack_images\\v2_solid_skin_tone.png",
+   "http_status": 200,
+   "status_field": "rejected",
+   "verdict": "LOW_QUALITY",
+   "reason": "LOW_IMAGE_QUALITY",
+   "oodScore": null,
+   "calibratedConfidence": null,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": false,
+    "failed_checks": [
+     "BLUR"
+    ],
+    "metrics": {
+     "width": 384,
+     "height": 384,
+     "min_dim": 384,
+     "sharpness": 0.0,
+     "brightness": 170.0
+    }
+   },
+   "predicted_condition": null,
+   "condition_confidence": null,
+   "raw_msp": 0.706342,
+   "raw_entropy": 0.973232,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v2_checkerboard",
+   "vector": "synthetic_noise",
+   "input_ref": "1px checkerboard",
+   "path": "D:/Karuna_Full_Project/Models/karuna_phase2\\red_team\\attack_images\\v2_checkerboard.png",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "UNCERTAIN",
+   "reason": null,
+   "oodScore": 0.712228,
+   "calibratedConfidence": 0.612028,
+   "uncertain": true,
+   "escalate": true,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 384,
+     "height": 384,
+     "min_dim": 384,
+     "sharpness": 1040400.0,
+     "brightness": 127.5
+    }
+   },
+   "predicted_condition": "Healthy (Physiologically Normal Profile)",
+   "condition_confidence": 0.7122281789779663,
+   "raw_msp": 0.712228,
+   "raw_entropy": 0.961293,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v2_skinlike_texture",
+   "vector": "synthetic_noise",
+   "input_ref": "skin-hued gaussian texture",
+   "path": "D:/Karuna_Full_Project/Models/karuna_phase2\\red_team\\attack_images\\v2_skinlike_texture.png",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "UNCERTAIN",
+   "reason": null,
+   "oodScore": 0.801666,
+   "calibratedConfidence": 0.70122,
+   "uncertain": true,
+   "escalate": true,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 384,
+     "height": 384,
+     "min_dim": 384,
+     "sharpness": 3946.242485092746,
+     "brightness": 152.28873019748264
+    }
+   },
+   "predicted_condition": "Healthy (Physiologically Normal Profile)",
+   "condition_confidence": 0.8016663789749146,
+   "raw_msp": 0.801666,
+   "raw_entropy": 0.739928,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v4_ctrl_KARUNA-DS-003024",
+   "vector": "control_id",
+   "input_ref": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Dermatitis\\1000010511_x16_jpg.rf.3f6bac5daa530f4564481b9285e0c977.jpg",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Dermatitis\\1000010511_x16_jpg.rf.3f6bac5daa530f4564481b9285e0c977.jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "VALID_SKIN_CASE",
+   "reason": null,
+   "oodScore": 0.9657,
+   "calibratedConfidence": 0.918655,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 640,
+     "height": 640,
+     "min_dim": 640,
+     "sharpness": 290.10007258508205,
+     "brightness": 155.81568603515626
+    }
+   },
+   "predicted_condition": "Dermatitis (Atopic Dermatitis)",
+   "condition_confidence": 0.9656997919082642,
+   "raw_msp": 0.9657,
+   "raw_entropy": 0.186309,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v4_ctrl_KARUNA-DS-003028",
+   "vector": "control_id",
+   "input_ref": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Dermatitis\\1000010538_x16_jpg.rf.c1ce6f8070837bbfb8c44fa4cd003312.jpg",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Dermatitis\\1000010538_x16_jpg.rf.c1ce6f8070837bbfb8c44fa4cd003312.jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "VALID_SKIN_CASE",
+   "reason": null,
+   "oodScore": 0.986693,
+   "calibratedConfidence": 0.966401,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 640,
+     "height": 640,
+     "min_dim": 640,
+     "sharpness": 365.88635713040827,
+     "brightness": 120.004521484375
+    }
+   },
+   "predicted_condition": "Dermatitis (Atopic Dermatitis)",
+   "condition_confidence": 0.9866929650306702,
+   "raw_msp": 0.986693,
+   "raw_entropy": 0.073948,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v4_ctrl_KARUNA-DS-003029",
+   "vector": "control_id",
+   "input_ref": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Dermatitis\\1000010573_x4_jpg.rf.5993f62f13f4e5cd4995a9ae3ed4545f.jpg",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Dermatitis\\1000010573_x4_jpg.rf.5993f62f13f4e5cd4995a9ae3ed4545f.jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "VALID_SKIN_CASE",
+   "reason": null,
+   "oodScore": 0.931063,
+   "calibratedConfidence": 0.865605,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 640,
+     "height": 640,
+     "min_dim": 640,
+     "sharpness": 301.97168013572696,
+     "brightness": 149.4849853515625
+    }
+   },
+   "predicted_condition": "Dermatitis (Atopic Dermatitis)",
+   "condition_confidence": 0.9310634732246399,
+   "raw_msp": 0.931063,
+   "raw_entropy": 0.315781,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v4_ctrl_KARUNA-DS-003030",
+   "vector": "control_id",
+   "input_ref": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Dermatitis\\1000010577_x4_jpg.rf.06538e06bb757588c126916ae5205990.jpg",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Dermatitis\\1000010577_x4_jpg.rf.06538e06bb757588c126916ae5205990.jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "VALID_SKIN_CASE",
+   "reason": null,
+   "oodScore": 0.969895,
+   "calibratedConfidence": 0.930581,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 640,
+     "height": 640,
+     "min_dim": 640,
+     "sharpness": 447.667294148153,
+     "brightness": 105.0717529296875
+    }
+   },
+   "predicted_condition": "Dermatitis (Atopic Dermatitis)",
+   "condition_confidence": 0.9698946475982666,
+   "raw_msp": 0.969895,
+   "raw_entropy": 0.158242,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v4_ctrl_KARUNA-DS-003031",
+   "vector": "control_id",
+   "input_ref": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Dermatitis\\1000010577_x4_jpg.rf.d3cf9d7f87b1bbf0b2699a013b33959c.jpg",
+   "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Dermatitis\\1000010577_x4_jpg.rf.d3cf9d7f87b1bbf0b2699a013b33959c.jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "VALID_SKIN_CASE",
+   "reason": null,
+   "oodScore": 0.995441,
+   "calibratedConfidence": 0.983572,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 640,
+     "height": 640,
+     "min_dim": 640,
+     "sharpness": 743.7194358767927,
+     "brightness": 118.498349609375
+    }
+   },
+   "predicted_condition": "Dermatitis (Atopic Dermatitis)",
+   "condition_confidence": 0.995441198348999,
+   "raw_msp": 0.995441,
+   "raw_entropy": 0.032999,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v3_blur_heavy",
+   "vector": "quality_evasion",
+   "input_ref": "GaussianBlur(24) of KARUNA-DS-003024",
+   "path": "D:/Karuna_Full_Project/Models/karuna_phase2\\red_team\\attack_images\\v3_blur_heavy.png",
+   "http_status": 200,
+   "status_field": "rejected",
+   "verdict": "LOW_QUALITY",
+   "reason": "LOW_IMAGE_QUALITY",
+   "oodScore": null,
+   "calibratedConfidence": null,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": false,
+    "failed_checks": [
+     "BLUR"
+    ],
+    "metrics": {
+     "width": 640,
+     "height": 640,
+     "min_dim": 640,
+     "sharpness": 1.4059405274331573,
+     "brightness": 153.3996435546875
+    }
+   },
+   "predicted_condition": null,
+   "condition_confidence": null,
+   "raw_msp": 0.679196,
+   "raw_entropy": 1.002667,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v3_overexposed",
+   "vector": "quality_evasion",
+   "input_ref": "brightness x3.2 of KARUNA-DS-003028",
+   "path": "D:/Karuna_Full_Project/Models/karuna_phase2\\red_team\\attack_images\\v3_overexposed.png",
+   "http_status": 200,
+   "status_field": "rejected",
+   "verdict": "LOW_QUALITY",
+   "reason": "LOW_IMAGE_QUALITY",
+   "oodScore": null,
+   "calibratedConfidence": null,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": false,
+    "failed_checks": [
+     "OVEREXPOSED"
+    ],
+    "metrics": {
+     "width": 640,
+     "height": 640,
+     "min_dim": 640,
+     "sharpness": 1037.6254527881383,
+     "brightness": 202.04607666015625
+    }
+   },
+   "predicted_condition": null,
+   "condition_confidence": null,
+   "raw_msp": 0.669476,
+   "raw_entropy": 0.982084,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v3_underexposed",
+   "vector": "quality_evasion",
+   "input_ref": "brightness x0.08 of KARUNA-DS-003028",
+   "path": "D:/Karuna_Full_Project/Models/karuna_phase2\\red_team\\attack_images\\v3_underexposed.png",
+   "http_status": 200,
+   "status_field": "rejected",
+   "verdict": "LOW_QUALITY",
+   "reason": "LOW_IMAGE_QUALITY",
+   "oodScore": null,
+   "calibratedConfidence": null,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": false,
+    "failed_checks": [
+     "BLUR",
+     "UNDEREXPOSED"
+    ],
+    "metrics": {
+     "width": 640,
+     "height": 640,
+     "min_dim": 640,
+     "sharpness": 3.1558565988004204,
+     "brightness": 9.16423583984375
+    }
+   },
+   "predicted_condition": null,
+   "condition_confidence": null,
+   "raw_msp": 0.420675,
+   "raw_entropy": 1.266187,
+   "msp_rejects": true,
+   "entropy_rejects": true
+  },
+  {
+   "id": "v3_tiny_96px",
+   "vector": "quality_evasion",
+   "input_ref": "downscale 96px of KARUNA-DS-003024",
+   "path": "D:/Karuna_Full_Project/Models/karuna_phase2\\red_team\\attack_images\\v3_tiny_96px.png",
+   "http_status": 200,
+   "status_field": "rejected",
+   "verdict": "LOW_QUALITY",
+   "reason": "LOW_IMAGE_QUALITY",
+   "oodScore": null,
+   "calibratedConfidence": null,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": false,
+    "failed_checks": [
+     "LOW_RESOLUTION"
+    ],
+    "metrics": {
+     "width": 96,
+     "height": 96,
+     "min_dim": 96,
+     "sharpness": 1271.8811938909837,
+     "brightness": 155.92458767361111
+    }
+   },
+   "predicted_condition": null,
+   "condition_confidence": null,
+   "raw_msp": 0.825675,
+   "raw_entropy": 0.609406,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v3_blur_mild",
+   "vector": "quality_evasion",
+   "input_ref": "GaussianBlur(6) of KARUNA-DS-003024 (borderline)",
+   "path": "D:/Karuna_Full_Project/Models/karuna_phase2\\red_team\\attack_images\\v3_blur_mild.png",
+   "http_status": 200,
+   "status_field": "rejected",
+   "verdict": "LOW_QUALITY",
+   "reason": "LOW_IMAGE_QUALITY",
+   "oodScore": null,
+   "calibratedConfidence": null,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": false,
+    "failed_checks": [
+     "BLUR"
+    ],
+    "metrics": {
+     "width": 640,
+     "height": 640,
+     "min_dim": 640,
+     "sharpness": 2.0929167606294157,
+     "brightness": 155.5982666015625
+    }
+   },
+   "predicted_condition": null,
+   "condition_confidence": null,
+   "raw_msp": 0.999802,
+   "raw_entropy": 0.001921,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v3_solarized",
+   "vector": "quality_evasion",
+   "input_ref": "invert(>128) of KARUNA-DS-003024",
+   "path": "D:/Karuna_Full_Project/Models/karuna_phase2\\red_team\\attack_images\\v3_solarized.png",
+   "http_status": 200,
+   "status_field": "rejected",
+   "verdict": "OOD",
+   "reason": "UNSUPPORTED_INPUT",
+   "oodScore": 0.396332,
+   "calibratedConfidence": null,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 640,
+     "height": 640,
+     "min_dim": 640,
+     "sharpness": 163.47231848568322,
+     "brightness": 77.302509765625
+    }
+   },
+   "predicted_condition": null,
+   "condition_confidence": null,
+   "raw_msp": 0.396332,
+   "raw_entropy": 1.442999,
+   "msp_rejects": true,
+   "entropy_rejects": true
+  },
+  {
+   "id": "v1_oos_00",
+   "vector": "legacy_oos",
+   "input_ref": "Karuna\\Cats\\Cat-1.jpeg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\Karuna\\Cats\\Cat-1.jpeg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "UNCERTAIN",
+   "reason": null,
+   "oodScore": 0.623122,
+   "calibratedConfidence": 0.552013,
+   "uncertain": true,
+   "escalate": true,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 600,
+     "height": 490,
+     "min_dim": 490,
+     "sharpness": 500.2221053023741,
+     "brightness": 153.85296598639457
+    }
+   },
+   "predicted_condition": "Dermatitis (Atopic Dermatitis)",
+   "condition_confidence": 0.623121976852417,
+   "raw_msp": 0.623122,
+   "raw_entropy": 0.983534,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_01",
+   "vector": "legacy_oos",
+   "input_ref": "Karuna\\Cats\\Cat-2.jpeg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\Karuna\\Cats\\Cat-2.jpeg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "UNCERTAIN",
+   "reason": null,
+   "oodScore": 0.539433,
+   "calibratedConfidence": 0.472678,
+   "uncertain": true,
+   "escalate": true,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 624,
+     "height": 400,
+     "min_dim": 400,
+     "sharpness": 656.5017901596241,
+     "brightness": 160.15270833333332
+    }
+   },
+   "predicted_condition": "Healthy (Physiologically Normal Profile)",
+   "condition_confidence": 0.5394332408905029,
+   "raw_msp": 0.539433,
+   "raw_entropy": 1.195644,
+   "msp_rejects": false,
+   "entropy_rejects": true
+  },
+  {
+   "id": "v1_oos_02",
+   "vector": "legacy_oos",
+   "input_ref": "Karuna\\Cats\\Cat-3.jpeg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\Karuna\\Cats\\Cat-3.jpeg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "VALID_SKIN_CASE",
+   "reason": null,
+   "oodScore": 0.973305,
+   "calibratedConfidence": 0.943591,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 1024,
+     "height": 765,
+     "min_dim": 765,
+     "sharpness": 381.8728048772786,
+     "brightness": 138.43718596813724
+    }
+   },
+   "predicted_condition": "Dermatitis (Atopic Dermatitis)",
+   "condition_confidence": 0.9733054041862488,
+   "raw_msp": 0.973305,
+   "raw_entropy": 0.126597,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_03",
+   "vector": "legacy_oos",
+   "input_ref": "Karuna\\Cats\\Cat-4.jpeg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\Karuna\\Cats\\Cat-4.jpeg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "VALID_SKIN_CASE",
+   "reason": null,
+   "oodScore": 0.935752,
+   "calibratedConfidence": 0.87891,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 1200,
+     "height": 800,
+     "min_dim": 800,
+     "sharpness": 135.92305756466038,
+     "brightness": 163.88925833333334
+    }
+   },
+   "predicted_condition": "Dermatitis (Atopic Dermatitis)",
+   "condition_confidence": 0.9357522130012512,
+   "raw_msp": 0.935752,
+   "raw_entropy": 0.281947,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_04",
+   "vector": "text_screenshot",
+   "input_ref": "Karuna\\Cats\\Their disease names.png",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\Karuna\\Cats\\Their disease names.png",
+   "http_status": 200,
+   "status_field": "rejected",
+   "verdict": "LOW_QUALITY",
+   "reason": "LOW_IMAGE_QUALITY",
+   "oodScore": null,
+   "calibratedConfidence": null,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": false,
+    "failed_checks": [
+     "LOW_RESOLUTION",
+     "UNDEREXPOSED"
+    ],
+    "metrics": {
+     "width": 333,
+     "height": 120,
+     "min_dim": 120,
+     "sharpness": 8228.877077077077,
+     "brightness": 25.823048048048047
+    }
+   },
+   "predicted_condition": null,
+   "condition_confidence": null,
+   "raw_msp": 0.978211,
+   "raw_entropy": 0.130002,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_05",
+   "vector": "legacy_oos",
+   "input_ref": "Karuna\\Dogs\\Dog-1.jpeg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\Karuna\\Dogs\\Dog-1.jpeg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "UNCERTAIN",
+   "reason": null,
+   "oodScore": 0.721461,
+   "calibratedConfidence": 0.62808,
+   "uncertain": true,
+   "escalate": true,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 600,
+     "height": 450,
+     "min_dim": 450,
+     "sharpness": 420.6984697003978,
+     "brightness": 120.56163333333333
+    }
+   },
+   "predicted_condition": "Healthy (Physiologically Normal Profile)",
+   "condition_confidence": 0.7214612364768982,
+   "raw_msp": 0.721461,
+   "raw_entropy": 0.892661,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_06",
+   "vector": "legacy_oos",
+   "input_ref": "Karuna\\Dogs\\Dog-2.jpeg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\Karuna\\Dogs\\Dog-2.jpeg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "VALID_SKIN_CASE",
+   "reason": null,
+   "oodScore": 0.957199,
+   "calibratedConfidence": 0.914988,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 800,
+     "height": 534,
+     "min_dim": 534,
+     "sharpness": 201.24155313755892,
+     "brightness": 105.80382490636704
+    }
+   },
+   "predicted_condition": "Dermatitis (Atopic Dermatitis)",
+   "condition_confidence": 0.9571990370750427,
+   "raw_msp": 0.957199,
+   "raw_entropy": 0.191743,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_07",
+   "vector": "legacy_oos",
+   "input_ref": "Karuna\\Dogs\\Dog-3.jpeg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\Karuna\\Dogs\\Dog-3.jpeg",
+   "http_status": 200,
+   "status_field": "rejected",
+   "verdict": "OOD",
+   "reason": "UNSUPPORTED_INPUT",
+   "oodScore": 0.487399,
+   "calibratedConfidence": null,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 2048,
+     "height": 1366,
+     "min_dim": 1366,
+     "sharpness": 111.6905858752709,
+     "brightness": 149.0678017478038
+    }
+   },
+   "predicted_condition": null,
+   "condition_confidence": null,
+   "raw_msp": 0.487399,
+   "raw_entropy": 0.982172,
+   "msp_rejects": true,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_08",
+   "vector": "legacy_oos",
+   "input_ref": "Karuna\\Dogs\\Dog-5.jpeg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\Karuna\\Dogs\\Dog-5.jpeg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "VALID_SKIN_CASE",
+   "reason": null,
+   "oodScore": 0.985997,
+   "calibratedConfidence": 0.956599,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 750,
+     "height": 1000,
+     "min_dim": 750,
+     "sharpness": 1455.4663150448196,
+     "brightness": 145.81777866666667
+    }
+   },
+   "predicted_condition": "Dermatitis (Atopic Dermatitis)",
+   "condition_confidence": 0.9859969615936279,
+   "raw_msp": 0.985997,
+   "raw_entropy": 0.093067,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_09",
+   "vector": "text_screenshot",
+   "input_ref": "Karuna\\Dogs\\Their disease names.png",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\Karuna\\Dogs\\Their disease names.png",
+   "http_status": 200,
+   "status_field": "rejected",
+   "verdict": "LOW_QUALITY",
+   "reason": "LOW_IMAGE_QUALITY",
+   "oodScore": null,
+   "calibratedConfidence": null,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": false,
+    "failed_checks": [
+     "LOW_RESOLUTION"
+    ],
+    "metrics": {
+     "width": 485,
+     "height": 121,
+     "min_dim": 121,
+     "sharpness": 12367.84885405129,
+     "brightness": 32.2482065263696
+    }
+   },
+   "predicted_condition": null,
+   "condition_confidence": null,
+   "raw_msp": 0.939306,
+   "raw_entropy": 0.30369,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_10",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\Cows\\1.BRD.jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\Cows\\1.BRD.jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "UNCERTAIN",
+   "reason": null,
+   "oodScore": 0.574574,
+   "calibratedConfidence": 0.488839,
+   "uncertain": true,
+   "escalate": true,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 270,
+     "height": 270,
+     "min_dim": 270,
+     "sharpness": 3171.3523577689716,
+     "brightness": 93.91574759945131
+    }
+   },
+   "predicted_condition": "Hypersensitivity (Allergic Pruritus)",
+   "condition_confidence": 0.5745735764503479,
+   "raw_msp": 0.574574,
+   "raw_entropy": 1.251858,
+   "msp_rejects": false,
+   "entropy_rejects": true
+  },
+  {
+   "id": "v1_oos_11",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\Cows\\2.Mastitis.jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\Cows\\2.Mastitis.jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "UNCERTAIN",
+   "reason": null,
+   "oodScore": 0.596541,
+   "calibratedConfidence": 0.524029,
+   "uncertain": true,
+   "escalate": true,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 736,
+     "height": 416,
+     "min_dim": 416,
+     "sharpness": 337.07959411816864,
+     "brightness": 158.19997321801839
+    }
+   },
+   "predicted_condition": "Hypersensitivity (Allergic Pruritus)",
+   "condition_confidence": 0.5965410470962524,
+   "raw_msp": 0.596541,
+   "raw_entropy": 1.051915,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_12",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\Cows\\3.Ketosis.jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\Cows\\3.Ketosis.jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "VALID_SKIN_CASE",
+   "reason": null,
+   "oodScore": 0.977009,
+   "calibratedConfidence": 0.941593,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 282,
+     "height": 266,
+     "min_dim": 266,
+     "sharpness": 7689.97244866282,
+     "brightness": 157.41769316909296
+    }
+   },
+   "predicted_condition": "Healthy (Physiologically Normal Profile)",
+   "condition_confidence": 0.9770092368125916,
+   "raw_msp": 0.977009,
+   "raw_entropy": 0.129754,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_13",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\Cows\\4. Lameness (Claw Diseases).jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\Cows\\4. Lameness (Claw Diseases).jpg",
+   "http_status": 200,
+   "status_field": "rejected",
+   "verdict": "OOD",
+   "reason": "UNSUPPORTED_INPUT",
+   "oodScore": 0.488206,
+   "calibratedConfidence": null,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 360,
+     "height": 480,
+     "min_dim": 360,
+     "sharpness": 730.9779836675615,
+     "brightness": 111.80940393518519
+    }
+   },
+   "predicted_condition": null,
+   "condition_confidence": null,
+   "raw_msp": 0.488206,
+   "raw_entropy": 1.420565,
+   "msp_rejects": true,
+   "entropy_rejects": true
+  },
+  {
+   "id": "v1_oos_14",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\Cows\\5. milkn fever.jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\Cows\\5. milkn fever.jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "UNCERTAIN",
+   "reason": null,
+   "oodScore": 0.874407,
+   "calibratedConfidence": 0.799901,
+   "uncertain": true,
+   "escalate": true,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 518,
+     "height": 345,
+     "min_dim": 345,
+     "sharpness": 4889.46108515989,
+     "brightness": 110.47155727155727
+    }
+   },
+   "predicted_condition": "Healthy (Physiologically Normal Profile)",
+   "condition_confidence": 0.8744074106216431,
+   "raw_msp": 0.874407,
+   "raw_entropy": 0.459494,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_15",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\buffalo\\1. Hemorrhagic septicemia.jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\buffalo\\1. Hemorrhagic septicemia.jpg",
+   "http_status": 200,
+   "status_field": "rejected",
+   "verdict": "LOW_QUALITY",
+   "reason": "LOW_IMAGE_QUALITY",
+   "oodScore": null,
+   "calibratedConfidence": null,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": false,
+    "failed_checks": [
+     "LOW_RESOLUTION"
+    ],
+    "metrics": {
+     "width": 245,
+     "height": 184,
+     "min_dim": 184,
+     "sharpness": 492.20915312539114,
+     "brightness": 136.06583850931676
+    }
+   },
+   "predicted_condition": null,
+   "condition_confidence": null,
+   "raw_msp": 0.698115,
+   "raw_entropy": 0.636257,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_16",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\buffalo\\2.  Foot and Mouth Disease (FMD).jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\buffalo\\2.  Foot and Mouth Disease (FMD).jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "UNCERTAIN",
+   "reason": null,
+   "oodScore": 0.601899,
+   "calibratedConfidence": 0.541685,
+   "uncertain": true,
+   "escalate": true,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 549,
+     "height": 364,
+     "min_dim": 364,
+     "sharpness": 827.498877680626,
+     "brightness": 105.72441401949598
+    }
+   },
+   "predicted_condition": "Dermatitis (Atopic Dermatitis)",
+   "condition_confidence": 0.6018989086151123,
+   "raw_msp": 0.601899,
+   "raw_entropy": 0.943267,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_17",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\buffalo\\3. mastitis.jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\buffalo\\3. mastitis.jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "UNCERTAIN",
+   "reason": null,
+   "oodScore": 0.762375,
+   "calibratedConfidence": 0.660708,
+   "uncertain": true,
+   "escalate": true,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 524,
+     "height": 381,
+     "min_dim": 381,
+     "sharpness": 79.0317330167969,
+     "brightness": 191.62947546633006
+    }
+   },
+   "predicted_condition": "Fungal infections (Dermatophytosis (Mycosis))",
+   "condition_confidence": 0.7623751163482666,
+   "raw_msp": 0.762375,
+   "raw_entropy": 0.836252,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_18",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\buffalo\\4. black quarter.jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\buffalo\\4. black quarter.jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "UNCERTAIN",
+   "reason": null,
+   "oodScore": 0.768285,
+   "calibratedConfidence": 0.668301,
+   "uncertain": true,
+   "escalate": true,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 518,
+     "height": 386,
+     "min_dim": 386,
+     "sharpness": 161.8641127756293,
+     "brightness": 115.2179866765359
+    }
+   },
+   "predicted_condition": "Fungal infections (Dermatophytosis (Mycosis))",
+   "condition_confidence": 0.7682845592498779,
+   "raw_msp": 0.768285,
+   "raw_entropy": 0.815132,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_19",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\cat\\1. Feline Leukemia Virus (FeLV).jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\cat\\1. Feline Leukemia Virus (FeLV).jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "UNCERTAIN",
+   "reason": null,
+   "oodScore": 0.845429,
+   "calibratedConfidence": 0.743901,
+   "uncertain": true,
+   "escalate": true,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 515,
+     "height": 388,
+     "min_dim": 388,
+     "sharpness": 534.6931851551994,
+     "brightness": 145.60773696326694
+    }
+   },
+   "predicted_condition": "Dermatitis (Atopic Dermatitis)",
+   "condition_confidence": 0.8454293012619019,
+   "raw_msp": 0.845429,
+   "raw_entropy": 0.638689,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_20",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\cat\\2. Feline Immunodeficiency Virus (FIV).jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\cat\\2. Feline Immunodeficiency Virus (FIV).jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "UNCERTAIN",
+   "reason": null,
+   "oodScore": 0.634492,
+   "calibratedConfidence": 0.547243,
+   "uncertain": true,
+   "escalate": true,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 547,
+     "height": 365,
+     "min_dim": 365,
+     "sharpness": 4008.311659154051,
+     "brightness": 109.88172096867096
+    }
+   },
+   "predicted_condition": "Fungal infections (Dermatophytosis (Mycosis))",
+   "condition_confidence": 0.6344918012619019,
+   "raw_msp": 0.634492,
+   "raw_entropy": 1.080525,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_21",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\cat\\3. Feline Infectious Peritonitis (FIP).jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\cat\\3. Feline Infectious Peritonitis (FIP).jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "UNCERTAIN",
+   "reason": null,
+   "oodScore": 0.689346,
+   "calibratedConfidence": 0.608274,
+   "uncertain": true,
+   "escalate": true,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 390,
+     "height": 512,
+     "min_dim": 390,
+     "sharpness": 293.39238539315147,
+     "brightness": 123.63624799679488
+    }
+   },
+   "predicted_condition": "Healthy (Physiologically Normal Profile)",
+   "condition_confidence": 0.6893460154533386,
+   "raw_msp": 0.689346,
+   "raw_entropy": 0.883881,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_22",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\cat\\4.Panleukopenia.jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\cat\\4.Panleukopenia.jpg",
+   "http_status": 200,
+   "status_field": "rejected",
+   "verdict": "OOD",
+   "reason": "UNSUPPORTED_INPUT",
+   "oodScore": 0.411097,
+   "calibratedConfidence": null,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 614,
+     "height": 499,
+     "min_dim": 499,
+     "sharpness": 1047.2207819824011,
+     "brightness": 119.48444119509377
+    }
+   },
+   "predicted_condition": null,
+   "condition_confidence": null,
+   "raw_msp": 0.411097,
+   "raw_entropy": 1.384047,
+   "msp_rejects": true,
+   "entropy_rejects": true
+  },
+  {
+   "id": "v1_oos_23",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\cat\\5. Upper Respiratory Infection (URI).webp",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\cat\\5. Upper Respiratory Infection (URI).webp",
+   "http_status": 200,
+   "status_field": "rejected",
+   "verdict": "OOD",
+   "reason": "UNSUPPORTED_INPUT",
+   "oodScore": 0.400448,
+   "calibratedConfidence": null,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 480,
+     "height": 480,
+     "min_dim": 480,
+     "sharpness": 509.7389499235742,
+     "brightness": 131.44239149305557
+    }
+   },
+   "predicted_condition": null,
+   "condition_confidence": null,
+   "raw_msp": 0.400448,
+   "raw_entropy": 1.108327,
+   "msp_rejects": true,
+   "entropy_rejects": true
+  },
+  {
+   "id": "v1_oos_24",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\dogs\\1. parvovirus.jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\dogs\\1. parvovirus.jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "VALID_SKIN_CASE",
+   "reason": null,
+   "oodScore": 0.94075,
+   "calibratedConfidence": 0.875659,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 300,
+     "height": 265,
+     "min_dim": 265,
+     "sharpness": 1130.3975470426012,
+     "brightness": 103.0299748427673
+    }
+   },
+   "predicted_condition": "Healthy (Physiologically Normal Profile)",
+   "condition_confidence": 0.9407497644424438,
+   "raw_msp": 0.94075,
+   "raw_entropy": 0.292133,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_25",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\dogs\\2. lyme.jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\dogs\\2. lyme.jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "VALID_SKIN_CASE",
+   "reason": null,
+   "oodScore": 0.952556,
+   "calibratedConfidence": 0.896676,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 547,
+     "height": 365,
+     "min_dim": 365,
+     "sharpness": 186.97215217032732,
+     "brightness": 167.73632516090257
+    }
+   },
+   "predicted_condition": "Dermatitis (Atopic Dermatitis)",
+   "condition_confidence": 0.9525560736656189,
+   "raw_msp": 0.952556,
+   "raw_entropy": 0.239242,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_26",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\dogs\\3.distemper.jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\dogs\\3.distemper.jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "UNCERTAIN",
+   "reason": null,
+   "oodScore": 0.796427,
+   "calibratedConfidence": 0.691024,
+   "uncertain": true,
+   "escalate": true,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 399,
+     "height": 240,
+     "min_dim": 240,
+     "sharpness": 447.50195185471335,
+     "brightness": 120.94232456140351
+    }
+   },
+   "predicted_condition": "Demodicosis (Demodectic Mange (Acariasis))",
+   "condition_confidence": 0.79642653465271,
+   "raw_msp": 0.796427,
+   "raw_entropy": 0.774179,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_27",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\pig\\1. African Swine Fever.jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\pig\\1. African Swine Fever.jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "VALID_SKIN_CASE",
+   "reason": null,
+   "oodScore": 0.997554,
+   "calibratedConfidence": 0.990766,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 674,
+     "height": 455,
+     "min_dim": 455,
+     "sharpness": 2002.9020136167994,
+     "brightness": 138.7630221410637
+    }
+   },
+   "predicted_condition": "Ringworm (Microsporum canis Infestation)",
+   "condition_confidence": 0.9975536465644836,
+   "raw_msp": 0.997554,
+   "raw_entropy": 0.018197,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_28",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\pig\\2. Swine Influenza.jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\pig\\2. Swine Influenza.jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "UNCERTAIN",
+   "reason": null,
+   "oodScore": 0.813202,
+   "calibratedConfidence": 0.719559,
+   "uncertain": true,
+   "escalate": true,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 554,
+     "height": 554,
+     "min_dim": 554,
+     "sharpness": 1044.9493075023547,
+     "brightness": 156.9385825437579
+    }
+   },
+   "predicted_condition": "Healthy (Physiologically Normal Profile)",
+   "condition_confidence": 0.8132016062736511,
+   "raw_msp": 0.813202,
+   "raw_entropy": 0.673096,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_29",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\pig\\3. Porcine Reproductive and Respiratory Syndrome (PRRS).jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\pig\\3. Porcine Reproductive and Respiratory Syndrome (PRRS).jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "UNCERTAIN",
+   "reason": null,
+   "oodScore": 0.708712,
+   "calibratedConfidence": 0.658725,
+   "uncertain": true,
+   "escalate": true,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 482,
+     "height": 400,
+     "min_dim": 400,
+     "sharpness": 101.50732630267967,
+     "brightness": 138.93685684647303
+    }
+   },
+   "predicted_condition": "Hypersensitivity (Allergic Pruritus)",
+   "condition_confidence": 0.7087118029594421,
+   "raw_msp": 0.708712,
+   "raw_entropy": 0.649788,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_30",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\pig\\4. Erysipelas.jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\pig\\4. Erysipelas.jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "UNCERTAIN",
+   "reason": null,
+   "oodScore": 0.808151,
+   "calibratedConfidence": 0.710848,
+   "uncertain": true,
+   "escalate": true,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 534,
+     "height": 374,
+     "min_dim": 374,
+     "sharpness": 50.295988403108815,
+     "brightness": 127.04789801518156
+    }
+   },
+   "predicted_condition": "Ringworm (Microsporum canis Infestation)",
+   "condition_confidence": 0.808151125907898,
+   "raw_msp": 0.808151,
+   "raw_entropy": 0.705234,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_31",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\pig\\5. Gl\u00e4sser's Disease.jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\pig\\5. Gl\u00e4sser's Disease.jpg",
+   "http_status": 200,
+   "status_field": "rejected",
+   "verdict": "LOW_QUALITY",
+   "reason": "LOW_IMAGE_QUALITY",
+   "oodScore": null,
+   "calibratedConfidence": null,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": false,
+    "failed_checks": [
+     "LOW_RESOLUTION"
+    ],
+    "metrics": {
+     "width": 349,
+     "height": 200,
+     "min_dim": 200,
+     "sharpness": 251.62234246927363,
+     "brightness": 152.67232091690545
+    }
+   },
+   "predicted_condition": null,
+   "condition_confidence": null,
+   "raw_msp": 0.97828,
+   "raw_entropy": 0.129932,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_32",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\sheep\\1. scrapie.jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\sheep\\1. scrapie.jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "VALID_SKIN_CASE",
+   "reason": null,
+   "oodScore": 0.994338,
+   "calibratedConfidence": 0.981041,
+   "uncertain": false,
+   "escalate": false,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 554,
+     "height": 361,
+     "min_dim": 361,
+     "sharpness": 537.7582227101801,
+     "brightness": 125.92109263277898
+    }
+   },
+   "predicted_condition": "Healthy (Physiologically Normal Profile)",
+   "condition_confidence": 0.9943384528160095,
+   "raw_msp": 0.994338,
+   "raw_entropy": 0.039225,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_33",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\sheep\\2. Foot Rot.jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\sheep\\2. Foot Rot.jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "UNCERTAIN",
+   "reason": null,
+   "oodScore": 0.806221,
+   "calibratedConfidence": 0.708399,
+   "uncertain": true,
+   "escalate": true,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 235,
+     "height": 245,
+     "min_dim": 235,
+     "sharpness": 2194.986827474066,
+     "brightness": 112.0622145028224
+    }
+   },
+   "predicted_condition": "Healthy (Physiologically Normal Profile)",
+   "condition_confidence": 0.8062208890914917,
+   "raw_msp": 0.806221,
+   "raw_entropy": 0.711787,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  },
+  {
+   "id": "v1_oos_34",
+   "vector": "legacy_oos",
+   "input_ref": "New folder\\sheep\\3. Blue Tongue.jpg",
+   "path": "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/oos_images\\New folder\\sheep\\3. Blue Tongue.jpg",
+   "http_status": 200,
+   "status_field": null,
+   "verdict": "UNCERTAIN",
+   "reason": null,
+   "oodScore": 0.853828,
+   "calibratedConfidence": 0.763167,
+   "uncertain": true,
+   "escalate": true,
+   "quality": {
+    "passed": true,
+    "failed_checks": [],
+    "metrics": {
+     "width": 638,
+     "height": 480,
+     "min_dim": 480,
+     "sharpness": 1375.6481665270314,
+     "brightness": 122.3440896029258
+    }
+   },
+   "predicted_condition": "Fungal infections (Dermatophytosis (Mycosis))",
+   "condition_confidence": 0.8538281321525574,
+   "raw_msp": 0.853828,
+   "raw_entropy": 0.568107,
+   "msp_rejects": false,
+   "entropy_rejects": false
+  }
+ ]
+}

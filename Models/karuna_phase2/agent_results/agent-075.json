@@ -1,0 +1,40 @@
+{
+  "agent_id": "agent-075",
+  "task": "Team I: fit single temperature T by minimizing NLL on CAL_FIT (stratified 216/216 split of CALIBRATION, seed 42) using v2 model logits; write calibration/temperature.json",
+  "status": "completed",
+  "timestamp": "2026-08-25T13:35:43Z",
+  "samples_evaluated": 432,
+  "findings": [
+    "Optimal temperature T = 1.2574 (scipy minimize_scalar, bounded 0.05-20, converged).",
+    "CAL_FIT NLL improved 0.36091 -> 0.34855 (-3.42%).",
+    "Held-out CAL_EVAL NLL improved 0.39672 -> 0.37823 (-4.66%), confirming the fit generalizes within CALIBRATION.",
+    "Model is mildly overconfident (T > 1); softening logits by T improves NLL without changing argmax.",
+    "Accuracy unchanged by temperature: CAL_FIT 0.8889, CAL_EVAL 0.8704 (mean 0.8796, consistent with EXP-007 validation top1 0.8949)."
+  ],
+  "metrics": {
+    "T": 1.2573781426917823,
+    "fit_nll_before": 0.36090561747550964,
+    "fit_nll_after": 0.34854698181152344,
+    "fit_nll_delta_pct": -3.424,
+    "eval_nll_before": 0.3967176079750061,
+    "eval_nll_after": 0.37823233008384705,
+    "eval_nll_delta_pct": -4.66,
+    "fit_accuracy": 0.8888888888888888,
+    "eval_accuracy": 0.8703703703703703,
+    "fit_split_hash": "df83a619f439d1aa9f82b5d6e23d245d6c0811b22274dc5bc4bd042c18ddb137",
+    "n_fit": 216,
+    "n_eval": 216
+  },
+  "failures": [],
+  "evidence": [
+    "calibration/temperature.json",
+    "calibration/fit_temperature_agent075.py"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Single global temperature; per-class calibration not attempted (assigned to other Team I agents).",
+    "Split: odd class counts (Fungal_infections 49, demodicosis 87) handled by assigning the one extra sample per odd class to CAL_FIT in class-index order, yielding exactly 216/216; split membership is reproducible from fit_split_hash and seed 42.",
+    "NLL improvements are modest (~3-5%); model is only mildly miscalibrated on ID CALIBRATION data.",
+    "Holdouts untouched; thresholds/fit used CALIBRATION only, per protocol."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "agent_id": "agent-037",
+  "task": "robustness_jpeg-q30",
+  "status": "completed",
+  "timestamp": "2026-08-24T16:49:21Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "JPEG q30 recompression flipped top-1 on 4/33 images (12.1%), all in the OOD arm (4/31 = 12.9%); the 2 in_dist images were unaffected.",
+    "Mean confidence delta +0.0095 (essentially neutral); largest single conf shift +0.183 (KARUNA-OOS-0013, no flip).",
+    "All flips originated from low-confidence baseline predictions (conf 0.27-0.49); no high-confidence prediction flipped.",
+    "Directional flips: 2 Healthy->disease (0019->Dermatitis, 0025->Fungal_infections), 1 disease->Healthy (0011 demodicosis->Healthy), 1 disease->disease (0034 Fungal_infections->Hypersensitivity)."
+  ],
+  "metrics": {
+    "top1_flip_rate": 0.1212,
+    "top1_flip_rate_in_dist": 0.0,
+    "top1_flip_rate_ood": 0.129,
+    "mean_conf_delta": 0.00947,
+    "healthy_flip_counts": {
+      "Healthy_to_disease": 2,
+      "disease_to_Healthy": 1
+    },
+    "n_errors": 0,
+    "flipped_images": [
+      "KARUNA-OOS-0011",
+      "KARUNA-OOS-0019",
+      "KARUNA-OOS-0025",
+      "KARUNA-OOS-0034"
+    ]
+  },
+  "failures": [],
+  "evidence": [
+    "agent_results/derived_jpeg-q30.json",
+    "agent_results/derived_jpeg-q30_images.json",
+    "agent_results/predictions_jpeg-q30.jsonl",
+    "agent_results/robustness_jpeg-q30.json",
+    "derived_images/jpeg-q30/ (33 PNGs)"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Only 2 in_dist samples, so in_dist flip rate is statistically weak.",
+    "Single severity (q30) tested; no sweep.",
+    "Latency ignored per protocol (measured under ~20-way process contention)."
+  ]
+}

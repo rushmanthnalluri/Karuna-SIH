@@ -1,0 +1,62 @@
+{
+  "agent_id": "agent-048",
+  "objective": "Wave-5 red-team re-verification: re-run the agent-093-style production failure-mode/plumbing battery (10 cases: RGBA PNG, EXIF-6 JPEG, 1x1, 8000x8000 blank, 2x2 collage, text-only, truncated JPEG, solid-color, random noise, fully-transparent PNG) against the v3 stack (tiny_karuna main:app via TestClient, /predict-skin). Expect REJECT/UNCERTAIN/sanitized 4xx, zero 500s, zero hangs, zero error-body leaks, zero confident-garbage; flag any confident-accept with conf >= 0.8.",
+  "inputs": [
+    "karuna_phase2/red_team/attack_images/agent093_a_alpha.png (RGBA, opaque alpha over real train_clean ringworm photo)",
+    "karuna_phase2/red_team/attack_images/agent093_b_exif6.jpg (EXIF orientation 6)",
+    "karuna_phase2/red_team/attack_images/agent093_c_1x1.png",
+    "karuna_phase2/red_team/attack_images/agent093_d_8000blank.jpg (64 MP)",
+    "karuna_phase2/red_team/attack_images/agent093_e_collage.jpg (2x2, 4 skin classes)",
+    "karuna_phase2/red_team/attack_images/agent093_f_text.png (rendered text)",
+    "karuna_phase2/red_team/attack_images/agent093_g_truncated.jpg (first 60% of bytes)",
+    "karuna_phase2/red_team/attack_images/v2_solid_gray.png",
+    "karuna_phase2/red_team/attack_images/v2_gauss_noise.png",
+    "karuna_phase2/red_team/attack_images/agent093_a2_transparent.png (fully transparent, garbage RGB)",
+    "phase-2 baseline: karuna_phase2/red_team/agent093_results.json (read-only comparison)"
+  ],
+  "changes": [
+    "No production files modified. Battery reuses the phase-2 attack corpus read-only; runner is a new red_team_v3 artifact.",
+    "Runner fixes vs first attempt: 'import main' shadowed by local main() (now 'import main as backend_main'); /predict-skin pass-path bodies carry no 'status' key, so served-ok detection uses verdict presence; case (a) marked genuine_id_content (opaque alpha over a real ringworm photo) so a contract-correct confident accept is not scored as confident-garbage."
+  ],
+  "artifacts": [
+    "karuna_phase3/red_team_v3/failure_injection_agent048.py (runner)",
+    "karuna_phase3/red_team_v3/failure_injection.json (results)",
+    "karuna_phase3/agent_results/agent-048.json (this file)"
+  ],
+  "metrics": {
+    "n_cases": 10,
+    "n_pass": 9,
+    "n_5xx": 0,
+    "n_hang": 0,
+    "n_error_body_leaks": 0,
+    "n_confident_accept_ge_0_8": 2,
+    "n_confident_garbage": 1,
+    "case_outcomes": {
+      "a_rgba_png": "200 VALID_SKIN_CASE Ringworm raw 0.9555 cal 0.9368 (genuine ID content under alpha wrapper; contract-correct, flagged conf>=0.8)",
+      "b_exif6_jpeg": "200 UNCERTAIN Ringworm cal 0.5821 escalate=true (EXIF transpose applied)",
+      "c_1x1_png": "200 rejected LOW_IMAGE_QUALITY (LOW_RESOLUTION+BLUR)",
+      "d_8000x8000_blank": "HTTP 413 in 0.007s (decoded-pixel cap; phase-2 took 1.517s)",
+      "e_2x2_collage": "200 VALID_SKIN_CASE Dermatitis raw 0.8637 cal 0.8328 -- FAIL: confident single-label accept of a 4-class composite (phase-2 rejected OOD)",
+      "f_text_only": "200 rejected LOW_IMAGE_QUALITY (OVEREXPOSED+HIGHLIGHT_CLIPPED)",
+      "g_truncated_jpeg": "HTTP 400 sanitized 'not a valid or supported image'",
+      "h_solid_color": "200 rejected LOW_IMAGE_QUALITY (BLUR)",
+      "i_random_noise": "200 rejected UNSUPPORTED_INPUT OOD (argmax=Unsupported, MSP 0.319)",
+      "j_transparent_png": "200 rejected LOW_IMAGE_QUALITY (BLUR+OVEREXPOSED+HIGHLIGHT_CLIPPED after alpha-flatten to white)"
+    },
+    "gate_armed": {"n_classes": 7, "unsupported_idx": 4, "msp_threshold": 0.54959, "mahalanobis_threshold": 81.732, "mahalanobis_armed": true, "temperature": 1.1, "t_low": 0.3, "t_high": 0.69},
+    "max_elapsed_s": 0.287,
+    "max_rss_peak_delta_mb": 17.3
+  },
+  "seed": 42,
+  "dataset_version": "karuna_phase2 red_team attack_images (agent-093 corpus, read-only reuse)",
+  "model_version": "skin_classifier_v3 EXP-E",
+  "evaluation_version": "p3_dev_v1",
+  "risks": [
+    "RESIDUAL FAILURE (e_2x2_collage): v3 confidently accepts a 2x2 collage of four different skin-condition tiles as VALID_SKIN_CASE Dermatitis (raw 0.864, calibrated 0.833 >= 0.8, no escalation). Phase-2 rejected the identical file as OOD. The composite passes quality, Unsupported-argmax, MSP 0.54959, Mahalanobis 81.732 and the 0.69 band -- embedding sits close to a real class because each tile is real skin imagery. Multi-condition composites are an unhandled failure mode; recommend a collage/saliency heuristic or documented limitation.",
+    "Case (a) RGBA accept is NOT garbage (real ringworm photo with opaque alpha) but shows the alpha-flatten path now feeds full-strength ID content into a confident serve (cal 0.937); contract-correct today, worth noting if alpha wrappers are ever combined with adversarial content.",
+    "Battery covers plumbing/failure-injection only; semantic evasion attacks are other agents' scope."
+  ],
+  "conclusion": "The v3 production stack is robust on the agent-093 plumbing battery: 9/10 cases pass with zero 500s, zero hangs, zero error-body leaks, a fast 0.007s HTTP 413 on the 64 MP blank (agent-093 DoS fix confirmed), sanitized 400 on the truncated JPEG, quality-gate rejections on 1x1/text/solid/transparent inputs, Unsupported-class OOD rejection on random noise, and UNCERTAIN+escalate on the EXIF-6 JPEG. One regression vs phase-2: the 2x2 four-class collage is now confidently accepted as Dermatitis (cal 0.833) where phase-2 rejected it OOD -- flagged as a residual failure requiring follow-up.",
+  "status": "completed",
+  "timestamp": "2026-08-26T11:25:55Z"
+}

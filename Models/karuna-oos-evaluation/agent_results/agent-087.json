@@ -1,0 +1,60 @@
+{
+  "agent_id": "agent-087",
+  "task": "Reproducibility & Integrity (contamination audit): verify the OOS evaluation workspace stayed clean across waves 1-3 — oos_images immutability + hash re-check, derived_images naming/disjointness, absence of training/tuning artifacts, no ultralytics caching/state leakage, and images_official.json eligibility correctness.",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:15:38Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "CHECK (a) PASS - oos_images immutability: all 35 files (33 eligible photos + 2 label-key PNGs) have mtimes of 2026-08-23, i.e. before the 2026-08-24 extraction/evaluation date; `find -newermt 2026-08-24` returns zero files. No post-extraction modification detected.",
+    "CHECK (a) PASS - hash re-verification: 5 random images (seed 87: KARUNA-OOS-0010, -0013, -0035, -0007, -0018) re-hashed with sha256 and byte-size compared against dataset_manifest_seed.json; 5/5 sha_match + bytes_match.",
+    "CHECK (b) PASS - derived_images hygiene: exactly 660 files = 20 transform dirs x 33 images each; 100% are .png; 100% match the '__<transform>__s1.png' naming pattern (zero violations); derived_images/ is a separate directory tree from oos_images/ (fully disjoint), and oos_images/ still contains exactly its original 35 files (no derived-file leakage into the source tree).",
+    "CHECK (c) PASS - no training/tuning artifacts: the only model weights in EVAL are models_eval/skin_classifier.pt (2,973,960 bytes, mtime 2026-08-24 21:46, pre-run, unmodified since setup) and models_eval/skin_classifier_pt/ (a torch-zip extraction of the SUT created at 21:45 for inspection; internal files retain 1979 zip epochs). No agent-written .pt/.joblib/.pkl/.ckpt/.onnx anywhere in EVAL. The 4 agent-created .py files (agent-069_agreement.py, analyze_agent-019.py, tmp_agent072_calib.py, evidence/agent-002_dogs_inventory.py) contain no .fit(, model.train, backward(), torch.optim, or trainer calls. The single grep hit in agent_results (agent-021.json) was the disclaimer text 'No training, fine-tuning' in its own report, not an artifact.",
+    "CHECK (d) PASS - no ultralytics caching/state leakage: C:/Users/rushm/AppData/Roaming/Ultralytics contains only settings.json (516 bytes, created 2026-08-24 21:55 at first import); no cache files. Its configured datasets_dir (D:\\datasets), runs_dir (D:\\Karuna_Full_Project\\runs), and weights_dir (D:\\Karuna_Full_Project\\weights) do NOT exist on disk - classify-predict wrote nothing outside EVAL and no dataset cache could have influenced runs.",
+    "CHECK (e) PASS - tools/images_official.json: exactly 33 entries, 33 unique image_ids, zero duplicates, zero .png label-key files (KARUNA-OOS-0005 and -0010, the two 'Their disease names.png' files, are correctly excluded). The id set matches predictions.jsonl exactly in both directions (pred_minus_official=[], official_minus_pred=[]).",
+    "All 5 contamination-audit checks passed; the evaluation workspace shows no evidence of source-image tampering, derived-data leakage, training/tuning, or external caching state."
+  ],
+  "metrics": {
+    "oos_images_file_count": 35,
+    "oos_images_files_newer_than_2026_08_24": 0,
+    "oos_images_all_mtime_date": "2026-08-23",
+    "hash_recheck_sample_size": 5,
+    "hash_recheck_sha256_matches": 5,
+    "hash_recheck_bytes_matches": 5,
+    "derived_images_total_files": 660,
+    "derived_images_transform_dirs": 20,
+    "derived_images_per_transform": 33,
+    "derived_images_non_png": 0,
+    "derived_images_naming_violations": 0,
+    "agent_created_py_files": 4,
+    "training_call_hits_in_agent_py": 0,
+    "agent_written_weight_files": 0,
+    "ultralytics_settings_dir_files": 1,
+    "ultralytics_datasets_dir_exists": false,
+    "ultralytics_runs_dir_exists": false,
+    "images_official_entries": 33,
+    "images_official_unique_ids": 33,
+    "images_official_label_key_pngs": 0,
+    "images_official_duplicate_ids": 0,
+    "checks_passed": 5,
+    "checks_failed": 0
+  },
+  "failures": [],
+  "evidence": [
+    "ls -lR oos_images/: all 35 files dated 2026-08-23 (Cats 4 jpeg, Dogs 4 jpeg, New folder 25 photos, 2 'Their disease names.png' label keys)",
+    "find oos_images -type f -newermt '2026-08-24 00:00:00' -> empty result",
+    "sha256 re-hash via .venv-eval python: 5/5 match dataset_manifest_seed.json (KARUNA-OOS-0010, -0013, -0035, -0007, -0018)",
+    "derived_images/: 660 files, 20 dirs x 33; grep -vE '__[a-z0-9-]+__s1\\.png$' on basenames -> zero non-conforming names; zero non-.png files",
+    "find EVAL -iname '*.pt'/'*.joblib'/'*.pkl'/'*.ckpt'/'*.onnx': only models_eval/skin_classifier.pt (21:46) and models_eval/skin_classifier_pt/data.pkl (zip epoch 1979, dir mtime 21:45, pre-run)",
+    "grep -E '\\.fit\\(|\\.train\\(|model\\.train|backward\\(|torch\\.optim' over agent_results/*.py and evidence/*.py -> no matches",
+    "C:/Users/rushm/AppData/Roaming/Ultralytics/settings.json: datasets_dir=D:\\datasets (absent), runs_dir=D:\\Karuna_Full_Project\\runs (absent), weights_dir=D:\\Karuna_Full_Project\\weights (absent); directory contains no other files",
+    "tools/images_official.json parsed: 33 entries, 33 unique ids, 0 .png paths, id set identical to predictions.jsonl image_id set (33/33)"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Hash re-verification sampled 5 of 35 files as assigned; the remaining 30 files are covered only by mtime/size inspection, not full re-hash (full-manifest re-hash would raise confidence to near-certain).",
+    "mtimes prove no modification after 2026-08-24 00:00 local, but mtime is forgeable; the sha256 spot-check (5/5 match) is the stronger integrity signal and it passed.",
+    "models_eval/skin_classifier_pt/ (extracted torch zip of the SUT, created 21:45 pre-run) is an inspection artifact; I verified it predates all prediction runs and contains no modified weights (internal epochs are 1979 zip defaults), but I did not byte-compare data.pkl against the live .pt.",
+    "agent_results/ contains files beyond the strict '<id>.json' convention (stderr_agent-*.log, 4 helper .py scripts); these are other agents' workspace-hygiene deviations, not evaluation-data contamination, and are noted here only for completeness.",
+    "I could not verify whether D:\\datasets existed earlier and was deleted; its current absence plus 100% wave-1 determinism (0 mismatches across 20 runs) makes past cache influence implausible but not strictly provable from disk state alone."
+  ]
+}

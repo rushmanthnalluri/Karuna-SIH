@@ -1,0 +1,54 @@
+{
+  "agent_id": "agent-003",
+  "objective": "Wave-1 taxonomy consolidation: merge agent-001 (legacy false-accept records) + agent-002 (15-case red-team residual roster) + karuna_phase2/red_team/red_team_report.json into taxonomy/taxonomy.json + taxonomy/ood_taxonomy.md — every residual false accept with {id, input_type, predicted_class, confidence, msp, mahalanobis, quality_score, root_cause, category, proposed_remediation, verification_test}, grouped into the 9 assignment categories with counts, per-category dominant root cause and ONE highest-effect remediation.",
+  "inputs": [
+    "karuna_phase3/agent_results/agent-001.json (6 legacy false accepts, v1-vs-v2 analysis)",
+    "karuna_phase3/agent_results/agent-002.json (15-case residual roster with verified per-case metrics)",
+    "karuna_phase2/red_team/red_team_report.json (attack context; 27 confident unsupported / 265 attacks)",
+    "karuna_phase2/red_team/agent094e_integration_results.json (authoritative roster27 disposition under fully-armed production stack)",
+    "karuna_phase2/red_team/agent-089_obvious_ood_results.json, agent-090_hard_ood_results.json, agent_results/agent-091.json, agent-092.json",
+    "karuna_phase2/agent_results/agent-098_per_image.jsonl + agent-099.json (production per-image verdicts for legacy cases)",
+    "karuna_phase2/ood/{thresholds.json, ood_report.json, mahalanobis_model.npz, gate_logic_spec.json}, quality_gate/thresholds.json (gate reference values)",
+    "karuna-oos-evaluation/oos_images/ + karuna_phase2/red_team/attack_images/ (19 residual images, diagnosis-only inference; never trained on)"
+  ],
+  "changes": [
+    "Created karuna_phase3/taxonomy/taxonomy.json (15-case consolidated taxonomy, 9 categories, cross-cutting findings, caught-by-stack regression context)",
+    "Created karuna_phase3/taxonomy/ood_taxonomy.md (human-readable companion)",
+    "Established the brief's '6 legacy + 15 red-team' sets are NOT disjoint: the authoritative agent094e 15-case residual roster already contains the 6 legacy false accepts; consolidated union = 15 unique cases (12 of the original 27 red-team confident unsupported are now caught by the deployed Mahalanobis R2b/quality layers and are filed as regression context, not residuals)",
+    "Independent verification (seed 42, CPU, template-snippet hook, scratch-only): recomputed raw MSP, Mahalanobis and cv2 quality metrics for all 19 named residual images — raw MSP matches agent-reported values on all cross-checkable cases; sqrt(my squared Mahalanobis) == agent-002's stored distances to 4 decimals on 11/11 shared cases; nearest-class assignments match 11/11 (incl. OOS-0025 predicted Healthy vs nearest mean Fungal_infections); documented the unsquared-distance convention of ood/mahalanobis_model.npz for embedding agents 007-009"
+  ],
+  "artifacts": [
+    "karuna_phase3/taxonomy/taxonomy.json",
+    "karuna_phase3/taxonomy/ood_taxonomy.md",
+    "karuna_phase3/agent_results/agent-003.json"
+  ],
+  "metrics": {
+    "n_residual_cases": 15,
+    "category_counts": {"crop/background-confusion": 5, "healthy-attractor": 3, "non-dog-animal": 3, "ambiguous-in-domain": 2, "watermark/screenshot": 1, "food/object": 1, "visually-similar-OOD": 0, "non-animal": 0, "domain-mismatch": 0},
+    "secondary_mechanism_tags": {"visually-similar-OOD": 8, "domain-mismatch_contributing": 3},
+    "predicted_class_distribution": {"Dermatitis": 9, "Healthy": 3, "demodicosis": 1, "Fungal_infections": 1, "ringworm": 1},
+    "calibrated_conf_range": [0.851233, 0.991878],
+    "raw_msp_range": [0.912361, 0.998152],
+    "mahalanobis_range": [45.046714, 55.942667],
+    "mahalanobis_threshold_5pct": 57.428083,
+    "all_15_pass_all_gates": true,
+    "original_redteam_confident_unsupported": 27,
+    "caught_by_deployed_stack": {"total": 12, "mahalanobis_r2b": 11, "quality": 1},
+    "independent_verification": {"images_recomputed": 19, "msp_matches": "all cross-checkable", "mahalanobis_sqrt_matches_agent002": "11/11 to 4 decimals", "nearest_class_matches": "11/11"},
+    "upstream_wait": "agent-001 landed 16:38:13Z, agent-002 16:43:34Z; polled per assignment (60s cadence), consolidated after both completed"
+  },
+  "seed": 42,
+  "dataset_version": "phase-2 red-team corpus (agents 089/090/091/092/094) + KARUNA-LEGACY-OOS-33 (diagnosis-only; ground truth label_version 1.0 single-rater non-veterinarian); ID reference CALIBRATION n=432",
+  "model_version": "skin_classifier_v2.pt sha256 f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d (EXP-007); v1 baseline 906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db",
+  "evaluation_version": "phase-3 wave-1 consolidated taxonomy v1 (agent-003): consolidates agent-001/agent-002 outputs + red_team_report + agent094e integration re-eval; production stack reference: quality gate -> MSP-OOD 0.531761 -> Mahalanobis R2b 57.428083 -> T=1.257378 -> UNCERTAIN band cal<0.80",
+  "risks": [
+    "Root-cause/category labels are diagnostic hypotheses (image inspection + score patterns), not ablation-proven; no-training rule forbade counterfactual experiments.",
+    "Category assignment on mixed-mechanism cases involves judgment; secondary_tags in taxonomy.json preserve mechanisms.",
+    "n=15 — category proportions indicative only.",
+    "Mahalanobis artifact uses the UNSQUARED distance; naive recompute yields d^2 — flagged to embedding agents 007-009.",
+    "Legacy images read for diagnosis only; sealed phase-2 holdouts (final_holdout/, FINAL_HOLDOUT_A/B) never read/evaluated; no training; phase-2 repos read-only; scratch outputs kept outside the repo."
+  ],
+  "conclusion": "Consolidated taxonomy complete: 15 unique residual false accepts survive the fully-armed phase-2 stack (the 15-case roster already contains the 6 legacy cases). Categories: crop/background-confusion 5, healthy-attractor 3, non-dog-animal 3, ambiguous-in-domain 2, watermark/screenshot 1, food/object 1; visually-similar-OOD/non-animal/domain-mismatch have no surviving primary case (Mahalanobis-caught) but visual-similarity is the secondary mechanism on 8. All 15 sit inside the ID envelope (Mahalanobis 45.05-55.94 vs 57.43; ID p90 53.02) with saturated softmax (raw MSP 0.912-0.998) — no gate retune can fix them. Per-category top remediations: crop/flip/rot augmentation + boundary hard negatives (dominant lever; Dermatitis sink 9/15), Healthy-set full-body curation + whole-animal negatives (highest-severity lever; false reassurance), species gate, other/unknown-class, text-occlusion quality metric (sole gate-level fix), non-animal/food negatives. All numbers cross-verified by independent recompute.",
+  "status": "completed",
+  "timestamp": "2026-08-25T17:02:10Z"
+}

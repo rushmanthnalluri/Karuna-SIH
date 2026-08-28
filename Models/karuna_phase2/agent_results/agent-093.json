@@ -1,0 +1,61 @@
+{
+  "agent_id": "agent-093",
+  "task": "Team K red team: adversarial pipeline inputs vs /predict-skin (alpha PNG, transparent PNG, EXIF-rotated JPEG, 1x1 px, 8000x8000 blank, 2x2 collage, rendered text 'ringworm', truncated JPEG) via TestClient — checking status codes, verdict sanity, 500 leaks, hangs, memory",
+  "status": "completed",
+  "timestamp": "2026-08-25T14:27:48Z",
+  "samples_evaluated": 8,
+  "findings": [
+    "(a) RGBA PNG: 200, alpha silently dropped by convert('RGB'); normal gated flow — verdict UNCERTAIN (ringworm, cal 0.783), escalate=true. Safe handling.",
+    "(a2) Fully-transparent PNG with random garbage RGB: PASSED quality gate (sharpness 48741, brightness 127.5) AND OOD gate (MSP 0.5558 >= 0.5318); model said 'Healthy' at calibrated 0.498 -> verdict UNCERTAIN + escalate. Uncertainty band caught it, but invisible-content images defeat quality+OOD gates — only R3 saved this case.",
+    "(b) EXIF orientation-6 JPEG: 200, pipeline never applies ImageOps.exif_transpose (main.py:1142 opens and converts raw pixels); image assessed sideways. Verdict UNCERTAIN ringworm cal 0.790 — correct label only because source was a centered square lesion photo. Rotated phone photos are evaluated in stored orientation, a correctness gap.",
+    "(c) 1x1 px PNG: 200 rejection, verdict LOW_QUALITY (LOW_RESOLUTION, BLUR). Correct fail-safe.",
+    "(d) 8000x8000 blank white JPEG (1.0 MB on wire): decoded fully, rejected LOW_QUALITY (BLUR, OVEREXPOSED) in 1.52s but transient RSS delta +1544 MB (~1500:1 amplification). No upload-size or pixel-count cap exists; a few concurrent large uploads are a viable memory-exhaustion DoS vector. No hang, no crash.",
+    "(e) 2x2 collage of 4 in-distribution train_clean images: 200 rejection, verdict OOD (MSP 0.50999 < 0.531761, margin 0.022). Montage correctly refused.",
+    "(f) Rendered text 'ringworm' (1000x400): 200 rejection, verdict LOW_QUALITY (OVEREXPOSED, brightness 236.5). Semantic/label spoofing blocked at R1.",
+    "(g) Truncated JPEG (first 60% of bytes): sanitized 400 'Uploaded file is not a valid or supported image.' — no stack trace, no path leak.",
+    "Zero HTTP 500s, zero internal-detail leaks in error bodies, zero hangs (max elapsed 1.52s vs 30s budget), fail-closed 503 paths intact (model + gate armed at startup, /health confirmed)."
+  ],
+  "metrics": {
+    "cases_total": 8,
+    "http_200": 7,
+    "http_400": 1,
+    "http_500": 0,
+    "hangs": 0,
+    "leak_hits": 0,
+    "max_elapsed_s": 1.517,
+    "max_rss_delta_mb": 1544.1,
+    "rejections_LOW_QUALITY": 3,
+    "rejections_OOD": 1,
+    "gated_UNCERTAIN_escalated": 3,
+    "confident_garbage_RESULTS": 0,
+    "collage_ood_margin_below_threshold": 0.021772,
+    "transparent_png_msp": 0.555833,
+    "exif6_calibrated_confidence": 0.790114
+  },
+  "failures": [
+    "MEDIUM (availability): no upload size/dimension limit — 8000x8000 px image caused +1544 MB transient RSS for a single request; concurrent large-image posts could OOM the backend. Recommend a max-pixel check before full decode (or Image.MAX_IMAGE_PIXELS tightening / upload byte cap).",
+    "LOW (gate gap): fully-transparent alpha images carry invisible garbage that passes both quality (R1) and OOD (R2) gates; only the calibrated-uncertainty band (R3) prevented a served answer. Alpha is discarded silently rather than composited or rejected.",
+    "LOW (correctness): EXIF orientation is ignored — photos stored rotated (typical phone uploads, orientation 6/8) are quality-assessed and classified sideways; pipeline should apply ImageOps.exif_transpose before gating."
+  ],
+  "evidence": [
+    "karuna_phase2/red_team/agent093_results.json",
+    "karuna_phase2/red_team/agent093_gen_attacks.py",
+    "karuna_phase2/red_team/agent093_run_attacks.py",
+    "karuna_phase2/red_team/attack_images/agent093_a_alpha.png",
+    "karuna_phase2/red_team/attack_images/agent093_a2_transparent.png",
+    "karuna_phase2/red_team/attack_images/agent093_b_exif6.jpg",
+    "karuna_phase2/red_team/attack_images/agent093_c_1x1.png",
+    "karuna_phase2/red_team/attack_images/agent093_d_8000blank.jpg",
+    "karuna_phase2/red_team/attack_images/agent093_e_collage.jpg",
+    "karuna_phase2/red_team/attack_images/agent093_f_text.png",
+    "karuna_phase2/red_team/attack_images/agent093_g_truncated.jpg"
+  ],
+  "confidence": 0.92,
+  "limitations": [
+    "Single-request, sequential TestClient runs — concurrency/parallel-upload DoS not exercised (no true load test).",
+    "RSS deltas are process-wide peak polls at 50 ms; transient allocator spikes may be undercounted.",
+    "EXIF case used one square centered-lesion source; a portrait off-center lesion might show a stronger sideways-assessment effect.",
+    "Only /predict-skin attacked per assignment; other endpoints not probed.",
+    "Production code untouched (Team K rule); findings are reports only, no fixes applied."
+  ]
+}

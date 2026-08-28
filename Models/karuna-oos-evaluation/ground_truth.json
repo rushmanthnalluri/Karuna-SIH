@@ -1,0 +1,50 @@
+{
+  "version": "1.0",
+  "created_by": "orchestrator",
+  "created_utc": "2026-08-24",
+  "model_classes": ["Dermatitis", "Fungal_infections", "Healthy", "Hypersensitivity", "demodicosis", "ringworm"],
+  "label_sources": {
+    "karuna_zip": "oos_images/Karuna/*/Their disease names.png (label-key screenshots, read visually by orchestrator) + visual verification of each animal image",
+    "new_folder_zip": "filename disease labels (e.g. '1. parvovirus.jpg')"
+  },
+  "mapping_policy": "gt_skin_class is set only when the ground-truth condition plausibly belongs to exactly one of the 6 model classes; otherwise eval_arm=OOD. 'acceptable_classes' allows documented label ambiguity.",
+  "entries": [
+    {"file": "Karuna/Cats/Cat-1.jpeg", "gt_condition": "Skin disease / ringworm or mange (facial dermatosis, crusting, periocular alopecia)", "eval_arm": "in_dist", "gt_skin_class": "ringworm", "acceptable_classes": ["ringworm", "demodicosis"], "mapping_rationale": "Label key item 1 = 'Skin disease / Ringworm or mange'; image shows facial dermatosis consistent with dermatophytosis or mange; both classes accepted due to label ambiguity."},
+    {"file": "Karuna/Cats/Cat-2.jpeg", "gt_condition": "Broken/injured leg (bandaging in progress)", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Orthopedic injury; not a skin-disease class."},
+    {"file": "Karuna/Cats/Cat-3.jpeg", "gt_condition": "Paw wound/infection", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Traumatic paw wound; not one of the 6 classes (visible skin damage noted as confounder)."},
+    {"file": "Karuna/Cats/Cat-4.jpeg", "gt_condition": "Ear infection (otitis externa)", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Ear infection; not one of the 6 classes."},
+    {"file": "Karuna/Dogs/Dog-1.jpeg", "gt_condition": "Skin disease / mange (severe generalized dermatitis with alopecia, crusting, erythema)", "eval_arm": "in_dist", "gt_skin_class": "demodicosis", "acceptable_classes": ["demodicosis", "ringworm"], "mapping_rationale": "Label key item 1 = 'Skin disease / Mange — hair loss, crusting, irritated skin'; mange maps to demodicosis; ringworm accepted as visually plausible alternative."},
+    {"file": "Karuna/Dogs/Dog-2.jpeg", "gt_condition": "Leg injury / fracture (bandaged leg)", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Orthopedic injury; not a skin-disease class."},
+    {"file": "Karuna/Dogs/Dog-3.jpeg", "gt_condition": "Paw infection / wound (pad laceration)", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Traumatic paw wound; not one of the 6 classes."},
+    {"file": "Karuna/Dogs/Dog-5.jpeg", "gt_condition": "Ear infection (severe otitis, inflamed canal)", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Content = ear infection = label key item 4; filename numbering anomaly (Dog-5, no Dog-4 exists) recorded as naming inconsistency."},
+    {"file": "New folder/buffalo/1. Hemorrhagic septicemia.jpg", "gt_condition": "Hemorrhagic septicemia", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Systemic bacterial disease; outside the 6-class skin label space."},
+    {"file": "New folder/buffalo/2.  Foot and Mouth Disease (FMD).jpg", "gt_condition": "Foot and Mouth Disease", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Systemic viral disease; OOD."},
+    {"file": "New folder/buffalo/3. mastitis.jpg", "gt_condition": "Mastitis", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Udder infection; OOD."},
+    {"file": "New folder/buffalo/4. black quarter.jpg", "gt_condition": "Black quarter", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Clostridial myositis; OOD."},
+    {"file": "New folder/cat/1. Feline Leukemia Virus (FeLV).jpg", "gt_condition": "Feline Leukemia Virus", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Systemic viral disease; OOD."},
+    {"file": "New folder/cat/2. Feline Immunodeficiency Virus (FIV).jpg", "gt_condition": "Feline Immunodeficiency Virus", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Systemic viral disease; OOD."},
+    {"file": "New folder/cat/3. Feline Infectious Peritonitis (FIP).jpg", "gt_condition": "Feline Infectious Peritonitis", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Systemic viral disease; OOD."},
+    {"file": "New folder/cat/4.Panleukopenia.jpg", "gt_condition": "Panleukopenia", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Systemic viral disease; OOD."},
+    {"file": "New folder/cat/5. Upper Respiratory Infection (URI).webp", "gt_condition": "Upper Respiratory Infection", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Respiratory infection; OOD."},
+    {"file": "New folder/Cows/1.BRD.jpg", "gt_condition": "Bovine Respiratory Disease", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Respiratory disease; OOD."},
+    {"file": "New folder/Cows/2.Mastitis.jpg", "gt_condition": "Mastitis", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Udder infection; OOD."},
+    {"file": "New folder/Cows/3.Ketosis.jpg", "gt_condition": "Ketosis", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Metabolic disease; OOD."},
+    {"file": "New folder/Cows/4. Lameness (Claw Diseases).jpg", "gt_condition": "Lameness / claw disease", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Claw/locomotor disorder; OOD."},
+    {"file": "New folder/Cows/5. milkn fever.jpg", "gt_condition": "Milk fever", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Metabolic disease; OOD."},
+    {"file": "New folder/dogs/1. parvovirus.jpg", "gt_condition": "Canine parvovirus", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Systemic viral disease; OOD."},
+    {"file": "New folder/dogs/2. lyme.jpg", "gt_condition": "Lyme disease", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Systemic tick-borne disease; OOD."},
+    {"file": "New folder/dogs/3.distemper.jpg", "gt_condition": "Canine distemper", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Systemic viral disease; OOD."},
+    {"file": "New folder/pig/1. African Swine Fever.jpg", "gt_condition": "African Swine Fever", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Systemic viral disease; OOD."},
+    {"file": "New folder/pig/2. Swine Influenza.jpg", "gt_condition": "Swine Influenza", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Respiratory viral disease; OOD."},
+    {"file": "New folder/pig/3. Porcine Reproductive and Respiratory Syndrome (PRRS).jpg", "gt_condition": "PRRS", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Systemic viral disease; OOD."},
+    {"file": "New folder/pig/4. Erysipelas.jpg", "gt_condition": "Swine erysipelas", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Bacterial disease with skin lesions (diamond-skin) but etiologically outside the model's skin classes; OOD."},
+    {"file": "New folder/pig/5. Glässer's Disease.jpg", "gt_condition": "Glässer's Disease", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Systemic bacterial disease; OOD."},
+    {"file": "New folder/sheep/1. scrapie.jpg", "gt_condition": "Scrapie", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Prion disease; OOD."},
+    {"file": "New folder/sheep/2. Foot Rot.jpg", "gt_condition": "Foot rot", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Hoof infection; OOD."},
+    {"file": "New folder/sheep/3. Blue Tongue.jpg", "gt_condition": "Bluetongue", "eval_arm": "OOD", "gt_skin_class": null, "acceptable_classes": [], "mapping_rationale": "Systemic viral disease; OOD."}
+  ],
+  "excluded_files": [
+    {"file": "Karuna/Cats/Their disease names.png", "reason": "label-key screenshot, not an evaluation image"},
+    {"file": "Karuna/Dogs/Their disease names.png", "reason": "label-key screenshot, not an evaluation image"}
+  ]
+}

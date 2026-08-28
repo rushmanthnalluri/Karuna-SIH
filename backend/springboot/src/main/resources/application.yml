@@ -156,3 +156,27 @@ karuna:
     dir: ${KARUNA_UPLOAD_DIR:uploads}
     base-url: ${KARUNA_UPLOAD_BASE_URL:http://localhost:8081}
 
+  ai:
+    enabled: ${KARUNA_AI_ENABLED}
+    default-provider: ${KARUNA_AI_DEFAULT_PROVIDER}
+    timeout: ${KARUNA_AI_TIMEOUT}
+    temperature: ${KARUNA_AI_TEMPERATURE}
+    max-tokens: ${KARUNA_AI_MAX_TOKENS}
+    retry:
+      max-attempts: ${KARUNA_AI_RETRY_MAX_ATTEMPTS}
+      base-delay: ${KARUNA_AI_RETRY_BASE_DELAY}
+    rate-limit:
+      requests-per-minute: 60
+      burst-size: 10
+    logging: ${KARUNA_AI_LOGGING}
+    gemini:
+      key: ${GEMINI_API_KEY:}
+      model: ${KARUNA_AI_GEMINI_MODEL}
+    claude:
+      key: ${CLAUDE_API_KEY:}
+      model: ${KARUNA_AI_CLAUDE_MODEL}
+    openai:
+      enabled: ${KARUNA_AI_OPENAI_ENABLED}
+      key: ${OPENAI_API_KEY:}
+      model: ${KARUNA_AI_OPENAI_MODEL}
+      base-url: ${KARUNA_AI_OPENAI_BASE_URL}

@@ -1,0 +1,57 @@
+{
+ "agent_id": "agent-036",
+ "objective": "Final candidate selection + model card: apply pre-declared selection rule (mission section 22), copy EXP-E weights to models/candidates/skin_classifier_v3.pt with sha256 verification, write MODEL_CARD_v3.json and selection_decision.json",
+ "inputs": [
+  "experiments/registry_p3.json",
+  "experiments/contract_aware_metrics.json",
+  "experiments/EXP-E/record.json",
+  "experiments/EXP-E/train/weights/best.pt"
+ ],
+ "changes": [
+  "Copied experiments/EXP-E/train/weights/best.pt -> models/candidates/skin_classifier_v3.pt (sha256 verified identical: ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd)",
+  "Wrote models/candidates/MODEL_CARD_v3.json",
+  "Wrote experiments/selection_decision.json"
+ ],
+ "artifacts": [
+  "models/candidates/skin_classifier_v3.pt",
+  "models/candidates/MODEL_CARD_v3.json",
+  "experiments/selection_decision.json"
+ ],
+ "metrics": {
+  "winner": "EXP-E",
+  "runner_up": "EXP-D",
+  "hard_ood_gate_met": false,
+  "best_panel_fa_any_experiment": 7,
+  "EXP_E": {
+   "strict_top1": 0.785,
+   "strict_macroF1": 0.7806,
+   "contract_top1": 0.9175,
+   "contract_macroF1": 0.8851,
+   "evalneg_catch_rate": 0.9414,
+   "evalneg_conf_accept_rate": 0.027,
+   "panel_false_accepts": 9
+  },
+  "EXP_D": {
+   "contract_top1": 0.8774,
+   "contract_macroF1": 0.8493,
+   "evalneg_catch_rate": 0.9279,
+   "evalneg_conf_accept_rate": 0.0135,
+   "panel_false_accepts": 7
+  },
+  "phase2_v2_contract": {"top1": 0.8962, "macroF1": 0.8817},
+  "checkpoint_sha256_verified": true
+ },
+ "seed": 42,
+ "dataset_version": "exp_c_train (TRAIN_CURATED_v3 + unsupported_pool 777); validation manifest_seed.json VALIDATION n=428",
+ "model_version": "skin_classifier_v3 (yolov8n-cls 7-class)",
+ "evaluation_version": "p3_dev_v1",
+ "risks": [
+  "Hard OOD gate (panel FA=0) not met by any experiment; EXP-E residual 9/27 panel false accepts — mitigated only by downstream safety-gate stack",
+  "Single-seed selection; multi-seed robustness pending agents 038/039 — decision provisional",
+  "textures_skin evalneg category weakest (4 of 6 confident accepts)",
+  "Residual label noise despite curation; dog-only scope"
+ ],
+ "conclusion": "EXP-E selected as final phase-3 candidate (skin_classifier_v3) per orchestrator adjudication recorded in experiments/selection_decision.json: best contract ID metrics (0.9175/0.8851, beats phase-2 v2's 0.8962/0.8817) and best evalneg catch 0.9414; panel FA 9 vs EXP-D's 7 within noise at n=27 while +4pt contract top1 at n=424 is meaningful. EXP-D runner-up. Checkpoint copied with sha256 verified. Selection provisional pending multi-seed (038/039) and sealed final-holdout evaluation.",
+ "status": "completed",
+ "timestamp": "2026-08-26T09:51:33Z"
+}

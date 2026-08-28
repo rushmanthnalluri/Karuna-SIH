@@ -1,0 +1,47 @@
+{
+ "agent_id": "agent-050",
+ "task": "Team F EXP-004: improved augmentation policy (Team D values) on datasets/train_clean via experiments/run_train.py, seed=42, validation-only eval",
+ "status": "completed",
+ "timestamp": "2026-08-25T11:31:02Z",
+ "samples_evaluated": 428,
+ "findings": [
+  "EXP-004 val_top1=0.8715, val_macroF1=0.8441 on VALIDATION (n_val=428).",
+  "vs EXP-002 (same data train_clean, default aug, imgsz=224): +0.0724 top1, +0.1292 macroF1 (0.7991/0.7149 -> 0.8715/0.8441).",
+  "vs EXP-003 (train_bal, default aug): +0.0327 top1, +0.0375 macroF1 (0.8388/0.8066 -> 0.8715/0.8441); note EXP-003 used a different dataset, so this is not an isolated comparison.",
+  "Weak-class recalls: Fungal_infections 0.6042 (weakest, support 48), Hypersensitivity 0.8065 (support 31), Dermatitis 0.8276 (support 87). Strong: demodicosis 1.0, ringworm 0.9245, Healthy 0.8986.",
+  "All --extra keys accepted by ultralytics 8.4.127 (scale=0.2, fliplr=0.5, flipud=0.0, auto_augment=null, hsv_h=0.01, hsv_s=0.2, hsv_v=0.25, erasing=0.25); no config errors.",
+  "Deviation from Team D policy arm-A: imgsz=128 used instead of 224, deliberately, to isolate the augmentation effect vs EXP-002 at equal resolution and keep CPU budget sane.",
+  "Training took 3616s (~60 min), within the 40-70 min estimate; epoch-3 slowdown due to concurrent EXP-006 CPU lane.",
+  "Improved augmentation alone (equal imgsz=128, same data) recovers most of the gap to EXP-003's balanced-data result; Fungal_infections recall (0.604) remains the main weakness, driven by confusion with Healthy (10/48) per the confusion matrix."
+ ],
+ "metrics": {
+  "val_top1": 0.8715,
+  "val_macroF1": 0.8441,
+  "n_val": 428,
+  "per_class_recall": {
+   "Dermatitis": 0.8276,
+   "Fungal_infections": 0.6042,
+   "Healthy": 0.8986,
+   "Hypersensitivity": 0.8065,
+   "demodicosis": 1.0,
+   "ringworm": 0.9245
+  },
+  "delta_vs_EXP-002": {"val_top1": 0.0724, "val_macroF1": 0.1292},
+  "delta_vs_EXP-003": {"val_top1": 0.0327, "val_macroF1": 0.0375},
+  "training_duration_s": 3616.0,
+  "checkpoint_sha256": "125f3a1589684c466d4dfc74388208887f2b3cf13f2f5214e830c06301a3e05a"
+ },
+ "failures": [],
+ "evidence": [
+  "experiments/EXP-004/record.json",
+  "experiments/EXP-004/train/results.csv",
+  "experiments/registry.json (EXP-004 entry: 0.8715/0.8441)"
+ ],
+ "confidence": 0.95,
+ "limitations": [
+  "imgsz=128 deviates from Team D policy arm-A (224); augmentation effect is isolated vs EXP-002 at equal resolution but absolute numbers may differ at 224.",
+  "Comparison vs EXP-003 confounds augmentation with dataset (train_bal vs train_clean).",
+  "Single seed (42); no variance estimate.",
+  "Validation-only evaluation; holdouts untouched per protocol."
+ ]
+}

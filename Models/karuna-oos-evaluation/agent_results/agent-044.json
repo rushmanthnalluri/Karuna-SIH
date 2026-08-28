@@ -1,0 +1,33 @@
+{
+  "agent_id": "agent-044",
+  "task": "robustness_downscale-64",
+  "status": "completed",
+  "timestamp": "2026-08-24T16:49:39Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "top1 flip rate 21/33 (0.636364) under 64px downscale",
+    "mean confidence delta 0.213151 (after - before)",
+    "Healthy->disease flips: 0, disease->Healthy flips: 17",
+    "in-dist flip rate 0.0 (0/2), OOD flip rate 0.677419 (21/31)"
+  ],
+  "metrics": {
+    "top1_flip_rate": 0.636364,
+    "top1_flip_rate_in_dist": 0.0,
+    "top1_flip_rate_ood": 0.677419,
+    "mean_conf_delta": 0.213151,
+    "n_processed": 33,
+    "n_errors": 0
+  },
+  "failures": [],
+  "evidence": [
+    "agent_results/robustness_downscale-64.json",
+    "agent_results/predictions_downscale-64.jsonl",
+    "agent_results/derived_downscale-64.json"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Single severity (1.0) only",
+    "Latency not reported (20-way contention)",
+    "correct flag only meaningful for in-dist arm; after-arm correct not recomputed"
+  ]
+}

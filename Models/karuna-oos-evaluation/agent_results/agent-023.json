@@ -1,0 +1,212 @@
+{
+ "agent_id": "agent-023",
+ "task": "Independent Baseline Evaluation: run official tools/run_inference.py on tools/images_official.json (33 OOS images) and compute baseline stats",
+ "status": "completed",
+ "timestamp": "2026-08-24T16:30:41Z",
+ "samples_evaluated": 33,
+ "findings": [
+  "All 33 official OOS images inferred successfully (n_ok=33, n_error=0).",
+  "Top1 class distribution: Healthy=10, Dermatitis=9, Hypersensitivity=5, ringworm=5, Fungal_infections=3, demodicosis=1.",
+  "Latency (ms): mean=519.98, min=282.68, max=919.42, p50=524.64, p95=785.39.",
+  "Mean top1 confidence = 0.5869; 11 of 33 predictions had top1_conf < 0.50, indicating substantial low-confidence outputs on OOS data.",
+  "First two inferences were slowest (919.4ms, 796.8ms) consistent with model warmup."
+ ],
+ "metrics": {
+  "n_total": 33,
+  "n_ok": 33,
+  "n_error": 0,
+  "top1_distribution": {
+   "Healthy": 10,
+   "Dermatitis": 9,
+   "demodicosis": 1,
+   "Hypersensitivity": 5,
+   "ringworm": 5,
+   "Fungal_infections": 3
+  },
+  "latency_ms": {
+   "mean": 519.98,
+   "min": 282.68,
+   "max": 919.42,
+   "p50": 524.64,
+   "p95": 785.39
+  },
+  "mean_top1_conf": 0.5869,
+  "per_image": {
+   "KARUNA-OOS-0001": [
+    "Healthy",
+    0.6161,
+    919.4
+   ],
+   "KARUNA-OOS-0002": [
+    "Healthy",
+    0.596,
+    796.8
+   ],
+   "KARUNA-OOS-0003": [
+    "Dermatitis",
+    0.9353,
+    537.9
+   ],
+   "KARUNA-OOS-0004": [
+    "Dermatitis",
+    0.8125,
+    576.7
+   ],
+   "KARUNA-OOS-0006": [
+    "Healthy",
+    0.6865,
+    463.4
+   ],
+   "KARUNA-OOS-0007": [
+    "Dermatitis",
+    0.9343,
+    540.2
+   ],
+   "KARUNA-OOS-0008": [
+    "Dermatitis",
+    0.4638,
+    729.2
+   ],
+   "KARUNA-OOS-0009": [
+    "Dermatitis",
+    0.5077,
+    463.1
+   ],
+   "KARUNA-OOS-0011": [
+    "demodicosis",
+    0.4918,
+    416.7
+   ],
+   "KARUNA-OOS-0012": [
+    "Hypersensitivity",
+    0.3142,
+    389.7
+   ],
+   "KARUNA-OOS-0013": [
+    "Hypersensitivity",
+    0.3897,
+    450.1
+   ],
+   "KARUNA-OOS-0014": [
+    "Healthy",
+    0.8359,
+    532.6
+   ],
+   "KARUNA-OOS-0015": [
+    "Healthy",
+    0.8914,
+    714.0
+   ],
+   "KARUNA-OOS-0016": [
+    "Healthy",
+    0.6436,
+    730.9
+   ],
+   "KARUNA-OOS-0017": [
+    "Dermatitis",
+    0.8433,
+    653.8
+   ],
+   "KARUNA-OOS-0018": [
+    "Dermatitis",
+    0.337,
+    475.4
+   ],
+   "KARUNA-OOS-0019": [
+    "Healthy",
+    0.3444,
+    580.0
+   ],
+   "KARUNA-OOS-0020": [
+    "Dermatitis",
+    0.3806,
+    582.2
+   ],
+   "KARUNA-OOS-0021": [
+    "ringworm",
+    0.7295,
+    656.2
+   ],
+   "KARUNA-OOS-0022": [
+    "Healthy",
+    0.5602,
+    777.8
+   ],
+   "KARUNA-OOS-0023": [
+    "Hypersensitivity",
+    0.281,
+    678.6
+   ],
+   "KARUNA-OOS-0024": [
+    "ringworm",
+    0.4706,
+    604.1
+   ],
+   "KARUNA-OOS-0025": [
+    "Healthy",
+    0.3368,
+    524.6
+   ],
+   "KARUNA-OOS-0026": [
+    "Dermatitis",
+    0.902,
+    429.7
+   ],
+   "KARUNA-OOS-0027": [
+    "Hypersensitivity",
+    0.3455,
+    369.1
+   ],
+   "KARUNA-OOS-0028": [
+    "ringworm",
+    0.8595,
+    337.8
+   ],
+   "KARUNA-OOS-0029": [
+    "ringworm",
+    0.3299,
+    411.8
+   ],
+   "KARUNA-OOS-0030": [
+    "ringworm",
+    0.6145,
+    282.7
+   ],
+   "KARUNA-OOS-0031": [
+    "Hypersensitivity",
+    0.4961,
+    309.3
+   ],
+   "KARUNA-OOS-0032": [
+    "Fungal_infections",
+    0.8776,
+    301.8
+   ],
+   "KARUNA-OOS-0033": [
+    "Healthy",
+    0.8956,
+    308.3
+   ],
+   "KARUNA-OOS-0034": [
+    "Fungal_infections",
+    0.266,
+    308.7
+   ],
+   "KARUNA-OOS-0035": [
+    "Fungal_infections",
+    0.3793,
+    306.4
+   ]
+  }
+ },
+ "failures": [],
+ "evidence": [
+  "agent_results/predictions_agent-023.jsonl",
+  "agent_results/stderr_agent-023.log"
+ ],
+ "confidence": 1.0,
+ "limitations": [
+  "Latency measured on CPU (Windows); includes preprocess+inference+postprocess as reported by run_inference.py; first-call warmup inflates max/p95.",
+  "Baseline reports predictions only; no accuracy computed here (ground-truth comparison left to other agents)."
+ ]
+}

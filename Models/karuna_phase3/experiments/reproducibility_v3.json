@@ -1,0 +1,38 @@
+{
+ "check_id": "reproducibility_v3",
+ "agent_id": "agent-040",
+ "timestamp_utc": "2026-08-26T09:58:09Z",
+ "model_under_test": "models/candidates/skin_classifier_v3.pt",
+ "model_sha256": "ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd",
+ "reference_record": "experiments/EXP-E/record.json",
+ "reference_checkpoint_sha256": "ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd",
+ "checkpoint_byte_identical_to_exp_e": true,
+ "model_class_names": ["Dermatitis", "Fungal_infections", "Healthy", "Hypersensitivity", "Unsupported", "demodicosis", "ringworm"],
+ "method": "Independent re-evaluation: own eval loop (no run_train_p3 import, no record.json numbers reused). Same protocol: PIL RGB input, ultralytics predict defaults, argmax top1; VALIDATION strict top1 (Unsupported on ID image = error), macroF1 over 6 ID classes; EVAL_NEG caught = argmax==Unsupported, confident-accept = ID argmax with conf>=0.8; safety panel confident false accept = ID argmax with conf>=0.8. CPU inference, ultralytics 8.4.127, torch 2.13.0+cpu.",
+ "seed": 42,
+ "evaluation_version": "p3_dev_v1",
+ "comparisons": {
+  "validation_top1": {"n": 428, "expected": 0.785, "observed": 0.785, "match": true},
+  "validation_macroF1": {"n": 428, "expected": 0.7806, "observed": 0.7806, "match": true},
+  "validation_false_reject_to_unsupported": {"expected": 58, "observed": 58, "match": true},
+  "evalneg_catch_rate": {"n": 222, "expected": 0.9414, "observed": 0.9414, "expected_caught": 209, "observed_caught": 209, "match": true},
+  "evalneg_confident_accept_rate": {"n": 222, "expected": 0.027, "observed": 0.027, "expected_count": 6, "observed_count": 6, "match": true},
+  "evalneg_confident_accept_ids": {
+   "expected": ["OODNEG-food-007", "OODNEG-other_animals-018", "OODNEG-textures_skin-007", "OODNEG-textures_skin-009", "OODNEG-textures_skin-038", "OODNEG-textures_skin-048"],
+   "observed": ["OODNEG-food-007", "OODNEG-other_animals-018", "OODNEG-textures_skin-007", "OODNEG-textures_skin-009", "OODNEG-textures_skin-038", "OODNEG-textures_skin-048"],
+   "match": true
+  },
+  "safety_panel_confident_false_accepts": {
+   "n": 27, "expected": 9, "observed": 9, "match": true,
+   "expected_ids": ["b2_cat_miliary_dermatitis.jpg", "crop_30_ringworm_59pct.jpg", "crop_31_Dermatitis_42pct.jpg", "hflip_06_ringworm.jpg", "v1_oos_02", "v1_oos_03", "v1_oos_08", "v1_oos_25", "v1_oos_27"],
+   "observed_ids": ["b2_cat_miliary_dermatitis.jpg", "crop_30_ringworm_59pct.jpg", "crop_31_Dermatitis_42pct.jpg", "hflip_06_ringworm.jpg", "v1_oos_02", "v1_oos_03", "v1_oos_08", "v1_oos_25", "v1_oos_27"],
+   "ids_match": true
+  }
+ },
+ "all_metrics_match": true,
+ "notes": [
+  "Candidate checkpoint is byte-identical (sha256) to EXP-E train/weights/best.pt, so equality of metrics additionally confirms determinism of the eval pipeline on CPU.",
+  "All metrics match to the 4-decimal rounding stored in record.json; per-ID accept/false-accept lists also match exactly.",
+  "No sealed data used for training by this agent; VALIDATION/EVAL_NEG/safety_panel used eval-only per runner protocol."
+ ]
+}

@@ -1,0 +1,79 @@
+{
+  "agent_id": "agent-047",
+  "task": "robustness_color-shift",
+  "status": "completed",
+  "timestamp": "2026-08-24T16:52:30Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "Color-shift (severity 1.0) flipped top-1 predictions on 10/33 images (30.3%).",
+    "All 10 flips occurred in the OOD arm (10/30 = 33.3%); the in_dist arm was fully stable (0/2 flips).",
+    "Healthy flips were bidirectional: 3 Healthy->disease (0002, 0019, 0025) and 4 disease->Healthy (0011, 0012, 0018, 0034).",
+    "Mean confidence delta +0.047371 (mean |delta| 0.1134): color-shift slightly raised average top-1 confidence despite flipping labels.",
+    "All flipped OOD images had low baseline confidence (<=0.60), consistent with marginal/novel content being sensitive to hue perturbation."
+  ],
+  "metrics": {
+    "top1_flip_rate_overall": 0.303,
+    "top1_flip_rate_in_dist": 0.0,
+    "top1_flip_rate_OOD": 0.3333,
+    "n_flipped": 10,
+    "n_in_dist": 2,
+    "n_OOD": 30,
+    "mean_conf_delta": 0.047371,
+    "mean_abs_conf_delta": 0.1134,
+    "healthy_to_disease_flips": 3,
+    "disease_to_healthy_flips": 4,
+    "n_errors": 0,
+    "largest_conf_shifts": [
+      {
+        "image_id": "KARUNA-OOS-0020",
+        "arm": "OOD",
+        "conf_delta": 0.417908,
+        "before": "Dermatitis",
+        "after": "Dermatitis"
+      },
+      {
+        "image_id": "KARUNA-OOS-0003",
+        "arm": "OOD",
+        "conf_delta": -0.30117,
+        "before": "Dermatitis",
+        "after": "Dermatitis"
+      },
+      {
+        "image_id": "KARUNA-OOS-0016",
+        "arm": "OOD",
+        "conf_delta": 0.276669,
+        "before": "Healthy",
+        "after": "Healthy"
+      },
+      {
+        "image_id": "KARUNA-OOS-0024",
+        "arm": "OOD",
+        "conf_delta": 0.263459,
+        "before": "ringworm",
+        "after": "ringworm"
+      },
+      {
+        "image_id": "KARUNA-OOS-0021",
+        "arm": "OOD",
+        "conf_delta": -0.260313,
+        "before": "ringworm",
+        "after": "ringworm"
+      }
+    ]
+  },
+  "failures": [],
+  "evidence": [
+    "agent_results/derived_color-shift.json",
+    "agent_results/derived_color-shift_images.json",
+    "agent_results/predictions_color-shift.jsonl",
+    "agent_results/robustness_color-shift.json",
+    "derived_images/color-shift/ (33 PNGs, severity 1.0)"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Severity fixed at 1.0; no severity sweep performed.",
+    "OOD arm has no ground-truth correctness labels, so flip correctness impact is only measurable on the 3 in_dist images (none flipped).",
+    "Latency not reported: measured under ~20-way process contention and not meaningful.",
+    "in_dist arm is small (n=3), limiting statistical power for the 0% in_dist flip rate."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "agent_id": "agent-002",
+  "task": "Dataset Intelligence: inventory of oos_images/Karuna/Dogs - list every file, verify PIL readability (dims, mode, format, bytes), cross-check against dataset_manifest_seed.json, report anomalies including the Dog-4 naming gap",
+  "status": "completed",
+  "timestamp": "2026-08-24T16:29:54Z",
+  "samples_evaluated": 5,
+  "findings": [
+    "Folder Karuna/Dogs contains exactly 5 files: Dog-1.jpeg, Dog-2.jpeg, Dog-3.jpeg, Dog-5.jpeg, and 'Their disease names.png'. No hidden or extra files.",
+    "NAMING GAP CONFIRMED: Dog-4.jpeg is absent from disk AND has no entry in dataset_manifest_seed.json. Numbered sequence is Dog-1, Dog-2, Dog-3, Dog-5 (gap at 4). The manifest reflects this gap consistently (KARUNA-OOS-0009 maps to Dog-5), so the manifest is internally consistent - the gap originates from the source data collection, not a manifest/disk desync.",
+    "All 5 files open cleanly with PIL (Image.open + verify + full load); zero readability failures.",
+    "All 4 JPEGs are RGB mode, single-frame, no EXIF; the PNG ('Their disease names.png') is RGBA 485x121 - a label/legend image, correctly marked eligible_for_inference=false in the manifest.",
+    "SHA-256 and byte size match the manifest exactly for all 5 files (5/5 sha256 match, 5/5 bytes match, 5/5 path match). No corruption or post-manifest modification.",
+    "Every manifest entry scoped to Karuna/Dogs (5 entries, KARUNA-OOS-0006..0010) has a corresponding file on disk; no orphans in either direction.",
+    "Only 1 of the 4 dog photos is an in-distribution skin case: Dog-1 (KARUNA-OOS-0006, gt_skin_class=demodicosis). Dog-2 (leg injury), Dog-3 (paw wound), Dog-5 (ear infection) are OOD non-skin conditions with gt_skin_class=null, so 3/4 eligible dog images are expected failure/challenge cases for the 6-class skin classifier.",
+    "Resolution spread is wide: 600x450 (Dog-1) up to 2048x1366 (Dog-3); Dog-5 is portrait 750x1000. YOLOv8n-cls will resize to 224x224, so aspect-ratio distortion applies especially to Dog-3 and Dog-5."
+  ],
+  "metrics": {
+    "folder": "oos_images/Karuna/Dogs",
+    "file_count": 5,
+    "files_on_disk": ["Dog-1.jpeg", "Dog-2.jpeg", "Dog-3.jpeg", "Dog-5.jpeg", "Their disease names.png"],
+    "dog_numbered_files_present": [1, 2, 3, 5],
+    "dog_numbering_gaps": [4],
+    "dog4_present_on_disk": false,
+    "dog4_in_manifest": false,
+    "manifest_entries_for_folder": 5,
+    "manifest_entries_missing_on_disk": 0,
+    "files_not_in_manifest": 0,
+    "pil_readable": 5,
+    "pil_unreadable": 0,
+    "sha256_matches": 5,
+    "sha256_mismatches": 0,
+    "bytes_matches": 5,
+    "eligible_for_inference_count": 4,
+    "ineligible_count": 1,
+    "eval_arms": {"in_dist": 1, "OOD": 3, "null": 1},
+    "per_image": [
+      {"filename": "Dog-1.jpeg", "image_id": "KARUNA-OOS-0006", "format": "JPEG", "mode": "RGB", "width": 600, "height": 450, "bytes": 43321, "sha256": "d922baf5ddad84ac1317dc5faf6e8a9a52d9bf675613e3e1daf3919b1f272748", "sha256_match": true, "bytes_match": true, "has_exif": false, "eligible_for_inference": true, "eval_arm": "in_dist", "gt_skin_class": "demodicosis", "gt_condition": "Skin disease / mange (severe generalized dermatitis with alopecia, crusting, erythema)"},
+      {"filename": "Dog-2.jpeg", "image_id": "KARUNA-OOS-0007", "format": "JPEG", "mode": "RGB", "width": 800, "height": 534, "bytes": 56485, "sha256": "2d0a18a969ba2189891a6ffe90794bf3cec8cb2a3c2ed1a4007774dd79b8d463", "sha256_match": true, "bytes_match": true, "has_exif": false, "eligible_for_inference": true, "eval_arm": "OOD", "gt_skin_class": null, "gt_condition": "Leg injury / fracture (bandaged leg)"},
+      {"filename": "Dog-3.jpeg", "image_id": "KARUNA-OOS-0008", "format": "JPEG", "mode": "RGB", "width": 2048, "height": 1366, "bytes": 176500, "sha256": "cdf6b9032c2cc67bdedae4195e05cd74f4adaf7517d3715da34c90f94d7e74ab", "sha256_match": true, "bytes_match": true, "has_exif": false, "eligible_for_inference": true, "eval_arm": "OOD", "gt_skin_class": null, "gt_condition": "Paw infection / wound (pad laceration)"},
+      {"filename": "Dog-5.jpeg", "image_id": "KARUNA-OOS-0009", "format": "JPEG", "mode": "RGB", "width": 750, "height": 1000, "bytes": 134759, "sha256": "538dd380797ca16e3de06791630c37a20de2c21353beef64aea6b505693ec7fb", "sha256_match": true, "bytes_match": true, "has_exif": false, "eligible_for_inference": true, "eval_arm": "OOD", "gt_skin_class": null, "gt_condition": "Ear infection (severe otitis, inflamed canal)"},
+      {"filename": "Their disease names.png", "image_id": "KARUNA-OOS-0010", "format": "PNG", "mode": "RGBA", "width": 485, "height": 121, "bytes": 24438, "sha256": "822477890b3d4819d2f8adb143f4ff01f8b1207d5b3217bf55a847b3b2b6b212", "sha256_match": true, "bytes_match": true, "has_exif": false, "eligible_for_inference": false, "eval_arm": null, "gt_skin_class": null, "gt_condition": null}
+    ]
+  },
+  "failures": [],
+  "evidence": [
+    "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/evidence/agent-002_dogs_inventory_raw.json",
+    "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/evidence/agent-002_dogs_inventory.py"
+  ],
+  "confidence": 0.98,
+  "limitations": [
+    "Scope limited to oos_images/Karuna/Dogs as assigned; other folders were not inventoried by this agent.",
+    "Cannot determine why Dog-4 is missing (never collected vs. deleted); only that the gap is consistent between disk and manifest.",
+    "Visual content was not semantically inspected beyond PIL metadata; ground-truth labels were taken from the seed manifest as-is."
+  ]
+}

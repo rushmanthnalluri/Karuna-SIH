@@ -1,0 +1,362 @@
+[
+ {
+  "image_id": "KARUNA-DS-003186",
+  "class": "Dermatitis",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Dermatitis\\hotspot-48-_jpg.rf.7e2a79f19f2965662137054f567384bb.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003051",
+  "class": "Dermatitis",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Dermatitis\\1000010751_x16_jpg.rf.1e5d8cd6b3ee96842eb9c27c84aa1802.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003029",
+  "class": "Dermatitis",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Dermatitis\\1000010573_x4_jpg.rf.5993f62f13f4e5cd4995a9ae3ed4545f.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003093",
+  "class": "Dermatitis",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000460_png_jpg.rf.7c19f9f7ea1bd44eaa1d5095512b2646.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003085",
+  "class": "Dermatitis",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Dermatitis\\HOT-SPOT-IN-DOG-HOW-vet-treated-symptom-prevention_-flea-bite-moist-eczema_dog-itching-000358_png_jpg.rf.588214b1f23b0d1db4edaf021fa579a6.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003080",
+  "class": "Dermatitis",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Dermatitis\\Canine_lick_granuloma_jpg.rf.542caf0e473f9881294e8db01a152d3d.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003058",
+  "class": "Dermatitis",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Dermatitis\\1000010781_x16_jpg.rf.0966ecc4543749bff829275cc2480cef.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003049",
+  "class": "Dermatitis",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Dermatitis\\1000010727_x4_jpg.rf.8e41693849a5ef1fb788cef98669fae1.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003196",
+  "class": "Dermatitis",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Dermatitis\\pic456_jpg.rf.5220abbb81252daefe2dd3d27c42d0a0.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003162",
+  "class": "Dermatitis",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Dermatitis\\Owners-usually-don-t-get-a-good-vote-of-just-how-big-hotspots_00357_jpg.rf.2850e92eb8fdfa8c176b6c2b923cfc2c.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003209",
+  "class": "Fungal_infections",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Fungal_infections\\1776_jpg.rf.0864d15635684673d560000746b57d66.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003273",
+  "class": "Fungal_infections",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Fungal_infections\\pic41_jpg.rf.1aceb6dbb483a2933a620541315b8de2.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003252",
+  "class": "Fungal_infections",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Fungal_infections\\fung2_jpg.rf.56c2c5893a2aaeb9ea05a230d65f4f15.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003202",
+  "class": "Fungal_infections",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Fungal_infections\\1135_jpg.rf.9e977cd0ff54a82a3e9f7576c6cd6bb9.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003201",
+  "class": "Fungal_infections",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Fungal_infections\\1134_jpg.rf.0dff030fda6d298a704ff9823d1eb089.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003225",
+  "class": "Fungal_infections",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Fungal_infections\\FUNGAL-INFECTION_057_jpg.rf.49c6f1f5edfa34c23d721555f843128d.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003227",
+  "class": "Fungal_infections",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Fungal_infections\\FUNGAL-INFECTION_062_jpg.rf.a5639c0bfe8134fb6ad09f4b9c614d01.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003262",
+  "class": "Fungal_infections",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Fungal_infections\\fungal2_jpg.rf.4828542fde44ca3433d59ed97ead9af9.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003275",
+  "class": "Fungal_infections",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Fungal_infections\\pic47_jpg.rf.36af3e4e45d3dadfec49d8b2241d6b69.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003269",
+  "class": "Fungal_infections",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Fungal_infections\\pic28_jpg.rf.c8f59dba80afa429d32cd5b99347cc08.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003345",
+  "class": "Healthy",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Healthy\\Image_24_jpg.rf.909e14b45705d8717e07a508a9423dca.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003402",
+  "class": "Healthy",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Healthy\\dogs_150_jpg.rf.18fb134221add7a4b3c15d379727e809.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003351",
+  "class": "Healthy",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Healthy\\Image_3_jpg.rf.43497e7b729341662bc05d4977810249.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003409",
+  "class": "Healthy",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Healthy\\dogs_236_jpg.rf.c6de3497f8028132d416a810d51c021c.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003366",
+  "class": "Healthy",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Healthy\\dogs_020_jpg.rf.342aeec68088c5d13d13ea084c2bf129.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003296",
+  "class": "Healthy",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Healthy\\00_jpg.rf.989c3aa2f2efb8e45b6994ba3685e646.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003335",
+  "class": "Healthy",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Healthy\\Image_10_jpeg_jpg.rf.3f58d3e7ea3f0e0176fe516b923d6fa2.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003403",
+  "class": "Healthy",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Healthy\\dogs_150_jpg.rf.4cf82be19afeeb02ac14329920ec24b4.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003382",
+  "class": "Healthy",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Healthy\\dogs_069_jpg.rf.f9b46710d0c072d7cf7f11573333c5cc.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003334",
+  "class": "Healthy",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Healthy\\HEALTHY_057_jpg.rf.da0a23a68808fee7a2fa3a6f11d6d706.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003447",
+  "class": "Hypersensitivity",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Hypersensitivity\\B9781416056638000070_f007-002-9781416056638_jpg.rf.5e0ed35ce44028125f9b9666b2483039.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003495",
+  "class": "Hypersensitivity",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Hypersensitivity\\pic3_jpg.rf.691b4bda3c6b666216bd66669357bb9b.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003482",
+  "class": "Hypersensitivity",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Hypersensitivity\\Hypersensitivity_2_jpg.rf.c0f8f53217122ca204c1ddaacafbde3d.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003455",
+  "class": "Hypersensitivity",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Hypersensitivity\\B9781416056638000070_f007-019-9781416056638_jpg.rf.f28e73bdf47b7660e3280f91d1381701.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003440",
+  "class": "Hypersensitivity",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Hypersensitivity\\1525_jpg.rf.d022c178eaf2529327c5644844418e86.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003439",
+  "class": "Hypersensitivity",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Hypersensitivity\\1466_jpg.rf.d6c66f5492a25fc661dc0ad9addc7e08.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003458",
+  "class": "Hypersensitivity",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Hypersensitivity\\B9781416056638000070_f007-025-9781416056638_jpg.rf.be520eb2fa2bec7becbecdba8abc3b17.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003492",
+  "class": "Hypersensitivity",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Hypersensitivity\\hs5_jpg.rf.3e7f44af45265a291648d5fe45214d23.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003456",
+  "class": "Hypersensitivity",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Hypersensitivity\\B9781416056638000070_f007-023-9781416056638_jpg.rf.497faeddaa4f4eb493967db054b4fb11.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003488",
+  "class": "Hypersensitivity",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\Hypersensitivity\\hps11_jpg.rf.adcb41789deff7821d9b7589c9bc5f11.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003651",
+  "class": "demodicosis",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\demodicosis\\scabies_114_png_jpg.rf.db9c4475fb73adab905dc0a56d5d6ecf.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003564",
+  "class": "demodicosis",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\demodicosis\\2024-05-13-164132_jpg.rf.c7f733fed08f362703890b9302bf965b.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003508",
+  "class": "demodicosis",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\demodicosis\\1-2-_jpg.rf.5a4647ac59593e027b754e91875cbda0.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003614",
+  "class": "demodicosis",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\demodicosis\\IMG_5247_jpeg_jpg.rf.232030abaf522cd7497e2e188f0ef508.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003634",
+  "class": "demodicosis",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\demodicosis\\P31_png_jpg.rf.d6f4c3d6620d4d1cf180e6d85ceefd00.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003528",
+  "class": "demodicosis",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\demodicosis\\1-66-_png_jpg.rf.df1fa7b40c2869441d70eb87298aac2c.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003593",
+  "class": "demodicosis",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\demodicosis\\IMG_5157_jpeg_jpg.rf.0f5a26b7bde25a49d86f856ca62c7c40.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003517",
+  "class": "demodicosis",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\demodicosis\\1-42-_png_jpg.rf.218bf01fca74e7daed459d7106a5ea15.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003638",
+  "class": "demodicosis",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\demodicosis\\P34_png_jpg.rf.fb29a87d38083e66a52a213f7e47c89b.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003572",
+  "class": "demodicosis",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\demodicosis\\2024-05-13-165130_jpg.rf.5f7ea81930ac226a42d936c9ded05458.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003831",
+  "class": "ringworm",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\ringworm\\ringworm-18-_jpg.rf.26e0d0ca0e7e517d91eeb4aff16d7c25.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003829",
+  "class": "ringworm",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\ringworm\\ringworm-16-_jpg.rf.bf5deda351e87d8c9aa454463451cfe1.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003763",
+  "class": "ringworm",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\ringworm\\R54_png_jpg.rf.7de328782e219d810c1176e171849f17.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003818",
+  "class": "ringworm",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\ringworm\\ringworm-135-_jpg.rf.f712f2528a96f43831271cfd9f510797.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003720",
+  "class": "ringworm",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\ringworm\\NEWR16_jpeg_jpg.rf.8384b733ad7a236c1d63100a6d0a1846.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003851",
+  "class": "ringworm",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\ringworm\\ringworm-36-_jpg.rf.f7e165339240eb52ce9291aaf2714bb8.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003688",
+  "class": "ringworm",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\ringworm\\436659257_1400912270538983_2219402059155208617_n_jpg.rf.322387eced9ac139e05f677bc82e1961.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003682",
+  "class": "ringworm",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\ringworm\\435650633_3861504260748951_6666466989484237884_n-1-_jpg.rf.8e54e211a3b5c1cc18152f8449ea7733.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003840",
+  "class": "ringworm",
+  "role": "CALIBRATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\ringworm\\ringworm-3-_jpg.rf.224c75714b8825f0e879ce83ff1679c2.jpg"
+ },
+ {
+  "image_id": "KARUNA-DS-003729",
+  "class": "ringworm",
+  "role": "VALIDATION",
+  "path": "D:\\Karuna_Full_Project\\Models\\karuna_phase2\\datasets\\raw\\extracted\\valid\\ringworm\\NEWR36_png_jpg.rf.eaccfb83cb7e1d1c781422abe31ded9e.jpg"
+ }
+]

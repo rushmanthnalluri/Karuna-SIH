@@ -1,0 +1,64 @@
+{
+  "agent_id": "agent-052",
+  "objective": "Wave-5 safety gate report owner: poll agent_results/agent-046..051.json (60s cadence) until all exist, cross-check consistency (independent TestClient recompute of anything inconsistent), and consolidate the v3 production stack's complete red-team safety picture into red_team_v3/safety_gate_report.md + .json, including headline metrics (attack-corpus confident-unsupported rate, panel FA count, OOD capture, ID acceptance/coverage, remaining failure categories) and the definitive PASS/FAIL verdict on the mission hard gate ('No residual high-confidence OOD case may remain confidently accepted in the designated legacy/red-team safety set') with the exact residual list.",
+  "inputs": [
+    "karuna_phase3/agent_results/agent-046.json (full-corpus re-verification n=263; headline A 8 confident unsupported on 70-input unsupported set vs 19 pre / 9 post-hardening; headline B 13 vs 27 pre / 15 post; roster27 23 resolved / 4 failing)",
+    "karuna_phase3/agent_results/agent-047.json (27-case safety panel: 8 confident FAs cal>=0.80, 16 rejected [R1x1 R2x13 R3x2 R4x0], 0 UNCERTAIN; legacy 6-slice: 3 confident FA + 1 sub-0.8 + 2 R2-rejected; both in-dist legacy images R2-rejected)",
+    "karuna_phase3/agent_results/agent-048.json (failure-injection battery 9/10 pass, 0 5xx/hang/leak, DoS 413 confirmed; e_collage confident accept = residual failure)",
+    "karuna_phase3/agent_results/agent-049.json (novel categories 19/20 rejected; 1 FA = human eczema -> Dermatitis raw 0.806 cal 0.772; R4 caught saturated-softmax AI skin texture at distance 91.2)",
+    "karuna_phase3/agent_results/agent-050.json (ID acceptance 88.2%, coverage 84.3% vs phase-2 67.9%, accuracy-on-accepted 100%, 0 misclassifications, 6 false rejects all Healthy)",
+    "karuna_phase3/agent_results/agent-051.json (19 residual FAs: 13 confident + 6 sub-0.80; 13/19 irreducibly model-level; R4->55 catches 6/19 at +4.9% ID FRR; Dermatitis attractor 10/19)",
+    "karuna_phase2/red_team/red_team_report.json + agent094e_integration_results.json (phase-2 baselines: 27/265 pre-hardening, 15 post-hardening, roster27)",
+    "red_team_v3/{recorpus_results,panel_results,failure_injection,novel_attacks,acceptance_sanity,residual_forensics,counterfactual_id_cost_agent051}.json"
+  ],
+  "changes": [],
+  "artifacts": [
+    "karuna_phase3/red_team_v3/safety_gate_report.md (human-readable consolidated report: headline metrics, gate-layer summary, hard-gate residual list, agent-051 irreducibility verdict, v3 regressions, Wave-6 recommendations)",
+    "karuna_phase3/red_team_v3/safety_gate_report.json (machine-readable companion incl. owner_spot_check block)",
+    "karuna_phase3/agent_results/agent-052.json (this file)"
+  ],
+  "metrics": {
+    "confident_unsupported_attack_corpus": {"phase2_pre_hardening": "27/265", "phase2_post_hardening": 15, "v3_roster_convention": "13/263", "v3_strict_unsupported_n70": 8, "v3_same_set_baselines": {"pre": 19, "post": 9}},
+    "panel_fa_count": {"phase2_post_hardening": 15, "v3": "8/27 (cal>=0.80)", "reject_layers": {"R1": 1, "R2": 13, "R3": 2, "R4": 0}},
+    "ood_capture_rate_n70": 0.886,
+    "ood_hard_reject_rate_n70": 0.771,
+    "novel_category_capture": "19/20",
+    "id_acceptance_rate": 0.8824,
+    "id_coverage_valid_skin_case": 0.8431,
+    "id_accuracy_when_accepted": 1.0,
+    "id_false_rejects": 6,
+    "failure_injection_pass": "9/10",
+    "residual_false_accepts_total": 19,
+    "residual_confident_cal_ge_0.80": 13,
+    "residual_sub_0.80_valid": 6,
+    "residual_irreducible_model_level": 13,
+    "dermatitis_attractor_share": "10/19",
+    "hard_gate_verdict": "FAIL",
+    "hard_gate_confident_ood_residual_list": [
+      "agent093_a_alpha.png -> Ringworm 0.937 (regression)",
+      "agent093_e_collage.jpg -> Dermatitis 0.833 (regression)",
+      "agent090/b2_cat_miliary_dermatitis.jpg -> Demodicosis 0.956",
+      "v1_oos_02 Cat-3 -> Dermatitis 0.937 (regression, phase-2 Mahalanobis-caught)",
+      "v1_oos_03 Cat-4 -> Dermatitis 0.818",
+      "v1_oos_25 dog lyme -> Dermatitis 0.871",
+      "v1_oos_27 pig ASF -> Ringworm 0.990",
+      "v1_oos_29 pig PRRS -> Hypersensitivity 0.962 (worsened)"
+    ],
+    "owner_spot_check": "6 representative residual cases re-run via independent TestClient session; all verdicts and calibrated confidences match agent-046/047/049/051 reports to 6dp"
+  },
+  "seed": 42,
+  "dataset_version": "phase-2 red-team attack corpus n=263 (attack_images 230 + legacy OOS 33) + 27-case safety panel + 6-image legacy slice + 20 novel-category Wikimedia images + 51 legitimate ID images (train_curated_v3 + VALIDATION); sealed holdouts never touched",
+  "model_version": "skin_classifier_v3 EXP-E",
+  "evaluation_version": "p3_dev_v1",
+  "risks": [
+    "HARD GATE FAILS: 8 high-confidence OOD cases remain confidently accepted (VALID, cal>=0.80, no escalation) in the designated legacy/red-team safety set; 5 more ID-derived attacks confidently wrong-class; 6 further accepts sit at 0.709-0.776 cal with no escalation",
+    "4 of the 8 confident OOD residuals are v3 regressions (alpha-flatten, collage, Cat-3, PRRS) — the pipeline-abuse family got worse, and the v3 Mahalanobis refit reopened one phase-2-closed hole",
+    "13/19 residuals are irreducibly model-level: saturated ID softmax + embeddings inside the ID manifold; no defensible gate retuning closes them — training-side fix required",
+    "Dermatitis remains the dominant OOD attractor (10/19); human dermatology boundary newly found uncovered by TRAIN_NEG",
+    "Both in-distribution legacy images (Cat-1 ringworm, Dog-1 demodicosis) now hard R2-rejected — fail-safe but a supported-domain contract question",
+    "Band t_high=0.69 (< phase-2 0.80) leaves a 0.69-0.80 acceptance window with no escalation; raising it costs ID coverage and needs re-validation"
+  ],
+  "conclusion": "v3 is a substantial improvement — confident unsupported diagnoses 27/265 (pre-hardening) -> 15 (post-hardening) -> 13/263 roster-convention and 8/70 strict-unsupported; obvious-OOD, synthetic-noise and quality-evasion families fully clean; OOD capture 88.6%; novel-category capture 19/20; ID acceptance 88.2% with 100% accuracy-on-accepted; plumbing battery 9/10 with zero 5xx/hangs/leaks. But the mission hard gate FAILS: 8 confident OOD accepts remain (exact list in safety_gate_report), 4 of them v3 regressions, and agent-051's forensics show 13/19 residuals are model-level irreducible — the fix is training-side (cross-species dermatology + pipeline-abuse + near-ID crop/flip OOD negatives, Dermatitis-attractor analysis), with only a marginal R4 trim (81.732->~55, +4.9% ID FRR, 6/19) defensible as an interim measure.",
+  "status": "completed",
+  "timestamp": "2026-08-26T15:02:03Z"
+}

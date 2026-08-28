@@ -1,0 +1,55 @@
+{
+  "agent_id": "agent-034",
+  "task": "Team D: evaluate mixing/composite augmentations (cutmix, mixup, mosaic, erasing, auto_augment, augmix) for the 6-class 128px skin-lesion classifier; verify ultralytics 8.4.127 classify support; recommend on/off + strength with risk analysis",
+  "status": "completed",
+  "timestamp": "2026-08-25T09:24:27Z",
+  "samples_evaluated": 0,
+  "findings": [
+    "VERIFIED SUPPORT MATRIX (ultralytics 8.4.127, torchvision 0.28.0+cpu): the classify trainer (models/yolo/classify/train.py) builds train transforms ONLY via data/augment.py::classify_augmentations(), which wires: RandomResizedCrop(scale=(1.0-args.scale,1.0)), RandomHorizontalFlip(fliplr), RandomVerticalFlip(flipud), auto_augment in {randaugment, augmix, autoaugment} (torchvision impls; all available), ColorJitter(hsv_h/hsv_s/hsv_v), ToTensor, Normalize(mean=(0,0,0),std=(1,1,1) i.e. identity), RandomErasing(p=erasing, value=0, scale=(0.02,0.33), ratio=(0.3,3.3), inplace). Instantiated and printed the Compose at imgsz=128 to confirm.",
+    "cutmix: NOT SUPPORTED for classify. CutMix class exists in augment.py but is composed only in v8_transforms (detect/segment/pose). ClassificationDataset.__getitem__ returns a single {img, cls-int} dict and v8ClassificationLoss is hard-label F.cross_entropy (loss.py:1004) with no soft-target path, so cutmix is not merely un-wired but loss-incompatible without a custom trainer. Concept risk for this problem is high: pasting a patch of class B into a class-A image while keeping a single hard label manufactures spatially incoherent evidence; lesion diagnosis is partly global (distribution pattern, border, erythema field), so a foreign patch is literally a second diagnosis in the image. Compounds the measured 8-27% label noise. RECOMMEND: OFF (and infeasible stock).",
+    "mixup: NOT SUPPORTED for classify (same v8_transforms-only wiring, same hard-label CE incompatibility). Conceptually double-edged: convex image+label mixing blurs exactly the fine texture/color boundaries separating Dermatitis/Hypersensitivity/Fungal, and noisy x noisy pairs amplify label noise; but literature (and the soft-label smoothing effect) shows mixup can improve calibration and reduce overconfident wrongness, which speaks to Phase-1's 30% false reassurance. Only obtainable here via a custom training loop (out of Wave-2 scope). RECOMMEND: OFF for Wave 2; if ever revisited, alpha 0.2-0.4 with a soft-target CE and class-balanced pair sampling.",
+    "mosaic: NOT SUPPORTED for classify (detection-only; requires instances/mix_labels and a 4/9-image grid; ClassificationDataset provides neither). Doubly inappropriate: at 128px each quadrant degrades to ~64px, destroying fine lesion texture, and a 4-class composite under one hard label is maximally incoherent. RECOMMEND: OFF.",
+    "erasing (RandomErasing): SUPPORTED, stock default erasing=0.4 (default.yaml:134), applied post-normalization so erased patches are pure black (value=0 under identity Normalize) covering 2-33% of area. Occlusion regularization is directly relevant to Phase-1's collapse under quality loss, and black-box occlusions mimic sensor artifacts. Risk: at 128px a max-area erase can fully cover a small focal lesion, yielding a lesional image that looks healthy under a lesional label -> teaches lesion-absent evidence, the exact failure mode behind false reassurance; it also stacks on top of RandomResizedCrop (default scale=0.5 -> crops to 50-100% area), so effective lesion coverage loss compounds. Torchvision's scale range is NOT exposed through ultralytics args, so the only stock lever is p. RECOMMEND: ON but reduced, erasing=0.25 (conservative; 0.4 default likely active in the broken baseline).",
+    "auto_augment: SUPPORTED with three stock policies; default randaugment (default.yaml:133). IMPORTANT INTERACTION: enabling any auto_augment policy disables the HSV ColorJitter (classify_augmentations sets disable_color_jitter=True unless force_color_jitter, which ClassificationDataset never passes) — so auto_augment and hsv_* are mutually exclusive in practice; color-agent (agent-033) recommendations must account for this. RandAugment(num_ops=2, magnitude=9) is ImageNet-tuned and moderately aggressive; its tonal ops (solarize, posterize, equalize, autocontrast) distort the erythema/redness cue that separates Dermatitis/Hypersensitivity from look-alikes, while its geometric ops are safe. Ultralytics exposes no magnitude/num_ops lever — only policy choice. RECOMMEND: ON randaugment as the default arm for the experiment matrix, with an explicit OFF arm, because magnitude cannot be tuned down stock.",
+    "augmix: SUPPORTED via auto_augment='augmix' (torchvision AugMix, severity=3, mixture_width=3, alpha=1.0). Safest member of the composite family for this problem: all mixtures are convex combinations of augmented versions of the SAME image (plus the original), so no cross-class contamination is ever manufactured — the incoherence objection to cutmix/mixup/mosaic does not apply. AugMix's published strength is corruption robustness, which maps directly onto Phase-1's quality-loss collapse. Risks are the shared tonal-op pool (solarize/posterize on erythema cues) and the same HSV-disable interaction. RECOMMEND: ON as a first-class candidate; A/B randaugment vs augmix on VALIDATION in Wave 2b/3 (no training performed in this wave)."
+  ],
+  "metrics": {
+    "ultralytics_version": "8.4.127",
+    "torchvision_version": "0.28.0+cpu",
+    "torchvision_flags": {"TORCHVISION_0_10": true, "TORCHVISION_0_11": true, "TORCHVISION_0_13": true},
+    "support": {
+      "cutmix": "not_supported_classify",
+      "mixup": "not_supported_classify",
+      "mosaic": "not_supported_classify",
+      "erasing": "supported",
+      "auto_augment": "supported:randaugment|augmix|autoaugment",
+      "augmix": "supported_via_auto_augment"
+    },
+    "recommendation": {
+      "cutmix": {"on": false, "strength": null},
+      "mixup": {"on": false, "strength": "alpha 0.2-0.4 only if custom loop ever built"},
+      "mosaic": {"on": false, "strength": null},
+      "erasing": {"on": true, "strength": "p=0.25 (stock default 0.4 too aggressive; area range not configurable)"},
+      "auto_augment": {"on": true, "strength": "randaugment (torchvision N=2,M=9 fixed); include OFF arm in matrix"},
+      "augmix": {"on": true, "strength": "torchvision defaults (severity=3, width=3, alpha=1.0); A/B vs randaugment"}
+    },
+    "default_yaml_values": {"erasing": 0.4, "auto_augment": "randaugment", "fliplr": 0.5, "flipud": 0.0, "scale": 0.5, "hsv_h": 0.015, "hsv_s": 0.7, "hsv_v": 0.4},
+    "loss_check": "v8ClassificationLoss = hard-label F.cross_entropy, no soft-target or label_smoothing path (loss.py:998-1005)"
+  },
+  "failures": [],
+  "evidence": [
+    ".venv-eval/Lib/site-packages/ultralytics/models/yolo/classify/train.py:112-123 (build_dataset -> ClassificationDataset augment path)",
+    ".venv-eval/Lib/site-packages/ultralytics/data/dataset.py:1196-1211 (classify_augmentations arg wiring; force_color_jitter never passed)",
+    ".venv-eval/Lib/site-packages/ultralytics/data/augment.py:2907-3006 (classify_augmentations implementation: RRC/flip/auto_augment/ColorJitter/RandomErasing)",
+    ".venv-eval/Lib/site-packages/ultralytics/data/augment.py:2813-2849 (Mosaic/MixUp/CutMix composed only in v8_transforms, detection pipeline)",
+    ".venv-eval/Lib/site-packages/ultralytics/utils/loss.py:998-1005 (v8ClassificationLoss hard-label cross_entropy)",
+    ".venv-eval/Lib/site-packages/ultralytics/cfg/default.yaml:128-134 (mosaic/mixup/cutmix detection-only; auto_augment=randaugment, erasing=0.4 defaults)",
+    "Runtime check: torchvision 0.28.0+cpu exposes RandAugment/AugMix/AutoAugment/RandomErasing; Compose at imgsz=128 instantiated and printed successfully"
+  ],
+  "confidence": 0.9,
+  "limitations": [
+    "Static code inspection + transform instantiation only; no augmentation was applied to dataset images and no training/probe runs were performed (wave rules). Visual sanity check of augmix/randaugment outputs on lesion images is deferred to agent-036's sample grid.",
+    "On/off recommendations are risk-reasoned from Phase-1 failure modes, not empirically validated; final selection must come from Wave-2b EXP runs scored on VALIDATION only.",
+    "Torchvision policy internals (op lists, magnitude ranges) not configurable through ultralytics args; recommendations constrained to stock levers."
+  ]
+}

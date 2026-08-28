@@ -1,0 +1,62 @@
+{
+  "agent_id": "agent-083",
+  "task": "Bias & Distribution Analysis: sampling bias and generalizability of the 33-image OOS eval set vs real-world Karuna usage (citizens photographing injured/stray animals on phones, often in poor lighting)",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:22:51Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "PROVENANCE: This is web-curated imagery, not field photography. (a) Resolution: median 0.20 MP (547x400 px); 29/33 images <0.5 MP, 23/33 <0.3 MP, only 1/33 >=1 MP. No phone produced in the last decade outputs sub-0.31 MP images; the entire New folder arm (25 imgs, median 0.20 MP, max 0.307 MP, median 28 KB) consists of web-search-thumbnail-grade files. (b) EXIF: 6 EXIF tags total across all 33 images (0 in the Karuna arm) vs dozens embedded by any phone camera - consistent with agent-010's no-EXIF finding and with web re-encoding stripping metadata. (c) One WEBP file (KARUNA-OOS-0024) - a format phones do not shoot. (d) Orientation 26 landscape / 4 portrait / 3 square, matching web image-search results rather than handheld phone captures of animals.",
+    "STOCK/TEACHING-IMAGE BIAS (direct visual evidence, 12 of 25 New-folder images inspected): KARUNA-OOS-0028 (African Swine Fever) carries a burned-in 'P.I.A.D.C.' watermark (Plum Island Animal Disease Center - a US government reference laboratory stock photo). KARUNA-OOS-0013 (Ketosis) has a burned-in educational caption 'Weight loss in ketosis' with a framed white border - a textbook slide, not a photo of an animal. KARUNA-OOS-0017 (FMD) is visibly an old film/slide scan. Several others (Lyme tick close-up with gloved hands, FeLV gingiva exam, Bluetongue mucosa exam, FIP cat restrained in a vet clinic) are veterinary teaching/clinical images with controlled framing, restrained animals, and good lighting.",
+    "INVISIBLE-DISEASE SELECTION EFFECT (biggest measurement artifact): New-folder ground truth comes from FILENAMES ONLY (per ground_truth.json label_sources). Many named diseases are systemic with no visible skin sign in the image: the 'Hemorrhagic septicemia' buffalo (0016) is a normal-looking standing animal; parvo puppy (0025), scrapie sheep (0033), milk fever cow (0015), FIP cat (0022), black quarter (0019), lameness (0014) show no derm pathology. 7 of the 8 OOD images predicted 'Healthy' (8/31 OOD) are exactly these invisible-disease shots - and the two highest-confidence 'Healthy' calls (0.84-0.90) are lameness/milk-fever/scrapie. Per its own label space the model arguably answered correctly: the animal looks healthy. The 'false reassurance' count is therefore inflated by a labeling/composition artifact and must not be reported as a field false-reassurance rate.",
+    "SPECIES MIX MISMATCH: 17/33 (52%) are livestock (cows 5, buffalo 4, pig 5, sheep 3) with systemic farm diseases (BRD, ketosis, milk fever, ASF, PRRS, scrapie, bluetongue); only 9 cats and 7 dogs. Karuna's stated use case - citizens photographing injured/stray animals in the field - is overwhelmingly urban dogs/cats. The OOD arm over-represents a population (farm livestock with systemic disease) citizens rarely photograph, and under-represents the realistic OOD cases: injured strays, hit-by-car trauma, skin-adjacent wounds, non-class skin diseases (mange mimics, tick infestations, hot spots).",
+    "IN-DIST ARM POWER: n=2 (both Karuna rescue photos, both predicted Healthy at conf 0.62/0.69). With n=2 no accuracy statement about ANY of the 6 classes is possible (a single flip = 50-point swing); documented label ambiguity (ringworm-vs-mange accepted both ways on both images) further weakens it. The in-dist arm can demonstrate existence of a failure mode, nothing more.",
+    "PREVALENCE/CONTROL ABSENCE: 0% healthy prevalence (all 33 animals diseased, per assignment context). Real deployments will see many genuinely healthy or non-skin animals; with no healthy controls the eval cannot measure Healthy-class false-positive rate on healthy animals, which is the complementary quantity needed to interpret the 10/33 false-reassurance count.",
+    "FIELD-CONDITION GAP: sampled images are well-lit, subject-centered, in-focus, with the animal often restrained or staged; no night shots, no motion blur, no partial occlusion, no dirty/rainy street scenes, no extreme distances. Wave-2 synthetic transforms partially probe degradation but synthetic blur/darkness of curated web thumbnails is not a substitute for real low-quality field captures. The Karuna-arm images (shelter tiles, leash, bandaging in progress) are genuine rescue-context photos but are curated 'best case' examples - clean, centered, decently lit.",
+    "SOURCE-DEPENDENT BEHAVIOR: predictions on the 8 Karuna rescue photos use only {Healthy 3, Dermatitis 5}, while the 25 web thumbnails spread across all 6 classes (Hypersensitivity 5, ringworm 5, Dermatitis 4, Fungal 3, Healthy 7, demodicosis 1). The model responds to image style/composition differences between the two provenance pools, so pooled metrics mix two different distributions.",
+    "GEOGRAPHIC/DEMOGRAPHIC BIAS: provenance evidence (US reference-lab watermark, Western vet-textbook slide aesthetics, film scans) indicates internationally curated sources; coat types, breeds, housing and lighting typical of Indian street animals are not represented. No claim about Indian field deployment is supported."
+  ],
+  "metrics": {
+    "n_eligible_images": 33,
+    "median_megapixels_all": 0.2,
+    "images_below_0_5MP": 29,
+    "images_below_0_3MP": 23,
+    "images_at_least_1MP": 1,
+    "new_folder_arm_median_MP": 0.2,
+    "new_folder_arm_max_MP": 0.307,
+    "karuna_arm_median_MP": 0.589,
+    "exif_tags_total_all_images": 6,
+    "exif_tags_karuna_arm": 0,
+    "format_counts": {"JPEG": 32, "WEBP": 1},
+    "orientation_counts": {"landscape": 26, "portrait": 4, "square": 3},
+    "species_counts": {"cat": 9, "dog": 7, "cow": 5, "buffalo": 4, "pig": 5, "sheep": 3},
+    "livestock_share": 0.52,
+    "healthy_prevalence": 0.0,
+    "in_dist_n": 2,
+    "ood_n": 31,
+    "images_visually_inspected_by_this_agent": 12,
+    "watermarked_or_captioned_images_found": 2,
+    "ood_healthy_predictions": 8,
+    "ood_healthy_preds_on_invisible_systemic_disease": 7,
+    "healthy_pred_conf_median": 0.63,
+    "nonhealthy_pred_conf_median": 0.492,
+    "karuna_src_prediction_distribution": {"Healthy": 3, "Dermatitis": 5},
+    "newfolder_src_prediction_distribution": {"Healthy": 7, "Hypersensitivity": 5, "ringworm": 5, "Dermatitis": 4, "Fungal_infections": 3, "demodicosis": 1}
+  },
+  "failures": [],
+  "evidence": [
+    "dataset_manifest_seed.json (paths, byte sizes, sha256; 35 files matched on disk incl. mojibake-named Glässer file)",
+    "ground_truth.json (label_sources: Karuna = label-key screenshots + visual verification; New folder = filename disease labels only)",
+    "PIL scan of all 35 on-disk files: dimensions, format, EXIF tag counts (all 33 eligible: median 547x400, 32 JPEG + 1 WEBP, 6 EXIF tags total)",
+    "Visual inspection of 12 images: Karuna/Cats/Cat-1, Karuna/Dogs/Dog-1, Cows/2.Mastitis, Cows/3.Ketosis (burned-in caption), buffalo/1.HS (normal-standing animal), buffalo/2.FMD (film scan), cat/1.FeLV, cat/3.FIP, dogs/2.lyme, dogs/3.distemper, pig/1.ASF (P.I.A.D.C. watermark), pig/2.Swine Influenza, sheep/2.Foot Rot, sheep/3.Blue Tongue",
+    "predictions.jsonl (canonical baseline): per-arm and per-provenance prediction distributions; Healthy-pred confidence profile",
+    "agent-010 no-EXIF finding corroborated independently (6 tags across 33 files, none in Karuna arm)"
+  ],
+  "confidence": 0.85,
+  "limitations": [
+    "Visual provenance judgment (stock/teaching/curated vs field photo) is based on 12 of 33 images inspected by this agent plus metadata on all 33; watermark/caption count (2) is a lower bound, not an exhaustive scan.",
+    "No reverse image search was performed, so exact sources (stock sites, textbooks) cannot be named beyond the visible PIADC watermark.",
+    "n=33 (in-dist n=2) gives near-zero statistical power for any rate estimate; all distributions reported are descriptive of this probe set, not of any deployment population.",
+    "Real Karuna field-photo characteristics (device mix, lighting distribution, species mix) are asserted from the assignment's stated use case, not measured from production logs - the mismatch direction is clear but its magnitude is unquantified.",
+    "Recommendations for the final report: MAY claim (1) forced-choice failure modes exist and are deterministic, (2) high-confidence 'Healthy' outputs on non-skin conditions including both rescue in-dist photos, (3) relative sensitivity ranking under synthetic transforms. MAY NOT claim: field false-reassurance rates, class-level accuracy, OOD-detection ability (model has no reject option), performance on Indian street animals, on livestock, or on real low-quality phone captures. Report the OOD Healthy count as 'invisible-disease composition artifact + genuine failure' with the 7/8 breakdown, never as a headline 8/31 error rate."
+  ]
+}

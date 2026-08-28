@@ -1,0 +1,50 @@
+{
+  "agent_id": "agent-016",
+  "task": "Team B label audit: ringworm (weak class). Visual inspection of 80 TRAIN ringworm images (random.sample, seed 42) for annular-lesion consistency; boundary coherence check vs Fungal_infections (40 TRAIN images, seed 42); quantitative augmentation/duplication analysis of all 791 TRAIN ringworm entries.",
+  "status": "completed",
+  "timestamp": "2026-08-25T07:19:56Z",
+  "samples_evaluated": 120,
+  "findings": [
+    "Visual consistency: 53/80 (66%) sampled TRAIN ringworm images show morphology consistent with ringworm (annular lesion, raised scaly/crusty border, central healing, focal alopecic circle). Class core is real but not clean.",
+    "15/80 (19%) are morphologically ambiguous: moist/raw erythematous lesions without annular structure (hotspot-like acute moist dermatitis), papular/pustular eruptions, non-specific crusts, or tiny non-diagnostic papules. These teach a diffuse 'any red lesion' concept that collides with Dermatitis.",
+    "3/80 (4%) likely mislabeled: KARUNA-DS-002790 (filename 'hotspot-16-' + moist dermatitis morphology), KARUNA-DS-002950 (multiple papules/pustules, pyoderma-like), KARUNA-DS-002918 (severe moist erosions/crusts, non-annular).",
+    "9/80 (11%) technical quality flags: extreme baked-in rotations with black corners where lesion is barely visible (002965, 003009, 002990/002991 pair), web watermarks (002836 + 002879 'paw cbd', 002262 shutterstock).",
+    "Domain anomaly: KARUNA-DS-002278 (1000011963_x4) is a textbook inflamed annular lesion but on apparently HUMAN skin (tinea corporis stock-photo style) — correct morphology, wrong domain; this base photo also has an augmented copy in CALIBRATION (KARUNA-DS-003681, valid/), i.e. same-source leakage across splits.",
+    "Effective sample size: the 791 TRAIN ringworm images derive from only 380 unique base photos (Roboflow '.rf.<hash>' pre-augmentation baked into the dataset). Copies-per-base: 119x1, 147x2, 90x3, 14x4, 9x5, 1x7 — ~52% of the class is augmented duplicates, no exact sha256 duplicates.",
+    "5 near-duplicate base-photo pairs observed inside the 80-image sample alone: 002326/002327 (436704541...), 002312/002313 (436660568...), 002335/002336 (436768270...), 002990/002991 (ringworm-77), 002875/002882 (same chihuahua + yellow towel session, ringworm-138/140).",
+    "Boundary vs Fungal_infections is biologically incoherent: ringworm IS dermatophytosis (a fungal infection). In practice Fungal_infections holds generalized/chronic presentations (diffuse alopecia, crusting, hyperpigmentation, full-body shots) while ringworm holds focal annular lesions — the same etiology split by lesion extent/morphology, an artificial boundary the model cannot learn cleanly.",
+    "Fungal_infections sample (40, seed 42) shows the same disease pattern: heavily duplicated augmented copies (5 internal near-dup pairs: 000658/000659, 000761/000763, 000594/000596, 000626/000628, 000559/000560) and several moist dermatitis-like images overlapping Dermatitis.",
+    "Positive: 0 ringworm base photos are shared with other classes (no filename-level cross-class label conflict for ringworm; the 66 cross-class base-name conflicts found dataset-wide involve pic*/53_jpg series in Dermatitis/Fungal_infections/Healthy/Hypersensitivity, not ringworm).",
+    "HYPOTHESIS — why phase-1 ringworm was weak despite 791 train samples: (1) true independent examples are only ~380, not 791; (2) ~19-23% label noise/non-annular content blurs the decision boundary toward Dermatitis and Fungal_infections; (3) the ringworm-vs-Fungal_infections split is etiologically meaningless (focal vs generalized dermatophytosis), guaranteeing two-way confusion; (4) augmented copies of the same base photo across TRAIN and valid/CALIBRATION splits inflate offline metrics while genuine generalization stays poor; (5) domain heterogeneity (watermarked web stock photos, possible human tinea photos, baked rotations) raises intra-class variance beyond what 380 real photos can cover."
+  ],
+  "metrics": {
+    "ringworm_train_images": 791,
+    "ringworm_train_unique_base_photos": 380,
+    "augmented_copy_fraction": 0.52,
+    "images_visually_inspected_ringworm": 80,
+    "images_visually_inspected_fungal_infections": 40,
+    "visual_consistent_ringworm": 53,
+    "visual_ambiguous_non_annular": 15,
+    "visual_likely_mislabeled": 3,
+    "visual_quality_flags": 9,
+    "near_dup_pairs_within_sample": 5,
+    "exact_sha256_dups_in_ringworm_train": 0,
+    "ringworm_base_photos_shared_with_other_classes": 0,
+    "ringworm_base_photos_spanning_train_and_calibration": 1,
+    "hotspot_named_files_in_ringworm_train": 2
+  },
+  "failures": [],
+  "evidence": [
+    "flag_records: [{image_id: KARUNA-DS-002790, rel: train/ringworm/hotspot-16-_jpg.rf.005d9984ea495ca3cfffc258716f8eeb.jpg, issue: LIKELY_MISLABEL, detail: filename says hotspot; moist erythematous lesion under fur, no annular border — acute moist dermatitis morphology, collides with Dermatitis}, {image_id: KARUNA-DS-002791, rel: train/ringworm/hotspot-* second file, issue: SUSPECT_MISLABEL_FILENAME, detail: second hotspot-named source file in ringworm TRAIN, not in inspected sample}, {image_id: KARUNA-DS-002950, rel: train/ringworm/ringworm-54-..., issue: LIKELY_MISLABEL, detail: multiple disseminated papules/pustules on ventral abdomen, pyoderma-like, non-annular}, {image_id: KARUNA-DS-002918, rel: train/ringworm/ringworm-27-..., issue: LIKELY_MISLABEL, detail: severe moist erosions with yellow crust, non-annular — moist dermatitis-like}, {image_id: KARUNA-DS-002946, rel: train/ringworm/ringworm-50-..., issue: AMBIGUOUS, detail: raw moist lesion with excoriation, hotspot-like, no raised scaly border}, {image_id: KARUNA-DS-002953, rel: train/ringworm/ringworm-56-..., issue: AMBIGUOUS, detail: moist red lesion revealed by parted fur, hotspot-like}, {image_id: KARUNA-DS-002864, rel: train/ringworm/WIN_20240514_17_26_41_Pro-2..., issue: AMBIGUOUS, detail: moist erythematous plaque, no annular structure}, {image_id: KARUNA-DS-002879, rel: train/ringworm/ringworm-7-..., issue: AMBIGUOUS+WATERMARK, detail: raw cheek lesion, 'paw cbd' watermark, hotspot-like}, {image_id: KARUNA-DS-002584, rel: train/ringworm/R40_png..., issue: AMBIGUOUS, detail: tiny dark papule on pale skin — tick/nodule-like, not ringworm morphology}, {image_id: KARUNA-DS-002595, rel: train/ringworm/R47_png..., issue: AMBIGUOUS, detail: tiny dark papule, non-annular}, {image_id: KARUNA-DS-002278, rel: train/ringworm/1000011963_x4_jpg.rf.012cd4c55464e447e3b654a8b2ef8369.jpg, issue: DOMAIN_ANOMALY+SPLIT_LEAK, detail: textbook annular lesion but on apparently human skin (tinea corporis stock photo); same base photo has augmented copy KARUNA-DS-003681 in CALIBRATION (valid/)}, {image_id: KARUNA-DS-002990, rel: train/ringworm/ringworm-77-..., issue: QUALITY+NEAR_DUP, detail: heavily rotated dark photo, lesion barely visible; same base as 002991}, {image_id: KARUNA-DS-002965, rel: train/ringworm/ringworm-61-..., issue: QUALITY, detail: rotated, lesion not discernible}, {image_id: KARUNA-DS-003009, rel: train/ringworm/ringworm-90-..., issue: QUALITY, detail: rotated full-body shot, lesion not discernible}, {image_id: KARUNA-DS-002836, rel: train/ringworm/ringworm-118-..., issue: WATERMARK, detail: 'paw cbd' stock watermark}, {image_id: KARUNA-DS-002262, rel: train/ringworm/1000010655_x16..., issue: WATERMARK, detail: shutterstock watermark}, {pair: [KARUNA-DS-002326, KARUNA-DS-002327], issue: NEAR_DUP, detail: same base photo 436704541_463761649559966, different baked augmentation}, {pair: [KARUNA-DS-002312, KARUNA-DS-002313], issue: NEAR_DUP, detail: same base photo 436660568_816714827062296, different baked augmentation}, {pair: [KARUNA-DS-002335, KARUNA-DS-002336], issue: NEAR_DUP, detail: same base photo 436768270_412696705044184, different baked augmentation}, {pair: [KARUNA-DS-002875, KARUNA-DS-002882], issue: NEAR_DUP_SESSION, detail: same chihuahua with yellow towel, ringworm-138/ringworm-140}]",
+    "sample_method: manifest_seed.json TRAIN ringworm (791) sampled with python random.seed(42), random.sample(...,80); Fungal_infections TRAIN (375) sampled with seed 42, n=40; contact sheets rendered to %TEMP% (outside project, cleaned up), inspected via ReadMediaFile; flagged images re-verified at full resolution",
+    "quantitative_source: own computation over datasets/manifest_seed.json (base name = filename with Roboflow '.rf.<32hex>' suffix stripped)"
+  ],
+  "confidence": 0.85,
+  "limitations": [
+    "Visual triage via contact sheets at ~300px cells; subtle border scaling may be under-called (mitigated by full-res re-check of flagged images, but not of all 80).",
+    "Ambiguous/mislabel judgments are morphological, not histopathological; some inflamed ringworm can legitimately look moist, so the 19% ambiguous rate is an upper bound on noise.",
+    "Base-photo deduplication relies on filename convention (Roboflow .rf. hash); renamed duplicates without the suffix would be missed, so 380 unique bases is an upper bound.",
+    "Cross-split leakage (e.g. 1000011963_x4 in TRAIN+CALIBRATION) was only spot-checked where visually triggered; full leakage quantification is Team A's scope.",
+    "Assessment of 'human skin' for KARUNA-DS-002278 is inferential (skin texture, stock-photo style), not verifiable from metadata."
+  ]
+}

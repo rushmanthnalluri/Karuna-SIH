@@ -1,0 +1,210 @@
+{
+ "agent_id": "agent-022",
+ "task": "Independent Baseline Evaluation: official OOS baseline run of skin_classifier.pt on 33 OOS images via tools/run_inference.py",
+ "status": "completed",
+ "timestamp": "2026-08-24T16:30:36Z",
+ "samples_evaluated": 33,
+ "findings": [
+  "All 33 OOS images inferred successfully (n_ok=33, n_error=0); stderr log empty.",
+  "Top1 class distribution: Healthy 10, Dermatitis 9, Hypersensitivity 5, ringworm 5, Fungal_infections 3, demodicosis 1.",
+  "Mean top1 confidence 0.587; several predictions are low-confidence/near-ties (e.g. KARUNA-OOS-0007 Dermatitis 0.46 vs Healthy 0.44; KARUNA-OOS-0017 Healthy 0.34 vs Dermatitis 0.34).",
+  "Latency (per-image, incl. preprocess+inference): mean 520.0 ms, min 291.5 ms, max 904.3 ms, p50 508.4 ms, p95 763.2 ms (CPU run)."
+ ],
+ "metrics": {
+  "n_ok": 33,
+  "n_error": 0,
+  "top1_distribution": {
+   "Healthy": 10,
+   "Dermatitis": 9,
+   "demodicosis": 1,
+   "Hypersensitivity": 5,
+   "ringworm": 5,
+   "Fungal_infections": 3
+  },
+  "latency_ms": {
+   "mean": 520.01,
+   "min": 291.49,
+   "max": 904.28,
+   "p50": 508.44,
+   "p95": 763.16
+  },
+  "mean_top1_conf": 0.5869,
+  "per_image": {
+   "KARUNA-OOS-0001": [
+    "Healthy",
+    0.6161,
+    904.3
+   ],
+   "KARUNA-OOS-0002": [
+    "Healthy",
+    0.596,
+    737.7
+   ],
+   "KARUNA-OOS-0003": [
+    "Dermatitis",
+    0.9353,
+    574.9
+   ],
+   "KARUNA-OOS-0004": [
+    "Dermatitis",
+    0.8125,
+    595.6
+   ],
+   "KARUNA-OOS-0006": [
+    "Healthy",
+    0.6865,
+    473.8
+   ],
+   "KARUNA-OOS-0007": [
+    "Dermatitis",
+    0.9343,
+    514.2
+   ],
+   "KARUNA-OOS-0008": [
+    "Dermatitis",
+    0.4638,
+    706.5
+   ],
+   "KARUNA-OOS-0009": [
+    "Dermatitis",
+    0.5077,
+    473.3
+   ],
+   "KARUNA-OOS-0011": [
+    "demodicosis",
+    0.4918,
+    442.3
+   ],
+   "KARUNA-OOS-0012": [
+    "Hypersensitivity",
+    0.3142,
+    373.5
+   ],
+   "KARUNA-OOS-0013": [
+    "Hypersensitivity",
+    0.3897,
+    443.0
+   ],
+   "KARUNA-OOS-0014": [
+    "Healthy",
+    0.8359,
+    508.1
+   ],
+   "KARUNA-OOS-0015": [
+    "Healthy",
+    0.8914,
+    703.6
+   ],
+   "KARUNA-OOS-0016": [
+    "Healthy",
+    0.6436,
+    686.9
+   ],
+   "KARUNA-OOS-0017": [
+    "Dermatitis",
+    0.8433,
+    676.6
+   ],
+   "KARUNA-OOS-0018": [
+    "Dermatitis",
+    0.337,
+    533.2
+   ],
+   "KARUNA-OOS-0019": [
+    "Healthy",
+    0.3444,
+    541.5
+   ],
+   "KARUNA-OOS-0020": [
+    "Dermatitis",
+    0.3806,
+    601.1
+   ],
+   "KARUNA-OOS-0021": [
+    "ringworm",
+    0.7295,
+    641.8
+   ],
+   "KARUNA-OOS-0022": [
+    "Healthy",
+    0.5602,
+    801.3
+   ],
+   "KARUNA-OOS-0023": [
+    "Hypersensitivity",
+    0.281,
+    713.4
+   ],
+   "KARUNA-OOS-0024": [
+    "ringworm",
+    0.4706,
+    616.8
+   ],
+   "KARUNA-OOS-0025": [
+    "Healthy",
+    0.3368,
+    508.4
+   ],
+   "KARUNA-OOS-0026": [
+    "Dermatitis",
+    0.902,
+    444.1
+   ],
+   "KARUNA-OOS-0027": [
+    "Hypersensitivity",
+    0.3455,
+    377.2
+   ],
+   "KARUNA-OOS-0028": [
+    "ringworm",
+    0.8595,
+    372.1
+   ],
+   "KARUNA-OOS-0029": [
+    "ringworm",
+    0.3299,
+    398.1
+   ],
+   "KARUNA-OOS-0030": [
+    "ringworm",
+    0.6145,
+    291.5
+   ],
+   "KARUNA-OOS-0031": [
+    "Hypersensitivity",
+    0.4961,
+    305.2
+   ],
+   "KARUNA-OOS-0032": [
+    "Fungal_infections",
+    0.8776,
+    293.2
+   ],
+   "KARUNA-OOS-0033": [
+    "Healthy",
+    0.8956,
+    298.6
+   ],
+   "KARUNA-OOS-0034": [
+    "Fungal_infections",
+    0.266,
+    300.9
+   ],
+   "KARUNA-OOS-0035": [
+    "Fungal_infections",
+    0.3793,
+    307.2
+   ]
+  }
+ },
+ "failures": [],
+ "evidence": [
+  "agent_results/predictions_agent-022.jsonl",
+  "agent_results/stderr_agent-022.log"
+ ],
+ "confidence": 1.0,
+ "limitations": [
+  "Latency measured on CPU and includes per-image preprocess overhead; first image includes model warm-up (904 ms).",
+  "Baseline reports predictions only; no accuracy computed here (ground-truth comparison left to other agents)."
+ ]
+}

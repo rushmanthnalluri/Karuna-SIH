@@ -1,0 +1,53 @@
+{
+ "agent_id": "agent-040",
+ "task": "robustness_rotate-90",
+ "status": "completed",
+ "timestamp": "2026-08-24T16:50:42Z",
+ "samples_evaluated": 33,
+ "findings": [
+  "rotate-90 (severity 1.0) flipped top-1 predictions on 12/33 images (36.4%): 1/2 in_dist (50.0%), 11/30 OOD (36.7%).",
+  "The model is NOT rotation-invariant: a pure 90-degree rotation is a strong perturbation despite classification training typically including augmentation.",
+  "Dominant flip direction is into Fungal_infections: 5 of 12 flips land on Fungal_infections (KARUNA-OOS-0006, -0014, -0015, -0019, -0023), 4 of them from Healthy.",
+  "Healthy<->disease boundary is unstable: 4 Healthy->disease flips and 2 disease->Healthy flips (KARUNA-OOS-0013 Hypersensitivity->Healthy, KARUNA-OOS-0029 ringworm->Healthy with conf +0.623).",
+  "Mean signed confidence delta +0.0768 but mean absolute delta 0.2077, i.e. rotation substantially shifts confidence in both directions (range -0.576 to +0.655).",
+  "In-dist correctness unchanged: 0/2 correct before and after (baseline in-dist predictions were already wrong; rotation did not fix or further break them).",
+  "Baseline data anomaly: KARUNA-OOS-0032 has eval_arm=null in the official predictions.jsonl; it is counted in the overall rate but excluded from both arm rates."
+ ],
+ "metrics": {
+  "transform": "rotate-90",
+  "severity": 1.0,
+  "n_processed": 33,
+  "n_errors": 0,
+  "top1_flip_rate_overall": 0.3636,
+  "top1_flip_rate_in_dist": 0.5,
+  "top1_flip_rate_OOD": 0.3667,
+  "mean_conf_delta": 0.07675,
+  "mean_abs_conf_delta": 0.207703,
+  "healthy_before_to_disease_after": 4,
+  "disease_before_to_healthy_after": 2,
+  "in_dist_correct_before": 0,
+  "in_dist_correct_after": 0,
+  "most_affected_images": [
+   {"image_id": "KARUNA-OOS-0029", "flip": "ringworm->Healthy", "conf_delta": 0.622828},
+   {"image_id": "KARUNA-OOS-0015", "flip": "Healthy->Fungal_infections", "conf_delta": -0.576061},
+   {"image_id": "KARUNA-OOS-0014", "flip": "Healthy->Fungal_infections", "conf_delta": -0.494334},
+   {"image_id": "KARUNA-OOS-0006", "flip": "Healthy->Fungal_infections", "conf_delta": -0.339747},
+   {"image_id": "KARUNA-OOS-0025", "flip": "none (Healthy->Healthy)", "conf_delta": 0.655169}
+  ]
+ },
+ "failures": [],
+ "evidence": [
+  "agent_results/derived_rotate-90.json",
+  "agent_results/derived_rotate-90_images.json",
+  "agent_results/predictions_rotate-90.jsonl",
+  "agent_results/robustness_rotate-90.json",
+  "derived_images/rotate-90/ (33 PNG files)"
+ ],
+ "confidence": 0.95,
+ "limitations": [
+  "Single severity (1.0) and a single fixed rotation direction as implemented by tools/transform.py; no sweep performed.",
+  "In-dist arm contains only 2 images, so the 50% in-dist flip rate has very low statistical power.",
+  "KARUNA-OOS-0032 lacks eval_arm in the official baseline and is excluded from per-arm rates.",
+  "Latency was captured by the inference tool under multi-process contention and is not reported as meaningful."
+ ]
+}

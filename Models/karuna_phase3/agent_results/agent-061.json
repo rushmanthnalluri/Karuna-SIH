@@ -1,0 +1,77 @@
+{
+ "agent_id": "agent-061",
+ "objective": "Phase-3 capstone (agents 001-060 complete): write FINAL_PHASE3_REPORT.md per mission section 28 (what changed / failures closed vs open / coverage, safety, calibration impact / multi-seed stability / deployment consistency / lineage / remaining risks / readiness decision, with the mission-25 P1 vs P2 vs EXP-D vs EXP-E comparison table), README.md package index, curation/healthy_curation.md, datasets/hard_negative_manifest.csv, red_team_v3/failure_injection_report.md, complete datasets/lineage.md phase-3 sections, and this agent file. Consolidation only: no evaluation run, no sealed data read by this agent, no model/gate/threshold/dataset modification.",
+ "inputs": [
+  "karuna_phase3/validation/holdoutB_v3_benchmark.json (agent-054)",
+  "karuna_phase3/validation/holdoutA_v3_eval.json (agent-055)",
+  "karuna_phase3/validation/calibration_holdoutB_v3.json (agent-056)",
+  "karuna_phase3/validation/coverage_holdoutB_v3.json (agent-057)",
+  "karuna_phase3/validation/readiness_criteria.json (agent-058)",
+  "karuna_phase3/red_team_v3/safety_gate_report.json (agent-052) + failure_injection.json (agent-048)",
+  "karuna_phase3/experiments/selection_decision.json (agent-036)",
+  "karuna_phase3/models/candidates/MODEL_CARD_v3.json",
+  "karuna_phase3/validation/experiment_matrix.csv + seed_stability.md (agent-060)",
+  "karuna_phase3/taxonomy/ood_taxonomy.md (agent-003)",
+  "karuna_phase3/agent_results/agent-054.json, agent-055.json, agent-057.json, agent-058.json, agent-059.json (+ 004-006, 024b, 025, 026, 027, 053, 060 for consolidations)",
+  "karuna_phase3/datasets/{ood_corpus_manifest,ood_corpus_split,ood_contamination_report,unsupported_pool_manifest,synthetic_negatives_manifest,train_curated_v3_manifest,exp_*_train_manifest}.json",
+  "karuna_phase3/curation/{curation_pipeline.md,healthy_audit_part1-3.json,vet_review_queue.json}",
+  "karuna_phase3/deployment/deployment_hash_manifest.md",
+  "karuna_phase2/FINAL_PHASE2_REPORT.md (phase-2 reference)"
+ ],
+ "changes": [
+  "Created FINAL_PHASE3_REPORT.md (capstone; verdict READY FOR INTERNAL TESTING; hard gate NOT MET stated plainly: 5/31 legacy, 8/263 corpus, 8/27 panel)",
+  "Created README.md (package index mapping every artifact across validation/, red_team_v3/, experiments/, models/, datasets/, curation/, taxonomy/, embedding/, deployment/, agent_results/)",
+  "Created curation/healthy_curation.md (Healthy 349->66 curation report from agents 004-006/025/026 artifacts + sealed-holdout measured effect)",
+  "Created datasets/hard_negative_manifest.csv (957 rows: 520 external + 257 healthy_non_skin + 180 synthetic; file, category, source, sha256; joined from unsupported_pool_manifest + external_manifest + ood_corpus_manifest + synthetic_negatives_manifest)",
+  "Created red_team_v3/failure_injection_report.md (from failure_injection.json + wave-5 consolidation: 9/10 pass, collage regression analysis)",
+  "Completed datasets/lineage.md phase-3 sections (3 acquisition, 4 curation, 5 experiment usage, 6 hash references; computed synthetic_negatives_v1 aggregate 426d9051...66ef6 from manifest per-file hashes)",
+  "Created agent_results/agent-061.json (this file). No other file created or modified."
+ ],
+ "artifacts": [
+  "FINAL_PHASE3_REPORT.md",
+  "README.md",
+  "curation/healthy_curation.md",
+  "datasets/hard_negative_manifest.csv",
+  "red_team_v3/failure_injection_report.md",
+  "datasets/lineage.md",
+  "agent_results/agent-061.json"
+ ],
+ "metrics": {
+  "readiness_verdict": "READY FOR INTERNAL TESTING (dog-skin triage support, mandatory escalation, internal/vet-supervised use only)",
+  "hard_gate_residual_highconf_ood": "NOT MET (5/31 legacy cal>=0.80; 8/263 corpus strict; 8/27 panel; pre-registered <=2% bound missed on every measure)",
+  "forbidden_verdict_rule": "READY FOR VALIDATED TESTING not claimable (external clinical validation absent, mission section 26)",
+  "holdoutB_v3_vs_phase2": {
+   "coverage_valid": "0.7206 vs 0.6790 (contract-aware effective 0.8329)",
+   "accuracy_on_valid": "0.9615 vs 0.9490",
+   "accuracy_on_accepted": "0.9396 vs 0.9076",
+   "escalation_rate": "0.0439 vs 0.1455",
+   "contract_aware_system_score": "0.8282 (best of any stack) vs strict 0.7182",
+   "out_of_scope_healthy_refusal": "0.98 vs 0.46"
+  },
+  "holdoutA_v3_vs_prior": {
+   "false_reassurance": "0/33 strict, 0/33 incl UNCERTAIN (phase-1 10/33, phase-2 2/33 strict / 8/33 incl)",
+   "confident_false_accepts_cal_ge_080": "5/31 (phase-2 6/31)",
+   "ood_arm_non_valid_capture": "24/31 (phase-2 25/31)",
+   "in_dist_arm": "2/2 R2-rejected (fail-safe, zero utility)"
+  },
+  "attack_corpus": "confident unsupported 27/265 -> 15 -> 8/263; panel 15 -> 8/27; 13/19 residuals irreducible at gate level (agent-051)",
+  "calibration_holdoutB": "ECE 0.1489 @ T=1.1 (v2: 0.0394); 50/58 high-conf 'errors' are rejection-side over-rejection; wrong-disease confident error ~8/341 (2.3%)",
+  "seed_stability": "STABLE: id_top1 0.750-0.785, catch 0.9189-0.9414, panel FA 9-11 (seeds 42/7/123); reproducibility byte-identical (agent-040)",
+  "readiness_bookkeeping": "phase-2 s1.3: 2 DONE / 1 PARTIAL / 2 NOT DONE; mission s26: 2 DONE / 3 NOT DONE (agent-058)",
+  "integrity_agent059": "ALL PASS (0/433 + 0/33 recompute agreement; hashes; 25,716-file contamination re-verify)",
+  "hard_negative_manifest_rows": 957
+ },
+ "seed": 42,
+ "dataset_version": "FINAL_HOLDOUT_A/B (sealed); TRAIN_CURATED_v3 + unsupported_pool_v1 (777) + synthetic_negatives_v1 (180) cited",
+ "model_version": "skin_classifier_v3 EXP-E (deployed)",
+ "evaluation_version": "p3_final_v1",
+ "risks": [
+  "EXP-D comparison-table column is dev-only: the runner-up was never deployed nor evaluated on sealed holdouts; its cells are marked n/e or dev metrics in the report.",
+  "Calibration ECE 0.1489 vs phase-2 0.0394 is a protocol artifact in large part (rejection-side scoring on a supported-only holdout); the report mandates this nuance wherever the number is cited.",
+  "v3 introduced named regressions (alpha-pipeline, collage, 2 previously-caught legacies, Dog-1/Cat-1 supported-domain rejections) - net safety still strongly positive; all enumerated in the report and safety_gate_report.",
+  "This agent ran no evaluation itself; every number is consolidated from the named Wave-5/6a artifacts, which were independently re-verified by agent-059 (0 mismatches)."
+ ],
+ "conclusion": "Phase-3 package closed. The v3 stack (EXP-E 7-class + refit gates) eliminates the phase-1 critical failure mode (false reassurance 0/33 incl UNCERTAIN), dominates the phase-2 stack on every served-case metric on sealed HOLDOUT_B (acc-on-VALID 0.9615, contract-aware system 0.8282, escalation 4.4%), and lifts out-of-scope refusal to 98%. The hard OOD gate is NOT met (5/31 legacy, 8/263 corpus, 8/27 panel; 13/19 residuals irreducible at gate level - training-side fix required), external clinical validation and veterinary adjudication are absent, so READY FOR VALIDATED TESTING is forbidden and unsupported by evidence. Final verdict: READY FOR INTERNAL TESTING - dog-skin triage support only, mandatory escalation, internal/vet-supervised use. Deliverables written: capstone report, package README, healthy-curation report, hard-negative CSV (957 rows), failure-injection report, completed dataset lineage.",
+ "status": "completed",
+ "timestamp": "2026-08-28T15:30:31Z"
+}

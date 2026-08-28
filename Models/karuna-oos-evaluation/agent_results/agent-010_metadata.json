@@ -1,0 +1,603 @@
+[
+ {
+  "image_id": "KARUNA-OOS-0001",
+  "rel_path": "Karuna/Cats/Cat-1.jpeg",
+  "format": "JPEG",
+  "size": [
+   600,
+   490
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0002",
+  "rel_path": "Karuna/Cats/Cat-2.jpeg",
+  "format": "JPEG",
+  "size": [
+   624,
+   400
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density",
+   "comment"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0003",
+  "rel_path": "Karuna/Cats/Cat-3.jpeg",
+  "format": "JPEG",
+  "size": [
+   1024,
+   765
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0004",
+  "rel_path": "Karuna/Cats/Cat-4.jpeg",
+  "format": "JPEG",
+  "size": [
+   1200,
+   800
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0005",
+  "rel_path": "Karuna/Cats/Their disease names.png",
+  "format": "PNG",
+  "size": [
+   333,
+   120
+  ],
+  "mode": "RGBA",
+  "exif": {},
+  "info_keys": [
+   "srgb",
+   "gamma",
+   "dpi"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0006",
+  "rel_path": "Karuna/Dogs/Dog-1.jpeg",
+  "format": "JPEG",
+  "size": [
+   600,
+   450
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0007",
+  "rel_path": "Karuna/Dogs/Dog-2.jpeg",
+  "format": "JPEG",
+  "size": [
+   800,
+   534
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0008",
+  "rel_path": "Karuna/Dogs/Dog-3.jpeg",
+  "format": "JPEG",
+  "size": [
+   2048,
+   1366
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0009",
+  "rel_path": "Karuna/Dogs/Dog-5.jpeg",
+  "format": "JPEG",
+  "size": [
+   750,
+   1000
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0010",
+  "rel_path": "Karuna/Dogs/Their disease names.png",
+  "format": "PNG",
+  "size": [
+   485,
+   121
+  ],
+  "mode": "RGBA",
+  "exif": {},
+  "info_keys": [
+   "srgb",
+   "gamma",
+   "dpi"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0011",
+  "rel_path": "New folder/Cows/1.BRD.jpg",
+  "format": "JPEG",
+  "size": [
+   270,
+   270
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0012",
+  "rel_path": "New folder/Cows/2.Mastitis.jpg",
+  "format": "JPEG",
+  "size": [
+   736,
+   416
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0013",
+  "rel_path": "New folder/Cows/3.Ketosis.jpg",
+  "format": "JPEG",
+  "size": [
+   282,
+   266
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0014",
+  "rel_path": "New folder/Cows/4. Lameness (Claw Diseases).jpg",
+  "format": "JPEG",
+  "size": [
+   360,
+   480
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0015",
+  "rel_path": "New folder/Cows/5. milkn fever.jpg",
+  "format": "JPEG",
+  "size": [
+   518,
+   345
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0016",
+  "rel_path": "New folder/buffalo/1. Hemorrhagic septicemia.jpg",
+  "format": "JPEG",
+  "size": [
+   245,
+   184
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0017",
+  "rel_path": "New folder/buffalo/2.  Foot and Mouth Disease (FMD).jpg",
+  "format": "JPEG",
+  "size": [
+   549,
+   364
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0018",
+  "rel_path": "New folder/buffalo/3. mastitis.jpg",
+  "format": "JPEG",
+  "size": [
+   524,
+   381
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0019",
+  "rel_path": "New folder/buffalo/4. black quarter.jpg",
+  "format": "JPEG",
+  "size": [
+   518,
+   386
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0020",
+  "rel_path": "New folder/cat/1. Feline Leukemia Virus (FeLV).jpg",
+  "format": "JPEG",
+  "size": [
+   515,
+   388
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0021",
+  "rel_path": "New folder/cat/2. Feline Immunodeficiency Virus (FIV).jpg",
+  "format": "JPEG",
+  "size": [
+   547,
+   365
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0022",
+  "rel_path": "New folder/cat/3. Feline Infectious Peritonitis (FIP).jpg",
+  "format": "JPEG",
+  "size": [
+   390,
+   512
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0023",
+  "rel_path": "New folder/cat/4.Panleukopenia.jpg",
+  "format": "JPEG",
+  "size": [
+   614,
+   499
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0024",
+  "rel_path": "New folder/cat/5. Upper Respiratory Infection (URI).webp",
+  "format": "WEBP",
+  "size": [
+   480,
+   480
+  ],
+  "mode": "RGB",
+  "exif": {
+   "ResolutionUnit": "2",
+   "ExifOffset": "112",
+   "Orientation": "1",
+   "XResolution": "72.0",
+   "YResolution": "72.0",
+   "HostComputer": "imagery4"
+  },
+  "info_keys": [
+   "loop",
+   "background",
+   "icc_profile",
+   "exif"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0025",
+  "rel_path": "New folder/dogs/1. parvovirus.jpg",
+  "format": "JPEG",
+  "size": [
+   300,
+   265
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0026",
+  "rel_path": "New folder/dogs/2. lyme.jpg",
+  "format": "JPEG",
+  "size": [
+   547,
+   365
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0027",
+  "rel_path": "New folder/dogs/3.distemper.jpg",
+  "format": "JPEG",
+  "size": [
+   399,
+   240
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0028",
+  "rel_path": "New folder/pig/1. African Swine Fever.jpg",
+  "format": "JPEG",
+  "size": [
+   674,
+   455
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0029",
+  "rel_path": "New folder/pig/2. Swine Influenza.jpg",
+  "format": "JPEG",
+  "size": [
+   554,
+   554
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0030",
+  "rel_path": "New folder/pig/3. Porcine Reproductive and Respiratory Syndrome (PRRS).jpg",
+  "format": "JPEG",
+  "size": [
+   482,
+   400
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0031",
+  "rel_path": "New folder/pig/4. Erysipelas.jpg",
+  "format": "JPEG",
+  "size": [
+   534,
+   374
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0032",
+  "rel_path": "New folder/pig/5. Gl\u00e4sser's Disease.jpg",
+  "format": "JPEG",
+  "size": [
+   349,
+   200
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0033",
+  "rel_path": "New folder/sheep/1. scrapie.jpg",
+  "format": "JPEG",
+  "size": [
+   554,
+   361
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0034",
+  "rel_path": "New folder/sheep/2. Foot Rot.jpg",
+  "format": "JPEG",
+  "size": [
+   235,
+   245
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ },
+ {
+  "image_id": "KARUNA-OOS-0035",
+  "rel_path": "New folder/sheep/3. Blue Tongue.jpg",
+  "format": "JPEG",
+  "size": [
+   638,
+   480
+  ],
+  "mode": "RGB",
+  "exif": {},
+  "info_keys": [
+   "jfif",
+   "jfif_version",
+   "jfif_unit",
+   "jfif_density"
+  ]
+ }
+]

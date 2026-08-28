@@ -1,0 +1,40 @@
+{
+  "agent_id": "agent-046",
+  "task": "Team E experiment matrix owner: write experiments/experiment_matrix.json finalizing EXP-001..007 from agent-039..045 results + class_weights.json + augmentation_policy.json",
+  "status": "partial",
+  "timestamp": "2026-08-25T09:19:38Z",
+  "samples_evaluated": 0,
+  "findings": [
+    "Wrote experiments/experiment_matrix.json with all 7 entries: EXP-001 (eval original checkpoint on VALIDATION, no training) and EXP-002 (yolov8n-cls, 3 epochs, imgsz 128, default augs, TRAIN_CLEAN_v2, seed 42) are fully specified and marked ready.",
+    "EXP-003..006 carry full skeletons (seed 42, epochs 3, imgsz 128 unless the lever changes it, dataset TRAIN_CLEAN_v2 + aggregate hash, output dirs experiments/EXP-00X/) but their lever-specific hyperparameters are NOT guessed - marked blocked/partial pending missing inputs.",
+    "EXP-007 explicitly MARKED 'composed post-hoc from EXP-002..006 VALIDATION results by orchestrator' with null hyperparameters by design.",
+    "ALL named dependency files were absent: agent_results/agent-039..045.json (only agent-001..030 exist in agent_results/) and datasets/augmentation_policy.json.",
+    "datasets/class_weights.json exists but was computed on pre-clean TRAIN (N=3022); TRAIN_CLEAN_v2 has N=2584 with different counts (e.g. Hypersensitivity 230->168), so EXP-003 weights must be recomputed or staleness explicitly accepted.",
+    "Dataset version/hash recorded per entry: TRAIN_CLEAN_v2, 2584 imgs, aggregate_sha256 7e302be58cbd1fedb4c625397596fba09d53d75520ddabfd55e95d74199e1aa0; VALIDATION 428 imgs, hash 0e9f307e161be119f501b059f500a0814da72e1839a9d9efae8048fc189f7f4e."
+  ],
+  "metrics": {
+    "experiments_defined": 7,
+    "experiments_ready": 2,
+    "experiments_partial": 1,
+    "experiments_blocked": 3,
+    "experiments_deferred_by_design": 1,
+    "missing_dependency_files": 9,
+    "train_clean_images": 2584,
+    "validation_images": 428
+  },
+  "failures": [],
+  "evidence": [
+    "experiments/experiment_matrix.json",
+    "datasets/train_clean_manifest.json (TRAIN_CLEAN_v2, 2584 imgs, hash 7e302be5...)",
+    "datasets/dataset_hashes.json (role hashes incl. VALIDATION 0e9f307e...)",
+    "datasets/class_weights.json (agent-027, ENS recommendation, pre-clean N=3022)",
+    "agent_results/ listing: agent-001..030 only; agent-039..045 absent",
+    "ls datasets/augmentation_policy.json -> No such file or directory"
+  ],
+  "confidence": 0.9,
+  "limitations": [
+    "EXP-003..006 lever hyperparameters left null/TBD rather than guessed, per assignment instruction; matrix must be updated once agent-039..045 results and augmentation_policy.json land.",
+    "Duration estimates only for EXP-001 (~10 min) and EXP-002 (~90 min CPU); EXP-003..006 durations pending agent-044 timing probe and lever choices.",
+    "class_weights.json staleness vs TRAIN_CLEAN_v2 flagged but not recomputed (outside agent-046 write scope)."
+  ]
+}

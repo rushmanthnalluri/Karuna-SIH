@@ -1,0 +1,70 @@
+{
+  "agent_id": "agent-093",
+  "task": "review_board_statistical_power",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:38:23Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "CLAIM 'in-dist 0/2 accuracy': SUPPORTED as a descriptive fact (both ringworm/demodicosis cases called Healthy, conf 0.616/0.687 - verified in predictions.jsonl); UNSUPPORTED as any rate inference. Exact 95% CI for in-dist accuracy is [0, 0.842]: total failure and 84% accuracy are equally compatible. Every statement about the in-dist arm beyond the two case narratives must read 'insufficient evidence'.",
+    "CLAIM 'false-reassurance 30.3% [Wilson 17.4-47.3%]': SUPPORTED. Independently recomputed 10/33=0.3030; Wilson (0.1738, 0.4734) matches metrics.json to 4 decimals; Clopper-Pearson (0.156, 0.487) is wider still. Wide CI is honestly disclosed. Structural caveat: with zero healthy controls this is 1-sensitivity only; specificity/false-alarm rate are unmeasurable on this dataset and no CI can fix that.",
+    "CLAIM 'false-reassurance calls carry mean conf 0.64, HIGHER than correct calls / calibration is INVERTED': OVERSTATED. Descriptively true (0.6406 vs 0.5635) but statistically indistinguishable from noise at n=10 vs 23: Welch t p=0.349, Mann-Whitney p=0.357, Cohen's d=0.34 (small). The inversion narrative is a suggestive descriptive gap, not an established effect; must be labeled underpowered.",
+    "CLAIM 'ECE 0.367, MCE 0.726, Brier 0.306': OVERSTATED as a model-calibration statistic. (a) It is the binary REFRAME's calibration, not the model's: correctness='top1!=Healthy' credits clinically wrong disease classes, and a constant base-rate forecaster that ignores every image achieves ECE=0.0 on this reframe - the metric cannot validate class calibration (unmeasurable: only 2/33 images carry skin-class GT). (b) Binning sensitivity: uniform 5-20 bins give ECE 0.297-0.397 (adaptive 0.283-0.422); 0.367 is one arbitrary choice. (c) My bootstrap (B=10000, seed 42) 95% CI for ECE is [0.246, 0.507]; leave-one-out range [0.340, 0.382]; MCE 0.726 rests on a single n=2 bin. (d) UNREPORTED CONTEXT: Brier 0.306 is WORSE than a constant base-rate forecaster (0.211) and even worse than constant-0.5 (0.250); Brier skill score = -0.45. The model's confidence has negative skill vs the base rate on this task - this strengthens the 'do not use confidence as triage' conclusion but was stated nowhere.",
+    "CLAIM 'determinism 20/20 identical; API matches offline to 2.1e-07': no statistical-power objection (factual bit-identity, not inference). SUPPORTED on the record; not re-verified by me (out of focus).",
+    "CLAIM 'flip rates up to 69.7%; 18/20 significant after Bonferroni': SUPPORTED. Wilson CIs for the top transforms spot-verified (23/33: [0.527,0.826]; 21/33: [0.466,0.778]; 19/33: [0.408,0.728]). Multiple comparisons WERE handled: agent-074 applied Bonferroni (20 tests, alpha=0.0025); my power recompute confirms their caveat (~80% power only above true flip ~20% at alpha=0.05, ~27% at Bonferroni), so the two non-significant transforms at 12.1% (power ~0.05-0.28) are genuinely undetectable - absence of evidence, correctly flagged as such. Residual caveats: 5% instability null is an arbitrary engineering benchmark; tests pool the 2 in-dist images; transform tests are correlated (Bonferroni remains valid).",
+    "CLAIM 'downscale-32 collapses ALL 33 to Healthy at ~0.96 conf': SUPPORTED on collapse (verified 33/33 Healthy in agent_results/predictions_downscale-32.jsonl) but the confidence figure is imprecise: mean=0.9381, median=0.9824 - '~0.96' splits the two; report should state mean 0.94 (min 0.61).",
+    "CLAIM 'systematic disease->Healthy bias under perturbation': OVERSTATED as a blanket statement. Direction tests vs the baseline-composition null (23/33 disease-called): only downscale-32 (23/23, p=0.0005) and downscale-64 (17/17 of Healthy-involving flips, p=0.004) are significantly asymmetric toward Healthy. gaussian-blur (10 vs 1, p=0.22) is NOT; center-crop-60 (0 vs 8, p=0.0001) and rotate-15 (0 vs 5, p=0.005) are significantly biased the OPPOSITE way (net Healthy count falls to 2 and 5). Across 20 transforms net Healthy count rises in 10, falls in 8, flat in 1. The disease->Healthy catastrophe is a DOWNSCALE-family failure mode, not a general perturbation property."
+  ],
+  "metrics": {
+    "false_reassurance_rate_recomputed": 0.30303,
+    "false_reassurance_wilson95_recomputed": [0.17376, 0.47338],
+    "false_reassurance_clopper_pearson95": [0.15592, 0.48711],
+    "in_dist_accuracy_exact95": [0.0, 0.84189],
+    "conf_inversion_welch_p": 0.3485,
+    "conf_inversion_mannwhitney_p": 0.3573,
+    "conf_inversion_cohens_d": 0.338,
+    "ece_10bin_recomputed": 0.36705,
+    "ece_uniform_5_to_20bin_range": [0.2966, 0.3969],
+    "ece_bootstrap95": [0.2464, 0.5069],
+    "ece_leave_one_out_range": [0.3399, 0.382],
+    "ece_of_constant_base_rate_forecaster": 0.0,
+    "brier_model": 0.3061,
+    "brier_base_rate_forecaster": 0.2112,
+    "brier_skill_score_vs_base_rate": -0.4495,
+    "binomial_power_alpha05_at_true_flip_0.20": 0.818,
+    "binomial_power_bonferroni_at_true_flip_0.25": 0.753,
+    "binomial_power_bonferroni_at_true_flip_0.12": 0.05,
+    "downscale32_all33_healthy": true,
+    "downscale32_mean_conf_recomputed": 0.9381,
+    "downscale32_median_conf": 0.9824,
+    "direction_test_p_values": {"downscale-32": 0.0005, "downscale-64": 0.0043, "gaussian-blur": 0.218, "center-crop-60": 0.0001, "rotate-15": 0.0051},
+    "transforms_net_healthy_up_vs_down": {"up": 10, "down": 8, "flat": 1}
+  },
+  "failures": [],
+  "evidence": [
+    "karuna-oos-evaluation/predictions.jsonl (recomputed counts, CIs, tests)",
+    "karuna-oos-evaluation/metrics.json",
+    "karuna-oos-evaluation/calibration_report.json",
+    "karuna-oos-evaluation/robustness_report.json",
+    "karuna-oos-evaluation/agent_results/agent-068.json",
+    "karuna-oos-evaluation/agent_results/agent-074.json",
+    "karuna-oos-evaluation/agent_results/predictions_downscale-32.jsonl (verified 33/33 Healthy)"
+  ],
+  "confidence": 0.85,
+  "limitations": [
+    "My tests inherit the dataset's limits: n=33, no healthy controls, possibly non-iid images; bootstrap CIs describe this fixed image set only.",
+    "Direction tests use the baseline-composition null (23/33 disease-called); a different null shifts the borderline p-values but not the two downscale conclusions.",
+    "I did not re-verify determinism hashes or production-API behavior (outside my focus); I assessed only the statistical claims.",
+    "ECE bootstrap assumes exchangeability of the 33 records."
+  ],
+  "review_verdict": {
+    "trustworthy": "partially",
+    "reasoning": "Core counts, rates, CIs, determinism framing, and the Bonferroni-corrected robustness tests are accurate, independently reproducible, and mostly honest about power. But three headline claims outrun the evidence: (1) the confidence-inversion narrative (0.641 vs 0.564) is a non-significant descriptive gap (p~0.35), not an established inversion; (2) ECE 0.367 is the binary reframe's calibration, is binning-dependent (0.30-0.40), has bootstrap CI [0.25,0.51], and the reframe itself awards ECE=0 to a constant forecaster - it cannot speak to the model's class calibration; (3) 'systematic disease->Healthy bias under perturbation' holds only for the downscale family - 8 of 20 transforms reduce the Healthy count, two significantly so. The in-dist arm supports zero inferential content and is correctly caveated in metrics.json but must stay caveated in every downstream summary.",
+    "must_fix_before_publish": [
+      "Label the 0.641-vs-0.564 confidence gap as descriptive and statistically non-significant (n=10 vs 23, p~0.35); remove 'INVERTED calibration' as a stated effect or mark it 'suggestive, underpowered'.",
+      "Retitle ECE/MCE/Brier as binary-reframe statistics; state that multiclass calibration is unmeasurable (2/33 GT), report bin-count sensitivity (ECE 0.30-0.40) and that a constant base-rate forecaster achieves ECE 0 / Brier 0.211 (model Brier 0.306, skill score -0.45).",
+      "Narrow 'systematic disease->Healthy bias' to the downscale family; note center-crop-60 and rotate-15 significantly shift predictions AWAY from Healthy.",
+      "Correct the downscale-32 confidence figure to mean 0.94 (median 0.98), not '~0.96'.",
+      "State explicitly that specificity/false-alarm rate are unmeasurable (no healthy controls) and that the in-dist arm supports no conclusion (95% CI for accuracy [0, 0.84])."
+    ]
+  }
+}

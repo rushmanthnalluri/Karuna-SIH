@@ -1,0 +1,3712 @@
+{
+  "artifact": "validation/calibration_holdoutB_v3.json",
+  "banner": "EVALUATION ARTIFACT \u2014 final evaluation on sealed FINAL_HOLDOUT_B; eval-only, nothing fit/tuned",
+  "built_by": "agent-056 (phase-3 Wave 6a, SEALED VALIDATION)",
+  "seed": 42,
+  "device": "cpu",
+  "dataset": "FINAL_HOLDOUT_B (sealed), karuna_phase2/datasets/manifest_seed.json",
+  "n_images": 433,
+  "class_names": [
+    "Dermatitis",
+    "Fungal_infections",
+    "Healthy",
+    "Hypersensitivity",
+    "Unsupported",
+    "demodicosis",
+    "ringworm"
+  ],
+  "holdout_class_distribution": {
+    "Dermatitis": 66,
+    "Fungal_infections": 54,
+    "Healthy": 69,
+    "Hypersensitivity": 29,
+    "demodicosis": 100,
+    "ringworm": 115
+  },
+  "image_sha256_mismatches": [],
+  "model": "models/candidates/skin_classifier_v3.pt",
+  "model_sha256": "ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd",
+  "logit_source": "forward hook on final nn.Linear (agent-043 recipe)",
+  "deployed_temperature": 1.1,
+  "temperature_source": "validation/temperature_ece_agent044.json (ECE-fit on CALIBRATION, R5)",
+  "binning": "10 bins, edges linspace(0,1); bin0=[0.0,0.1], bins b>0=(e_b,e_b+1] \u2014 same as agent-044",
+  "raw_T1": {
+    "T": 1.0,
+    "bins": [
+      {
+        "bin": 0,
+        "lo": 0.0,
+        "hi": 0.1,
+        "count": 0,
+        "mean_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin": 1,
+        "lo": 0.1,
+        "hi": 0.2,
+        "count": 0,
+        "mean_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin": 2,
+        "lo": 0.2,
+        "hi": 0.30000000000000004,
+        "count": 0,
+        "mean_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin": 3,
+        "lo": 0.30000000000000004,
+        "hi": 0.4,
+        "count": 3,
+        "mean_conf": 0.3462088669125514,
+        "accuracy": 0.6666666666666666
+      },
+      {
+        "bin": 4,
+        "lo": 0.4,
+        "hi": 0.5,
+        "count": 6,
+        "mean_conf": 0.47020420970879356,
+        "accuracy": 0.3333333333333333
+      },
+      {
+        "bin": 5,
+        "lo": 0.5,
+        "hi": 0.6000000000000001,
+        "count": 20,
+        "mean_conf": 0.5493974328070044,
+        "accuracy": 0.35
+      },
+      {
+        "bin": 6,
+        "lo": 0.6000000000000001,
+        "hi": 0.7000000000000001,
+        "count": 16,
+        "mean_conf": 0.6565857092693195,
+        "accuracy": 0.4375
+      },
+      {
+        "bin": 7,
+        "lo": 0.7000000000000001,
+        "hi": 0.8,
+        "count": 20,
+        "mean_conf": 0.7553757268611352,
+        "accuracy": 0.65
+      },
+      {
+        "bin": 8,
+        "lo": 0.8,
+        "hi": 0.9,
+        "count": 21,
+        "mean_conf": 0.8608503192558997,
+        "accuracy": 0.7619047619047619
+      },
+      {
+        "bin": 9,
+        "lo": 0.9,
+        "hi": 1.0,
+        "count": 347,
+        "mean_conf": 0.9882600955287211,
+        "accuracy": 0.829971181556196
+      }
+    ],
+    "ece": 0.1579388985035268,
+    "mce": 0.3204577997541152,
+    "brier_multiclass": 0.3937804427997942,
+    "nll": 2.10282023388157,
+    "accuracy": 0.7736720554272517,
+    "mean_conf": 0.9271704301466569
+  },
+  "calibrated_T1.1": {
+    "T": 1.1,
+    "bins": [
+      {
+        "bin": 0,
+        "lo": 0.0,
+        "hi": 0.1,
+        "count": 0,
+        "mean_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin": 1,
+        "lo": 0.1,
+        "hi": 0.2,
+        "count": 0,
+        "mean_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin": 2,
+        "lo": 0.2,
+        "hi": 0.30000000000000004,
+        "count": 0,
+        "mean_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin": 3,
+        "lo": 0.30000000000000004,
+        "hi": 0.4,
+        "count": 3,
+        "mean_conf": 0.33672995252520255,
+        "accuracy": 0.6666666666666666
+      },
+      {
+        "bin": 4,
+        "lo": 0.4,
+        "hi": 0.5,
+        "count": 9,
+        "mean_conf": 0.4660027787439641,
+        "accuracy": 0.3333333333333333
+      },
+      {
+        "bin": 5,
+        "lo": 0.5,
+        "hi": 0.6000000000000001,
+        "count": 18,
+        "mean_conf": 0.5408418295613618,
+        "accuracy": 0.3333333333333333
+      },
+      {
+        "bin": 6,
+        "lo": 0.6000000000000001,
+        "hi": 0.7000000000000001,
+        "count": 21,
+        "mean_conf": 0.644491556921316,
+        "accuracy": 0.47619047619047616
+      },
+      {
+        "bin": 7,
+        "lo": 0.7000000000000001,
+        "hi": 0.8,
+        "count": 18,
+        "mean_conf": 0.7490482127878387,
+        "accuracy": 0.6666666666666666
+      },
+      {
+        "bin": 8,
+        "lo": 0.8,
+        "hi": 0.9,
+        "count": 23,
+        "mean_conf": 0.855205951858837,
+        "accuracy": 0.8260869565217391
+      },
+      {
+        "bin": 9,
+        "lo": 0.9,
+        "hi": 1.0,
+        "count": 341,
+        "mean_conf": 0.9849449284398442,
+        "accuracy": 0.8299120234604106
+      }
+    ],
+    "ece": 0.14889638822053905,
+    "mce": 0.3299367141414641,
+    "brier_multiclass": 0.3911791601416116,
+    "nll": 1.931819005715006,
+    "accuracy": 0.7736720554272517,
+    "mean_conf": 0.9179965723201954
+  },
+  "delta_ece_cal_minus_raw": -0.009042510282987748,
+  "high_confidence": {
+    "definitions": {
+      "def_A_confident_error": "calibrated (T=1.1) max-softmax conf >= t AND argmax != true label; rate = count / n_confident",
+      "def_B_confident_accept_of_unsupported_worthy": "true == 'Unsupported' (should be rejected) AND argmax != 'Unsupported' AND conf_cal >= t; rate = count / n_unsupported_worthy. FINAL_HOLDOUT_B has 0 Unsupported-labeled images (6 supported classes only), so the rate is n/a (0/0) by construction \u2014 no Unsupported-worthy images exist in this sealed holdout.",
+      "over_rejection": "true != 'Unsupported' AND argmax == 'Unsupported' AND conf_cal >= t (supported images confidently sent to the reject class); reported as a count, context only"
+    },
+    "ge_0.9": {
+      "threshold": 0.9,
+      "n_confident": 341,
+      "coverage": 0.7875288683602771,
+      "def_A_confident_error_count": 58,
+      "def_A_confident_error_rate": 0.17008797653958943,
+      "def_B_n_unsupported_worthy_in_holdout": 0,
+      "def_B_confident_accept_count": 0,
+      "def_B_confident_accept_rate": null,
+      "over_rejection_count": 50
+    },
+    "ge_0.8": {
+      "threshold": 0.8,
+      "n_confident": 364,
+      "coverage": 0.8406466512702079,
+      "def_A_confident_error_count": 62,
+      "def_A_confident_error_rate": 0.17032967032967034,
+      "def_B_n_unsupported_worthy_in_holdout": 0,
+      "def_B_confident_accept_count": 0,
+      "def_B_confident_accept_rate": null,
+      "over_rejection_count": 51
+    }
+  },
+  "per_image": [
+    {
+      "image_id": "KARUNA-DS-003883",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.982903,
+      "conf_cal": 0.974479,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003884",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.952736,
+      "conf_cal": 0.933107,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003885",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.993403,
+      "conf_cal": 0.988834,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003886",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.925731,
+      "conf_cal": 0.903747,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003887",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.934043,
+      "conf_cal": 0.915163,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003888",
+      "true": "Dermatitis",
+      "pred": "ringworm",
+      "conf_raw": 0.996294,
+      "conf_cal": 0.993712,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-003889",
+      "true": "Dermatitis",
+      "pred": "ringworm",
+      "conf_raw": 0.675378,
+      "conf_cal": 0.647985,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-003890",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.360444,
+      "conf_cal": 0.354166,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003891",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.978819,
+      "conf_cal": 0.967224,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003892",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.689729,
+      "conf_cal": 0.660853,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003893",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.995382,
+      "conf_cal": 0.991732,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003894",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.978645,
+      "conf_cal": 0.966519,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003895",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.998284,
+      "conf_cal": 0.99676,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003896",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.978573,
+      "conf_cal": 0.967002,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003897",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.921662,
+      "conf_cal": 0.903525,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003898",
+      "true": "Dermatitis",
+      "pred": "Unsupported",
+      "conf_raw": 0.93501,
+      "conf_cal": 0.909079,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-003899",
+      "true": "Dermatitis",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.574388,
+      "conf_cal": 0.549792,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-003900",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.806281,
+      "conf_cal": 0.777818,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003901",
+      "true": "Dermatitis",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.996611,
+      "conf_cal": 0.993674,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-003902",
+      "true": "Dermatitis",
+      "pred": "ringworm",
+      "conf_raw": 0.831288,
+      "conf_cal": 0.796123,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-003903",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.998831,
+      "conf_cal": 0.997808,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003904",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.985781,
+      "conf_cal": 0.978036,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003905",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.999919,
+      "conf_cal": 0.999793,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003906",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.99992,
+      "conf_cal": 0.999807,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003907",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.999914,
+      "conf_cal": 0.99978,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003908",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.999977,
+      "conf_cal": 0.999932,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003909",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.999949,
+      "conf_cal": 0.999863,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003910",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.99994,
+      "conf_cal": 0.999849,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003911",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.999976,
+      "conf_cal": 0.999932,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003912",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.999658,
+      "conf_cal": 0.999264,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003913",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.999997,
+      "conf_cal": 0.999989,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003914",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.999989,
+      "conf_cal": 0.999967,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003915",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.999974,
+      "conf_cal": 0.999929,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003916",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.999964,
+      "conf_cal": 0.999902,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003917",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.990581,
+      "conf_cal": 0.984552,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003918",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.999512,
+      "conf_cal": 0.998978,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003919",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.99641,
+      "conf_cal": 0.993637,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003920",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.987011,
+      "conf_cal": 0.979644,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003921",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.983181,
+      "conf_cal": 0.975268,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003922",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.999687,
+      "conf_cal": 0.999305,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003923",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.999964,
+      "conf_cal": 0.999906,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003924",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.981852,
+      "conf_cal": 0.974081,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003925",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.999347,
+      "conf_cal": 0.998706,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003926",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.998801,
+      "conf_cal": 0.997761,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003927",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.995297,
+      "conf_cal": 0.992354,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003928",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.998178,
+      "conf_cal": 0.996471,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003929",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.998078,
+      "conf_cal": 0.996363,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003930",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.81644,
+      "conf_cal": 0.791153,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003931",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.933536,
+      "conf_cal": 0.91295,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003932",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.999872,
+      "conf_cal": 0.999694,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003933",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.999144,
+      "conf_cal": 0.998327,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003934",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.998582,
+      "conf_cal": 0.997209,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003935",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.994509,
+      "conf_cal": 0.990865,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003936",
+      "true": "Dermatitis",
+      "pred": "demodicosis",
+      "conf_raw": 0.79262,
+      "conf_cal": 0.768475,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-003937",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.727195,
+      "conf_cal": 0.682847,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003938",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.999896,
+      "conf_cal": 0.99975,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003939",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.999089,
+      "conf_cal": 0.998256,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003940",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.999916,
+      "conf_cal": 0.999777,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003941",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.963781,
+      "conf_cal": 0.951639,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003942",
+      "true": "Dermatitis",
+      "pred": "Unsupported",
+      "conf_raw": 0.456712,
+      "conf_cal": 0.446009,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-003943",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.973298,
+      "conf_cal": 0.962721,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003944",
+      "true": "Dermatitis",
+      "pred": "ringworm",
+      "conf_raw": 0.907628,
+      "conf_cal": 0.887792,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-003945",
+      "true": "Dermatitis",
+      "pred": "ringworm",
+      "conf_raw": 0.62735,
+      "conf_cal": 0.610593,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-003946",
+      "true": "Dermatitis",
+      "pred": "ringworm",
+      "conf_raw": 0.564887,
+      "conf_cal": 0.558597,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-003947",
+      "true": "Dermatitis",
+      "pred": "ringworm",
+      "conf_raw": 0.80668,
+      "conf_cal": 0.768943,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-003948",
+      "true": "Dermatitis",
+      "pred": "Dermatitis",
+      "conf_raw": 0.932383,
+      "conf_cal": 0.909209,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003949",
+      "true": "Fungal_infections",
+      "pred": "Unsupported",
+      "conf_raw": 0.948311,
+      "conf_cal": 0.926456,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-003950",
+      "true": "Fungal_infections",
+      "pred": "Unsupported",
+      "conf_raw": 0.997847,
+      "conf_cal": 0.995946,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-003951",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.793957,
+      "conf_cal": 0.760107,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003952",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.539828,
+      "conf_cal": 0.530045,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003953",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.664167,
+      "conf_cal": 0.625991,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003954",
+      "true": "Fungal_infections",
+      "pred": "Unsupported",
+      "conf_raw": 0.519224,
+      "conf_cal": 0.515353,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-003955",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.62746,
+      "conf_cal": 0.60555,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003956",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.481133,
+      "conf_cal": 0.469651,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003957",
+      "true": "Fungal_infections",
+      "pred": "Unsupported",
+      "conf_raw": 0.99879,
+      "conf_cal": 0.997484,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-003958",
+      "true": "Fungal_infections",
+      "pred": "Unsupported",
+      "conf_raw": 0.700641,
+      "conf_cal": 0.681787,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-003959",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.907479,
+      "conf_cal": 0.880405,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003960",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.998841,
+      "conf_cal": 0.997843,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003961",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.999969,
+      "conf_cal": 0.999916,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003962",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.987413,
+      "conf_cal": 0.979103,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003963",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.575664,
+      "conf_cal": 0.556815,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003964",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.994252,
+      "conf_cal": 0.990432,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003965",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.999789,
+      "conf_cal": 0.999498,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003966",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.99924,
+      "conf_cal": 0.998367,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003967",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.922624,
+      "conf_cal": 0.903268,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003968",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.873685,
+      "conf_cal": 0.851144,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003969",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.994888,
+      "conf_cal": 0.990793,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003970",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.798585,
+      "conf_cal": 0.762028,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003971",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.92396,
+      "conf_cal": 0.904891,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003972",
+      "true": "Fungal_infections",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.648408,
+      "conf_cal": 0.606491,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-003973",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.859491,
+      "conf_cal": 0.836942,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003974",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.987597,
+      "conf_cal": 0.980388,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003975",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.999875,
+      "conf_cal": 0.999704,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003976",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.970453,
+      "conf_cal": 0.95667,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003977",
+      "true": "Fungal_infections",
+      "pred": "demodicosis",
+      "conf_raw": 0.972263,
+      "conf_cal": 0.956346,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-003978",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.99713,
+      "conf_cal": 0.994827,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003979",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.999605,
+      "conf_cal": 0.99917,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003980",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.960518,
+      "conf_cal": 0.943322,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003981",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.882529,
+      "conf_cal": 0.84958,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003982",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.733497,
+      "conf_cal": 0.693877,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003983",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.986644,
+      "conf_cal": 0.978412,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003984",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.986641,
+      "conf_cal": 0.978407,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003985",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.998433,
+      "conf_cal": 0.996977,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003986",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.788317,
+      "conf_cal": 0.754707,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003987",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.986052,
+      "conf_cal": 0.978171,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003988",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.994748,
+      "conf_cal": 0.99064,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003989",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.699532,
+      "conf_cal": 0.664727,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003990",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.860202,
+      "conf_cal": 0.831953,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003991",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.534498,
+      "conf_cal": 0.514192,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003992",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.843405,
+      "conf_cal": 0.81329,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003993",
+      "true": "Fungal_infections",
+      "pred": "Unsupported",
+      "conf_raw": 0.316287,
+      "conf_cal": 0.307739,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-003994",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.741357,
+      "conf_cal": 0.704272,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003995",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.993649,
+      "conf_cal": 0.989023,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003996",
+      "true": "Fungal_infections",
+      "pred": "demodicosis",
+      "conf_raw": 0.994176,
+      "conf_cal": 0.98984,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-003997",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.797053,
+      "conf_cal": 0.770749,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003998",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.716852,
+      "conf_cal": 0.677217,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-003999",
+      "true": "Fungal_infections",
+      "pred": "Healthy",
+      "conf_raw": 0.710825,
+      "conf_cal": 0.672084,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004000",
+      "true": "Fungal_infections",
+      "pred": "Healthy",
+      "conf_raw": 0.974847,
+      "conf_cal": 0.960478,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004001",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.773191,
+      "conf_cal": 0.729175,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004002",
+      "true": "Fungal_infections",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.863559,
+      "conf_cal": 0.836439,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004003",
+      "true": "Healthy",
+      "pred": "Healthy",
+      "conf_raw": 0.999804,
+      "conf_cal": 0.999532,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004004",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 1.0,
+      "conf_cal": 0.999999,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004005",
+      "true": "Healthy",
+      "pred": "Healthy",
+      "conf_raw": 0.984427,
+      "conf_cal": 0.977234,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004006",
+      "true": "Healthy",
+      "pred": "Healthy",
+      "conf_raw": 0.999987,
+      "conf_cal": 0.99996,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004007",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.988297,
+      "conf_cal": 0.981234,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004008",
+      "true": "Healthy",
+      "pred": "Healthy",
+      "conf_raw": 0.999933,
+      "conf_cal": 0.999823,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004009",
+      "true": "Healthy",
+      "pred": "Healthy",
+      "conf_raw": 0.99989,
+      "conf_cal": 0.999739,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004010",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.999936,
+      "conf_cal": 0.999829,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004011",
+      "true": "Healthy",
+      "pred": "Healthy",
+      "conf_raw": 0.999311,
+      "conf_cal": 0.998578,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004012",
+      "true": "Healthy",
+      "pred": "Healthy",
+      "conf_raw": 0.979577,
+      "conf_cal": 0.970753,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004013",
+      "true": "Healthy",
+      "pred": "Healthy",
+      "conf_raw": 0.999764,
+      "conf_cal": 0.999478,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004014",
+      "true": "Healthy",
+      "pred": "Healthy",
+      "conf_raw": 0.915348,
+      "conf_cal": 0.892792,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004015",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.996142,
+      "conf_cal": 0.993617,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004016",
+      "true": "Healthy",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.890431,
+      "conf_cal": 0.864483,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004017",
+      "true": "Healthy",
+      "pred": "Healthy",
+      "conf_raw": 0.999354,
+      "conf_cal": 0.998631,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004018",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.999774,
+      "conf_cal": 0.999502,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004019",
+      "true": "Healthy",
+      "pred": "Healthy",
+      "conf_raw": 0.984542,
+      "conf_cal": 0.977422,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004020",
+      "true": "Healthy",
+      "pred": "Healthy",
+      "conf_raw": 0.96295,
+      "conf_cal": 0.949534,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004021",
+      "true": "Healthy",
+      "pred": "Healthy",
+      "conf_raw": 0.999968,
+      "conf_cal": 0.999907,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004022",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.991548,
+      "conf_cal": 0.985813,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004023",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.999998,
+      "conf_cal": 0.999993,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004024",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.999935,
+      "conf_cal": 0.999832,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004025",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.999985,
+      "conf_cal": 0.999958,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004026",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.999152,
+      "conf_cal": 0.998324,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004027",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 1.0,
+      "conf_cal": 0.999999,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004028",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.999856,
+      "conf_cal": 0.999663,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004029",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.99989,
+      "conf_cal": 0.999716,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004030",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 1.0,
+      "conf_cal": 0.999999,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004031",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.999998,
+      "conf_cal": 0.999992,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004032",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.999851,
+      "conf_cal": 0.999627,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004033",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.999999,
+      "conf_cal": 0.999998,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004034",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.999974,
+      "conf_cal": 0.999924,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004035",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.9999,
+      "conf_cal": 0.999747,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004036",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.983097,
+      "conf_cal": 0.974478,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004037",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.981309,
+      "conf_cal": 0.971121,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004038",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.765211,
+      "conf_cal": 0.739967,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004039",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.999934,
+      "conf_cal": 0.999827,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004040",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.993025,
+      "conf_cal": 0.988963,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004041",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.999982,
+      "conf_cal": 0.999948,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004042",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 1.0,
+      "conf_cal": 1.0,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004043",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.945838,
+      "conf_cal": 0.926355,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004044",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.999997,
+      "conf_cal": 0.99999,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004045",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.999959,
+      "conf_cal": 0.999896,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004046",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.999995,
+      "conf_cal": 0.999983,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004047",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.999864,
+      "conf_cal": 0.999653,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004048",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.979864,
+      "conf_cal": 0.968971,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004049",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.996918,
+      "conf_cal": 0.994401,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004050",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.999143,
+      "conf_cal": 0.998236,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004051",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.998285,
+      "conf_cal": 0.996649,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004052",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.737225,
+      "conf_cal": 0.704374,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004053",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.685787,
+      "conf_cal": 0.652239,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004054",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 1.0,
+      "conf_cal": 1.0,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004055",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.986071,
+      "conf_cal": 0.978682,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004056",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.987469,
+      "conf_cal": 0.981044,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004057",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.999999,
+      "conf_cal": 0.999998,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004058",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.95769,
+      "conf_cal": 0.939305,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004059",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.769839,
+      "conf_cal": 0.738254,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004060",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 1.0,
+      "conf_cal": 1.0,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004061",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.999935,
+      "conf_cal": 0.999839,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004062",
+      "true": "Healthy",
+      "pred": "Dermatitis",
+      "conf_raw": 0.592899,
+      "conf_cal": 0.561466,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004063",
+      "true": "Healthy",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.546776,
+      "conf_cal": 0.52365,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004064",
+      "true": "Healthy",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.563438,
+      "conf_cal": 0.534833,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004065",
+      "true": "Healthy",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.621941,
+      "conf_cal": 0.5872,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004066",
+      "true": "Healthy",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.649501,
+      "conf_cal": 0.621366,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004067",
+      "true": "Healthy",
+      "pred": "Dermatitis",
+      "conf_raw": 0.538506,
+      "conf_cal": 0.519429,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004068",
+      "true": "Healthy",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.525537,
+      "conf_cal": 0.505995,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004069",
+      "true": "Healthy",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.589131,
+      "conf_cal": 0.563124,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004070",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.99999,
+      "conf_cal": 0.999971,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004071",
+      "true": "Healthy",
+      "pred": "Unsupported",
+      "conf_raw": 0.999993,
+      "conf_cal": 0.999978,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004072",
+      "true": "Hypersensitivity",
+      "pred": "Unsupported",
+      "conf_raw": 0.999899,
+      "conf_cal": 0.999739,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004073",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.99806,
+      "conf_cal": 0.996258,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004074",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.998956,
+      "conf_cal": 0.997924,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004075",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.998217,
+      "conf_cal": 0.996504,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004076",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.948378,
+      "conf_cal": 0.927838,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004077",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.926771,
+      "conf_cal": 0.900494,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004078",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.987965,
+      "conf_cal": 0.979802,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004079",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.936996,
+      "conf_cal": 0.912226,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004080",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.991321,
+      "conf_cal": 0.984922,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004081",
+      "true": "Hypersensitivity",
+      "pred": "Unsupported",
+      "conf_raw": 0.671324,
+      "conf_cal": 0.629713,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004082",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.89006,
+      "conf_cal": 0.853946,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004083",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.999593,
+      "conf_cal": 0.99907,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004084",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.896673,
+      "conf_cal": 0.868154,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004085",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.881505,
+      "conf_cal": 0.856034,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004086",
+      "true": "Hypersensitivity",
+      "pred": "Unsupported",
+      "conf_raw": 0.88048,
+      "conf_cal": 0.843854,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004087",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.996767,
+      "conf_cal": 0.993808,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004088",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.989583,
+      "conf_cal": 0.982125,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004089",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.947073,
+      "conf_cal": 0.927097,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004090",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.361896,
+      "conf_cal": 0.348285,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004091",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.999882,
+      "conf_cal": 0.999692,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004092",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.994424,
+      "conf_cal": 0.989919,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004093",
+      "true": "Hypersensitivity",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.718235,
+      "conf_cal": 0.682413,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004094",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.96519,
+      "conf_cal": 0.948924,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004095",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.994521,
+      "conf_cal": 0.990653,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004096",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.501548,
+      "conf_cal": 0.474143,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004097",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.958059,
+      "conf_cal": 0.938394,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004098",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.842317,
+      "conf_cal": 0.80666,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004099",
+      "true": "Hypersensitivity",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.599457,
+      "conf_cal": 0.579213,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004100",
+      "true": "Hypersensitivity",
+      "pred": "Fungal_infections",
+      "conf_raw": 0.506111,
+      "conf_cal": 0.4852,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004101",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.97942,
+      "conf_cal": 0.969614,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004102",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999556,
+      "conf_cal": 0.999002,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004103",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.988737,
+      "conf_cal": 0.982531,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004104",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.987627,
+      "conf_cal": 0.981154,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004105",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.792838,
+      "conf_cal": 0.765309,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004106",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999752,
+      "conf_cal": 0.999396,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004107",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999676,
+      "conf_cal": 0.999247,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004108",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999658,
+      "conf_cal": 0.999259,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004109",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.981161,
+      "conf_cal": 0.972561,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004110",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.960166,
+      "conf_cal": 0.942146,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004111",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.967935,
+      "conf_cal": 0.952001,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004112",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.993037,
+      "conf_cal": 0.988083,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004113",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999912,
+      "conf_cal": 0.999776,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004114",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999399,
+      "conf_cal": 0.998774,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004115",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.99995,
+      "conf_cal": 0.999864,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004116",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.997554,
+      "conf_cal": 0.995432,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004117",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.986326,
+      "conf_cal": 0.979558,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004118",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.998771,
+      "conf_cal": 0.99754,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004119",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.983445,
+      "conf_cal": 0.973523,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004120",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.993903,
+      "conf_cal": 0.989028,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004121",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.998257,
+      "conf_cal": 0.996858,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004122",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999597,
+      "conf_cal": 0.999074,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004123",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999756,
+      "conf_cal": 0.999456,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004124",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999964,
+      "conf_cal": 0.999907,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004125",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999816,
+      "conf_cal": 0.999561,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004126",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999872,
+      "conf_cal": 0.999683,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004127",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.997801,
+      "conf_cal": 0.995928,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004128",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999024,
+      "conf_cal": 0.997923,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004129",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.989095,
+      "conf_cal": 0.982176,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004130",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999133,
+      "conf_cal": 0.998283,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004131",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999596,
+      "conf_cal": 0.999129,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004132",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.990597,
+      "conf_cal": 0.984376,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004133",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.99999,
+      "conf_cal": 0.999972,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004134",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.99994,
+      "conf_cal": 0.999851,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004135",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.99982,
+      "conf_cal": 0.999565,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004136",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999804,
+      "conf_cal": 0.999521,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004137",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.998009,
+      "conf_cal": 0.996234,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004138",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.99022,
+      "conf_cal": 0.983394,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004139",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999991,
+      "conf_cal": 0.999973,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004140",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999038,
+      "conf_cal": 0.998004,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004141",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.9999,
+      "conf_cal": 0.999756,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004142",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.995924,
+      "conf_cal": 0.992623,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004143",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.99998,
+      "conf_cal": 0.999944,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004144",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999869,
+      "conf_cal": 0.9997,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004145",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999976,
+      "conf_cal": 0.999936,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004146",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999955,
+      "conf_cal": 0.999887,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004147",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.936876,
+      "conf_cal": 0.91371,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004148",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.958747,
+      "conf_cal": 0.94283,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004149",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.985644,
+      "conf_cal": 0.978312,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004150",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.657072,
+      "conf_cal": 0.634935,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004151",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999995,
+      "conf_cal": 0.999985,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004152",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 1.0,
+      "conf_cal": 0.999999,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004153",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999977,
+      "conf_cal": 0.999931,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004154",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999923,
+      "conf_cal": 0.999799,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004155",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999984,
+      "conf_cal": 0.999952,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004156",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999148,
+      "conf_cal": 0.998173,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004157",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999997,
+      "conf_cal": 0.999988,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004158",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999896,
+      "conf_cal": 0.999732,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004159",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.986376,
+      "conf_cal": 0.979523,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004160",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999629,
+      "conf_cal": 0.999158,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004161",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.995479,
+      "conf_cal": 0.99204,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004162",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999971,
+      "conf_cal": 0.999919,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004163",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.998288,
+      "conf_cal": 0.996601,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004164",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.998547,
+      "conf_cal": 0.997155,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004165",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999864,
+      "conf_cal": 0.999683,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004166",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.996582,
+      "conf_cal": 0.99376,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004167",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.998397,
+      "conf_cal": 0.996922,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004168",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999261,
+      "conf_cal": 0.998396,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004169",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999283,
+      "conf_cal": 0.99846,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004170",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999838,
+      "conf_cal": 0.999619,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004171",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.998972,
+      "conf_cal": 0.998056,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004172",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.981105,
+      "conf_cal": 0.972074,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004173",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.997884,
+      "conf_cal": 0.995871,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004174",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999895,
+      "conf_cal": 0.999742,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004175",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999971,
+      "conf_cal": 0.999916,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004176",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999746,
+      "conf_cal": 0.999437,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004177",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.998645,
+      "conf_cal": 0.997495,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004178",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999434,
+      "conf_cal": 0.998825,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004179",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 1.0,
+      "conf_cal": 0.999999,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004180",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.998763,
+      "conf_cal": 0.997648,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004181",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.998632,
+      "conf_cal": 0.997134,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004182",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.995332,
+      "conf_cal": 0.991714,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004183",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.99978,
+      "conf_cal": 0.999472,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004184",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999995,
+      "conf_cal": 0.999983,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004185",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999947,
+      "conf_cal": 0.999853,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004186",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999767,
+      "conf_cal": 0.999445,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004187",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.99901,
+      "conf_cal": 0.997916,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004188",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999841,
+      "conf_cal": 0.999617,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004189",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999087,
+      "conf_cal": 0.998092,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004190",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.951232,
+      "conf_cal": 0.933895,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004191",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.975144,
+      "conf_cal": 0.962628,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004192",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.99962,
+      "conf_cal": 0.999108,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004193",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.998379,
+      "conf_cal": 0.996651,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004194",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999743,
+      "conf_cal": 0.999402,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004195",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.995226,
+      "conf_cal": 0.991301,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004196",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.997725,
+      "conf_cal": 0.995721,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004197",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999992,
+      "conf_cal": 0.999972,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004198",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999939,
+      "conf_cal": 0.999836,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004199",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999024,
+      "conf_cal": 0.998099,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004200",
+      "true": "demodicosis",
+      "pred": "demodicosis",
+      "conf_raw": 0.999991,
+      "conf_cal": 0.999971,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004201",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.566411,
+      "conf_cal": 0.534417,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004202",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.745594,
+      "conf_cal": 0.701205,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004203",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.921459,
+      "conf_cal": 0.899036,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004204",
+      "true": "ringworm",
+      "pred": "Dermatitis",
+      "conf_raw": 0.965302,
+      "conf_cal": 0.953355,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004205",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.416991,
+      "conf_cal": 0.409509,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004206",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.921412,
+      "conf_cal": 0.903276,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004207",
+      "true": "ringworm",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.646635,
+      "conf_cal": 0.616122,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004208",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.751584,
+      "conf_cal": 0.731489,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004209",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.952406,
+      "conf_cal": 0.932612,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004210",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.99968,
+      "conf_cal": 0.999268,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004211",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.999753,
+      "conf_cal": 0.999432,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004212",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.99271,
+      "conf_cal": 0.98843,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004213",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.997076,
+      "conf_cal": 0.994767,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004214",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.999144,
+      "conf_cal": 0.998186,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004215",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.999144,
+      "conf_cal": 0.998218,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004216",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.998982,
+      "conf_cal": 0.99798,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004217",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.999759,
+      "conf_cal": 0.999451,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004218",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.997065,
+      "conf_cal": 0.994571,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004219",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.999186,
+      "conf_cal": 0.998278,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004220",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.976407,
+      "conf_cal": 0.966216,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004221",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.998546,
+      "conf_cal": 0.997161,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004222",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.998596,
+      "conf_cal": 0.997312,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004223",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.999492,
+      "conf_cal": 0.998876,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004224",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.999622,
+      "conf_cal": 0.999154,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004225",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.99263,
+      "conf_cal": 0.98835,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004226",
+      "true": "ringworm",
+      "pred": "Unsupported",
+      "conf_raw": 0.959208,
+      "conf_cal": 0.940574,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004227",
+      "true": "ringworm",
+      "pred": "Dermatitis",
+      "conf_raw": 0.494792,
+      "conf_cal": 0.47488,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004228",
+      "true": "ringworm",
+      "pred": "Dermatitis",
+      "conf_raw": 0.476319,
+      "conf_cal": 0.456196,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004229",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.994516,
+      "conf_cal": 0.990389,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004230",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.994878,
+      "conf_cal": 0.991133,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004231",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.916989,
+      "conf_cal": 0.886862,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004232",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.996363,
+      "conf_cal": 0.993608,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004233",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.975005,
+      "conf_cal": 0.962411,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004234",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.994795,
+      "conf_cal": 0.990935,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004235",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.985461,
+      "conf_cal": 0.978389,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004236",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.996497,
+      "conf_cal": 0.993666,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004237",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.999491,
+      "conf_cal": 0.998896,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004238",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.997915,
+      "conf_cal": 0.996122,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004239",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.999876,
+      "conf_cal": 0.999692,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004240",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.999329,
+      "conf_cal": 0.998554,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004241",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.999509,
+      "conf_cal": 0.9989,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004242",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.999731,
+      "conf_cal": 0.999371,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004243",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.999473,
+      "conf_cal": 0.998874,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004244",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.9998,
+      "conf_cal": 0.999527,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004245",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.997457,
+      "conf_cal": 0.99541,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004246",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.973268,
+      "conf_cal": 0.960183,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004247",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.998638,
+      "conf_cal": 0.997374,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004248",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.991533,
+      "conf_cal": 0.985851,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004249",
+      "true": "ringworm",
+      "pred": "demodicosis",
+      "conf_raw": 0.495279,
+      "conf_cal": 0.487116,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004250",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.99672,
+      "conf_cal": 0.994386,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004251",
+      "true": "ringworm",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.596195,
+      "conf_cal": 0.566797,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004252",
+      "true": "ringworm",
+      "pred": "demodicosis",
+      "conf_raw": 0.648604,
+      "conf_cal": 0.634254,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004253",
+      "true": "ringworm",
+      "pred": "demodicosis",
+      "conf_raw": 0.99944,
+      "conf_cal": 0.998829,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004254",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.984097,
+      "conf_cal": 0.976537,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004255",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.970031,
+      "conf_cal": 0.954404,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004256",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.86904,
+      "conf_cal": 0.83615,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004257",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.952556,
+      "conf_cal": 0.935471,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004258",
+      "true": "ringworm",
+      "pred": "Hypersensitivity",
+      "conf_raw": 0.510088,
+      "conf_cal": 0.491321,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004259",
+      "true": "ringworm",
+      "pred": "demodicosis",
+      "conf_raw": 0.824877,
+      "conf_cal": 0.80017,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004260",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.672569,
+      "conf_cal": 0.629925,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004261",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.994359,
+      "conf_cal": 0.989667,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004262",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.92859,
+      "conf_cal": 0.905863,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004263",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.993257,
+      "conf_cal": 0.9884,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004264",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.998399,
+      "conf_cal": 0.996917,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004265",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.968648,
+      "conf_cal": 0.953204,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004266",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.997597,
+      "conf_cal": 0.995756,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004267",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.961108,
+      "conf_cal": 0.947889,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004268",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.912333,
+      "conf_cal": 0.887328,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004269",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.992617,
+      "conf_cal": 0.987241,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004270",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.989876,
+      "conf_cal": 0.98303,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004271",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.992743,
+      "conf_cal": 0.98793,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004272",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.999822,
+      "conf_cal": 0.999577,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004273",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.945643,
+      "conf_cal": 0.930238,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004274",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.999351,
+      "conf_cal": 0.998615,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004275",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.999658,
+      "conf_cal": 0.999231,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004276",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.957432,
+      "conf_cal": 0.94203,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004277",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.999017,
+      "conf_cal": 0.998066,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004278",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.999341,
+      "conf_cal": 0.998624,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004279",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.999877,
+      "conf_cal": 0.999712,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004280",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.995643,
+      "conf_cal": 0.992187,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004281",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.999621,
+      "conf_cal": 0.999154,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004282",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.999152,
+      "conf_cal": 0.998197,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004283",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.998491,
+      "conf_cal": 0.997087,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004284",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.995131,
+      "conf_cal": 0.991108,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004285",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.99619,
+      "conf_cal": 0.992896,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004286",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.996255,
+      "conf_cal": 0.993375,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004287",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.99972,
+      "conf_cal": 0.999361,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004288",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.899654,
+      "conf_cal": 0.878839,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004289",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.930167,
+      "conf_cal": 0.912894,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004290",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.984897,
+      "conf_cal": 0.977989,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004291",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.9994,
+      "conf_cal": 0.998684,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004292",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.871157,
+      "conf_cal": 0.841953,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004293",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.93399,
+      "conf_cal": 0.916033,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004294",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.991934,
+      "conf_cal": 0.986806,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004295",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.991376,
+      "conf_cal": 0.985662,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004296",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.9989,
+      "conf_cal": 0.997871,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004297",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.953993,
+      "conf_cal": 0.93696,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004298",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.988853,
+      "conf_cal": 0.982992,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004299",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.888102,
+      "conf_cal": 0.865928,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004300",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.516529,
+      "conf_cal": 0.511896,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004301",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.968614,
+      "conf_cal": 0.952967,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004302",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.988217,
+      "conf_cal": 0.981175,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004303",
+      "true": "ringworm",
+      "pred": "Dermatitis",
+      "conf_raw": 0.958054,
+      "conf_cal": 0.940516,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004304",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.98709,
+      "conf_cal": 0.980744,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004305",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.7529,
+      "conf_cal": 0.718719,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004306",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.989265,
+      "conf_cal": 0.981943,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004307",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.984954,
+      "conf_cal": 0.976432,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004308",
+      "true": "ringworm",
+      "pred": "demodicosis",
+      "conf_raw": 0.526834,
+      "conf_cal": 0.52234,
+      "correct": false
+    },
+    {
+      "image_id": "KARUNA-DS-004309",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.982384,
+      "conf_cal": 0.974499,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004310",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.998694,
+      "conf_cal": 0.997494,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004311",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.922455,
+      "conf_cal": 0.902889,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004312",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.993488,
+      "conf_cal": 0.989132,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004313",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.997602,
+      "conf_cal": 0.995379,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004314",
+      "true": "ringworm",
+      "pred": "ringworm",
+      "conf_raw": 0.619917,
+      "conf_cal": 0.603352,
+      "correct": true
+    },
+    {
+      "image_id": "KARUNA-DS-004315",
+      "true": "ringworm",
+      "pred": "Unsupported",
+      "conf_raw": 0.99013,
+      "conf_cal": 0.983462,
+      "correct": false
+    }
+  ],
+  "timestamp": "2026-08-28T14:48:15Z"
+}

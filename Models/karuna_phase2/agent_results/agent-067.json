@@ -1,0 +1,51 @@
+{
+  "agent_id": "agent-067",
+  "task": "Team G Wave-3b production integration: swap live skin classifier to v2, implement adjudicated safety stack (quality -> OOD raw-MSP -> temperature-scaled calibrated uncertainty band) in tiny_karuna/backend/skin_gate.py, wire additively into /predict-skin and /diagnose-image, smoke-test via FastAPI TestClient.",
+  "status": "completed",
+  "timestamp": "2026-08-25T14:14:24Z",
+  "samples_evaluated": 441,
+  "findings": [
+    "MODEL SWAP verified by sha256: v1 preserved as models/skin_classifier_v1_original.pt (906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db, matches assignment); live models/skin_classifier.pt is now v2 (f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d, matches MODEL_CARD_v2.json).",
+    "Uncertainty band re-derived on CALIBRATION (n=432, seed 42, CPU) with CALIBRATED confidence (softmax(logits/T), T=1.2573781426917823), same decile method as ood/uncertainty_band.json: t_low=0.30, t_high=0.80. t_high=0.80 escalates 22.69% of ID traffic (inside 15-25% target), band error 37.5% vs accept-region error 4.49%, captures 69.23% of all errors (baseline error 12.04%). Persisted to tiny_karuna/backend/gate_thresholds.json.",
+    "Logits extracted via final-nn.Linear forward hook (ood_gate.py pattern). Equivalence with the r.probs log-it route verified on 3 CALIBRATION images: max |conf_from_logits - conf_from_probs| = 4.145e-09 (< 1e-3).",
+    "Smoke test (TestClient, no server): valid dog-skin CALIBRATION image -> HTTP 200 verdict=VALID_SKIN_CASE on both endpoints, all legacy fields intact (skinClass/confidence/message; diagnose-image legacy keys species, skinClassification, symptomNLP, triage, painScale, diagnosis, modelsUsed all present) plus new fields {verdict, quality, oodScore, calibratedConfidence, uncertain, escalate}.",
+    "Tiny 64x64 image -> HTTP 200 status='rejected' reason='LOW_IMAGE_QUALITY' failed_checks=[LOW_RESOLUTION] on BOTH endpoints; message invites a better photo, no diagnosis wording, no prediction leaked.",
+    "Cow OOS image (1.BRD.jpg): passes quality (270px, sharpness 3171) and is NOT OOD-rejected (raw MSP 0.574574 >= 0.531761); the calibrated-uncertainty band catches it -> verdict=UNCERTAIN, calibratedConfidence=0.488839 < 0.80, uncertain=true, escalate=true, vet-confirmation wording, best-guess Hypersensitivity at 49% — never a confident normal label at calibrated conf >= 0.9.",
+    "Fail-closed preserved: skin_model None -> 503 (pre-existing); new: skin_gate None -> 503 on both endpoints (verified via TestClient). Rejections are HTTP 200 status:'rejected' bodies — no new error codes for clients.",
+    "main.py + skin_gate.py pass py_compile; no other endpoint touched; backend/fastapi/services/ai_service.py untouched."
+  ],
+  "metrics": {
+    "model_sha256_v1_original": "906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db",
+    "model_sha256_v2_deployed": "f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d",
+    "quality_thresholds": {"min_dimension": 224, "sharpness_low": 38.59, "brightness_low": 29.4, "brightness_high": 196.97},
+    "ood_msp_threshold": 0.531761,
+    "temperature": 1.2573781426917823,
+    "uncertain_band": {"t_low": 0.3, "t_high": 0.8, "score": "calibrated confidence", "fit_n": 432},
+    "band_stats": {"baseline_error": 0.1204, "escalation_rate": 0.2269, "n_in_band": 96, "n_below_t_low": 2, "error_rate_in_band": 0.375, "error_rate_above_band": 0.0449, "fraction_errors_captured": 0.6923},
+    "logits_vs_probs_max_abs_diff": 4.145e-09,
+    "smoke_valid_image": {"endpoint_results": "both HTTP 200", "verdict": "VALID_SKIN_CASE", "oodScore": 0.999999, "calibratedConfidence": 0.999981, "uncertain": false, "escalate": false, "legacy_fields_intact": true},
+    "smoke_tiny_64x64": {"endpoint_results": "both HTTP 200", "verdict": "LOW_QUALITY", "reason": "LOW_IMAGE_QUALITY", "failed_checks": ["LOW_RESOLUTION"]},
+    "smoke_cow_oos": {"endpoint_results": "both HTTP 200", "verdict": "UNCERTAIN", "oodScore": 0.574574, "calibratedConfidence": 0.488839, "uncertain": true, "escalate": true, "best_guess": "Hypersensitivity", "confident_label_at_ge_0.9": false},
+    "fail_closed": {"skin_gate_none_predict_skin": 503, "skin_gate_none_diagnose_image": 503},
+    "samples_breakdown": {"band_fit_calibration": 432, "smoke_images": 3, "endpoint_calls": 8, "equivalence_checks": 3, "note": "3 smoke images + 1 extra valid-image call reused from CALIBRATION; endpoint calls: 6 smoke + 2 fail-closed"}
+  },
+  "failures": [],
+  "evidence": [
+    "tiny_karuna/backend/main.py (wired: SkinGate import, skin_gate global, arming in load_ml_models, gate evaluation + additive fields in /predict-skin and /diagnose-image)",
+    "tiny_karuna/backend/skin_gate.py (new gate module)",
+    "tiny_karuna/backend/gate_thresholds.json (new persisted thresholds incl. band stats + decile table)",
+    "tiny_karuna/backend/models/skin_classifier.pt (v2, sha256 f1206e0f...77ed8d)",
+    "tiny_karuna/backend/models/skin_classifier_v1_original.pt (preserved v1, sha256 90655371...e970db)",
+    "karuna_phase2/ood/calibration_scores.npz (band derivation source, CALIBRATION n=432 logits)",
+    "karuna_phase2/ood/thresholds.json, karuna_phase2/calibration/temperature.json, karuna_phase2/quality_gate/thresholds.json (adjudicated inputs)"
+  ],
+  "confidence": 0.93,
+  "limitations": [
+    "Cow OOS image was NOT OOD-rejected: raw MSP 0.5746 exceeds the 5%-FRR threshold 0.5318, so the OOD leg passes it; the uncertainty band (calibrated 0.489 < 0.80) provides the safety net (UNCERTAIN + escalate). A 5%-FRR MSP gate cannot catch every OOS input — expected, documented behavior; red-team OOD-side validation is deferred to wave 4 per ood/thresholds.json.",
+    "In /diagnose-image the NESTED skinClassification.uncertain keeps legacy semantics (raw conf < 0.5) to preserve the existing schema; the authoritative gate signal is the new TOP-LEVEL uncertain/escalate/verdict. On the cow image nested uncertain=false while gate uncertain=true — nested lowConfidenceWarning carries the gate's vet-confirmation wording so client-visible messaging stays coherent.",
+    "In /predict-skin the top-level `uncertain` field is now gate-driven (calibrated band), superseding the old raw-conf<0.5 heuristic, per the assignment's additive field list; lowConfidenceWarning shows gate vet-confirmation wording when UNCERTAIN, else the legacy warning.",
+    "The gate adds one extra skin-model forward pass per image in /diagnose-image (legacy pipeline re-runs inference unchanged to guarantee identical legacy fields; deterministic, same result, ~4ms at 128px on CPU).",
+    "UNCERTAIN band escalates 22.7% of in-distribution traffic (within the 15-25% budget; near the upper edge by design, matching assignment expectation t_high ~0.80).",
+    "Holdouts (final_holdout/, FINAL_HOLDOUT_A/B) never read or evaluated; band and thresholds fit on CALIBRATION only."
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "spec_id": "gate_logic_spec",
+  "version": "1.0.0",
+  "author": "agent-062",
+  "team": "G (OOD/abstention)",
+  "created_utc": "2026-08-25T13:27:36Z",
+  "status": "design_final_threshold_values_pending",
+  "purpose": "Single authoritative decision layer mapping (quality_metrics, ood_scores, calibrated_confidence) to a gate verdict in {VALID_SKIN_CASE, OOD, LOW_QUALITY, UNCERTAIN} for the Karuna skin-classification pipeline, plus the exact JSON response contract returned to callers for each verdict.",
+  "model": {
+    "checkpoint": "models/candidates/skin_classifier_v2.pt",
+    "experiment": "EXP-007 (yolov8n-cls, train_bal + policy augs)",
+    "validation_top1": 0.8949,
+    "validation_macroF1": 0.8799,
+    "sha256_prefix": "f1206e0f...77ed8d",
+    "classes": ["Dermatitis", "Fungal_infections", "Healthy", "Hypersensitivity", "demodicosis", "ringworm"]
+  },
+  "inputs": {
+    "description": "All inputs are produced upstream before the gate runs. The gate itself is pure/decision-only: no model inference, no fitting, no I/O beyond reading its arguments.",
+    "schema": {
+      "image_id": {"type": "string", "required": true},
+      "quality_metrics": {
+        "type": "object|null",
+        "required": true,
+        "producer": "Team H input quality gate (agents 069-074), metrics per agent-022 pipeline (quality_gate/agent022_image_quality.py)",
+        "fields": {
+          "passed": {"type": "boolean", "required": true, "description": "Overall quality verdict from the Team H gate (all individual checks passed)."},
+          "failed_checks": {"type": "array<string>", "required": true, "description": "Machine-readable codes of failed checks, e.g. ['BLUR','LOW_RESOLUTION','UNDEREXPOSED']. Empty when passed=true."},
+          "scores": {"type": "object", "required": false, "description": "Raw per-metric values (laplacian_var, brightness, min_dim, ...) for logging/audit only; the gate decision uses 'passed' and 'failed_checks'."}
+        }
+      },
+      "ood_scores": {
+        "type": "object|null",
+        "required": true,
+        "producer": "Team G OOD scoring (agents 059-061), embedding/logit-based score from v2 model, fit on TRAIN_CLEAN/CALIBRATION only",
+        "fields": {
+          "score": {"type": "number", "required": true, "description": "Scalar OOD score. Convention: HIGHER = more out-of-distribution."},
+          "method": {"type": "string", "required": true, "description": "Score identifier, e.g. 'knn_embedding', 'mahalanobis', 'msp_neg'. Must match parameters.ood.accepted_methods."},
+          "details": {"type": "object", "required": false, "description": "Optional auxiliary scores for audit."}
+        }
+      },
+      "calibrated_confidence": {"type": "number|null", "required": true, "range": [0.0, 1.0], "producer": "Team I calibration (agents 075-080), temperature-scaled/conformal-calibrated max class probability", "description": "Calibrated probability of the top-1 class. Raw softmax is NOT accepted here."},
+      "top1_label": {"type": "string|null", "required": true, "enum": ["Dermatitis", "Fungal_infections", "Healthy", "Hypersensitivity", "demodicosis", "ringworm"]},
+      "probs": {"type": "object|null", "required": false, "description": "Full calibrated per-class probability vector {class: p}. Used only to populate the response, never for the decision."}
+    }
+  },
+  "parameters": {
+    "note": "Symbolic threshold registry. Values are owned and fitted by sibling agents on TRAIN_CLEAN/CALIBRATION only (hard rule: holdouts sealed). Status PENDING until those artifacts land; the decision logic below is value-agnostic and final.",
+    "quality_gate": {
+      "thresholds_source": "quality_gate/ artifacts from Team H (agents 069-074), derived from agent-022 per-image quality metrics on TRAIN_CLEAN",
+      "status": "PENDING_TEAM_H",
+      "consumed_as": "quality_metrics.passed (boolean) + quality_metrics.failed_checks; the gate does not re-derive quality thresholds itself"
+    },
+    "ood": {
+      "threshold_name": "ood.tau",
+      "value": null,
+      "status": "PENDING_TEAM_G_059_061",
+      "fitting_method": "Fit on ID data only (TRAIN_CLEAN n=2584 and/or CALIBRATION n=432): tau = q95 of ID OOD scores (95th percentile, i.e. 5% ID false-reject budget). Reject when score > tau.",
+      "direction": "higher_is_more_ood",
+      "accepted_methods": ["knn_embedding", "mahalanobis", "msp_neg"],
+      "source": "ood/ artifacts from agents 059-061"
+    },
+    "uncertainty": {
+      "band_name": "uncertainty.band_low",
+      "value": null,
+      "status": "PENDING_TEAM_I_075_080",
+      "fitting_method": "Single-sided lower band on calibrated_confidence, chosen on CALIBRATION by Team I to meet the target escalation/risk budget (e.g. conformal risk control or calibrated max-prob threshold). Escalate when calibrated_confidence < band_low.",
+      "source": "calibration/ artifacts from agents 075-080"
+    }
+  },
+  "verdicts": {
+    "VALID_SKIN_CASE": {"severity": "ok", "meaning": "Quality passed, input is in-distribution, calibrated confidence at/above the uncertainty band. Return the prediction.", "retake_allowed": false, "blocks_prediction": false},
+    "OOD": {"severity": "reject", "meaning": "Quality passed but the input is beyond the OOD threshold: not a supported skin-case image. No prediction is returned.", "retake_allowed": true, "retake_note": "User may submit a close-up photo of the affected skin area.", "blocks_prediction": true},
+    "LOW_QUALITY": {"severity": "reject", "meaning": "The image failed the input quality gate (blur, resolution, exposure, ...). No prediction is returned; ask for a better photo.", "retake_allowed": true, "blocks_prediction": true},
+    "UNCERTAIN": {"severity": "escalate", "meaning": "Quality passed and input is in-distribution, but calibrated confidence is below the uncertainty band. Return the best-guess prediction clearly marked as low-confidence AND escalate for professional review.", "retake_allowed": false, "blocks_prediction": false}
+  },
+  "decision_table": {
+    "evaluation": "Rules are evaluated top-to-bottom; FIRST match wins. No score is ever compared across rules.",
+    "rules": [
+      {"order": 1, "id": "R1_QUALITY", "condition": "quality_metrics is null OR quality_metrics.passed == false", "verdict": "LOW_QUALITY", "reason_code": "QUALITY_GATE_FAILED", "escalate": false, "prediction": null, "confidence": null, "rationale": "OOD scores and confidences are unreliable on corrupt/unusable images; reject before any downstream signal is trusted."},
+      {"order": 2, "id": "R2_OOD", "condition": "quality_metrics.passed == true AND (ood_scores is null OR ood_scores.score > parameters.ood.tau)", "verdict": "OOD", "reason_code": "OOD_SCORE_ABOVE_THRESHOLD", "escalate": false, "prediction": null, "confidence": null, "rationale": "Out-of-domain confidence is meaningless; an unsupported input must never receive a class label. Missing OOD score on a quality-passed image is treated as OOD (fail-safe)."},
+      {"order": 3, "id": "R3_UNCERTAIN", "condition": "quality passed AND ood passed AND (calibrated_confidence is null OR calibrated_confidence < parameters.uncertainty.band_low)", "verdict": "UNCERTAIN", "reason_code": "CONFIDENCE_BELOW_BAND", "escalate": true, "prediction": "best-guess (top1_label + probs), marked low_confidence=true", "confidence": "calibrated_confidence (may be null)", "rationale": "In-distribution, good-quality input the model cannot call confidently: still serve the best guess, transparently marked, and escalate. Missing confidence is treated as below-band (fail-safe)."},
+      {"order": 4, "id": "R4_VALID", "condition": "quality passed AND ood passed AND calibrated_confidence >= parameters.uncertainty.band_low", "verdict": "VALID_SKIN_CASE", "reason_code": "ALL_GATES_PASSED", "escalate": false, "prediction": "top1_label + probs", "confidence": "calibrated_confidence", "rationale": "Default accept path."}
+    ],
+    "precedence_justification": "QUALITY before OOD: corrupt images can produce arbitrary OOD scores, so the quality signal must gate first and gives the user the actionable reason (retake). OOD before UNCERTAINTY: a calibrated confidence on an out-of-distribution input is not meaningful, so domain membership is decided before confidence is consulted. UNCERTAINTY before VALID: the accept path is the strict remainder."
+  },
+  "decision_function_pseudocode": "def gate(quality_metrics, ood_scores, calibrated_confidence, top1_label, probs):\n    # R1\n    if quality_metrics is None or not quality_metrics.passed:\n        return respond(verdict='LOW_QUALITY', reason='QUALITY_GATE_FAILED',\n                       failed_checks=quality_metrics.failed_checks if quality_metrics else ['QUALITY_METRICS_UNAVAILABLE'],\n                       prediction=None, confidence=None, escalate=False, retake_allowed=True)\n    # R2\n    if ood_scores is None or ood_scores.method not in ACCEPTED_OOD_METHODS or ood_scores.score > OOD_TAU:\n        return respond(verdict='OOD', reason='OOD_SCORE_ABOVE_THRESHOLD',\n                       prediction=None, confidence=None, escalate=False, retake_allowed=True)\n    # R3\n    if calibrated_confidence is None or calibrated_confidence < UNCERTAINTY_BAND_LOW:\n        return respond(verdict='UNCERTAIN', reason='CONFIDENCE_BELOW_BAND',\n                       prediction={'label': top1_label, 'probabilities': probs, 'low_confidence': True},\n                       confidence=calibrated_confidence, escalate=True, retake_allowed=False)\n    # R4\n    return respond(verdict='VALID_SKIN_CASE', reason='ALL_GATES_PASSED',\n                   prediction={'label': top1_label, 'probabilities': probs, 'low_confidence': False},\n                   confidence=calibrated_confidence, escalate=False, retake_allowed=False)",
+  "response_contract": {
+    "common_envelope": {
+      "description": "Every verdict returns this envelope. Fields marked nullable are null exactly when the decision table says so; no field is ever omitted.",
+      "fields": {
+        "status": {"type": "string", "enum": ["VALID_SKIN_CASE", "OOD", "LOW_QUALITY", "UNCERTAIN"], "nullable": false},
+        "reason": {"type": "string", "description": "Machine-readable reason code from the decision table (e.g. QUALITY_GATE_FAILED, OOD_SCORE_ABOVE_THRESHOLD, CONFIDENCE_BELOW_BAND, ALL_GATES_PASSED).", "nullable": false},
+        "prediction": {"type": "object|null", "nullable": true, "schema_when_present": {"label": "string (one of the 6 classes)", "probabilities": "object {class: calibrated_probability} | null", "low_confidence": "boolean, always true on UNCERTAIN, always false on VALID_SKIN_CASE"}},
+        "confidence": {"type": "number|null", "range": [0.0, 1.0], "description": "Calibrated confidence of prediction.label; null whenever prediction is null.", "nullable": true},
+        "escalate": {"type": "boolean", "description": "true => route to human/veterinary review queue.", "nullable": false},
+        "retake_allowed": {"type": "boolean", "description": "true => the user may immediately resubmit a different photo.", "nullable": false},
+        "message": {"type": "string", "description": "End-user wording; MUST comply with message_wording_policy.", "nullable": false},
+        "disclaimer": {"type": "string", "description": "Required on VALID_SKIN_CASE and UNCERTAIN; null on OOD and LOW_QUALITY.", "nullable": true, "fixed_value": "This is an automated screening result, not a veterinary diagnosis."},
+        "details": {"type": "object", "description": "Audit payload: failed_checks, ood score/tau, band value, spec version, model checkpoint id.", "nullable": false}
+      }
+    },
+    "per_verdict": {
+      "VALID_SKIN_CASE": {
+        "status": "VALID_SKIN_CASE", "reason": "ALL_GATES_PASSED", "prediction": {"label": "<top1>", "probabilities": "<probs>", "low_confidence": false},
+        "confidence": "<calibrated_confidence>", "escalate": false, "retake_allowed": false,
+        "message_template": "This photo appears most consistent with {label} (screening confidence {confidence:.0%}). This is not a diagnosis; consult a veterinarian for confirmation and treatment.",
+        "example": {"status": "VALID_SKIN_CASE", "reason": "ALL_GATES_PASSED", "prediction": {"label": "Dermatitis", "probabilities": {"Dermatitis": 0.81, "Healthy": 0.07, "Fungal_infections": 0.05, "Hypersensitivity": 0.04, "demodicosis": 0.02, "ringworm": 0.01}, "low_confidence": false}, "confidence": 0.81, "escalate": false, "retake_allowed": false, "message": "This photo appears most consistent with Dermatitis (screening confidence 81%). This is not a diagnosis; consult a veterinarian for confirmation and treatment.", "disclaimer": "This is an automated screening result, not a veterinary diagnosis.", "details": {"ood_score": 0.12, "ood_tau": null, "band_low": null, "spec_version": "1.0.0", "model": "skin_classifier_v2.pt"}}
+      },
+      "OOD": {
+        "status": "OOD", "reason": "OOD_SCORE_ABOVE_THRESHOLD", "prediction": null, "confidence": null, "escalate": false, "retake_allowed": true,
+        "message_template": "This tool only supports close-up photos of skin conditions. The submitted image appears to be outside that scope, so no assessment was made. Please submit a clear close-up photo of the affected skin area.",
+        "example": {"status": "OOD", "reason": "OOD_SCORE_ABOVE_THRESHOLD", "prediction": null, "confidence": null, "escalate": false, "retake_allowed": true, "message": "This tool only supports close-up photos of skin conditions. The submitted image appears to be outside that scope, so no assessment was made. Please submit a clear close-up photo of the affected skin area.", "disclaimer": null, "details": {"ood_score": 0.93, "ood_tau": null, "spec_version": "1.0.0", "model": "skin_classifier_v2.pt"}}
+      },
+      "LOW_QUALITY": {
+        "status": "LOW_QUALITY", "reason": "QUALITY_GATE_FAILED", "prediction": null, "confidence": null, "escalate": false, "retake_allowed": true,
+        "message_template": "This photo could not be assessed because of image quality ({failed_checks_human}). Please retake the photo in good lighting, holding the camera steady and close to the affected skin area.",
+        "example": {"status": "LOW_QUALITY", "reason": "QUALITY_GATE_FAILED", "prediction": null, "confidence": null, "escalate": false, "retake_allowed": true, "message": "This photo could not be assessed because of image quality (blur). Please retake the photo in good lighting, holding the camera steady and close to the affected skin area.", "disclaimer": null, "details": {"failed_checks": ["BLUR"], "spec_version": "1.0.0", "model": "skin_classifier_v2.pt"}}
+      },
+      "UNCERTAIN": {
+        "status": "UNCERTAIN", "reason": "CONFIDENCE_BELOW_BAND", "prediction": {"label": "<top1>", "probabilities": "<probs>", "low_confidence": true},
+        "confidence": "<calibrated_confidence>", "escalate": true, "retake_allowed": false,
+        "message_template": "The automated screening could not confidently assess this photo. Its best guess is {label}, but with low confidence ({confidence:.0%}), and this guess may be wrong. This case has been flagged for professional review.",
+        "example": {"status": "UNCERTAIN", "reason": "CONFIDENCE_BELOW_BAND", "prediction": {"label": "ringworm", "probabilities": {"ringworm": 0.34, "Fungal_infections": 0.31, "Dermatitis": 0.18, "Healthy": 0.08, "Hypersensitivity": 0.06, "demodicosis": 0.03}, "low_confidence": true}, "confidence": 0.34, "escalate": true, "retake_allowed": false, "message": "The automated screening could not confidently assess this photo. Its best guess is ringworm, but with low confidence (34%), and this guess may be wrong. This case has been flagged for professional review.", "disclaimer": "This is an automated screening result, not a veterinary diagnosis.", "details": {"ood_score": 0.20, "ood_tau": null, "band_low": null, "confidence": 0.34, "spec_version": "1.0.0", "model": "skin_classifier_v2.pt"}}
+      }
+    }
+  },
+  "message_wording_policy": {
+    "principle": "No message may imply medical certainty, diagnosis, or treatment authority.",
+    "banned_terms": ["diagnosis", "diagnosed", "diagnose", "confirmed", "confirms", "certainly", "definitely", "your animal has", "is suffering from", "treatment:", "prescription", "cure"],
+    "required_patterns": {
+      "VALID_SKIN_CASE": ["appears most consistent with", "not a diagnosis", "consult a veterinarian"],
+      "UNCERTAIN": ["best guess", "low confidence", "may be wrong", "flagged for professional review"],
+      "OOD": ["only supports close-up photos of skin conditions", "no assessment was made"],
+      "LOW_QUALITY": ["could not be assessed", "image quality", "retake"]
+    },
+    "confidence_display": "Confidence is shown as a percentage labeled 'screening confidence', never as a probability of disease."
+  },
+  "edge_cases": [
+    {"case": "quality_metrics null/unavailable", "handling": "R1 fires -> LOW_QUALITY with failed_checks=['QUALITY_METRICS_UNAVAILABLE'] (fail-safe: unverified quality is a quality failure)."},
+    {"case": "ood_scores null or unknown method on a quality-passed image", "handling": "R2 fires -> OOD (fail-safe: unverified domain membership is treated as out-of-domain)."},
+    {"case": "calibrated_confidence null with quality+OOD passed", "handling": "R3 fires -> UNCERTAIN, escalate=true (fail-safe: never emit a confident verdict without a calibrated confidence)."},
+    {"case": "score exactly equals threshold", "handling": "OOD: reject only when score > tau (score == tau passes). Uncertainty: escalate only when confidence < band_low (confidence == band_low accepts). Consistent inclusive-lower-bound convention on the accept side."},
+    {"case": "top1_label null while R3/R4 fires", "handling": "Contract violation upstream; respond UNCERTAIN with escalate=true and reason='UPSTREAM_PREDICTION_MISSING' (defensive override, prediction=null)."},
+    {"case": "multiple failed quality checks", "handling": "All codes listed in details.failed_checks; message lists them in human-readable form, most actionable first."}
+  ],
+  "safety_principles": [
+    "Rejects (LOW_QUALITY, OOD) never carry a prediction or confidence: no label can leak through a failed gate.",
+    "UNCERTAIN always escalates AND still returns the best guess, explicitly marked low_confidence=true, so downstream triage keeps the signal without overstating it.",
+    "Every threshold is fit on TRAIN_CLEAN or CALIBRATION only; final_holdout/, FINAL_HOLDOUT_A/B remain sealed and are never touched by this gate.",
+    "The gate is deterministic given its inputs and parameters (no randomness, CPU-only pipeline upstream, seed 42).",
+    "All decisions log details.* for audit/regression comparison."
+  ],
+  "open_dependencies": [
+    "parameters.ood.tau value <- Team G agents 059-061 (ood/ artifacts)",
+    "parameters.uncertainty.band_low value <- Team I agents 075-080 (calibration/ artifacts)",
+    "quality_metrics.passed/failed_checks contract <- Team H agents 069-074 (quality_gate/ artifacts)"
+  ]
+}

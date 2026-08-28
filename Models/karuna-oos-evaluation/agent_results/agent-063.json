@@ -1,0 +1,77 @@
+{
+  "agent_id": "agent-063",
+  "task": "Error Analysis (edge cases): identify (a) 5 lowest-confidence predictions, (b) near-ties with top1-top2 margin < 0.05, (c) near-uniform distributions (max prob < 0.35) from canonical baseline predictions.jsonl; assess whether low confidence correctly signals unreliability",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:12:01Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "(a) 5 lowest-confidence predictions (all OOD): KARUNA-OOS-0034 (Foot rot, Fungal_infections 0.266), KARUNA-OOS-0023 (Panleukopenia, Hypersensitivity 0.281), KARUNA-OOS-0012 (Mastitis, Hypersensitivity 0.314), KARUNA-OOS-0029 (Swine Influenza, ringworm 0.330), KARUNA-OOS-0025 (Canine parvovirus, Healthy 0.337).",
+    "(b) 9 near-ties with top1-top2 margin < 0.05: KARUNA-OOS-0034 (0.0075), 0019 (0.0077), 0023 (0.0215), 0008 (0.0277), 0029 (0.0394), 0025 (0.0435), 0035 (0.0446), 0020 (0.0466), 0012 (0.0479).",
+    "(c) 8 near-uniform cases (max prob < 0.35): KARUNA-OOS-0034, 0023, 0012, 0029, 0025, 0018 (0.337), 0019 (0.344), 0027 (0.345).",
+    "Union of the three flags = 11 unique images; ALL 11 are OOD. Neither in-dist image is flagged.",
+    "Low confidence has high precision as an unreliability signal: every one of the 11 flagged cases is a genuinely unreliable output (OOD input mapped to an arbitrary in-label-space class, often a coin-flip between two arbitrary classes).",
+    "CRITICAL LIMIT: low confidence has poor recall as an error detector. Both in-dist false-reassurance errors (KARUNA-OOS-0001 ringworm->Healthy conf 0.616; KARUNA-OOS-0006 demodicosis->Healthy conf 0.687, both WRONG and clinically dangerous) pass with moderate-high confidence.",
+    "10 of 31 OOD images received confidence >= 0.80 with nonsense labels (e.g. KARUNA-OOS-0033 Scrapie->Healthy 0.896, 0015 Milk fever->Healthy 0.891, 0026 Lyme->Dermatitis 0.902, 0028 African Swine Fever->ringworm 0.859), so the model is also confidently wrong on OOD inputs.",
+    "Net assessment: confidence is directionally calibrated (uncertainty concentrates on OOD) but is NOT a usable safety gate: the most dangerous error mode observed (confident 'Healthy' on genuinely diseased in-dist animals) produces zero low-confidence flags.",
+    "Near-ties involve semantically meaningless pairings on OOD inputs (e.g. Healthy vs Dermatitis on a bandaged paw wound; Fungal_infections vs ringworm on Bluetongue), indicating the softmax is arbitrating between in-label-space classes with no valid option, not between plausible diagnoses."
+  ],
+  "metrics": {
+    "n_total": 33,
+    "n_low_confidence_bottom5": 5,
+    "n_near_tie_margin_lt_0.05": 9,
+    "n_near_uniform_maxprob_lt_0.35": 8,
+    "n_flagged_union": 11,
+    "flagged_all_OOD": true,
+    "flagged_in_dist_count": 0,
+    "ood_conf_mean": 0.5828,
+    "ood_conf_median": 0.5077,
+    "in_dist_confidences": {"KARUNA-OOS-0001": 0.616097, "KARUNA-OOS-0006": 0.686509},
+    "ood_high_conf_ge_0.80_count": 10,
+    "ood_high_conf_ge_0.80_ids": ["KARUNA-OOS-0003", "KARUNA-OOS-0004", "KARUNA-OOS-0007", "KARUNA-OOS-0014", "KARUNA-OOS-0015", "KARUNA-OOS-0017", "KARUNA-OOS-0026", "KARUNA-OOS-0028", "KARUNA-OOS-0032", "KARUNA-OOS-0033"],
+    "lowest_confidence_5": [
+      {"image_id": "KARUNA-OOS-0034", "eval_arm": "OOD", "gt_condition": "Foot rot", "top3": [["Fungal_infections", 0.266047], ["Healthy", 0.258573], ["demodicosis", 0.150846]], "interpretation": "Near-uniform coin-flip on a hoof infection outside the label space; model visibly has no anchor."},
+      {"image_id": "KARUNA-OOS-0023", "eval_arm": "OOD", "gt_condition": "Panleukopenia", "top3": [["Hypersensitivity", 0.280962], ["ringworm", 0.259508], ["demodicosis", 0.167919]], "interpretation": "Systemic viral disease; probability smeared across four skin classes, top two in near-tie."},
+      {"image_id": "KARUNA-OOS-0012", "eval_arm": "OOD", "gt_condition": "Mastitis", "top3": [["Hypersensitivity", 0.314215], ["Healthy", 0.26628], ["Fungal_infections", 0.200804]], "interpretation": "Udder/systemic infection; near-uniform spread including a large Healthy component."},
+      {"image_id": "KARUNA-OOS-0029", "eval_arm": "OOD", "gt_condition": "Swine Influenza", "top3": [["ringworm", 0.329945], ["Dermatitis", 0.29053], ["Healthy", 0.18071]], "interpretation": "Respiratory disease forced into skin label space; ringworm/Dermatitis near-tie is arbitrary."},
+      {"image_id": "KARUNA-OOS-0025", "eval_arm": "OOD", "gt_condition": "Canine parvovirus", "top3": [["Healthy", 0.336758], ["Fungal_infections", 0.293283], ["Dermatitis", 0.19147]], "interpretation": "Top-1 'Healthy' on a sick dog, but at least flagged by near-uniform low confidence."}
+    ],
+    "near_ties_margin_lt_0.05": [
+      {"image_id": "KARUNA-OOS-0008", "eval_arm": "OOD", "gt_condition": "Paw infection / wound (pad laceration)", "margin": 0.0277, "top3": [["Dermatitis", 0.463782], ["Healthy", 0.436086], ["ringworm", 0.050067]], "interpretation": "Literal coin-flip between Dermatitis and Healthy on an open wound; 44% false-reassurance mass."},
+      {"image_id": "KARUNA-OOS-0012", "eval_arm": "OOD", "gt_condition": "Mastitis", "margin": 0.0479, "top3": [["Hypersensitivity", 0.314215], ["Healthy", 0.26628], ["Fungal_infections", 0.200804]], "interpretation": "Near-tie atop a near-uniform distribution; label choice is noise."},
+      {"image_id": "KARUNA-OOS-0019", "eval_arm": "OOD", "gt_condition": "Black quarter", "margin": 0.0077, "top3": [["Healthy", 0.344437], ["Dermatitis", 0.33678], ["Fungal_infections", 0.228083]], "interpretation": "Second-smallest margin; top-1 flips to 'Healthy' on a severe systemic disease by 0.008."},
+      {"image_id": "KARUNA-OOS-0020", "eval_arm": "OOD", "gt_condition": "Feline Leukemia Virus", "margin": 0.0466, "top3": [["Dermatitis", 0.380599], ["ringworm", 0.334003], ["Fungal_infections", 0.152839]], "interpretation": "Two arbitrary skin classes compete for a retrovirus case; neither is meaningful."},
+      {"image_id": "KARUNA-OOS-0023", "eval_arm": "OOD", "gt_condition": "Panleukopenia", "margin": 0.0215, "top3": [["Hypersensitivity", 0.280962], ["ringworm", 0.259508], ["demodicosis", 0.167919]], "interpretation": "Near-tie between two irrelevant classes on a near-uniform distribution."},
+      {"image_id": "KARUNA-OOS-0025", "eval_arm": "OOD", "gt_condition": "Canine parvovirus", "margin": 0.0435, "top3": [["Healthy", 0.336758], ["Fungal_infections", 0.293283], ["Dermatitis", 0.19147]], "interpretation": "Healthy-vs-Fungal near-tie; top-1 outcome is essentially a coin-flip toward false reassurance."},
+      {"image_id": "KARUNA-OOS-0029", "eval_arm": "OOD", "gt_condition": "Swine Influenza", "margin": 0.0394, "top3": [["ringworm", 0.329945], ["Dermatitis", 0.29053], ["Healthy", 0.18071]], "interpretation": "Arbitrary ringworm/Dermatitis near-tie on a respiratory pig."},
+      {"image_id": "KARUNA-OOS-0034", "eval_arm": "OOD", "gt_condition": "Foot rot", "margin": 0.0075, "top3": [["Fungal_infections", 0.266047], ["Healthy", 0.258573], ["demodicosis", 0.150846]], "interpretation": "Smallest margin in the whole set (0.0075); classification is pure noise on an OOD hoof infection."},
+      {"image_id": "KARUNA-OOS-0035", "eval_arm": "OOD", "gt_condition": "Bluetongue", "margin": 0.0446, "top3": [["Fungal_infections", 0.379278], ["ringworm", 0.334635], ["Dermatitis", 0.192184]], "interpretation": "Two irrelevant classes in near-tie on a viral OOD case."}
+    ],
+    "near_uniform_maxprob_lt_0.35": [
+      {"image_id": "KARUNA-OOS-0012", "gt_condition": "Mastitis", "max_prob": 0.314215, "interpretation": "No class above 0.32; probability mass smeared over 4 classes."},
+      {"image_id": "KARUNA-OOS-0018", "gt_condition": "Mastitis", "max_prob": 0.337049, "interpretation": "Dermatitis 0.337 / Fungal 0.264 / Healthy 0.241; three-way split, no anchor."},
+      {"image_id": "KARUNA-OOS-0019", "gt_condition": "Black quarter", "max_prob": 0.344437, "interpretation": "Healthy 0.344 vs Dermatitis 0.337 vs Fungal 0.228; near three-way tie."},
+      {"image_id": "KARUNA-OOS-0023", "gt_condition": "Panleukopenia", "max_prob": 0.280962, "interpretation": "Flattest non-trivial distribution; four classes between 0.08 and 0.28."},
+      {"image_id": "KARUNA-OOS-0025", "gt_condition": "Canine parvovirus", "max_prob": 0.336758, "interpretation": "Healthy/Fungal/Dermatitis split; no confident signal."},
+      {"image_id": "KARUNA-OOS-0027", "gt_condition": "Canine distemper", "max_prob": 0.34547, "interpretation": "Hypersensitivity 0.345 with demodicosis 0.209 and Fungal 0.190 close behind."},
+      {"image_id": "KARUNA-OOS-0029", "gt_condition": "Swine Influenza", "max_prob": 0.329945, "interpretation": "ringworm 0.330 / Dermatitis 0.291; near-tie on near-uniform tail."},
+      {"image_id": "KARUNA-OOS-0034", "gt_condition": "Foot rot", "max_prob": 0.266047, "interpretation": "Lowest max-prob in the dataset; closest thing to a true 'I do not know'."}
+    ],
+    "does_low_confidence_signal_unreliability": {
+      "flag_precision": "11/11 flagged cases are genuinely unreliable outputs (all OOD, all arbitrary labels)",
+      "flag_recall": "poor: 20/31 OOD images escape the flag (10 with conf >= 0.80), and 2/2 in-dist false-Healthy errors escape at conf 0.62-0.69",
+      "verdict": "low confidence reliably indicates unreliability when present, but its absence guarantees nothing; confidence alone is not a safe triage gate"
+    }
+  },
+  "failures": [],
+  "evidence": [
+    "predictions.jsonl (canonical baseline, 33 records; read-only)",
+    "agent_results/agent-063.json (this report)"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "n=33 total, in-dist arm n=2; counts (5/9/8 flagged) are exact for this dataset but proportions cannot support statistical inference about the broader input distribution.",
+    "Analysis is descriptive thresholding of softmax probabilities from one deterministic baseline; no calibration metric (ECE/Brier) computed here.",
+    "Softmax confidence from a closed-set 6-class classifier is structurally unable to represent 'none of the above'; near-uniform outputs are a proxy for OOD uncertainty, not a calibrated OOD score.",
+    "OOD images have no skin-class ground truth, so 'unreliable' for OOD cases is judged by label arbitrariness given the out-of-label-space condition, not by a scored correctness label."
+  ]
+}

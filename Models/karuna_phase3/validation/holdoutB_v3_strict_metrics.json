@@ -1,0 +1,150 @@
+{
+ "artifact": "karuna_phase3/validation/holdoutB_v3_strict_metrics.json",
+ "generated_by": "agent-054 (Wave 6a sealed validation)",
+ "generated_utc": "2026-08-28T14:51:05Z",
+ "seed": 42,
+ "device": "cpu",
+ "dataset": {
+  "role": "FINAL_HOLDOUT_B",
+  "n": 433,
+  "source_manifest": "karuna_phase2/datasets/manifest_seed.json"
+ },
+ "model": "skin_classifier_v3 EXP-E (deployed tiny_karuna/backend/models/skin_classifier.pt)",
+ "model_sha256": "ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd",
+ "stack": "quality gate -> R2 Unsupported-class -> R3 MSP-OOD 0.54959 -> R4 Mahalanobis 81.732 -> T=1.1 -> UNCERTAIN band t_high=0.69",
+ "metric_convention": "phase-2 agent-095 benchmark C parity: top1/macroF1/per-class on predicted subset (VALID+UNCERTAIN); rejections counted only in system_accuracy_all433",
+ "metrics": {
+  "n_total": 433,
+  "n_predicted_valid_plus_uncertain": 331,
+  "n_valid_skin_case": 312,
+  "n_uncertain": 19,
+  "n_rejected": 102,
+  "verdict_distribution": {
+   "VALID_SKIN_CASE": 312,
+   "UNCERTAIN": 19,
+   "rejected": 102,
+   "http_errors": 0
+  },
+  "coverage_valid_skin_case": 0.720554,
+  "uncertain_escalation_rate": 0.04388,
+  "rejection_rate": 0.235566,
+  "top1_accuracy_on_predicted": 0.939577,
+  "macro_f1_on_predicted": 0.918886,
+  "weighted_f1_on_predicted": 0.939294,
+  "accuracy_on_valid_skin_case": 0.961538,
+  "accuracy_on_all_predicted_valid_plus_uncertain": 0.939577,
+  "system_accuracy_all433_rejected_counted_wrong": 0.718245,
+  "uncertain_band_best_guess_accuracy": 0.578947,
+  "rejection_breakdown": {
+   "UNSUPPORTED_INPUT": 65,
+   "LOW_IMAGE_QUALITY": 37,
+   "http_errors": 0
+  },
+  "per_class_coverage_valid": {
+   "Dermatitis": 0.863636,
+   "Fungal_infections": 0.62963,
+   "Healthy": 0.072464,
+   "Hypersensitivity": 0.655172,
+   "demodicosis": 0.98,
+   "ringworm": 0.86087
+  },
+  "per_class_on_predicted": {
+   "Dermatitis": {
+    "precision": 0.963636,
+    "recall": 0.854839,
+    "f1": 0.905983,
+    "support": 62
+   },
+   "Fungal_infections": {
+    "precision": 0.972973,
+    "recall": 0.9,
+    "f1": 0.935065,
+    "support": 40
+   },
+   "Healthy": {
+    "precision": 0.714286,
+    "recall": 1.0,
+    "f1": 0.833333,
+    "support": 5
+   },
+   "Hypersensitivity": {
+    "precision": 0.869565,
+    "recall": 1.0,
+    "f1": 0.930233,
+    "support": 20
+   },
+   "demodicosis": {
+    "precision": 0.951923,
+    "recall": 1.0,
+    "f1": 0.975369,
+    "support": 99
+   },
+   "ringworm": {
+    "precision": 0.933333,
+    "recall": 0.933333,
+    "f1": 0.933333,
+    "support": 105
+   }
+  },
+  "confusion_matrix_on_predicted": {
+   "labels": [
+    "Dermatitis",
+    "Fungal_infections",
+    "Healthy",
+    "Hypersensitivity",
+    "demodicosis",
+    "ringworm"
+   ],
+   "matrix": [
+    [
+     53,
+     1,
+     0,
+     0,
+     1,
+     7
+    ],
+    [
+     0,
+     36,
+     2,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     5,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     20,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     99,
+     0
+    ],
+    [
+     2,
+     0,
+     0,
+     2,
+     3,
+     98
+    ]
+   ]
+  }
+ }
+}

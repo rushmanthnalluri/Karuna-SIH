@@ -1,0 +1,392 @@
+{
+ "KARUNA-DS-003890": {
+  "layer": "msp",
+  "unsupported_prob": null,
+  "ood_score": 0.360444,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-003898": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.93501,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-003942": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.456712,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-003949": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.948311,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-003950": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.997847,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-003952": {
+  "layer": "msp",
+  "unsupported_prob": null,
+  "ood_score": 0.539828,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-003954": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.519224,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-003956": {
+  "layer": "msp",
+  "unsupported_prob": null,
+  "ood_score": 0.481133,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-003957": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.99879,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004010": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.999936,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004018": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.999774,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004022": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.991548,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004023": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.999998,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004024": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.999936,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004025": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.999985,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004026": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.999152,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004027": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 1.0,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004028": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.999856,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004029": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.999889,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004030": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 1.0,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004031": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.999998,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004032": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.999851,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004033": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.999999,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004034": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.999974,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004035": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.9999,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004036": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.983097,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004037": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.981309,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004038": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.765211,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004039": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.999933,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004040": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.993025,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004041": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.999983,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004043": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.945838,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004044": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.999997,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004045": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.999959,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004046": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.999995,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004047": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.999864,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004048": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.979864,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004049": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.996918,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004050": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.999143,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004051": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.998285,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004052": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.737224,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004054": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 1.0,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004055": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.986071,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004056": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.987469,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004057": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.999999,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004058": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.95769,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004059": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.769839,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004060": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 1.0,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004061": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.999935,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004070": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.99999,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004071": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.999993,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004072": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.999899,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004081": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.671324,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004086": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.88048,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004090": {
+  "layer": "msp",
+  "unsupported_prob": null,
+  "ood_score": 0.361896,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004096": {
+  "layer": "msp",
+  "unsupported_prob": null,
+  "ood_score": 0.501548,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004205": {
+  "layer": "msp",
+  "unsupported_prob": null,
+  "ood_score": 0.416991,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004226": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.959208,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004227": {
+  "layer": "msp",
+  "unsupported_prob": null,
+  "ood_score": 0.494792,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004228": {
+  "layer": "msp",
+  "unsupported_prob": null,
+  "ood_score": 0.476319,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004249": {
+  "layer": "msp",
+  "unsupported_prob": null,
+  "ood_score": 0.495279,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004258": {
+  "layer": "msp",
+  "unsupported_prob": null,
+  "ood_score": 0.510088,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004300": {
+  "layer": "msp",
+  "unsupported_prob": null,
+  "ood_score": 0.516529,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004308": {
+  "layer": "msp",
+  "unsupported_prob": null,
+  "ood_score": 0.526834,
+  "mahalanobis_distance": null
+ },
+ "KARUNA-DS-004315": {
+  "layer": "unsupported_class",
+  "unsupported_prob": 0.99013,
+  "ood_score": null,
+  "mahalanobis_distance": null
+ }
+}

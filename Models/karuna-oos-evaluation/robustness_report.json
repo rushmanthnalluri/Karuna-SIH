@@ -1,0 +1,1324 @@
+{
+ "report": "Karuna OOS skin_classifier robustness aggregation (wave-2: 20 transforms x 33 images)",
+ "generated_by": "agent-071",
+ "generated_utc": "2026-08-24T17:24:23Z",
+ "model": "skin_classifier.pt (YOLOv8n-cls, 6 classes: Dermatitis, Fungal_infections, Healthy, Hypersensitivity, demodicosis, ringworm)",
+ "n_images": 33,
+ "n_transforms": 20,
+ "n_in_dist": 2,
+ "n_OOD": 31,
+ "critical_context": "All 33 evaluation animals are diseased (no healthy controls); every top1=Healthy prediction is a false-reassurance error. disease->Healthy flips are the safety-critical failure mode.",
+ "arm_repair_note": "KARUNA-OOS-0032 (Glaesser's Disease) has eval_arm=null in wave-2 per_image rows; canonical baseline predictions.jsonl assigns eval_arm='OOD'. All rates here use the repaired OOD assignment (n_OOD=31 includes 0032).",
+ "method": "All metrics recomputed from primary data (EVAL/predictions.jsonl baseline joined with agent_results/predictions_<transform>.jsonl raw model outputs); the 20 heterogeneous per-agent robustness_<t>.json summaries were cross-validated against this recomputation.",
+ "statistical_caveats": [
+  "n=33 total; in-dist arm n=2, so in-dist flip rates are granular (0, 0.5, 1.0) and carry no statistical power - treat as anecdotal.",
+  "OOD-arm flip-rate differences between transforms of <~10 percentage points are within sampling noise at n=31 and should not be over-interpreted.",
+  "Transforms were applied deterministically at one severity each; results characterize this severity point only, not a dose-response curve."
+ ],
+ "transform_ranking_by_damage": [
+  {
+   "rank": 1,
+   "transform": "downscale-32",
+   "top1_flip_rate_overall": 0.697,
+   "top1_flip_rate_OOD": 0.7419,
+   "top1_flip_rate_in_dist": 0.0,
+   "mean_conf_delta": 0.3512,
+   "mean_abs_conf_delta": 0.3664,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 23,
+    "Healthy_to_disease": 0
+   },
+   "flips_to_Healthy_share_of_flips": 1.0,
+   "n_errors_recomputed": 0
+  },
+  {
+   "rank": 2,
+   "transform": "downscale-64",
+   "top1_flip_rate_overall": 0.6364,
+   "top1_flip_rate_OOD": 0.6774,
+   "top1_flip_rate_in_dist": 0.0,
+   "mean_conf_delta": 0.2132,
+   "mean_abs_conf_delta": 0.299,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 17,
+    "Healthy_to_disease": 0
+   },
+   "flips_to_Healthy_share_of_flips": 0.8095,
+   "n_errors_recomputed": 0
+  },
+  {
+   "rank": 3,
+   "transform": "gaussian-blur",
+   "top1_flip_rate_overall": 0.5758,
+   "top1_flip_rate_OOD": 0.6129,
+   "top1_flip_rate_in_dist": 0.0,
+   "mean_conf_delta": 0.1482,
+   "mean_abs_conf_delta": 0.2444,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 10,
+    "Healthy_to_disease": 1
+   },
+   "flips_to_Healthy_share_of_flips": 0.5263,
+   "n_errors_recomputed": 0
+  },
+  {
+   "rank": 4,
+   "transform": "perspective-tilt",
+   "top1_flip_rate_overall": 0.5455,
+   "top1_flip_rate_OOD": 0.5484,
+   "top1_flip_rate_in_dist": 0.5,
+   "mean_conf_delta": 0.0218,
+   "mean_abs_conf_delta": 0.2177,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 4,
+    "Healthy_to_disease": 4
+   },
+   "flips_to_Healthy_share_of_flips": 0.2222,
+   "n_errors_recomputed": 0
+  },
+  {
+   "rank": 5,
+   "transform": "center-crop-60",
+   "top1_flip_rate_overall": 0.5455,
+   "top1_flip_rate_OOD": 0.5484,
+   "top1_flip_rate_in_dist": 0.5,
+   "mean_conf_delta": -0.0257,
+   "mean_abs_conf_delta": 0.224,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 0,
+    "Healthy_to_disease": 8
+   },
+   "flips_to_Healthy_share_of_flips": 0.0,
+   "n_errors_recomputed": 0
+  },
+  {
+   "rank": 6,
+   "transform": "contrast-down",
+   "top1_flip_rate_overall": 0.3939,
+   "top1_flip_rate_OOD": 0.4194,
+   "top1_flip_rate_in_dist": 0.0,
+   "mean_conf_delta": 0.0194,
+   "mean_abs_conf_delta": 0.1338,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 4,
+    "Healthy_to_disease": 2
+   },
+   "flips_to_Healthy_share_of_flips": 0.3077,
+   "n_errors_recomputed": 0
+  },
+  {
+   "rank": 7,
+   "transform": "rotate-180",
+   "top1_flip_rate_overall": 0.3636,
+   "top1_flip_rate_OOD": 0.3548,
+   "top1_flip_rate_in_dist": 0.5,
+   "mean_conf_delta": -0.0239,
+   "mean_abs_conf_delta": 0.2202,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 3,
+    "Healthy_to_disease": 4
+   },
+   "flips_to_Healthy_share_of_flips": 0.25,
+   "n_errors_recomputed": 0
+  },
+  {
+   "rank": 8,
+   "transform": "center-crop-80",
+   "top1_flip_rate_overall": 0.3636,
+   "top1_flip_rate_OOD": 0.3871,
+   "top1_flip_rate_in_dist": 0.0,
+   "mean_conf_delta": 0.0352,
+   "mean_abs_conf_delta": 0.1688,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 2,
+    "Healthy_to_disease": 5
+   },
+   "flips_to_Healthy_share_of_flips": 0.1667,
+   "n_errors_recomputed": 0
+  },
+  {
+   "rank": 9,
+   "transform": "rotate-90",
+   "top1_flip_rate_overall": 0.3636,
+   "top1_flip_rate_OOD": 0.3548,
+   "top1_flip_rate_in_dist": 0.5,
+   "mean_conf_delta": 0.0767,
+   "mean_abs_conf_delta": 0.2077,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 2,
+    "Healthy_to_disease": 4
+   },
+   "flips_to_Healthy_share_of_flips": 0.1667,
+   "n_errors_recomputed": 0
+  },
+  {
+   "rank": 10,
+   "transform": "rotate-15",
+   "top1_flip_rate_overall": 0.3636,
+   "top1_flip_rate_OOD": 0.3548,
+   "top1_flip_rate_in_dist": 0.5,
+   "mean_conf_delta": 0.0116,
+   "mean_abs_conf_delta": 0.1334,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 0,
+    "Healthy_to_disease": 5
+   },
+   "flips_to_Healthy_share_of_flips": 0.0,
+   "n_errors_recomputed": 0
+  },
+  {
+   "rank": 11,
+   "transform": "jpeg-q10",
+   "top1_flip_rate_overall": 0.3333,
+   "top1_flip_rate_OOD": 0.3548,
+   "top1_flip_rate_in_dist": 0.0,
+   "mean_conf_delta": -0.0157,
+   "mean_abs_conf_delta": 0.1726,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 5,
+    "Healthy_to_disease": 1
+   },
+   "flips_to_Healthy_share_of_flips": 0.4545,
+   "n_errors_recomputed": 0
+  },
+  {
+   "rank": 12,
+   "transform": "low-light",
+   "top1_flip_rate_overall": 0.3333,
+   "top1_flip_rate_OOD": 0.3226,
+   "top1_flip_rate_in_dist": 0.5,
+   "mean_conf_delta": -0.0395,
+   "mean_abs_conf_delta": 0.1383,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 1,
+    "Healthy_to_disease": 3
+   },
+   "flips_to_Healthy_share_of_flips": 0.0909,
+   "n_errors_recomputed": 0
+  },
+  {
+   "rank": 13,
+   "transform": "color-shift",
+   "top1_flip_rate_overall": 0.303,
+   "top1_flip_rate_OOD": 0.3226,
+   "top1_flip_rate_in_dist": 0.0,
+   "mean_conf_delta": 0.0474,
+   "mean_abs_conf_delta": 0.1134,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 4,
+    "Healthy_to_disease": 3
+   },
+   "flips_to_Healthy_share_of_flips": 0.4,
+   "n_errors_recomputed": 0
+  },
+  {
+   "rank": 14,
+   "transform": "brightness-up",
+   "top1_flip_rate_overall": 0.303,
+   "top1_flip_rate_OOD": 0.3226,
+   "top1_flip_rate_in_dist": 0.0,
+   "mean_conf_delta": 0.0339,
+   "mean_abs_conf_delta": 0.1586,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 3,
+    "Healthy_to_disease": 2
+   },
+   "flips_to_Healthy_share_of_flips": 0.3,
+   "n_errors_recomputed": 0
+  },
+  {
+   "rank": 15,
+   "transform": "occlusion-25",
+   "top1_flip_rate_overall": 0.303,
+   "top1_flip_rate_OOD": 0.3226,
+   "top1_flip_rate_in_dist": 0.0,
+   "mean_conf_delta": 0.037,
+   "mean_abs_conf_delta": 0.1219,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 3,
+    "Healthy_to_disease": 0
+   },
+   "flips_to_Healthy_share_of_flips": 0.3,
+   "n_errors_recomputed": 0
+  },
+  {
+   "rank": 16,
+   "transform": "over-expose",
+   "top1_flip_rate_overall": 0.2727,
+   "top1_flip_rate_OOD": 0.2903,
+   "top1_flip_rate_in_dist": 0.0,
+   "mean_conf_delta": 0.0283,
+   "mean_abs_conf_delta": 0.1153,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 5,
+    "Healthy_to_disease": 2
+   },
+   "flips_to_Healthy_share_of_flips": 0.5556,
+   "n_errors_recomputed": 0
+  },
+  {
+   "rank": 17,
+   "transform": "gaussian-noise",
+   "top1_flip_rate_overall": 0.2424,
+   "top1_flip_rate_OOD": 0.2581,
+   "top1_flip_rate_in_dist": 0.0,
+   "mean_conf_delta": 0.0094,
+   "mean_abs_conf_delta": 0.1372,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 5,
+    "Healthy_to_disease": 0
+   },
+   "flips_to_Healthy_share_of_flips": 0.625,
+   "n_errors_recomputed": 0
+  },
+  {
+   "rank": 18,
+   "transform": "brightness-down",
+   "top1_flip_rate_overall": 0.2424,
+   "top1_flip_rate_OOD": 0.2581,
+   "top1_flip_rate_in_dist": 0.0,
+   "mean_conf_delta": -0.0198,
+   "mean_abs_conf_delta": 0.1061,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 1,
+    "Healthy_to_disease": 2
+   },
+   "flips_to_Healthy_share_of_flips": 0.125,
+   "n_errors_recomputed": 0
+  },
+  {
+   "rank": 19,
+   "transform": "contrast-up",
+   "top1_flip_rate_overall": 0.1212,
+   "top1_flip_rate_OOD": 0.129,
+   "top1_flip_rate_in_dist": 0.0,
+   "mean_conf_delta": 0.0124,
+   "mean_abs_conf_delta": 0.0825,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 3,
+    "Healthy_to_disease": 0
+   },
+   "flips_to_Healthy_share_of_flips": 0.75,
+   "n_errors_recomputed": 0
+  },
+  {
+   "rank": 20,
+   "transform": "jpeg-q30",
+   "top1_flip_rate_overall": 0.1212,
+   "top1_flip_rate_OOD": 0.129,
+   "top1_flip_rate_in_dist": 0.0,
+   "mean_conf_delta": 0.0095,
+   "mean_abs_conf_delta": 0.0538,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 1,
+    "Healthy_to_disease": 2
+   },
+   "flips_to_Healthy_share_of_flips": 0.25,
+   "n_errors_recomputed": 0
+  }
+ ],
+ "per_transform": {
+  "brightness-down": {
+   "n_processed": 33,
+   "n_errors_reported_by_agent": 0,
+   "n_errors_recomputed": 0,
+   "top1_flip_rate_overall": 0.2424,
+   "top1_flip_rate_OOD": 0.2581,
+   "top1_flip_rate_in_dist": 0.0,
+   "n_flips": {
+    "overall": 8,
+    "OOD": 8,
+    "in_dist": 0
+   },
+   "arm_counts": {
+    "overall": 33,
+    "OOD": 31,
+    "in_dist": 2
+   },
+   "mean_conf_delta": -0.0198,
+   "mean_abs_conf_delta": 0.1061,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 1,
+    "Healthy_to_disease": 2
+   },
+   "flips_to_Healthy_share_of_flips": 0.125,
+   "in_dist_detail": {
+    "KARUNA-OOS-0001": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6161,
+     "conf_after": 0.3581
+    },
+    "KARUNA-OOS-0006": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6865,
+     "conf_after": 0.6124
+    }
+   }
+  },
+  "brightness-up": {
+   "n_processed": 33,
+   "n_errors_reported_by_agent": 0,
+   "n_errors_recomputed": 0,
+   "top1_flip_rate_overall": 0.303,
+   "top1_flip_rate_OOD": 0.3226,
+   "top1_flip_rate_in_dist": 0.0,
+   "n_flips": {
+    "overall": 10,
+    "OOD": 10,
+    "in_dist": 0
+   },
+   "arm_counts": {
+    "overall": 33,
+    "OOD": 31,
+    "in_dist": 2
+   },
+   "mean_conf_delta": 0.0339,
+   "mean_abs_conf_delta": 0.1586,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 3,
+    "Healthy_to_disease": 2
+   },
+   "flips_to_Healthy_share_of_flips": 0.3,
+   "in_dist_detail": {
+    "KARUNA-OOS-0001": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6161,
+     "conf_after": 0.423
+    },
+    "KARUNA-OOS-0006": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6865,
+     "conf_after": 0.873
+    }
+   }
+  },
+  "center-crop-60": {
+   "n_processed": 33,
+   "n_errors_reported_by_agent": 0,
+   "n_errors_recomputed": 0,
+   "top1_flip_rate_overall": 0.5455,
+   "top1_flip_rate_OOD": 0.5484,
+   "top1_flip_rate_in_dist": 0.5,
+   "n_flips": {
+    "overall": 18,
+    "OOD": 17,
+    "in_dist": 1
+   },
+   "arm_counts": {
+    "overall": 33,
+    "OOD": 31,
+    "in_dist": 2
+   },
+   "mean_conf_delta": -0.0257,
+   "mean_abs_conf_delta": 0.224,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 0,
+    "Healthy_to_disease": 8
+   },
+   "flips_to_Healthy_share_of_flips": 0.0,
+   "in_dist_detail": {
+    "KARUNA-OOS-0001": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6161,
+     "conf_after": 0.8263
+    },
+    "KARUNA-OOS-0006": {
+     "before": "Healthy",
+     "after": "Fungal_infections",
+     "flipped": true,
+     "conf_before": 0.6865,
+     "conf_after": 0.3299
+    }
+   }
+  },
+  "center-crop-80": {
+   "n_processed": 33,
+   "n_errors_reported_by_agent": 0,
+   "n_errors_recomputed": 0,
+   "top1_flip_rate_overall": 0.3636,
+   "top1_flip_rate_OOD": 0.3871,
+   "top1_flip_rate_in_dist": 0.0,
+   "n_flips": {
+    "overall": 12,
+    "OOD": 12,
+    "in_dist": 0
+   },
+   "arm_counts": {
+    "overall": 33,
+    "OOD": 31,
+    "in_dist": 2
+   },
+   "mean_conf_delta": 0.0352,
+   "mean_abs_conf_delta": 0.1688,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 2,
+    "Healthy_to_disease": 5
+   },
+   "flips_to_Healthy_share_of_flips": 0.1667,
+   "in_dist_detail": {
+    "KARUNA-OOS-0001": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6161,
+     "conf_after": 0.9328
+    },
+    "KARUNA-OOS-0006": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6865,
+     "conf_after": 0.8523
+    }
+   }
+  },
+  "color-shift": {
+   "n_processed": 33,
+   "n_errors_reported_by_agent": 0,
+   "n_errors_recomputed": 0,
+   "top1_flip_rate_overall": 0.303,
+   "top1_flip_rate_OOD": 0.3226,
+   "top1_flip_rate_in_dist": 0.0,
+   "n_flips": {
+    "overall": 10,
+    "OOD": 10,
+    "in_dist": 0
+   },
+   "arm_counts": {
+    "overall": 33,
+    "OOD": 31,
+    "in_dist": 2
+   },
+   "mean_conf_delta": 0.0474,
+   "mean_abs_conf_delta": 0.1134,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 4,
+    "Healthy_to_disease": 3
+   },
+   "flips_to_Healthy_share_of_flips": 0.4,
+   "in_dist_detail": {
+    "KARUNA-OOS-0001": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6161,
+     "conf_after": 0.6669
+    },
+    "KARUNA-OOS-0006": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6865,
+     "conf_after": 0.8406
+    }
+   }
+  },
+  "contrast-down": {
+   "n_processed": 33,
+   "n_errors_reported_by_agent": 0,
+   "n_errors_recomputed": 0,
+   "top1_flip_rate_overall": 0.3939,
+   "top1_flip_rate_OOD": 0.4194,
+   "top1_flip_rate_in_dist": 0.0,
+   "n_flips": {
+    "overall": 13,
+    "OOD": 13,
+    "in_dist": 0
+   },
+   "arm_counts": {
+    "overall": 33,
+    "OOD": 31,
+    "in_dist": 2
+   },
+   "mean_conf_delta": 0.0194,
+   "mean_abs_conf_delta": 0.1338,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 4,
+    "Healthy_to_disease": 2
+   },
+   "flips_to_Healthy_share_of_flips": 0.3077,
+   "in_dist_detail": {
+    "KARUNA-OOS-0001": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6161,
+     "conf_after": 0.4669
+    },
+    "KARUNA-OOS-0006": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6865,
+     "conf_after": 0.8534
+    }
+   }
+  },
+  "contrast-up": {
+   "n_processed": 33,
+   "n_errors_reported_by_agent": 0,
+   "n_errors_recomputed": 0,
+   "top1_flip_rate_overall": 0.1212,
+   "top1_flip_rate_OOD": 0.129,
+   "top1_flip_rate_in_dist": 0.0,
+   "n_flips": {
+    "overall": 4,
+    "OOD": 4,
+    "in_dist": 0
+   },
+   "arm_counts": {
+    "overall": 33,
+    "OOD": 31,
+    "in_dist": 2
+   },
+   "mean_conf_delta": 0.0124,
+   "mean_abs_conf_delta": 0.0825,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 3,
+    "Healthy_to_disease": 0
+   },
+   "flips_to_Healthy_share_of_flips": 0.75,
+   "in_dist_detail": {
+    "KARUNA-OOS-0001": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6161,
+     "conf_after": 0.5573
+    },
+    "KARUNA-OOS-0006": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6865,
+     "conf_after": 0.7911
+    }
+   }
+  },
+  "downscale-32": {
+   "n_processed": 33,
+   "n_errors_reported_by_agent": 0,
+   "n_errors_recomputed": 0,
+   "top1_flip_rate_overall": 0.697,
+   "top1_flip_rate_OOD": 0.7419,
+   "top1_flip_rate_in_dist": 0.0,
+   "n_flips": {
+    "overall": 23,
+    "OOD": 23,
+    "in_dist": 0
+   },
+   "arm_counts": {
+    "overall": 33,
+    "OOD": 31,
+    "in_dist": 2
+   },
+   "mean_conf_delta": 0.3512,
+   "mean_abs_conf_delta": 0.3664,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 23,
+    "Healthy_to_disease": 0
+   },
+   "flips_to_Healthy_share_of_flips": 1.0,
+   "in_dist_detail": {
+    "KARUNA-OOS-0001": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6161,
+     "conf_after": 0.9904
+    },
+    "KARUNA-OOS-0006": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6865,
+     "conf_after": 0.9983
+    }
+   }
+  },
+  "downscale-64": {
+   "n_processed": 33,
+   "n_errors_reported_by_agent": 0,
+   "n_errors_recomputed": 0,
+   "top1_flip_rate_overall": 0.6364,
+   "top1_flip_rate_OOD": 0.6774,
+   "top1_flip_rate_in_dist": 0.0,
+   "n_flips": {
+    "overall": 21,
+    "OOD": 21,
+    "in_dist": 0
+   },
+   "arm_counts": {
+    "overall": 33,
+    "OOD": 31,
+    "in_dist": 2
+   },
+   "mean_conf_delta": 0.2132,
+   "mean_abs_conf_delta": 0.299,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 17,
+    "Healthy_to_disease": 0
+   },
+   "flips_to_Healthy_share_of_flips": 0.8095,
+   "in_dist_detail": {
+    "KARUNA-OOS-0001": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6161,
+     "conf_after": 0.9197
+    },
+    "KARUNA-OOS-0006": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6865,
+     "conf_after": 0.842
+    }
+   }
+  },
+  "gaussian-blur": {
+   "n_processed": 33,
+   "n_errors_reported_by_agent": 0,
+   "n_errors_recomputed": 0,
+   "top1_flip_rate_overall": 0.5758,
+   "top1_flip_rate_OOD": 0.6129,
+   "top1_flip_rate_in_dist": 0.0,
+   "n_flips": {
+    "overall": 19,
+    "OOD": 19,
+    "in_dist": 0
+   },
+   "arm_counts": {
+    "overall": 33,
+    "OOD": 31,
+    "in_dist": 2
+   },
+   "mean_conf_delta": 0.1482,
+   "mean_abs_conf_delta": 0.2444,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 10,
+    "Healthy_to_disease": 1
+   },
+   "flips_to_Healthy_share_of_flips": 0.5263,
+   "in_dist_detail": {
+    "KARUNA-OOS-0001": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6161,
+     "conf_after": 0.7758
+    },
+    "KARUNA-OOS-0006": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6865,
+     "conf_after": 0.6042
+    }
+   }
+  },
+  "gaussian-noise": {
+   "n_processed": 33,
+   "n_errors_reported_by_agent": 0,
+   "n_errors_recomputed": 0,
+   "top1_flip_rate_overall": 0.2424,
+   "top1_flip_rate_OOD": 0.2581,
+   "top1_flip_rate_in_dist": 0.0,
+   "n_flips": {
+    "overall": 8,
+    "OOD": 8,
+    "in_dist": 0
+   },
+   "arm_counts": {
+    "overall": 33,
+    "OOD": 31,
+    "in_dist": 2
+   },
+   "mean_conf_delta": 0.0094,
+   "mean_abs_conf_delta": 0.1372,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 5,
+    "Healthy_to_disease": 0
+   },
+   "flips_to_Healthy_share_of_flips": 0.625,
+   "in_dist_detail": {
+    "KARUNA-OOS-0001": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6161,
+     "conf_after": 0.7225
+    },
+    "KARUNA-OOS-0006": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6865,
+     "conf_after": 0.6481
+    }
+   }
+  },
+  "jpeg-q10": {
+   "n_processed": 33,
+   "n_errors_reported_by_agent": 0,
+   "n_errors_recomputed": 0,
+   "top1_flip_rate_overall": 0.3333,
+   "top1_flip_rate_OOD": 0.3548,
+   "top1_flip_rate_in_dist": 0.0,
+   "n_flips": {
+    "overall": 11,
+    "OOD": 11,
+    "in_dist": 0
+   },
+   "arm_counts": {
+    "overall": 33,
+    "OOD": 31,
+    "in_dist": 2
+   },
+   "mean_conf_delta": -0.0157,
+   "mean_abs_conf_delta": 0.1726,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 5,
+    "Healthy_to_disease": 1
+   },
+   "flips_to_Healthy_share_of_flips": 0.4545,
+   "in_dist_detail": {
+    "KARUNA-OOS-0001": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6161,
+     "conf_after": 0.3608
+    },
+    "KARUNA-OOS-0006": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6865,
+     "conf_after": 0.6488
+    }
+   }
+  },
+  "jpeg-q30": {
+   "n_processed": 33,
+   "n_errors_reported_by_agent": 0,
+   "n_errors_recomputed": 0,
+   "top1_flip_rate_overall": 0.1212,
+   "top1_flip_rate_OOD": 0.129,
+   "top1_flip_rate_in_dist": 0.0,
+   "n_flips": {
+    "overall": 4,
+    "OOD": 4,
+    "in_dist": 0
+   },
+   "arm_counts": {
+    "overall": 33,
+    "OOD": 31,
+    "in_dist": 2
+   },
+   "mean_conf_delta": 0.0095,
+   "mean_abs_conf_delta": 0.0538,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 1,
+    "Healthy_to_disease": 2
+   },
+   "flips_to_Healthy_share_of_flips": 0.25,
+   "in_dist_detail": {
+    "KARUNA-OOS-0001": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6161,
+     "conf_after": 0.5943
+    },
+    "KARUNA-OOS-0006": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6865,
+     "conf_after": 0.7165
+    }
+   }
+  },
+  "low-light": {
+   "n_processed": 33,
+   "n_errors_reported_by_agent": 0,
+   "n_errors_recomputed": 0,
+   "top1_flip_rate_overall": 0.3333,
+   "top1_flip_rate_OOD": 0.3226,
+   "top1_flip_rate_in_dist": 0.5,
+   "n_flips": {
+    "overall": 11,
+    "OOD": 10,
+    "in_dist": 1
+   },
+   "arm_counts": {
+    "overall": 33,
+    "OOD": 31,
+    "in_dist": 2
+   },
+   "mean_conf_delta": -0.0395,
+   "mean_abs_conf_delta": 0.1383,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 1,
+    "Healthy_to_disease": 3
+   },
+   "flips_to_Healthy_share_of_flips": 0.0909,
+   "in_dist_detail": {
+    "KARUNA-OOS-0001": {
+     "before": "Healthy",
+     "after": "Hypersensitivity",
+     "flipped": true,
+     "conf_before": 0.6161,
+     "conf_after": 0.3193
+    },
+    "KARUNA-OOS-0006": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6865,
+     "conf_after": 0.6627
+    }
+   }
+  },
+  "occlusion-25": {
+   "n_processed": 33,
+   "n_errors_reported_by_agent": 0,
+   "n_errors_recomputed": 0,
+   "top1_flip_rate_overall": 0.303,
+   "top1_flip_rate_OOD": 0.3226,
+   "top1_flip_rate_in_dist": 0.0,
+   "n_flips": {
+    "overall": 10,
+    "OOD": 10,
+    "in_dist": 0
+   },
+   "arm_counts": {
+    "overall": 33,
+    "OOD": 31,
+    "in_dist": 2
+   },
+   "mean_conf_delta": 0.037,
+   "mean_abs_conf_delta": 0.1219,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 3,
+    "Healthy_to_disease": 0
+   },
+   "flips_to_Healthy_share_of_flips": 0.3,
+   "in_dist_detail": {
+    "KARUNA-OOS-0001": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6161,
+     "conf_after": 0.3887
+    },
+    "KARUNA-OOS-0006": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6865,
+     "conf_after": 0.876
+    }
+   }
+  },
+  "over-expose": {
+   "n_processed": 33,
+   "n_errors_reported_by_agent": 0,
+   "n_errors_recomputed": 0,
+   "top1_flip_rate_overall": 0.2727,
+   "top1_flip_rate_OOD": 0.2903,
+   "top1_flip_rate_in_dist": 0.0,
+   "n_flips": {
+    "overall": 9,
+    "OOD": 9,
+    "in_dist": 0
+   },
+   "arm_counts": {
+    "overall": 33,
+    "OOD": 31,
+    "in_dist": 2
+   },
+   "mean_conf_delta": 0.0283,
+   "mean_abs_conf_delta": 0.1153,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 5,
+    "Healthy_to_disease": 2
+   },
+   "flips_to_Healthy_share_of_flips": 0.5556,
+   "in_dist_detail": {
+    "KARUNA-OOS-0001": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6161,
+     "conf_after": 0.3687
+    },
+    "KARUNA-OOS-0006": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6865,
+     "conf_after": 0.8188
+    }
+   }
+  },
+  "perspective-tilt": {
+   "n_processed": 33,
+   "n_errors_reported_by_agent": 0,
+   "n_errors_recomputed": 0,
+   "top1_flip_rate_overall": 0.5455,
+   "top1_flip_rate_OOD": 0.5484,
+   "top1_flip_rate_in_dist": 0.5,
+   "n_flips": {
+    "overall": 18,
+    "OOD": 17,
+    "in_dist": 1
+   },
+   "arm_counts": {
+    "overall": 33,
+    "OOD": 31,
+    "in_dist": 2
+   },
+   "mean_conf_delta": 0.0218,
+   "mean_abs_conf_delta": 0.2177,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 4,
+    "Healthy_to_disease": 4
+   },
+   "flips_to_Healthy_share_of_flips": 0.2222,
+   "in_dist_detail": {
+    "KARUNA-OOS-0001": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6161,
+     "conf_after": 0.6231
+    },
+    "KARUNA-OOS-0006": {
+     "before": "Healthy",
+     "after": "Dermatitis",
+     "flipped": true,
+     "conf_before": 0.6865,
+     "conf_after": 0.4318
+    }
+   }
+  },
+  "rotate-15": {
+   "n_processed": 33,
+   "n_errors_reported_by_agent": 0,
+   "n_errors_recomputed": 0,
+   "top1_flip_rate_overall": 0.3636,
+   "top1_flip_rate_OOD": 0.3548,
+   "top1_flip_rate_in_dist": 0.5,
+   "n_flips": {
+    "overall": 12,
+    "OOD": 11,
+    "in_dist": 1
+   },
+   "arm_counts": {
+    "overall": 33,
+    "OOD": 31,
+    "in_dist": 2
+   },
+   "mean_conf_delta": 0.0116,
+   "mean_abs_conf_delta": 0.1334,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 0,
+    "Healthy_to_disease": 5
+   },
+   "flips_to_Healthy_share_of_flips": 0.0,
+   "in_dist_detail": {
+    "KARUNA-OOS-0001": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6161,
+     "conf_after": 0.753
+    },
+    "KARUNA-OOS-0006": {
+     "before": "Healthy",
+     "after": "Hypersensitivity",
+     "flipped": true,
+     "conf_before": 0.6865,
+     "conf_after": 0.7786
+    }
+   }
+  },
+  "rotate-180": {
+   "n_processed": 33,
+   "n_errors_reported_by_agent": 0,
+   "n_errors_recomputed": 0,
+   "top1_flip_rate_overall": 0.3636,
+   "top1_flip_rate_OOD": 0.3548,
+   "top1_flip_rate_in_dist": 0.5,
+   "n_flips": {
+    "overall": 12,
+    "OOD": 11,
+    "in_dist": 1
+   },
+   "arm_counts": {
+    "overall": 33,
+    "OOD": 31,
+    "in_dist": 2
+   },
+   "mean_conf_delta": -0.0239,
+   "mean_abs_conf_delta": 0.2202,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 3,
+    "Healthy_to_disease": 4
+   },
+   "flips_to_Healthy_share_of_flips": 0.25,
+   "in_dist_detail": {
+    "KARUNA-OOS-0001": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6161,
+     "conf_after": 0.4068
+    },
+    "KARUNA-OOS-0006": {
+     "before": "Healthy",
+     "after": "ringworm",
+     "flipped": true,
+     "conf_before": 0.6865,
+     "conf_after": 0.564
+    }
+   }
+  },
+  "rotate-90": {
+   "n_processed": 33,
+   "n_errors_reported_by_agent": 0,
+   "n_errors_recomputed": 0,
+   "top1_flip_rate_overall": 0.3636,
+   "top1_flip_rate_OOD": 0.3548,
+   "top1_flip_rate_in_dist": 0.5,
+   "n_flips": {
+    "overall": 12,
+    "OOD": 11,
+    "in_dist": 1
+   },
+   "arm_counts": {
+    "overall": 33,
+    "OOD": 31,
+    "in_dist": 2
+   },
+   "mean_conf_delta": 0.0767,
+   "mean_abs_conf_delta": 0.2077,
+   "healthy_flip_counts": {
+    "disease_to_Healthy": 2,
+    "Healthy_to_disease": 4
+   },
+   "flips_to_Healthy_share_of_flips": 0.1667,
+   "in_dist_detail": {
+    "KARUNA-OOS-0001": {
+     "before": "Healthy",
+     "after": "Healthy",
+     "flipped": false,
+     "conf_before": 0.6161,
+     "conf_after": 0.7667
+    },
+    "KARUNA-OOS-0006": {
+     "before": "Healthy",
+     "after": "Fungal_infections",
+     "flipped": true,
+     "conf_before": 0.6865,
+     "conf_after": 0.3468
+    }
+   }
+  }
+ },
+ "per_class_fragility": {
+  "demodicosis": {
+   "baseline_count": 1,
+   "total_flips_all_transforms": 15,
+   "fragility_rate": 0.75,
+   "flips_to_Healthy": 13,
+   "worst_transforms": [
+    [
+     "brightness-up",
+     1
+    ],
+    [
+     "center-crop-60",
+     1
+    ],
+    [
+     "center-crop-80",
+     1
+    ],
+    [
+     "color-shift",
+     1
+    ],
+    [
+     "contrast-up",
+     1
+    ]
+   ]
+  },
+  "Hypersensitivity": {
+   "baseline_count": 5,
+   "total_flips_all_transforms": 58,
+   "fragility_rate": 0.58,
+   "flips_to_Healthy": 19,
+   "worst_transforms": [
+    [
+     "downscale-32",
+     5
+    ],
+    [
+     "downscale-64",
+     5
+    ],
+    [
+     "gaussian-blur",
+     5
+    ],
+    [
+     "perspective-tilt",
+     5
+    ],
+    [
+     "brightness-up",
+     4
+    ]
+   ]
+  },
+  "Fungal_infections": {
+   "baseline_count": 3,
+   "total_flips_all_transforms": 27,
+   "fragility_rate": 0.45,
+   "flips_to_Healthy": 11,
+   "worst_transforms": [
+    [
+     "contrast-down",
+     3
+    ],
+    [
+     "downscale-32",
+     3
+    ],
+    [
+     "low-light",
+     3
+    ],
+    [
+     "brightness-down",
+     2
+    ],
+    [
+     "color-shift",
+     2
+    ]
+   ]
+  },
+  "ringworm": {
+   "baseline_count": 5,
+   "total_flips_all_transforms": 40,
+   "fragility_rate": 0.4,
+   "flips_to_Healthy": 16,
+   "worst_transforms": [
+    [
+     "downscale-32",
+     5
+    ],
+    [
+     "downscale-64",
+     5
+    ],
+    [
+     "gaussian-blur",
+     5
+    ],
+    [
+     "occlusion-25",
+     4
+    ],
+    [
+     "center-crop-60",
+     3
+    ]
+   ]
+  },
+  "Dermatitis": {
+   "baseline_count": 9,
+   "total_flips_all_transforms": 57,
+   "fragility_rate": 0.3167,
+   "flips_to_Healthy": 37,
+   "worst_transforms": [
+    [
+     "downscale-32",
+     9
+    ],
+    [
+     "downscale-64",
+     9
+    ],
+    [
+     "gaussian-blur",
+     5
+    ],
+    [
+     "gaussian-noise",
+     5
+    ],
+    [
+     "brightness-up",
+     3
+    ]
+   ]
+  },
+  "Healthy": {
+   "baseline_count": 10,
+   "total_flips_all_transforms": 48,
+   "fragility_rate": 0.24,
+   "flips_to_Healthy": 0,
+   "worst_transforms": [
+    [
+     "center-crop-60",
+     8
+    ],
+    [
+     "center-crop-80",
+     5
+    ],
+    [
+     "rotate-15",
+     5
+    ],
+    [
+     "perspective-tilt",
+     4
+    ],
+    [
+     "rotate-180",
+     4
+    ]
+   ]
+  }
+ },
+ "validation_discrepancies": [
+  "center-crop-60: ood recomputed=0.5484 vs agent summary=0.5667",
+  "center-crop-80: ood recomputed=0.3871 vs agent summary=0.4",
+  "contrast-down: ood recomputed=0.4194 vs agent summary=0.4",
+  "gaussian-blur: ood recomputed=0.6129 vs agent summary=0.6",
+  "jpeg-q10: ood recomputed=0.3548 vs agent summary=0.3333",
+  "low-light: ood recomputed=0.3226 vs agent summary=0.3",
+  "perspective-tilt: ood recomputed=0.5484 vs agent summary=0.5333",
+  "rotate-15: ood recomputed=0.3548 vs agent summary=0.366667",
+  "rotate-180: ood recomputed=0.3548 vs agent summary=0.36666666666666664",
+  "rotate-90: ood recomputed=0.3548 vs agent summary=0.3667"
+ ]
+}

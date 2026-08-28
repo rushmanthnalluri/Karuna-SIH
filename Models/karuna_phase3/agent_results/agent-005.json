@@ -1,0 +1,35 @@
+{
+  "agent_id": "agent-005",
+  "objective": "Visually audit train_clean Healthy images 118-233 (sorted order, part 2/3) and classify framing as skin_closeup / full_body / non_skin_framing / ambiguous / mislabeled_suspect, to quantify the Healthy-class attractor hypothesis (full-body shots in Healthy training data).",
+  "inputs": [
+    "karuna_phase2/datasets/train_clean/Healthy/ (349 files, read-only)",
+    "1-based sorted positions 118-233 inclusive (116 images); part1=1-117, part2=118-233, part3=234-349"
+  ],
+  "changes": [
+    "Created karuna_phase3/curation/healthy_audit_part2.json with per-image labels for all 116 assigned images"
+  ],
+  "artifacts": [
+    "karuna_phase3/curation/healthy_audit_part2.json"
+  ],
+  "metrics": {
+    "n_images_reviewed": 116,
+    "skin_closeup": 13,
+    "full_body": 39,
+    "non_skin_framing": 59,
+    "ambiguous": 5,
+    "mislabeled_suspect": 0,
+    "pct_non_closeup_framing": 88.8
+  },
+  "seed": 42,
+  "dataset_version": "karuna_phase2/datasets/train_clean (Healthy class, 349 files)",
+  "model_version": "n/a (no model inference; visual audit only)",
+  "evaluation_version": "phase3-wave1 healthy_audit part2/3",
+  "risks": [
+    "Index convention assumed 1-based positions 118-233 to tile with parts 1 and 3; filenames in the JSON are the ground truth if another convention was used",
+    "Labels are single-reviewer visual judgments; borderline cases (head+chest portraits vs full body, mottled coat HEALTHY_059) are subjective",
+    "5 ambiguous images (2 mottled-coat closeups, 3 composite split images) need a second pass before curation decisions"
+  ],
+  "conclusion": "Only 13/116 (11.2%) of reviewed Healthy images are skin/coat closeups; 98/116 (84.5%) are full-body shots (39) or non-skin framings such as face portraits, dog+cat scenes, and environmental street scenes (59), plus 5 ambiguous composites. This strongly supports the Healthy-attractor hypothesis: the Healthy class teaches the model that 'any dog photo framing' (faces, full bodies, street scenes) is Healthy, so OOD dog images match Healthy by subject/framing rather than by skin appearance. No mislabeled (lesion-bearing) images found in this slice.",
+  "status": "completed",
+  "timestamp": "2026-08-25T16:53:00Z"
+}

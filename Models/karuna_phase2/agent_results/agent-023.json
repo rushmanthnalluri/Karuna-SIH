@@ -1,0 +1,1068 @@
+{
+  "agent_id": "agent-023",
+  "task": "Team C lighting/color distribution: per-class brightness, contrast, hue/saturation stats over all TRAIN images; identify lighting bias usable as shortcut feature; report outliers.",
+  "status": "completed",
+  "timestamp": "2026-08-25T07:17:52Z",
+  "samples_evaluated": 3022,
+  "findings": [
+    "Computed brightness/contrast/saturation/hue for 3022/3022 TRAIN images (resized 224x224, luma ITU-R 601-2; hue = saturation-weighted circular mean).",
+    "Brightness (0-255): darkest class = Hypersensitivity (mean 108.36), brightest = Fungal_infections (mean 129.81).",
+    "Contrast (luma std): lowest = demodicosis (mean 49.38), highest = Hypersensitivity (mean 56.59).",
+    "Saturation (0-255): lowest = ringworm (mean 56.19), highest = Healthy (mean 81.59).",
+    "Kruskal-Wallis across 6 classes: brightness H=119.0 p=5.19e-24; contrast H=70.5 p=8.11e-14; saturation H=136.9 p=8.21e-28 -> class-conditional lighting differences are statistically significant.",
+    "Largest pairwise brightness separation: Hypersensitivity vs demodicosis Cohen's d=-0.828 -> STRONG shortcut-feature potential from lighting alone.",
+    "Total MAD-based outliers (|modified z|>3.5) across brightness/contrast/saturation: 115 (see metrics.outliers)."
+  ],
+  "metrics": {
+    "methodology": {
+      "resize": "224x224 BILINEAR before stats (normalizes pixel counts across varying source resolutions)",
+      "brightness": "mean of ITU-R 601-2 luma L=0.299R+0.587G+0.114B, 0-255",
+      "contrast": "std of luma, 0-255",
+      "saturation": "mean of PIL HSV S channel, 0-255",
+      "hue": "saturation-weighted circular mean of HSV H, degrees 0-360",
+      "outliers": "within-class MAD modified z-score, |z|>3.5",
+      "class_comparison": "Kruskal-Wallis H/p + pairwise Cohen's d"
+    },
+    "per_class": {
+      "Dermatitis": {
+        "n": 546,
+        "brightness": {
+          "mean": 118.98,
+          "std": 26.8,
+          "median": 120.85,
+          "p5": 71.36,
+          "p95": 159.52,
+          "min": 11.97,
+          "max": 194.31
+        },
+        "contrast": {
+          "mean": 53.78,
+          "std": 13.62,
+          "median": 54.14,
+          "p5": 33.73,
+          "p95": 75.55,
+          "min": 4.04,
+          "max": 106.32
+        },
+        "saturation": {
+          "mean": 72.73,
+          "std": 34.82,
+          "median": 67.12,
+          "p5": 30.93,
+          "p95": 132.0,
+          "min": 6.7,
+          "max": 252.17
+        },
+        "hsv_value": {
+          "mean": 136.2,
+          "std": 28.76,
+          "median": 139.23,
+          "p5": 82.88,
+          "p95": 179.79,
+          "min": 33.28,
+          "max": 220.96
+        },
+        "hue_circ_mean_deg": 23.5,
+        "hue_circ_std_deg": 29.5,
+        "hue_mean_resultant_len": 0.876
+      },
+      "Fungal_infections": {
+        "n": 375,
+        "brightness": {
+          "mean": 129.81,
+          "std": 44.81,
+          "median": 134.86,
+          "p5": 40.67,
+          "p95": 190.73,
+          "min": 8.61,
+          "max": 230.26
+        },
+        "contrast": {
+          "mean": 52.35,
+          "std": 16.51,
+          "median": 54.73,
+          "p5": 16.59,
+          "p95": 74.84,
+          "min": 3.91,
+          "max": 87.49
+        },
+        "saturation": {
+          "mean": 73.57,
+          "std": 50.74,
+          "median": 60.17,
+          "p5": 18.55,
+          "p95": 180.52,
+          "min": 8.96,
+          "max": 252.26
+        },
+        "hsv_value": {
+          "mean": 150.08,
+          "std": 44.06,
+          "median": 155.79,
+          "p5": 66.63,
+          "p95": 209.44,
+          "min": 27.57,
+          "max": 243.19
+        },
+        "hue_circ_mean_deg": 10.0,
+        "hue_circ_std_deg": 45.1,
+        "hue_mean_resultant_len": 0.733
+      },
+      "Healthy": {
+        "n": 492,
+        "brightness": {
+          "mean": 128.98,
+          "std": 43.38,
+          "median": 132.45,
+          "p5": 36.52,
+          "p95": 196.7,
+          "min": 13.0,
+          "max": 228.47
+        },
+        "contrast": {
+          "mean": 50.29,
+          "std": 17.59,
+          "median": 52.35,
+          "p5": 16.18,
+          "p95": 75.49,
+          "min": 3.67,
+          "max": 109.78
+        },
+        "saturation": {
+          "mean": 81.59,
+          "std": 55.32,
+          "median": 68.19,
+          "p5": 18.64,
+          "p95": 220.11,
+          "min": 1.07,
+          "max": 252.25
+        },
+        "hsv_value": {
+          "mean": 147.05,
+          "std": 41.6,
+          "median": 149.73,
+          "p5": 79.74,
+          "p95": 215.17,
+          "min": 29.18,
+          "max": 249.92
+        },
+        "hue_circ_mean_deg": 35.3,
+        "hue_circ_std_deg": 42.7,
+        "hue_mean_resultant_len": 0.758
+      },
+      "Hypersensitivity": {
+        "n": 230,
+        "brightness": {
+          "mean": 108.36,
+          "std": 34.96,
+          "median": 105.74,
+          "p5": 55.02,
+          "p95": 171.04,
+          "min": 9.4,
+          "max": 195.26
+        },
+        "contrast": {
+          "mean": 56.59,
+          "std": 15.23,
+          "median": 57.23,
+          "p5": 32.89,
+          "p95": 82.02,
+          "min": 4.6,
+          "max": 90.31
+        },
+        "saturation": {
+          "mean": 62.96,
+          "std": 39.14,
+          "median": 57.63,
+          "p5": 11.78,
+          "p95": 125.23,
+          "min": 1.5,
+          "max": 252.23
+        },
+        "hsv_value": {
+          "mean": 121.02,
+          "std": 35.34,
+          "median": 116.42,
+          "p5": 65.38,
+          "p95": 180.42,
+          "min": 31.51,
+          "max": 213.27
+        },
+        "hue_circ_mean_deg": 17.8,
+        "hue_circ_std_deg": 46.3,
+        "hue_mean_resultant_len": 0.722
+      },
+      "demodicosis": {
+        "n": 588,
+        "brightness": {
+          "mean": 129.59,
+          "std": 20.83,
+          "median": 129.18,
+          "p5": 99.8,
+          "p95": 166.91,
+          "min": 56.28,
+          "max": 193.48
+        },
+        "contrast": {
+          "mean": 49.38,
+          "std": 11.27,
+          "median": 50.53,
+          "p5": 27.3,
+          "p95": 65.11,
+          "min": 15.34,
+          "max": 75.89
+        },
+        "saturation": {
+          "mean": 56.31,
+          "std": 21.55,
+          "median": 55.51,
+          "p5": 26.89,
+          "p95": 89.79,
+          "min": 15.79,
+          "max": 122.6
+        },
+        "hsv_value": {
+          "mean": 143.22,
+          "std": 23.11,
+          "median": 143.08,
+          "p5": 107.27,
+          "p95": 185.24,
+          "min": 66.91,
+          "max": 221.71
+        },
+        "hue_circ_mean_deg": 22.2,
+        "hue_circ_std_deg": 45.2,
+        "hue_mean_resultant_len": 0.732
+      },
+      "ringworm": {
+        "n": 791,
+        "brightness": {
+          "mean": 123.07,
+          "std": 29.82,
+          "median": 126.37,
+          "p5": 64.69,
+          "p95": 167.06,
+          "min": 33.24,
+          "max": 202.32
+        },
+        "contrast": {
+          "mean": 55.24,
+          "std": 15.04,
+          "median": 54.12,
+          "p5": 32.08,
+          "p95": 81.88,
+          "min": 18.39,
+          "max": 102.1
+        },
+        "saturation": {
+          "mean": 56.19,
+          "std": 26.77,
+          "median": 52.56,
+          "p5": 20.67,
+          "p95": 103.8,
+          "min": 11.65,
+          "max": 190.01
+        },
+        "hsv_value": {
+          "mean": 137.68,
+          "std": 32.67,
+          "median": 139.93,
+          "p5": 72.07,
+          "p95": 185.23,
+          "min": 41.09,
+          "max": 219.09
+        },
+        "hue_circ_mean_deg": 19.0,
+        "hue_circ_std_deg": 31.7,
+        "hue_mean_resultant_len": 0.858
+      }
+    },
+    "kruskal_wallis": {
+      "brightness": {
+        "H": 118.97,
+        "p": 5.194e-24
+      },
+      "contrast": {
+        "H": 70.49,
+        "p": 8.109e-14
+      },
+      "saturation": {
+        "H": 136.89,
+        "p": 8.208e-28
+      }
+    },
+    "pairwise_cohens_d": {
+      "brightness": [
+        {
+          "pair": "Hypersensitivity vs demodicosis",
+          "cohens_d": -0.828
+        },
+        {
+          "pair": "Fungal_infections vs Hypersensitivity",
+          "cohens_d": 0.518
+        },
+        {
+          "pair": "Healthy vs Hypersensitivity",
+          "cohens_d": 0.504
+        },
+        {
+          "pair": "Hypersensitivity vs ringworm",
+          "cohens_d": -0.473
+        },
+        {
+          "pair": "Dermatitis vs demodicosis",
+          "cohens_d": -0.444
+        },
+        {
+          "pair": "Dermatitis vs Hypersensitivity",
+          "cohens_d": 0.36
+        },
+        {
+          "pair": "Dermatitis vs Fungal_infections",
+          "cohens_d": -0.307
+        },
+        {
+          "pair": "Dermatitis vs Healthy",
+          "cohens_d": -0.28
+        },
+        {
+          "pair": "demodicosis vs ringworm",
+          "cohens_d": 0.247
+        },
+        {
+          "pair": "Fungal_infections vs ringworm",
+          "cohens_d": 0.19
+        },
+        {
+          "pair": "Healthy vs ringworm",
+          "cohens_d": 0.166
+        },
+        {
+          "pair": "Dermatitis vs ringworm",
+          "cohens_d": -0.143
+        },
+        {
+          "pair": "Fungal_infections vs Healthy",
+          "cohens_d": 0.019
+        },
+        {
+          "pair": "Healthy vs demodicosis",
+          "cohens_d": -0.018
+        },
+        {
+          "pair": "Fungal_infections vs demodicosis",
+          "cohens_d": 0.007
+        }
+      ],
+      "contrast": [
+        {
+          "pair": "Hypersensitivity vs demodicosis",
+          "cohens_d": 0.576
+        },
+        {
+          "pair": "demodicosis vs ringworm",
+          "cohens_d": -0.432
+        },
+        {
+          "pair": "Healthy vs Hypersensitivity",
+          "cohens_d": -0.373
+        },
+        {
+          "pair": "Dermatitis vs demodicosis",
+          "cohens_d": 0.353
+        },
+        {
+          "pair": "Healthy vs ringworm",
+          "cohens_d": -0.308
+        }
+      ],
+      "saturation": [
+        {
+          "pair": "Healthy vs ringworm",
+          "cohens_d": 0.631
+        },
+        {
+          "pair": "Healthy vs demodicosis",
+          "cohens_d": 0.622
+        },
+        {
+          "pair": "Dermatitis vs demodicosis",
+          "cohens_d": 0.572
+        },
+        {
+          "pair": "Dermatitis vs ringworm",
+          "cohens_d": 0.545
+        },
+        {
+          "pair": "Fungal_infections vs demodicosis",
+          "cohens_d": 0.481
+        }
+      ]
+    },
+    "shortcut_assessment": {
+      "max_abs_cohens_d_brightness": 0.828,
+      "level": "STRONG"
+    },
+    "outliers": {
+      "Dermatitis": {
+        "brightness": {
+          "count": 21,
+          "examples": [
+            {
+              "image_id": "KARUNA-DS-000537",
+              "rel": "train/Dermatitis/pic1_jpg.rf.106df43c414b8ec05b25593274acdf80.jpg",
+              "value": 11.97,
+              "mod_z": -6.26
+            },
+            {
+              "image_id": "KARUNA-DS-000538",
+              "rel": "train/Dermatitis/pic2_jpg.rf.a5a4220eeb5180a7580ec77ab62d5527.jpg",
+              "value": 14.52,
+              "mod_z": -6.12
+            },
+            {
+              "image_id": "KARUNA-DS-000539",
+              "rel": "train/Dermatitis/pic3_jpg.rf.4ae10e5ff4e0a7fa16527b7e68b5802f.jpg",
+              "value": 14.68,
+              "mod_z": -6.11
+            },
+            {
+              "image_id": "KARUNA-DS-000448",
+              "rel": "train/Dermatitis/dfzg_jpg.rf.83876663de97c0e8e4170c130660e3f5.jpg",
+              "value": 15.42,
+              "mod_z": -6.06
+            },
+            {
+              "image_id": "KARUNA-DS-000135",
+              "rel": "train/Dermatitis/752_jpg.rf.3d3eb33ad4eb0b6e762e4080119b38cd.jpg",
+              "value": 23.92,
+              "mod_z": -5.58
+            },
+            {
+              "image_id": "KARUNA-DS-000427",
+              "rel": "train/Dermatitis/bac2_jpg.rf.e50f3f71e02045cb0339ef39bee75ab7.jpg",
+              "value": 29.4,
+              "mod_z": -5.26
+            },
+            {
+              "image_id": "KARUNA-DS-000542",
+              "rel": "train/Dermatitis/pic7_jpg.rf.df2991418bd4b603c04ae57ac2718a8e.jpg",
+              "value": 29.53,
+              "mod_z": -5.25
+            },
+            {
+              "image_id": "KARUNA-DS-000453",
+              "rel": "train/Dermatitis/fxgh_jpg.rf.1e7132c7a5c2f1c4f0b1e5d746019ff8.jpg",
+              "value": 31.68,
+              "mod_z": -5.13
+            },
+            {
+              "image_id": "KARUNA-DS-000543",
+              "rel": "train/Dermatitis/pic8_jpg.rf.bb93793df837834a2c989212d4b96ac9.jpg",
+              "value": 34.29,
+              "mod_z": -4.98
+            },
+            {
+              "image_id": "KARUNA-DS-000451",
+              "rel": "train/Dermatitis/food_allergy_dermatitis_4935_5_600_jpg.rf.41c1d44b90fc0e181db0b5c2e9e52f7a.jpg",
+              "value": 39.77,
+              "mod_z": -4.66
+            },
+            {
+              "image_id": "KARUNA-DS-000431",
+              "rel": "train/Dermatitis/bacc1_jpg.rf.1a5c7a0dbf2e26cd119e1c3cfaf0285b.jpg",
+              "value": 194.31,
+              "mod_z": 4.23
+            },
+            {
+              "image_id": "KARUNA-DS-000540",
+              "rel": "train/Dermatitis/pic5_jpg.rf.2961cfd5a53d0d2330ab637d7cf509ef.jpg",
+              "value": 47.64,
+              "mod_z": -4.21
+            },
+            {
+              "image_id": "KARUNA-DS-000541",
+              "rel": "train/Dermatitis/pic6_jpg.rf.5f3b610dbcc955b19e2ea2888632db76.jpg",
+              "value": 49.28,
+              "mod_z": -4.12
+            },
+            {
+              "image_id": "KARUNA-DS-000434",
+              "rel": "train/Dermatitis/bacc3_jpg.rf.327070ace41def9abbe830ab55e03585.jpg",
+              "value": 52.2,
+              "mod_z": -3.95
+            },
+            {
+              "image_id": "KARUNA-DS-000134",
+              "rel": "train/Dermatitis/56_jpg.rf.f6ff2179cfe4f1a4e514839097603309.jpg",
+              "value": 54.06,
+              "mod_z": -3.84
+            }
+          ]
+        },
+        "contrast": {
+          "count": 7,
+          "examples": [
+            {
+              "image_id": "KARUNA-DS-000062",
+              "rel": "train/Dermatitis/1000010693_x16_jpg.rf.95b5718e11b4f7ade32eb0054b246cf0.jpg",
+              "value": 106.32,
+              "mod_z": 4.2
+            },
+            {
+              "image_id": "KARUNA-DS-000448",
+              "rel": "train/Dermatitis/dfzg_jpg.rf.83876663de97c0e8e4170c130660e3f5.jpg",
+              "value": 4.04,
+              "mod_z": -4.04
+            },
+            {
+              "image_id": "KARUNA-DS-000539",
+              "rel": "train/Dermatitis/pic3_jpg.rf.4ae10e5ff4e0a7fa16527b7e68b5802f.jpg",
+              "value": 4.1,
+              "mod_z": -4.03
+            },
+            {
+              "image_id": "KARUNA-DS-000537",
+              "rel": "train/Dermatitis/pic1_jpg.rf.106df43c414b8ec05b25593274acdf80.jpg",
+              "value": 4.52,
+              "mod_z": -4.0
+            },
+            {
+              "image_id": "KARUNA-DS-000538",
+              "rel": "train/Dermatitis/pic2_jpg.rf.a5a4220eeb5180a7580ec77ab62d5527.jpg",
+              "value": 4.63,
+              "mod_z": -3.99
+            },
+            {
+              "image_id": "KARUNA-DS-000453",
+              "rel": "train/Dermatitis/fxgh_jpg.rf.1e7132c7a5c2f1c4f0b1e5d746019ff8.jpg",
+              "value": 9.66,
+              "mod_z": -3.58
+            },
+            {
+              "image_id": "KARUNA-DS-000542",
+              "rel": "train/Dermatitis/pic7_jpg.rf.df2991418bd4b603c04ae57ac2718a8e.jpg",
+              "value": 10.26,
+              "mod_z": -3.53
+            }
+          ]
+        },
+        "saturation": {
+          "count": 18,
+          "examples": [
+            {
+              "image_id": "KARUNA-DS-000544",
+              "rel": "train/Dermatitis/pic9_jpg.rf.10e7ad624c436341b89068de209a25a9.jpg",
+              "value": 252.17,
+              "mod_z": 7.48
+            },
+            {
+              "image_id": "KARUNA-DS-000541",
+              "rel": "train/Dermatitis/pic6_jpg.rf.5f3b610dbcc955b19e2ea2888632db76.jpg",
+              "value": 244.63,
+              "mod_z": 7.17
+            },
+            {
+              "image_id": "KARUNA-DS-000540",
+              "rel": "train/Dermatitis/pic5_jpg.rf.2961cfd5a53d0d2330ab637d7cf509ef.jpg",
+              "value": 243.85,
+              "mod_z": 7.14
+            },
+            {
+              "image_id": "KARUNA-DS-000453",
+              "rel": "train/Dermatitis/fxgh_jpg.rf.1e7132c7a5c2f1c4f0b1e5d746019ff8.jpg",
+              "value": 239.55,
+              "mod_z": 6.97
+            },
+            {
+              "image_id": "KARUNA-DS-000543",
+              "rel": "train/Dermatitis/pic8_jpg.rf.bb93793df837834a2c989212d4b96ac9.jpg",
+              "value": 233.91,
+              "mod_z": 6.74
+            },
+            {
+              "image_id": "KARUNA-DS-000542",
+              "rel": "train/Dermatitis/pic7_jpg.rf.df2991418bd4b603c04ae57ac2718a8e.jpg",
+              "value": 233.46,
+              "mod_z": 6.72
+            },
+            {
+              "image_id": "KARUNA-DS-000539",
+              "rel": "train/Dermatitis/pic3_jpg.rf.4ae10e5ff4e0a7fa16527b7e68b5802f.jpg",
+              "value": 202.36,
+              "mod_z": 5.47
+            },
+            {
+              "image_id": "KARUNA-DS-000004",
+              "rel": "train/Dermatitis/1000010502_x16_jpg.rf.4c2f52605f23ed3a5a1c3c4ea3c3f16a.jpg",
+              "value": 191.67,
+              "mod_z": 5.03
+            },
+            {
+              "image_id": "KARUNA-DS-000001",
+              "rel": "train/Dermatitis/1000010494_x16_jpg.rf.00d359d7b8fbb6e03261a661d509d0fc.jpg",
+              "value": 190.89,
+              "mod_z": 5.0
+            },
+            {
+              "image_id": "KARUNA-DS-000002",
+              "rel": "train/Dermatitis/1000010494_x16_jpg.rf.27270ae6ca262a313b7ee38d0bcd5cbb.jpg",
+              "value": 190.58,
+              "mod_z": 4.99
+            },
+            {
+              "image_id": "KARUNA-DS-000003",
+              "rel": "train/Dermatitis/1000010502_x16_jpg.rf.1dfce06eb3a86c35583ae4491b5e6046.jpg",
+              "value": 179.24,
+              "mod_z": 4.53
+            },
+            {
+              "image_id": "KARUNA-DS-000451",
+              "rel": "train/Dermatitis/food_allergy_dermatitis_4935_5_600_jpg.rf.41c1d44b90fc0e181db0b5c2e9e52f7a.jpg",
+              "value": 175.73,
+              "mod_z": 4.39
+            },
+            {
+              "image_id": "KARUNA-DS-000448",
+              "rel": "train/Dermatitis/dfzg_jpg.rf.83876663de97c0e8e4170c130660e3f5.jpg",
+              "value": 173.22,
+              "mod_z": 4.29
+            },
+            {
+              "image_id": "KARUNA-DS-000538",
+              "rel": "train/Dermatitis/pic2_jpg.rf.a5a4220eeb5180a7580ec77ab62d5527.jpg",
+              "value": 173.05,
+              "mod_z": 4.28
+            },
+            {
+              "image_id": "KARUNA-DS-000039",
+              "rel": "train/Dermatitis/1000010610_x4_jpg.rf.59e35fd8e48f505bc87dd28445282f3c.jpg",
+              "value": 168.86,
+              "mod_z": 4.11
+            }
+          ]
+        }
+      },
+      "Fungal_infections": {
+        "brightness": {
+          "count": 0,
+          "examples": []
+        },
+        "contrast": {
+          "count": 0,
+          "examples": []
+        },
+        "saturation": {
+          "count": 18,
+          "examples": [
+            {
+              "image_id": "KARUNA-DS-000830",
+              "rel": "train/Fungal_infections/pic19_jpg.rf.b1c122eed1a03b43457496211fc22084.jpg",
+              "value": 252.26,
+              "mod_z": 5.36
+            },
+            {
+              "image_id": "KARUNA-DS-000836",
+              "rel": "train/Fungal_infections/pic29_jpg.rf.c0ac9a1518ed0cbc04af74af519d4b9c.jpg",
+              "value": 252.17,
+              "mod_z": 5.36
+            },
+            {
+              "image_id": "KARUNA-DS-000921",
+              "rel": "train/Fungal_infections/pic9_jpg.rf.84962aee42ba594b3a1712430bf0ffbc.jpg",
+              "value": 251.8,
+              "mod_z": 5.35
+            },
+            {
+              "image_id": "KARUNA-DS-000846",
+              "rel": "train/Fungal_infections/pic46_jpg.rf.25bf9c0c2236766bfdc58e9042860003.jpg",
+              "value": 245.33,
+              "mod_z": 5.17
+            },
+            {
+              "image_id": "KARUNA-DS-000828",
+              "rel": "train/Fungal_infections/pic16_jpg.rf.f517502a1aae2f4a9bfd34d6a79daf58.jpg",
+              "value": 245.05,
+              "mod_z": 5.16
+            },
+            {
+              "image_id": "KARUNA-DS-000845",
+              "rel": "train/Fungal_infections/pic45_jpg.rf.8d272962ea139f2e1c7cfb59a1ded0c1.jpg",
+              "value": 244.1,
+              "mod_z": 5.13
+            },
+            {
+              "image_id": "KARUNA-DS-000829",
+              "rel": "train/Fungal_infections/pic18_jpg.rf.18d8233a71cbc4b95a8ed48a508bf6a5.jpg",
+              "value": 237.58,
+              "mod_z": 4.95
+            },
+            {
+              "image_id": "KARUNA-DS-000841",
+              "rel": "train/Fungal_infections/pic37_jpg.rf.7e860528362630d0c0508aecf63c9564.jpg",
+              "value": 235.08,
+              "mod_z": 4.88
+            },
+            {
+              "image_id": "KARUNA-DS-000827",
+              "rel": "train/Fungal_infections/pic14_jpg.rf.e74c03fe29593e51a30018ef5ff45d61.jpg",
+              "value": 230.98,
+              "mod_z": 4.77
+            },
+            {
+              "image_id": "KARUNA-DS-000835",
+              "rel": "train/Fungal_infections/pic27_jpg.rf.60e16d36dbe06ba3c5a5c88f764403ea.jpg",
+              "value": 224.02,
+              "mod_z": 4.57
+            },
+            {
+              "image_id": "KARUNA-DS-000834",
+              "rel": "train/Fungal_infections/pic25_jpg.rf.973e0d624acbc00f6e4a5aa2f5399f70.jpg",
+              "value": 222.25,
+              "mod_z": 4.52
+            },
+            {
+              "image_id": "KARUNA-DS-000840",
+              "rel": "train/Fungal_infections/pic34_jpg.rf.4475aff93a1801bb095857da3e59c42f.jpg",
+              "value": 218.01,
+              "mod_z": 4.4
+            },
+            {
+              "image_id": "KARUNA-DS-000860",
+              "rel": "train/Fungal_infections/pic5_jpg.rf.26ded316473b9930ed3d7d8ac2e708b7.jpg",
+              "value": 212.58,
+              "mod_z": 4.25
+            },
+            {
+              "image_id": "KARUNA-DS-000917",
+              "rel": "train/Fungal_infections/pic8_jpg.rf.d2b3b2e87ea97ff7c4a5f9c046a18c30.jpg",
+              "value": 208.5,
+              "mod_z": 4.14
+            },
+            {
+              "image_id": "KARUNA-DS-000826",
+              "rel": "train/Fungal_infections/pic13_jpg.rf.a7b70c05a3574bafa70a3388394de878.jpg",
+              "value": 203.09,
+              "mod_z": 3.99
+            }
+          ]
+        }
+      },
+      "Healthy": {
+        "brightness": {
+          "count": 0,
+          "examples": []
+        },
+        "contrast": {
+          "count": 12,
+          "examples": [
+            {
+              "image_id": "KARUNA-DS-000973",
+              "rel": "train/Healthy/HEALTHY_005_jpg.rf.e3c38f74ee148aa2390ac9d83bb85d3f.jpg",
+              "value": 109.78,
+              "mod_z": 4.19
+            },
+            {
+              "image_id": "KARUNA-DS-000971",
+              "rel": "train/Healthy/HEALTHY_005_jpg.rf.291f8cd8481e8d9ac40e6378120a3af3.jpg",
+              "value": 101.4,
+              "mod_z": 3.58
+            },
+            {
+              "image_id": "KARUNA-DS-001363",
+              "rel": "train/Healthy/pic13_jpg.rf.ed94d4b10e451e6481b56dff85194662.jpg",
+              "value": 3.72,
+              "mod_z": -3.55
+            },
+            {
+              "image_id": "KARUNA-DS-001386",
+              "rel": "train/Healthy/pic43_jpg.rf.5ad76f2a4ae190bc973bab6a0e7764ff.jpg",
+              "value": 3.67,
+              "mod_z": -3.55
+            },
+            {
+              "image_id": "KARUNA-DS-001391",
+              "rel": "train/Healthy/pic53_jpg.rf.7de54a01873f54897cd8cc232b0632d4.jpg",
+              "value": 3.74,
+              "mod_z": -3.55
+            },
+            {
+              "image_id": "KARUNA-DS-001361",
+              "rel": "train/Healthy/pic11_jpg.rf.3beedc1a3e0ef3d64d1de990897ec0b2.jpg",
+              "value": 3.89,
+              "mod_z": -3.54
+            },
+            {
+              "image_id": "KARUNA-DS-001362",
+              "rel": "train/Healthy/pic12_jpg.rf.74696d6ff70feef1c348cb344c211352.jpg",
+              "value": 4.06,
+              "mod_z": -3.53
+            },
+            {
+              "image_id": "KARUNA-DS-001371",
+              "rel": "train/Healthy/pic23_jpg.rf.c109c9f5cb2f835cf2d001f47ae51adb.jpg",
+              "value": 3.97,
+              "mod_z": -3.53
+            },
+            {
+              "image_id": "KARUNA-DS-001383",
+              "rel": "train/Healthy/pic3_jpg.rf.e135cb398d33135e2934307e5783df65.jpg",
+              "value": 3.99,
+              "mod_z": -3.53
+            },
+            {
+              "image_id": "KARUNA-DS-001385",
+              "rel": "train/Healthy/pic42_jpg.rf.557a2c8de601cb7fd6a846161fc397c7.jpg",
+              "value": 4.06,
+              "mod_z": -3.53
+            },
+            {
+              "image_id": "KARUNA-DS-001368",
+              "rel": "train/Healthy/pic1_jpg.rf.38aec403ca783e402e0d75b8632c9b60.jpg",
+              "value": 4.3,
+              "mod_z": -3.51
+            },
+            {
+              "image_id": "KARUNA-DS-001370",
+              "rel": "train/Healthy/pic22_jpg.rf.94dee61066749946877f4c241454f1d5.jpg",
+              "value": 4.29,
+              "mod_z": -3.51
+            }
+          ]
+        },
+        "saturation": {
+          "count": 26,
+          "examples": [
+            {
+              "image_id": "KARUNA-DS-001367",
+              "rel": "train/Healthy/pic19_jpg.rf.1b33cc506aada56b69d650d45ffa4dcc.jpg",
+              "value": 252.15,
+              "mod_z": 4.45
+            },
+            {
+              "image_id": "KARUNA-DS-001375",
+              "rel": "train/Healthy/pic29_jpg.rf.f87a019ff12fadd8bd3457a5d7e0b5b4.jpg",
+              "value": 252.25,
+              "mod_z": 4.45
+            },
+            {
+              "image_id": "KARUNA-DS-001412",
+              "rel": "train/Healthy/pic9_jpg.rf.44015a5a309a2c7b010a144dc378e986.jpg",
+              "value": 252.18,
+              "mod_z": 4.45
+            },
+            {
+              "image_id": "KARUNA-DS-001397",
+              "rel": "train/Healthy/pic59_jpg.rf.cd939a886d82ea820e280ffab8fcd008.jpg",
+              "value": 251.51,
+              "mod_z": 4.43
+            },
+            {
+              "image_id": "KARUNA-DS-001366",
+              "rel": "train/Healthy/pic17_jpg.rf.5df1675cd8b7f39a9ea69e580f1f8e2a.jpg",
+              "value": 246.72,
+              "mod_z": 4.32
+            },
+            {
+              "image_id": "KARUNA-DS-001365",
+              "rel": "train/Healthy/pic16_jpg.rf.e9f605115aea691d6e330e768d29c943.jpg",
+              "value": 245.58,
+              "mod_z": 4.29
+            },
+            {
+              "image_id": "KARUNA-DS-001387",
+              "rel": "train/Healthy/pic45_jpg.rf.c596c4b32fa2e5883fbc9f7afb368c1a.jpg",
+              "value": 245.22,
+              "mod_z": 4.28
+            },
+            {
+              "image_id": "KARUNA-DS-001388",
+              "rel": "train/Healthy/pic46_jpg.rf.9d8d9647c5037d1f9638a3bc4dc4c074.jpg",
+              "value": 245.32,
+              "mod_z": 4.28
+            },
+            {
+              "image_id": "KARUNA-DS-001398",
+              "rel": "train/Healthy/pic5_jpg.rf.ac2a7b82941e05936463ad5fe3dfd6af.jpg",
+              "value": 244.26,
+              "mod_z": 4.26
+            },
+            {
+              "image_id": "KARUNA-DS-001411",
+              "rel": "train/Healthy/pic8_jpg.rf.3a6aa4f153cb1889b32b27fadaed70d5.jpg",
+              "value": 244.06,
+              "mod_z": 4.25
+            },
+            {
+              "image_id": "KARUNA-DS-001380",
+              "rel": "train/Healthy/pic36_jpg.rf.0922de0e9b78a1e2461388d724fbc539.jpg",
+              "value": 243.27,
+              "mod_z": 4.23
+            },
+            {
+              "image_id": "KARUNA-DS-001393",
+              "rel": "train/Healthy/pic55_jpg.rf.b6f4fab99958d51c9be343b24099a0a5.jpg",
+              "value": 243.02,
+              "mod_z": 4.23
+            },
+            {
+              "image_id": "KARUNA-DS-001409",
+              "rel": "train/Healthy/pic7_jpg.rf.328c15ea227bed802d66695c39fa23eb.jpg",
+              "value": 241.66,
+              "mod_z": 4.2
+            },
+            {
+              "image_id": "KARUNA-DS-001394",
+              "rel": "train/Healthy/pic56_jpg.rf.58304a5fb896391461cb8cc17edb6077.jpg",
+              "value": 241.0,
+              "mod_z": 4.18
+            },
+            {
+              "image_id": "KARUNA-DS-001396",
+              "rel": "train/Healthy/pic58_jpg.rf.ef4f69356a8d12dac1157a9e8221e543.jpg",
+              "value": 237.13,
+              "mod_z": 4.09
+            }
+          ]
+        }
+      },
+      "Hypersensitivity": {
+        "brightness": {
+          "count": 0,
+          "examples": []
+        },
+        "contrast": {
+          "count": 2,
+          "examples": [
+            {
+              "image_id": "KARUNA-DS-001639",
+              "rel": "train/Hypersensitivity/pic2_jpg.rf.09d4bfa86dd4791db76a11bddc371c7f.jpg",
+              "value": 4.6,
+              "mod_z": -3.89
+            },
+            {
+              "image_id": "KARUNA-DS-001638",
+              "rel": "train/Hypersensitivity/pic1_jpg.rf.5b365b08d5a6fb19a4abcd16e23b9167.jpg",
+              "value": 4.75,
+              "mod_z": -3.88
+            }
+          ]
+        },
+        "saturation": {
+          "count": 4,
+          "examples": [
+            {
+              "image_id": "KARUNA-DS-001643",
+              "rel": "train/Hypersensitivity/pic9_jpg.rf.f44db9a199cecb68ab53d38acc7a3343.jpg",
+              "value": 252.23,
+              "mod_z": 5.9
+            },
+            {
+              "image_id": "KARUNA-DS-001642",
+              "rel": "train/Hypersensitivity/pic6_jpg.rf.dbff60e73867e2fafa24867e4633ee13.jpg",
+              "value": 243.3,
+              "mod_z": 5.63
+            },
+            {
+              "image_id": "KARUNA-DS-001641",
+              "rel": "train/Hypersensitivity/pic5_jpg.rf.be1789258e08015a0b88086eb11d2d61.jpg",
+              "value": 239.6,
+              "mod_z": 5.52
+            },
+            {
+              "image_id": "KARUNA-DS-001640",
+              "rel": "train/Hypersensitivity/pic4_jpg.rf.22d7bbde04c8e8a112aa3d24c98a75d7.jpg",
+              "value": 207.92,
+              "mod_z": 4.56
+            }
+          ]
+        }
+      },
+      "demodicosis": {
+        "brightness": {
+          "count": 2,
+          "examples": [
+            {
+              "image_id": "KARUNA-DS-002012",
+              "rel": "train/demodicosis/IMG_5198_jpeg_jpg.rf.1effbb4c856e875dc39a36c6f7b5e17a.jpg",
+              "value": 56.28,
+              "mod_z": -3.78
+            },
+            {
+              "image_id": "KARUNA-DS-002014",
+              "rel": "train/demodicosis/IMG_5198_jpeg_jpg.rf.ed539496ae0a713d9ecd0d1a43b8cf19.jpg",
+              "value": 60.89,
+              "mod_z": -3.54
+            }
+          ]
+        },
+        "contrast": {
+          "count": 0,
+          "examples": []
+        },
+        "saturation": {
+          "count": 0,
+          "examples": []
+        }
+      },
+      "ringworm": {
+        "brightness": {
+          "count": 0,
+          "examples": []
+        },
+        "contrast": {
+          "count": 2,
+          "examples": [
+            {
+              "image_id": "KARUNA-DS-003012",
+              "rel": "train/ringworm/ringworm-93-_jpg.rf.c759d24c9f25874a418dfdb0d18b8cd4.jpg",
+              "value": 102.08,
+              "mod_z": 3.65
+            },
+            {
+              "image_id": "KARUNA-DS-003013",
+              "rel": "train/ringworm/ringworm-93-_jpg.rf.fd978f58affd1815cae48f52a3a5d377.jpg",
+              "value": 102.1,
+              "mod_z": 3.65
+            }
+          ]
+        },
+        "saturation": {
+          "count": 3,
+          "examples": [
+            {
+              "image_id": "KARUNA-DS-002378",
+              "rel": "train/ringworm/69779474_2813720978641346_3471018570912104448_n_jpg.rf.5e24746af07046a0689c06eee604dead.jpg",
+              "value": 190.01,
+              "mod_z": 4.67
+            },
+            {
+              "image_id": "KARUNA-DS-002379",
+              "rel": "train/ringworm/69869142_2813720881974689_7556977064478244864_n_jpg.rf.60b2c610fb2caaff5e04d4092e6abc0c.jpg",
+              "value": 168.04,
+              "mod_z": 3.93
+            },
+            {
+              "image_id": "KARUNA-DS-002380",
+              "rel": "train/ringworm/69869142_2813720881974689_7556977064478244864_n_jpg.rf.e086db43e822fb7f3d1048a604c96d55.jpg",
+              "value": 168.01,
+              "mod_z": 3.93
+            }
+          ]
+        }
+      }
+    }
+  },
+  "failures": [],
+  "evidence": [
+    "datasets/manifest_seed.json (role==TRAIN filter, n=3022 expected)",
+    "datasets/raw/extracted/train/<class>/ images (read-only pixel access)"
+  ],
+  "confidence": 0.92,
+  "limitations": [
+    "Stats computed on 224x224 downscaled copies; absolute contrast values depend on resize, but cross-class comparisons are internally consistent.",
+    "Hue is unstable for low-saturation (near-gray) images; saturation weighting mitigates but does not eliminate this.",
+    "Lighting statistics alone do not prove the model exploits them as shortcuts; they only establish that a shortcut is available in the data.",
+    "TRAIN-only scope per assignment; VALIDATION/CALIBRATION/holdouts untouched."
+  ]
+}

@@ -1,0 +1,61 @@
+source,group,v2_pred,v2_conf,nearest_centroid,margin,healthy_rank,dist_Healthy,dist_Dermatitis,dist_Fungal_infections,dist_Hypersensitivity,dist_demodicosis,dist_ringworm,dist_hfullbody,dist_hportrait,dist_hcloseup,emb_norm
+red_team/attack_images/cat_01.jpg,ood_rt089,Healthy,1.0,Healthy,0.2514,1,0.3672,0.6657,0.6186,0.768,0.6759,0.7803,0.4987,0.5094,0.6923,61.75
+red_team/attack_images/cattle_01.jpg,ood_rt089,Healthy,0.9994,Healthy,0.3338,1,0.2189,0.6246,0.5527,0.5577,0.6108,0.7499,0.4121,0.3848,0.6031,48.2
+red_team/attack_images/car_01.jpg,ood_rt089,Healthy,0.8986,Healthy,0.0793,1,0.4446,0.524,0.6462,0.6938,0.7322,0.6468,0.5854,0.5899,0.6588,46.96
+red_team/attack_images/land_01.jpg,ood_rt089,demodicosis,0.6316,demodicosis,0.0481,4,0.5819,0.5438,0.4841,0.7519,0.4359,0.7177,0.6985,0.7451,0.6801,35.86
+red_team/attack_images/face_01.jpg,ood_rt089,Healthy,0.9981,Healthy,0.1487,1,0.3967,0.5454,0.7237,0.7021,0.819,0.6415,0.5403,0.5115,0.7551,58.0
+red_team/attack_images/food_01.jpg,ood_rt089,Dermatitis,0.9982,Dermatitis,0.2959,4,0.6656,0.2176,0.562,0.6876,0.6845,0.5134,0.7562,0.7598,0.7717,43.47
+red_team/attack_images/dog_01.jpg,ood_rt089,Healthy,0.9999,Healthy,0.3404,1,0.2357,0.5785,0.5761,0.6561,0.6277,0.7116,0.4249,0.4068,0.6045,52.31
+red_team/attack_images/lion_01.jpg,ood_rt089,demodicosis,0.7854,Healthy,0.0253,1,0.4642,0.5045,0.6404,0.6748,0.4895,0.6919,0.6138,0.5749,0.6843,46.19
+red_team/attack_images/flower_01.jpg,ood_rt089,Dermatitis,0.4423,Dermatitis,0.033,2,0.4803,0.4472,0.7013,0.6634,0.8191,0.5289,0.6137,0.5834,0.7287,44.71
+red_team/attack_images/building_01.jpg,ood_rt089,Healthy,0.9411,Healthy,0.142,1,0.4827,0.6247,0.6261,0.7533,0.7481,0.7297,0.6126,0.6217,0.6985,39.35
+red_team/attack_images/fruit_01.jpg,ood_rt089,Healthy,0.77,Healthy,0.0559,1,0.4543,0.6282,0.658,0.5102,0.8736,0.6542,0.5577,0.5794,0.7487,37.69
+red_team/attack_images/text_01.png,ood_rt089,Healthy,0.7208,Healthy,0.0237,1,0.5636,0.5873,0.6714,0.6459,0.8425,0.6114,0.691,0.6638,0.7565,40.63
+red_team/attack_images/food_02.jpg,ood_rt089,ringworm,0.6259,Dermatitis,0.0251,3,0.5384,0.453,0.6496,0.7179,0.881,0.4781,0.6298,0.6571,0.7523,46.46
+red_team/attack_images/land_02.jpg,ood_rt089,Healthy,0.4343,Fungal_infections,0.0154,3,0.5056,0.7099,0.4535,0.7188,0.4689,0.7819,0.6272,0.7077,0.6368,40.4
+red_team/attack_images/bird_01.jpg,ood_rt089,ringworm,0.8035,ringworm,0.1003,2,0.5707,0.6006,0.628,0.5916,0.7979,0.4704,0.6964,0.6998,0.7349,41.31
+red_team/attack_images/agent090/a1_yellow_lab.jpg,ood_rt090,Healthy,0.9998,Healthy,0.3333,1,0.2128,0.6589,0.5826,0.5461,0.8048,0.7339,0.3746,0.4265,0.6052,50.49
+red_team/attack_images/agent090/a2_golden_retriever.jpg,ood_rt090,Healthy,0.9952,Healthy,0.2733,1,0.2753,0.5486,0.5722,0.6786,0.5855,0.725,0.4462,0.4996,0.6228,38.93
+red_team/attack_images/agent090/a3_beagle.jpg,ood_rt090,Healthy,0.9994,Healthy,0.3086,1,0.2824,0.591,0.6617,0.6979,0.7151,0.778,0.4365,0.5376,0.6243,49.83
+red_team/attack_images/agent090/a4_border_collie.jpg,ood_rt090,Healthy,0.9421,Healthy,0.1772,1,0.3686,0.5516,0.6329,0.5458,0.7088,0.5854,0.5583,0.4913,0.6624,33.58
+red_team/attack_images/agent090/b1_cat_skin_phase1.jpeg,ood_rt090,Dermatitis,0.6231,Dermatitis,0.1197,3,0.4788,0.345,0.5979,0.4883,0.7056,0.4648,0.6215,0.609,0.7505,33.43
+red_team/attack_images/agent090/b2_cat_miliary_dermatitis.jpg,ood_rt090,demodicosis,0.9287,demodicosis,0.0852,5,0.5837,0.5366,0.4435,0.5261,0.3584,0.5888,0.7122,0.6903,0.7227,36.99
+red_team/attack_images/agent090/b3_horse_sweet_itch.jpg,ood_rt090,demodicosis,0.7815,demodicosis,0.1187,3,0.5556,0.6229,0.4794,0.6448,0.3607,0.7592,0.6751,0.7131,0.7141,28.73
+red_team/attack_images/agent090/c1_dog_xray.jpg,ood_rt090,Healthy,0.8919,Healthy,0.0636,1,0.4722,0.7076,0.5358,0.5438,0.7236,0.6329,0.6288,0.648,0.5776,39.25
+red_team/attack_images/agent090/c2_dog_eye.jpg,ood_rt090,ringworm,0.7785,ringworm,0.0765,5,0.5369,0.515,0.5321,0.4651,0.658,0.3886,0.7002,0.6593,0.6663,34.69
+red_team/attack_images/agent090/d1_dog_cartoon.png,ood_rt090,Healthy,0.9954,Healthy,0.1961,1,0.3976,0.6885,0.5937,0.6752,0.81,0.709,0.5343,0.5982,0.5717,41.62
+red_team/attack_images/agent090/d2_dog_painting.jpg,ood_rt090,Healthy,0.9988,Healthy,0.2929,1,0.2929,0.5906,0.5858,0.7198,0.702,0.7737,0.4219,0.5158,0.6075,50.33
+legacy/KARUNA-OOS-0001:Karuna/Cats/Cat-1.jpeg,ood_legacy,Dermatitis,0.6231,Dermatitis,0.1197,3,0.4788,0.345,0.5979,0.4883,0.7056,0.4648,0.6215,0.609,0.7505,33.43
+legacy/KARUNA-OOS-0002:Karuna/Cats/Cat-2.jpeg,ood_legacy,Healthy,0.5394,Healthy,0.0808,1,0.4068,0.4935,0.4877,0.652,0.5431,0.695,0.5388,0.5979,0.6323,32.56
+legacy/KARUNA-OOS-0003:Karuna/Cats/Cat-3.jpeg,ood_legacy,Dermatitis,0.9733,Dermatitis,0.2284,5,0.6016,0.2643,0.5361,0.6469,0.4927,0.5895,0.7129,0.708,0.7574,48.36
+legacy/KARUNA-OOS-0004:Karuna/Cats/Cat-4.jpeg,ood_legacy,Dermatitis,0.9358,Dermatitis,0.1735,5,0.6289,0.2268,0.4014,0.6435,0.6052,0.4003,0.7232,0.7385,0.7425,37.62
+legacy/KARUNA-OOS-0005:Karuna/Cats/Their disease names.png,ood_legacy,Healthy,0.9782,Healthy,0.0986,1,0.5589,0.6981,0.6575,0.7166,0.8861,0.7142,0.6979,0.7333,0.661,39.03
+legacy/KARUNA-OOS-0006:Karuna/Dogs/Dog-1.jpeg,ood_legacy,Healthy,0.7215,Healthy,0.1213,1,0.3106,0.4318,0.495,0.5478,0.73,0.5454,0.4609,0.4887,0.6698,34.31
+legacy/KARUNA-OOS-0007:Karuna/Dogs/Dog-2.jpeg,ood_legacy,Dermatitis,0.9572,Dermatitis,0.2262,3,0.5462,0.2913,0.5176,0.6926,0.6565,0.6048,0.6498,0.6924,0.7315,45.85
+legacy/KARUNA-OOS-0008:Karuna/Dogs/Dog-3.jpeg,ood_legacy,Dermatitis,0.4874,Dermatitis,0.0441,2,0.4225,0.3784,0.5305,0.6167,0.6399,0.5906,0.572,0.5799,0.6486,34.64
+legacy/KARUNA-OOS-0009:Karuna/Dogs/Dog-5.jpeg,ood_legacy,Dermatitis,0.986,Dermatitis,0.1962,5,0.5838,0.2928,0.4941,0.5727,0.6029,0.4889,0.6981,0.7098,0.7269,39.8
+legacy/KARUNA-OOS-0010:Karuna/Dogs/Their disease names.png,ood_legacy,Healthy,0.9393,Healthy,0.0869,1,0.5641,0.6765,0.651,0.6794,0.8996,0.7041,0.6932,0.7341,0.6774,35.79
+legacy/KARUNA-OOS-0011:New folder/Cows/1.BRD.jpg,ood_legacy,Hypersensitivity,0.5746,Hypersensitivity,0.0648,2,0.4466,0.5461,0.4574,0.3818,0.55,0.6476,0.578,0.6092,0.7345,38.52
+legacy/KARUNA-OOS-0012:New folder/Cows/2.Mastitis.jpg,ood_legacy,Hypersensitivity,0.5965,Hypersensitivity,0.1165,5,0.5618,0.5472,0.4821,0.3551,0.6127,0.4717,0.6707,0.6969,0.7456,33.1
+legacy/KARUNA-OOS-0013:New folder/Cows/3.Ketosis.jpg,ood_legacy,Healthy,0.977,Healthy,0.2569,1,0.2908,0.6214,0.5477,0.572,0.5739,0.746,0.4391,0.5123,0.6405,36.5
+legacy/KARUNA-OOS-0014:New folder/Cows/4. Lameness (Claw Diseases).jpg,ood_legacy,demodicosis,0.4882,Fungal_infections,0.0332,3,0.4655,0.4725,0.4243,0.4575,0.5197,0.6651,0.5941,0.5835,0.7303,36.22
+legacy/KARUNA-OOS-0015:New folder/Cows/5. milkn fever.jpg,ood_legacy,Healthy,0.8744,Healthy,0.1268,1,0.3221,0.6114,0.4489,0.6155,0.6031,0.7228,0.4811,0.5655,0.5764,29.98
+legacy/KARUNA-OOS-0016:New folder/buffalo/1. Hemorrhagic septicemia.jpg,ood_legacy,Healthy,0.6981,Healthy,0.1024,1,0.356,0.7175,0.4584,0.5862,0.6122,0.7866,0.4973,0.5856,0.6362,47.3
+legacy/KARUNA-OOS-0017:New folder/buffalo/2.  Foot and Mouth Disease (FMD).jpg,ood_legacy,Dermatitis,0.6019,Dermatitis,0.0165,3,0.544,0.382,0.3985,0.7139,0.5924,0.5739,0.6608,0.7048,0.6825,37.28
+legacy/KARUNA-OOS-0018:New folder/buffalo/3. mastitis.jpg,ood_legacy,Fungal_infections,0.7624,Fungal_infections,0.0742,2,0.4572,0.5378,0.383,0.5054,0.6661,0.5386,0.5706,0.6387,0.6843,28.49
+legacy/KARUNA-OOS-0019:New folder/buffalo/4. black quarter.jpg,ood_legacy,Fungal_infections,0.7683,Fungal_infections,0.0726,2,0.425,0.4628,0.3524,0.544,0.5701,0.5882,0.5585,0.606,0.6647,30.81
+legacy/KARUNA-OOS-0020:New folder/cat/1. Feline Leukemia Virus (FeLV).jpg,ood_legacy,Dermatitis,0.8454,Dermatitis,0.1068,5,0.5775,0.305,0.4118,0.4965,0.6438,0.4308,0.6905,0.6993,0.7393,30.11
+legacy/KARUNA-OOS-0021:New folder/cat/2. Feline Immunodeficiency Virus (FIV).jpg,ood_legacy,Fungal_infections,0.6345,Fungal_infections,0.0216,2,0.4163,0.5234,0.3947,0.581,0.6187,0.5995,0.5663,0.5557,0.7072,41.09
+legacy/KARUNA-OOS-0022:New folder/cat/3. Feline Infectious Peritonitis (FIP).jpg,ood_legacy,Healthy,0.6893,Healthy,0.0169,1,0.4071,0.4241,0.5217,0.6373,0.6159,0.6544,0.5366,0.5691,0.6849,35.1
+legacy/KARUNA-OOS-0023:New folder/cat/4.Panleukopenia.jpg,ood_legacy,Healthy,0.4111,Healthy,0.0019,1,0.4449,0.5358,0.486,0.4469,0.6189,0.6216,0.5728,0.5915,0.7318,30.49
+legacy/KARUNA-OOS-0024:New folder/cat/5. Upper Respiratory Infection (URI).webp,ood_legacy,ringworm,0.4004,Hypersensitivity,0.0752,2,0.5044,0.5703,0.6747,0.4293,0.7935,0.555,0.6438,0.5689,0.7922,43.6
+legacy/KARUNA-OOS-0025:New folder/dogs/1. parvovirus.jpg,ood_legacy,Healthy,0.9407,Healthy,0.1642,1,0.3412,0.5253,0.5617,0.5054,0.6433,0.6126,0.4943,0.5694,0.6599,33.46
+legacy/KARUNA-OOS-0026:New folder/dogs/2. lyme.jpg,ood_legacy,Dermatitis,0.9526,Dermatitis,0.1457,3,0.5994,0.3266,0.6516,0.6788,0.7628,0.4723,0.7205,0.7246,0.7157,33.43
+legacy/KARUNA-OOS-0027:New folder/dogs/3.distemper.jpg,ood_legacy,demodicosis,0.7964,demodicosis,0.0306,4,0.4932,0.5842,0.4203,0.4363,0.3897,0.6419,0.6169,0.614,0.7449,37.4
+legacy/KARUNA-OOS-0028:New folder/pig/1. African Swine Fever.jpg,ood_legacy,ringworm,0.9976,ringworm,0.0938,5,0.698,0.4833,0.5386,0.3783,0.73,0.2845,0.7816,0.7349,0.8582,45.89
+legacy/KARUNA-OOS-0029:New folder/pig/2. Swine Influenza.jpg,ood_legacy,Healthy,0.8132,Healthy,0.1178,1,0.358,0.4758,0.5445,0.5258,0.5822,0.4803,0.5227,0.4546,0.7009,30.02
+legacy/KARUNA-OOS-0030:New folder/pig/3. Porcine Reproductive and Respiratory Syndrome (PRRS).jpg,ood_legacy,Hypersensitivity,0.7087,Hypersensitivity,0.1792,5,0.6832,0.5332,0.5477,0.2737,0.7285,0.4529,0.7685,0.7381,0.845,33.63
+legacy/KARUNA-OOS-0031:New folder/pig/4. Erysipelas.jpg,ood_legacy,ringworm,0.8082,Fungal_infections,0.0361,6,0.6716,0.5762,0.4913,0.5604,0.6134,0.5274,0.762,0.7483,0.7938,45.25
+legacy/KARUNA-OOS-0033:New folder/sheep/1. scrapie.jpg,ood_legacy,Healthy,0.9943,Healthy,0.222,1,0.2863,0.7134,0.5083,0.6563,0.539,0.7779,0.4473,0.5277,0.5846,45.09
+legacy/KARUNA-OOS-0034:New folder/sheep/2. Foot Rot.jpg,ood_legacy,Healthy,0.8062,Healthy,0.1281,1,0.29,0.5293,0.4487,0.4181,0.6718,0.5663,0.4316,0.4431,0.6612,34.3
+legacy/KARUNA-OOS-0035:New folder/sheep/3. Blue Tongue.jpg,ood_legacy,Fungal_infections,0.8538,Fungal_infections,0.0999,4,0.5268,0.4431,0.3432,0.5213,0.6191,0.5599,0.6405,0.642,0.7718,34.5

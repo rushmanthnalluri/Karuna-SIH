@@ -1,0 +1,46 @@
+{
+  "agent_id": "agent-036",
+  "task": "Offline visual validation of candidate YOLO-style augmentation params (degrees 15, translate 0.1, scale 0.2, fliplr 0.5, hsv_h 0.01, hsv_s 0.2, hsv_v 0.25) on 12 TRAIN_CLEAN images (2/class, seed 42); verify label preservation and recommend tightened values.",
+  "status": "completed",
+  "timestamp": "2026-08-25T09:22:33Z",
+  "samples_evaluated": 12,
+  "findings": [
+    "No agent-031..034 outputs existed in agent_results/ at run time, so the stated default params were used.",
+    "Built a 12-row x 6-col grid (orig | rot±15 | translate0.1+scale0.2 | fliplr | random HSV | combined-extreme: rot15+scale1.2+translate0.1+flip+HSV at min sat/min val) via offline PIL/numpy/cv2 emulation of ultralytics transforms; all tiles verified visually at full resolution with ReadMediaFile.",
+    "No transform destroys diagnostic content at the proposed values: 12/12 samples keep their label-defining features in every column, including the combined-extreme worst case.",
+    "Erythema/redness cue (critical for Dermatitis and Hypersensitivity) survives hsv_s 0.2 / hsv_v 0.25 / hsv_h 0.01 extremes; pink rash and ringworm annular erythema remain clearly visible.",
+    "Affine at degrees 15 + translate 0.1 + scale 1.2 never cropped a lesion out of frame in these samples; gray (114) border fill introduces only neutral corner triangles, consistent with YOLO letterbox padding.",
+    "fliplr is safe: no chirality-dependent diagnostic feature exists in any sampled class.",
+    "hsv_h 0.01 is visually negligible (multiplicative LUT, max ~1% hue scale) - safe as-is.",
+    "Data-quality note (not an aug artifact): Dermatitis sample #1 (1000010700_x16...) contains a large embedded yellow infographic text box occluding much of the ear lesion in the SOURCE image; augmentation cannot fix this - flagged for the label-audit/quality-gate pipeline.",
+    "One Healthy sample (#4, HEALTHY_055) has strong orange cast lighting; hsv_v extreme dims it further but fur/skin texture stays intact - argues for keeping hsv_v <= 0.25."
+  ],
+  "metrics": {
+    "images_sampled": 12,
+    "per_class": 2,
+    "tiles_rendered": 72,
+    "seed": 42,
+    "label_preservation_by_column": {
+      "rot_pm15": "12/12",
+      "translate0.1_scale0.2": "12/12",
+      "fliplr": "12/12",
+      "hsv_random": "12/12",
+      "combined_extreme": "12/12"
+    },
+    "params_tested": {"degrees": 15, "translate": 0.1, "scale": 0.2, "fliplr": 0.5, "hsv_h": 0.01, "hsv_s": 0.2, "hsv_v": 0.25},
+    "recommended_params": {"degrees": 15, "translate": 0.1, "scale": 0.2, "fliplr": 0.5, "flipud": 0.0, "hsv_h": 0.01, "hsv_s": 0.2, "hsv_v": 0.25, "border_fill": [114, 114, 114]},
+    "upper_bounds_do_not_exceed": {"translate": 0.1, "scale": 0.25, "hsv_h": 0.015, "hsv_v": 0.25}
+  },
+  "failures": [],
+  "evidence": [
+    "agent_results/agent-036_aug_samples.png (1370x2428 grid; LEFT=170px labels, TOP=28px header, 200px tiles; columns: orig | rot±15 | trans+scale | fliplr | HSV | comb-extreme)",
+    "Full-resolution region re-reads of the PNG at (x=970,y=28/828/1628, w=400, h=800) covering the HSV and combined-extreme columns for all 12 rows"
+  ],
+  "confidence": 0.82,
+  "limitations": [
+    "Only 12 images (2/class) - rare failure modes (e.g., tiny lesions near image borders being cropped by translate+scale) may not appear in the sample; bounds derived from observed headroom.",
+    "Offline emulation covers affine/flip/HSV only; mosaic, mixup, copy-paste and erasing were not tested here.",
+    "One deterministic random draw per tile (plus one deterministic extreme draw); distribution-level effects need training-run statistics (Wave 2b+).",
+    "Visual judgment by agent, not a quantitative lesion-segmentation overlap metric."
+  ]
+}

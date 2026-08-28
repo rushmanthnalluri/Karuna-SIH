@@ -1,0 +1,58 @@
+{
+  "agent_id": "agent-092",
+  "task": "review_board_leakage_cherry_picking: attack validity of ground truth (circularity/subjectivity, acceptable_classes leniency), selection bias (manifest vs supplied archives), leakage (agent-010/agent-084 sufficiency), and cross-agent conclusion copying",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:37:35Z",
+  "samples_evaluated": 35,
+  "findings": [
+    "SELECTION BIAS - CLEAN. Read-only zip listings: 'New folder.zip' contains exactly 25 image files (buffalo 4, cat 5, Cows 5, dogs 3, pig 5, sheep 3); '5_6077903856606387784.zip' contains exactly 10 (Cats 4 + 1 label-key PNG, Dogs 4 + 1 label-key PNG). 35 supplied = 35 on disk = 35 manifest entries (agent-084 re-hashed 35/35). Byte sizes in both archive listings match manifest 'bytes' exactly (spot-verified across both archives). The ONLY exclusions are the 2 documented label-key screenshots. The Dog-4 gap exists inside the source zip itself - it is a source-data gap, not an eval-time exclusion. No cherry-picked image selection detected.",
+    "GROUND TRUTH - SUBJECTIVE BUT PRE-REGISTERED AND NON-INFLATING. (a) I independently viewed both label-key PNGs: orchestrator transcription is exact (Cats: '1. Skin disease / Ringworm or mange, 2. Broken/injured leg, 3. Paw wound/infection, 4. Ear infection'; Dogs analogous). (b) acceptable_classes {ringworm, demodicosis} mirrors the label key's OWN ambiguity ('Ringworm or mange') and is documented in mapping_policy - not hidden leniency. (c) GT is single-rater, built by the orchestrator (not a veterinarian) viewing images; mange->demodicosis is an assumption (sarcoptic mange would not be demodicosis; model has no mange class). (d) Dog-5->label-item-4 is an inference due to the missing Dog-4; I viewed Dog-5 (severe suppurative otitis) - mapping is visually supported, and robust anyway since key items 2/3/4 are all OOD. (e) File mtimes: ground_truth.json 16:18:48 UTC predates first prediction run 16:29:50 UTC by ~11 min - acceptable_classes were fixed BEFORE any model output existed; post-hoc leniency fitting is excluded by ordering evidence. (f) Decisive: both in-dist predictions were 'Healthy', outside every acceptable set, so NO mapping choice (strict single-class or lenient) changes the 0/2 result. The leniency had zero numerical effect on any headline claim.",
+    "FRAMING SUBJECTIVITY RUNS PESSIMISTIC, NOT OPTIMISTIC. The binary metric's premise 'all 33 animals are diseased, so every Healthy call is false reassurance' counts 'Healthy' on orthopedic/metabolic cases (broken leg Cat-2/Dog-2, ketosis, milk fever, FeLV etc.) as errors, though healthy-skin may be the CORRECT skin-level label there. This inflates the 30.3% false-reassurance rate - it cannot explain away the failure claims, but it is an orchestrator framing choice that must be disclosed.",
+    "LEAKAGE - UNRESOLVED HOLE, NOT A CLEARED CHECK. agent-010 performed only a byte-exact sha256 sweep of the local repo (0 matches) and phash self-similarity within the 33 eval images; it explicitly excluded the source zips and performed no perceptual cross-repo search. agent-084 hashed the archives but explicitly did NOT compare archive contents to extracted images (I closed that gap above). agent-087 audited workspace hygiene only. Critically: agent-010 confirmed NO training data exists anywhere in the repository, and freeze.json documents only the model hash - the model's training set/provenance is entirely undocumented (the 'archive (4)' the model was trained on is unknown to this evaluation). Therefore eval-vs-TRAINING-set overlap is UNTESTABLE with available artifacts. Images show web provenance (PHP gd-jpeg re-encode comment, EXIF HostComputer='imagery4', dimensions 235x245 to 2048x1366); if the model was trained on public/web skin-disease data (class names demodicosis/ringworm suggest so), train/eval contamination cannot be excluded. 'OOS' is an assumption, not a verified property.",
+    "CROSS-AGENT COPYING - NONE DETECTED. Pairwise 8-word-shingle Jaccard over all agent_results/agent-*.json findings/limitations text: max 0.085, all top pairs among wave-1 runner agents 011-030, and the shared shingles are identical numeric class distributions ('healthy 10 dermatitis 9 hypersensitivity 5...') - convergent observation of identical runs, not copied prose. agent-067's Wilson CI (0.17375/0.47339) differs from metrics.json (0.17376/0.47338) in the last digit, indicating independent recomputation rather than transcription. metrics.json critically flags agent-069's internal prose/metric contradiction - consolidation was adversarial, not rubber-stamping. Review-board files 091/093-097 did not exist at scan time; nothing to compare within the board."
+  ],
+  "metrics": {
+    "supplied_files_in_zips": 35,
+    "files_on_disk": 35,
+    "manifest_entries": 35,
+    "exclusions_beyond_2_label_keys": 0,
+    "zip_listing_vs_manifest_byte_mismatches": 0,
+    "label_key_transcription_errors_found": 0,
+    "acceptable_classes_effect_on_headline_metrics": 0,
+    "gt_predates_first_prediction_minutes": 11,
+    "agent_files_scanned_for_copying": 90,
+    "max_pairwise_shingle_jaccard": 0.085,
+    "copied_conclusion_pairs_found": 0,
+    "training_data_available_for_leakage_test": false,
+    "eval_vs_train_overlap_testable": false
+  },
+  "failures": [],
+  "evidence": [
+    "karuna-oos-evaluation/ground_truth.json",
+    "karuna-oos-evaluation/dataset_manifest_seed.json",
+    "unzip -l of Models/New folder.zip (25 files) and Models/5_6077903856606387784.zip (10 files) vs manifest bytes",
+    "oos_images/Karuna/Cats/Their disease names.png and Karuna/Dogs/Their disease names.png (independent re-read)",
+    "oos_images/Karuna/Dogs/Dog-5.jpeg (independent visual check: severe otitis, supports item-4 mapping)",
+    "agent_results/agent-010.json, agent-084.json, agent-087.json, agent-067.json",
+    "stat mtimes: ground_truth.json 16:18:48 UTC < predictions_agent-011.jsonl 16:29:50 UTC < dataset_manifest_seed.json 17:06:22 UTC",
+    "predictions.jsonl records KARUNA-OOS-0001/-0006 (both top1=Healthy)"
+  ],
+  "confidence": 0.85,
+  "limitations": [
+    "mtime-based ordering (GT before predictions) is OS-level evidence; mtimes are modifiable in principle, though nothing else suggests tampering.",
+    "I did not re-view all 33 animal images; my GT check concentrated on the 2 in-dist cases, Dog-5, and the label keys. Other OOD visual judgments were taken as plausible, not re-verified.",
+    "Shingle-similarity copy detection catches verbatim/near-verbatim text reuse, not paraphrased copying.",
+    "Leakage vs the model's actual training data is untestable locally - my 'hole' verdict means unverifiable, not 'leakage present'.",
+    "Zip listing comparison used byte sizes + names, not per-file content re-hashing from inside the archives (read-only constraint honored; agent-084's hashes anchor current archive state)."
+  ],
+  "review_verdict": {
+    "trustworthy": "partially",
+    "reasoning": "On my focus area the evaluation survives the cherry-picking attacks: all 35 supplied files are accounted for with only 2 documented exclusions, the label-key transcriptions are exact, acceptable_classes leniency was pre-registered (mtime ordering) and numerically immaterial (both in-dist predictions were Healthy), and no cross-agent copying was found. Two validity debts remain: (1) ground truth is single-rater orchestrator work with a pessimistic-direction framing choice ('all 33 diseased' counts injury/metabolic cases as false-reassurance errors) that must be disclosed; (2) leakage was NOT actually ruled out - only local byte-exact duplication and workspace hygiene were checked, while the model's training set is absent and undocumented, so eval-vs-train overlap is untestable and the 'OOS' label is an assumption.",
+    "must_fix_before_publish": [
+      "Reword any 'no leakage' claim to the actual evidence: 'no local byte-exact duplication and no workspace contamination found; leakage vs the model's training data could not be tested because the training set is unavailable and undocumented'.",
+      "Disclose that ground truth was built by a single non-veterinarian rater (the orchestrator) from supplier label keys plus image viewing, with mange->demodicosis as an assumption.",
+      "Disclose the binary-metric framing: 'Healthy' calls on non-skin cases (orthopedic injury, metabolic/systemic disease without skin signs) are counted as false-reassurance errors, which inflates the 30.3% rate; state direction and rationale.",
+      "State explicitly that acceptable_classes was defined before any predictions existed and had zero effect on reported metrics (both in-dist predictions were 'Healthy')."
+    ]
+  }
+}

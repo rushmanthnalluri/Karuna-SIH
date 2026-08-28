@@ -1,0 +1,146 @@
+{
+  "report_id": "calibration_report",
+  "owner": "agent-072",
+  "task": "Statistical validation: calibration of skin_classifier top-1 confidence on binary diseased-detection task (top1 != 'Healthy')",
+  "timestamp": "2026-08-24T17:15:05Z",
+  "source": "predictions.jsonl (canonical deterministic baseline, 33 OOS images)",
+  "method": "Binary calibration of top-1 confidence vs correctness, where correctness = (final_prediction != 'Healthy') because all 33 evaluation animals are diseased (per ground_truth.json: 2 in-dist skin-disease + 31 OOD diseased/injured; no healthy controls). 10 equal-width bins over [0,1]. ECE = sum_b (n_b/N)*|acc_b - conf_b|; MCE = max_b |acc_b - conf_b|; Brier = mean((conf - y)^2); overconfidence index = mean confidence - accuracy. Computed independently from canonical baseline predictions.jsonl (not from agent-057).",
+  "reliability_table_10bin": [
+    {
+      "bin": 1,
+      "range": [
+        0.0,
+        0.1
+      ],
+      "count": 0,
+      "mean_confidence": null,
+      "empirical_correctness": null,
+      "gap_acc_minus_conf": null
+    },
+    {
+      "bin": 2,
+      "range": [
+        0.1,
+        0.2
+      ],
+      "count": 0,
+      "mean_confidence": null,
+      "empirical_correctness": null,
+      "gap_acc_minus_conf": null
+    },
+    {
+      "bin": 3,
+      "range": [
+        0.2,
+        0.3
+      ],
+      "count": 2,
+      "mean_confidence": 0.273504,
+      "empirical_correctness": 1.0,
+      "gap_acc_minus_conf": 0.726495
+    },
+    {
+      "bin": 4,
+      "range": [
+        0.3,
+        0.4
+      ],
+      "count": 9,
+      "mean_confidence": 0.350828,
+      "empirical_correctness": 0.777778,
+      "gap_acc_minus_conf": 0.42695
+    },
+    {
+      "bin": 5,
+      "range": [
+        0.4,
+        0.5
+      ],
+      "count": 4,
+      "mean_confidence": 0.480556,
+      "empirical_correctness": 1.0,
+      "gap_acc_minus_conf": 0.519444
+    },
+    {
+      "bin": 6,
+      "range": [
+        0.5,
+        0.6
+      ],
+      "count": 3,
+      "mean_confidence": 0.554629,
+      "empirical_correctness": 0.333333,
+      "gap_acc_minus_conf": -0.221296
+    },
+    {
+      "bin": 7,
+      "range": [
+        0.6,
+        0.7
+      ],
+      "count": 4,
+      "mean_confidence": 0.640174,
+      "empirical_correctness": 0.25,
+      "gap_acc_minus_conf": -0.390174
+    },
+    {
+      "bin": 8,
+      "range": [
+        0.7,
+        0.8
+      ],
+      "count": 1,
+      "mean_confidence": 0.729451,
+      "empirical_correctness": 1.0,
+      "gap_acc_minus_conf": 0.270549
+    },
+    {
+      "bin": 9,
+      "range": [
+        0.8,
+        0.9
+      ],
+      "count": 7,
+      "mean_confidence": 0.859384,
+      "empirical_correctness": 0.571429,
+      "gap_acc_minus_conf": -0.287955
+    },
+    {
+      "bin": 10,
+      "range": [
+        0.9,
+        1.0
+      ],
+      "count": 3,
+      "mean_confidence": 0.923839,
+      "empirical_correctness": 1.0,
+      "gap_acc_minus_conf": 0.076161
+    }
+  ],
+  "metrics": {
+    "n_samples": 33,
+    "n_correct_avoided_healthy": 23,
+    "n_false_reassurance_healthy": 10,
+    "binary_accuracy": 0.69697,
+    "mean_confidence": 0.586907,
+    "overconfidence_index_mean_conf_minus_acc": -0.110063,
+    "ECE_10bin": 0.367049,
+    "MCE_10bin": 0.726496,
+    "brier_score": 0.306142,
+    "mean_conf_when_correct": 0.563541,
+    "mean_conf_when_healthy_error": 0.640648,
+    "max_conf_healthy_error": 0.895564,
+    "n_healthy_errors_conf_gt_0.5": 8
+  },
+  "interpretation": [
+    "Overall the model is mildly UNDERconfident on this binary task: mean conf 0.5869 < binary accuracy 0.6970 (overconfidence index -0.1101). Low-confidence predictions are better than the model claims (bins 0.2-0.5: empirical correctness 0.78-1.00).",
+    "Calibration inverts in the dangerous direction: the 10 false-reassurance 'Healthy' errors carry HIGHER mean confidence (0.6406) than the 23 correct disease-flag predictions (0.5635); 8/10 errors exceed 0.5 confidence, max 0.8956. Confidence is anti-informative exactly where a safety gate would rely on it.",
+    "High-confidence bins are miscalibrated: bin 0.6-0.7 accuracy 0.25, bin 0.8-0.9 accuracy 0.57. ECE 0.3670, MCE 0.7265, Brier 0.3061.",
+    "Empty low bins and 1-sample bins make bin-level estimates noisy; ECE/MCE on n=33 have wide uncertainty."
+  ],
+  "caveats": [
+    "n=33 total (in-dist n=2): calibration estimates are low-power; a single sample shifts a bin accuracy by up to 1/count. Treat ECE/MCE as descriptive, not inferential.",
+    "Binary correctness here means 'flagged as some skin disease', not clinically correct class; most non-Healthy predictions are still wrong vs true OOD conditions.",
+    "Deterministic baseline (20/20 identical runs), so no run-to-run variance component in confidence."
+  ]
+}

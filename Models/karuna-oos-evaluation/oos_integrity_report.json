@@ -1,0 +1,118 @@
+{
+ "report_id": "karuna-oos-integrity-report-final",
+ "generated_utc": "2026-08-24T17:48:50Z",
+ "generated_by": "agent-098 (final synthesis: consolidation & integrity manifest owner)",
+ "scope": "Consolidation of waves 1-3 integrity artifacts and Independent Review Board (agents 091-097) adjudications. No re-run of the evaluation; all numbers match adjudicated facts or cited raw artifacts.",
+ "dataset": {
+  "files_total": 35,
+  "eligible_images": 33,
+  "excluded_label_key_pngs": 2,
+  "excluded_ids": ["KARUNA-OOS-0005", "KARUNA-OOS-0010"],
+  "eval_arms": {"OOD": 31, "in_dist": 2},
+  "all_animals_diseased": true,
+  "healthy_controls": 0,
+  "manifest": "dataset_manifest.json (final, enriched from dataset_manifest_seed.json; sha256/bytes preserved verbatim, verified 0 mismatches by agent-098)"
+ },
+ "checks": {
+  "exact_duplicate_scan": {
+   "result": "PASS",
+   "duplicates_found": 0,
+   "method": "SHA-256 over all 35 files, independently recomputed and compared to seed manifest",
+   "verified_by": ["agent-009 (35/35 re-hash, 0 mismatch)", "agent-084 (35/35 re-hash, 0 mismatch)", "agent-087 (5-file seeded sample re-hash, 5/5 match)"]
+  },
+  "phash_near_duplicate_scan": {
+   "result": "PASS",
+   "pairs_flagged_le10": 0,
+   "pairs_total": 528,
+   "min_hamming_distance": 20,
+   "min_distance_pair": ["KARUNA-OOS-0007", "KARUNA-OOS-0032"],
+   "distribution": {"le5": 0, "6_10": 0, "11_15": 0, "16_20": 2, "gt20": 526},
+   "method": "imagehash.phash 64-bit DCT over the 33 eligible images",
+   "verified_by": ["agent-010", "review-board agent-092 (attacked, survived)"]
+  },
+  "corruption_scan": {
+   "result": "PASS",
+   "pil_verify_ok": "35/35",
+   "pil_full_load_ok": "35/35",
+   "verified_by": ["agent-009", "inference agents 011-030 and 085 (33/33 eligible images decoded, status ok)"]
+  },
+  "hash_chain": {
+   "result": "PASS",
+   "manifest_vs_disk": "35/35 sha256 + byte-size matches; 0 missing, 0 extra files",
+   "model_copies_equal": true,
+   "model_sha256": "906553718e893fc1e7f82c2c7dbeda92656ee8b4e5b4e572fce6a02879e970db",
+   "freeze_json_model_hash_match": true,
+   "note": "skin_classifier.pt.zip is byte-identical to the raw .pt (not a real ZIP); harmless, freeze hash covers actual bytes",
+   "verified_by": ["agent-084", "agent-090"]
+  },
+  "immutability": {
+   "result": "PASS",
+   "oos_images_mtimes": "all 35 files dated 2026-08-23, pre-dating 2026-08-24 extraction/evaluation; zero files newer",
+   "derived_images_hygiene": "660 files = 20 transforms x 33 images, 100% .png, 100% '__<transform>__s1.png' naming, tree disjoint from oos_images/",
+   "verified_by": ["agent-084", "agent-087"]
+  },
+  "contamination_audit": {
+   "result": "PASS",
+   "training_or_tuning_artifacts": "none in EVAL workspace",
+   "ultralytics_cache_state": "settings.json only; no cache; datasets/runs/weights dirs unused",
+   "images_official_json": "33 entries, 33 unique ids, 0 label-key PNGs, id set == predictions.jsonl",
+   "checks_passed": 5,
+   "checks_failed": 0,
+   "verified_by": ["agent-087"]
+  },
+  "determinism": {
+   "result": "PASS",
+   "baseline_runs": "20/20 identical top-1 labels and confidences (pairwise agreement 1.0, Fleiss kappa 1.0)",
+   "independent_rerun": "agent-085 rerun reproduces canonical predictions.jsonl bit-for-bit (labels, confidences, full 6-class probability vectors; max abs diff 0.0)",
+   "production_api_match": "4/4 live /predict-skin calls match offline baseline top-1; max |conf diff| = 2.1e-07",
+   "only_nondeterminism": "wall-clock latency_ms (not a prediction)",
+   "verified_by": ["agent-011..agent-030 (20 runs)", "agent-069", "agent-085", "agent-088"]
+  },
+  "repo_leakage_sweep": {
+   "result": "PASS_WITH_CAVEAT",
+   "files_scanned": 809,
+   "size_prefilter_candidates": 0,
+   "sha256_matches": 0,
+   "scope": "D:/Karuna_Full_Project excluding eval workspace, zips, .git, node_modules, .venv-eval, .kilo, __pycache__",
+   "caveat": "byte-exact only; no perceptual cross-repo search; zips and git history not inspected (agent-010, agent-092)",
+   "verified_by": ["agent-010"]
+  },
+  "train_set_overlap": {
+   "result": "UNTESTABLE",
+   "reason": "training set 'archive (4)' is absent from the repository; no training images available to test eval-vs-train overlap (agent-092: training_data_available_for_leakage_test=false, eval_vs_train_overlap_testable=false)",
+   "consequence": "'OOS' (out-of-sample) status is an ASSUMPTION, not a verified property, for these web-sourced images"
+  }
+ },
+ "naming_anomalies": {
+  "missing_dog4": "Karuna/Dogs has Dog-1,2,3,5; Dog-4 absent on disk and in manifest, reason unrecorded",
+  "double_space_filename": "'New folder/buffalo/2.  Foot and Mouth Disease (FMD).jpg'",
+  "mixed_case_folders": "'Cows' capitalized vs lowercase buffalo/cat/dogs/pig/sheep; 'Karuna/Cats' vs 'New folder/cat', 'Karuna/Dogs' vs 'New folder/dogs'",
+  "typo": "'5. milkn fever.jpg' (milk fever)",
+  "other": "inconsistent separators ('1.BRD.jpg' vs spaced), mixed Title/lower case disease names, non-ASCII apostrophe in \"5. Glässer's Disease.jpg\", mixed extensions (.jpeg/.jpg/.webp), per-species 1..N numbering restarts, top-level folder literally named 'New folder'",
+  "label_in_filename_hazard": "'New folder/' subtree embeds full diagnosis in every filename - leakage hazard for any pipeline that surfaces or parses filenames; 'Karuna/' subtree uses neutral names with label mapping in screenshot PNGs",
+  "verified_by": ["agent-010"]
+ },
+ "metadata_scan": {
+  "exif_absent": "34/35 images have no EXIF (consistent with web-sourced, re-saved images)",
+  "exif_present": "KARUNA-OOS-0024 (.webp): HostComputer='imagery4', Orientation=1, 72dpi",
+  "jpeg_comment": "KARUNA-OOS-0002: 'CREATOR: gd-jpeg v1.0 (using IJG JPEG v62), quality = 75' (PHP GD re-encode)",
+  "verified_by": ["agent-010"]
+ },
+ "selection_bias_check": {
+  "result": "CLEAN",
+  "detail": "supplied archives contain exactly 35 image files = 35 on disk = 35 manifest entries; 0 exclusions beyond the 2 label-key PNGs; no byte mismatches vs zip listings",
+  "verified_by": ["agent-092"]
+ },
+ "review_board_caveats": [
+  "agent-092: 'OOS' is an assumption - web-sourced images, train overlap untestable (archive (4) absent).",
+  "agent-092: ground truth is single-rater, non-veterinarian; pre-registered 11 minutes before first prediction; transcription of label-key PNGs independently verified exact; acceptable_classes leniency has zero effect on headline metrics.",
+  "agent-092: binary false-reassurance framing runs pessimistic - 'Healthy' on orthopedic/metabolic/systemic cases may be label-space-correct for skin.",
+  "agent-094: of the 10 Healthy calls, ~2 are genuine dermatosis failures (in-dist pair), 1 orthopedic injury, ~7 invisible systemic diseases - the 30.3% false-reassurance rate is partly a composition artifact; 'detection' also credits confident WRONG disease calls. Both readings reported.",
+  "agent-092: no cross-agent copying detected (max pairwise 8-word-shingle Jaccard 0.085, 0 copied-conclusion pairs)."
+ ],
+ "overall_verdict": {
+  "dataset_internal_integrity": "PASS - no duplicates, no near-duplicates, no corruption, hash chain intact, originals immutable, workspace uncontaminated, inference fully deterministic",
+  "external_validity": "QUALIFIED - train-overlap untestable and 'OOS' an assumption; ground truth single-rater non-vet; binary-detection metric partly composition artifact",
+  "unresolved": ["training-set overlap (archive (4) absent)", "Dog-4 gap reason", "serving-path ambiguity: real main.py vs stub ai_service.py (agent-089)"]
+ }
+}

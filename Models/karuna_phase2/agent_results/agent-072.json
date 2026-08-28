@@ -1,0 +1,36 @@
+{
+  "agent_id": "agent-072",
+  "task": "Team H: design quality verdict logic assess(image) -> {pass|reject, reasons[]} combining quality_gate/thresholds.json rules (reject if ANY of: min dimension < t, sharpness < t, brightness outside [lo,hi]); define exact API rejection JSON ({status:'rejected', reason:'LOW_IMAGE_QUALITY', details, message} — invites a better photo, never implies diagnosis); define SOFT-warning tier (pass within 20% of a threshold, annotates without rejecting). Write quality_gate/gate_logic_spec.json.",
+  "status": "completed",
+  "timestamp": "2026-08-25T13:39:09Z",
+  "samples_evaluated": 2584,
+  "findings": [
+    "Wrote quality_gate/gate_logic_spec.json (normative): assess() computes min_dim / Laplacian-variance sharpness / grayscale-mean brightness on the raw decoded image (before any resize), evaluates ALL 4 reject rules (no short-circuit), rejects if ANY fires, else evaluates 4 soft-warning rules and passes with warnings[].",
+    "PREREQUISITE BUILT BY THIS AGENT: quality_gate/thresholds.json did not exist (owner agent not finished), so agent-072 built it from datasets/train_clean (n=2584, 0 decode failures): min_dim floor 224 px (fixed — data is uniformly 640x640, 224 = yolov8n-cls input size), sharpness_min 15.3 (p02), brightness range [30.6, 197.0] (p01/p99). Holdouts never touched.",
+    "Reject rule ids: RESOLUTION_TOO_LOW, IMAGE_TOO_BLURRY, IMAGE_TOO_DARK, IMAGE_TOO_BRIGHT; boundary values pass but fall into the warning zone (strict inequalities).",
+    "Soft-warning tier defined literally as 'within 20% of the threshold on the pass side': warn if min_dim < 268.8, sharpness < 18.36, brightness < 36.72 or > 157.6. Warnings annotate the normal response under a 'quality' key and never block inference.",
+    "Rejection API contract: HTTP 422, body {status:'rejected', reason:'LOW_IMAGE_QUALITY', details:{failed_checks, metrics, thresholds}, message}. Per-check message templates invite a better photo with one concrete tip; wording never names/hints at any condition.",
+    "Dry-run validation on all 2584 train_clean images: reject-any rate 3.10% (blur 52, dark 26, bright 25, resolution 0); warn-only rate 12.31% (dominated by WARN_NEAR_BRIGHT_LIMIT 318); 84.6% pass unannotated.",
+    "Edge cases specified: undecodable image -> reject IMAGE_UNREADABLE; missing thresholds file -> fail closed (503), never bypass the gate."
+  ],
+  "metrics": {
+    "n_train_clean_evaluated": 2584,
+    "thresholds": {"min_dim_px": 224, "sharpness_laplacian_var_min": 15.3, "brightness_mean_range": [30.6, 197.0]},
+    "reject_any_rate_train_clean": 0.0310,
+    "warn_only_rate_train_clean": 0.1231,
+    "clean_pass_rate": 0.8460
+  },
+  "failures": [],
+  "evidence": [
+    "karuna_phase2/quality_gate/gate_logic_spec.json (main deliverable: verdict logic, soft-warning tier, API contracts, message templates, edge cases, validation results)",
+    "karuna_phase2/quality_gate/thresholds.json (prerequisite built by agent-072; percentile derivation from train_clean documented inside)",
+    "karuna_phase2/agent_results/agent-022-stats.json (quality metric definitions mirrored; raw TRAIN percentiles cross-checked)"
+  ],
+  "confidence": 0.9,
+  "limitations": [
+    "Threshold values are percentile heuristics fitted on train_clean (which the publisher pre-resized to 640x640); the resolution rule is therefore unvalidatable on internal data and only guards real-world uploads.",
+    "WARN_NEAR_BRIGHT_LIMIT is wide in practice (12.3% of clean images flagged) because the 20%-of-threshold band meets a long upper brightness shoulder; it is a soft annotation only, but a future revision may narrow it.",
+    "Laplacian variance conflates blur with texture (per agent-022); sharpness rejects may occasionally hit low-texture but usable photos.",
+    "Spec is design + dry-run only; no production service code was implemented in this assignment."
+  ]
+}

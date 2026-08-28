@@ -1,0 +1,319 @@
+{
+  "agent_id": "agent-002",
+  "task": "Near-duplicate detection within TRAIN (3022 images): imagehash.phash 64-bit, all-pairs Hamming, flag pairs <= 8, cluster",
+  "status": "completed",
+  "timestamp": "2026-08-25T07:15:37Z",
+  "samples_evaluated": 3022,
+  "findings": [
+    "Computed 64-bit phash for all 3022 TRAIN images; all 4564731 pairwise Hamming distances computed (numpy-vectorized).",
+    "Flagged 489 near-duplicate pairs at Hamming <= 8.",
+    "Flagged pairs group into 305 clusters covering 706 unique TRAIN images (23.36% of TRAIN).",
+    "213 flagged pairs have identical phash (distance 0); 50 flagged pairs are byte-identical files (same sha256).",
+    "Largest cluster: 8 images.",
+    "Cross-class flagged pairs exist (26 pairs: {'Dermatitis|Fungal_infections': 2, 'Dermatitis|ringworm': 3, 'Fungal_infections|Hypersensitivity': 5, 'Fungal_infections|ringworm': 9, 'demodicosis|ringworm': 7}) \u2014 possible mislabeled or templated content."
+  ],
+  "metrics": {
+    "n_train_images": 3022,
+    "hash_bits": 64,
+    "threshold_hamming": 8,
+    "total_pairs_compared": 4564731,
+    "n_flagged_pairs": 489,
+    "n_flagged_pairs_dist0": 213,
+    "n_flagged_pairs_byte_identical_sha256": 50,
+    "flagged_pair_distance_histogram": {
+      "0": 213,
+      "2": 80,
+      "4": 42,
+      "6": 55,
+      "8": 99
+    },
+    "n_clusters": 305,
+    "n_images_in_clusters": 706,
+    "pct_train_in_clusters": 23.36,
+    "cluster_size_distribution": {
+      "2": 229,
+      "3": 62,
+      "4": 11,
+      "5": 2,
+      "8": 1
+    },
+    "max_cluster_size": 8,
+    "flagged_pairs_by_class_pair": {
+      "Healthy|Healthy": 175,
+      "Fungal_infections|Fungal_infections": 100,
+      "Dermatitis|Dermatitis": 77,
+      "Hypersensitivity|Hypersensitivity": 51,
+      "ringworm|ringworm": 43,
+      "demodicosis|demodicosis": 17,
+      "Fungal_infections|ringworm": 9,
+      "demodicosis|ringworm": 7,
+      "Fungal_infections|Hypersensitivity": 5,
+      "Dermatitis|ringworm": 3,
+      "Dermatitis|Fungal_infections": 2
+    },
+    "tightest_10_clusters": [
+      {
+        "size": 3,
+        "mean_intra_hamming": 0.0,
+        "max_intra_hamming": 0,
+        "classes": {
+          "Fungal_infections": 3
+        },
+        "members": [
+          {
+            "image_id": "KARUNA-DS-000633",
+            "rel": "train/Fungal_infections/FUNGAL-INFECTION_018_jpg.rf.cbd29599138a275bb73143114533126f.jpg",
+            "class": "Fungal_infections"
+          },
+          {
+            "image_id": "KARUNA-DS-000797",
+            "rel": "train/Fungal_infections/fungal1_jpg.rf.2b9c152b76cba4b6e73d7da175c0bd53.jpg",
+            "class": "Fungal_infections"
+          },
+          {
+            "image_id": "KARUNA-DS-000804",
+            "rel": "train/Fungal_infections/fungal1_jpg.rf.deda040492577ddcc36094847a0adb2c.jpg",
+            "class": "Fungal_infections"
+          }
+        ]
+      },
+      {
+        "size": 3,
+        "mean_intra_hamming": 0.0,
+        "max_intra_hamming": 0,
+        "classes": {
+          "Fungal_infections": 3
+        },
+        "members": [
+          {
+            "image_id": "KARUNA-DS-000716",
+            "rel": "train/Fungal_infections/Fungal1_png_jpg.rf.8690683790e37783968ca3bc3a355f22.jpg",
+            "class": "Fungal_infections"
+          },
+          {
+            "image_id": "KARUNA-DS-000718",
+            "rel": "train/Fungal_infections/Fungal1_png_jpg.rf.c6d493975bd34539278a56d8c7a98762.jpg",
+            "class": "Fungal_infections"
+          },
+          {
+            "image_id": "KARUNA-DS-000719",
+            "rel": "train/Fungal_infections/Fungal1_png_jpg.rf.d91c4f19d500d3e7d01112d4b6ae4a07.jpg",
+            "class": "Fungal_infections"
+          }
+        ]
+      },
+      {
+        "size": 3,
+        "mean_intra_hamming": 0.0,
+        "max_intra_hamming": 0,
+        "classes": {
+          "Fungal_infections": 3
+        },
+        "members": [
+          {
+            "image_id": "KARUNA-DS-000781",
+            "rel": "train/Fungal_infections/fung2_jpg.rf.cc3d2411712ad74ad0a650d9b96aafe0.jpg",
+            "class": "Fungal_infections"
+          },
+          {
+            "image_id": "KARUNA-DS-000782",
+            "rel": "train/Fungal_infections/fung2_jpg.rf.ce44f8df1eb191e04df818c93cf80ede.jpg",
+            "class": "Fungal_infections"
+          },
+          {
+            "image_id": "KARUNA-DS-000784",
+            "rel": "train/Fungal_infections/fung2_jpg.rf.f70606a87c3cb15a5863c0d3cdea24d5.jpg",
+            "class": "Fungal_infections"
+          }
+        ]
+      },
+      {
+        "size": 3,
+        "mean_intra_hamming": 0.0,
+        "max_intra_hamming": 0,
+        "classes": {
+          "Fungal_infections": 3
+        },
+        "members": [
+          {
+            "image_id": "KARUNA-DS-000798",
+            "rel": "train/Fungal_infections/fungal1_jpg.rf.3b774ca0d97aa0f3ec271fec7fb359eb.jpg",
+            "class": "Fungal_infections"
+          },
+          {
+            "image_id": "KARUNA-DS-000801",
+            "rel": "train/Fungal_infections/fungal1_jpg.rf.832c6718b04f679d756b8636b62805b2.jpg",
+            "class": "Fungal_infections"
+          },
+          {
+            "image_id": "KARUNA-DS-000803",
+            "rel": "train/Fungal_infections/fungal1_jpg.rf.a49dd07b364205f6ad82abd16ab3c24c.jpg",
+            "class": "Fungal_infections"
+          }
+        ]
+      },
+      {
+        "size": 3,
+        "mean_intra_hamming": 0.0,
+        "max_intra_hamming": 0,
+        "classes": {
+          "Fungal_infections": 3
+        },
+        "members": [
+          {
+            "image_id": "KARUNA-DS-000816",
+            "rel": "train/Fungal_infections/fungal3_jpg.rf.58cd9b2d452024ce696914b701a0fac3.jpg",
+            "class": "Fungal_infections"
+          },
+          {
+            "image_id": "KARUNA-DS-000818",
+            "rel": "train/Fungal_infections/fungal3_jpg.rf.77cdcdb0e726b1f02a237755d73b921b.jpg",
+            "class": "Fungal_infections"
+          },
+          {
+            "image_id": "KARUNA-DS-000822",
+            "rel": "train/Fungal_infections/fungal3_jpg.rf.d8f16866bb40d3218a7b515158ec038d.jpg",
+            "class": "Fungal_infections"
+          }
+        ]
+      },
+      {
+        "size": 3,
+        "mean_intra_hamming": 0.0,
+        "max_intra_hamming": 0,
+        "classes": {
+          "Healthy": 3
+        },
+        "members": [
+          {
+            "image_id": "KARUNA-DS-001145",
+            "rel": "train/Healthy/dogs_007_jpg.rf.1991b5e4bc527eadd4d149eb818f1ea5.jpg",
+            "class": "Healthy"
+          },
+          {
+            "image_id": "KARUNA-DS-001146",
+            "rel": "train/Healthy/dogs_007_jpg.rf.b9219a433d516a12113bb1fd4c3dd2dd.jpg",
+            "class": "Healthy"
+          },
+          {
+            "image_id": "KARUNA-DS-001147",
+            "rel": "train/Healthy/dogs_007_jpg.rf.d34956e3dbd3c5335ffdeeef5c41b8ae.jpg",
+            "class": "Healthy"
+          }
+        ]
+      },
+      {
+        "size": 3,
+        "mean_intra_hamming": 0.0,
+        "max_intra_hamming": 0,
+        "classes": {
+          "Healthy": 3
+        },
+        "members": [
+          {
+            "image_id": "KARUNA-DS-001155",
+            "rel": "train/Healthy/dogs_016_jpg.rf.85283584e876dea1c85a99a5d8b7461b.jpg",
+            "class": "Healthy"
+          },
+          {
+            "image_id": "KARUNA-DS-001156",
+            "rel": "train/Healthy/dogs_016_jpg.rf.87da0d7de1e546a5cdb0894583cdca67.jpg",
+            "class": "Healthy"
+          },
+          {
+            "image_id": "KARUNA-DS-001157",
+            "rel": "train/Healthy/dogs_016_jpg.rf.8ec3d8f71774ce9cda349b2771417a8f.jpg",
+            "class": "Healthy"
+          }
+        ]
+      },
+      {
+        "size": 3,
+        "mean_intra_hamming": 0.0,
+        "max_intra_hamming": 0,
+        "classes": {
+          "Healthy": 3
+        },
+        "members": [
+          {
+            "image_id": "KARUNA-DS-001161",
+            "rel": "train/Healthy/dogs_025_jpg.rf.28ace147755548f0900939dcddc8b79d.jpg",
+            "class": "Healthy"
+          },
+          {
+            "image_id": "KARUNA-DS-001162",
+            "rel": "train/Healthy/dogs_025_jpg.rf.5e44be4e6ed567c481c7ea43408978b6.jpg",
+            "class": "Healthy"
+          },
+          {
+            "image_id": "KARUNA-DS-001163",
+            "rel": "train/Healthy/dogs_025_jpg.rf.8cd028c7260e0d874713112b9cf6b638.jpg",
+            "class": "Healthy"
+          }
+        ]
+      },
+      {
+        "size": 3,
+        "mean_intra_hamming": 0.0,
+        "max_intra_hamming": 0,
+        "classes": {
+          "Healthy": 3
+        },
+        "members": [
+          {
+            "image_id": "KARUNA-DS-001165",
+            "rel": "train/Healthy/dogs_029_jpg.rf.600e3e9567ed16a438ae10fd088ea074.jpg",
+            "class": "Healthy"
+          },
+          {
+            "image_id": "KARUNA-DS-001166",
+            "rel": "train/Healthy/dogs_029_jpg.rf.bead7da8a8eb6e9cec09f227283778d6.jpg",
+            "class": "Healthy"
+          },
+          {
+            "image_id": "KARUNA-DS-001167",
+            "rel": "train/Healthy/dogs_029_jpg.rf.edfcc1fbd322324f26466656853335a8.jpg",
+            "class": "Healthy"
+          }
+        ]
+      },
+      {
+        "size": 3,
+        "mean_intra_hamming": 0.0,
+        "max_intra_hamming": 0,
+        "classes": {
+          "Healthy": 3
+        },
+        "members": [
+          {
+            "image_id": "KARUNA-DS-001168",
+            "rel": "train/Healthy/dogs_030_jpg.rf.05a0cc59ca563bc1f04ac3de6625077c.jpg",
+            "class": "Healthy"
+          },
+          {
+            "image_id": "KARUNA-DS-001169",
+            "rel": "train/Healthy/dogs_030_jpg.rf.1e9e1dcad80dbd573518b09c925f627c.jpg",
+            "class": "Healthy"
+          },
+          {
+            "image_id": "KARUNA-DS-001170",
+            "rel": "train/Healthy/dogs_030_jpg.rf.23d99775a63c0000d4fd987b7e30a834.jpg",
+            "class": "Healthy"
+          }
+        ]
+      }
+    ]
+  },
+  "failures": [],
+  "evidence": [
+    "datasets/manifest_seed.json (role=TRAIN filter, 3022 entries)",
+    "imagehash 4.3.2 phash(hash_size=8), PIL 12.3.0, numpy 2.5.2 via .venv-eval python; chunked xor+popcount (block 256)",
+    "Union-find clustering over flagged pairs; tightness = mean intra-cluster pairwise Hamming."
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "phash misses heavy crops/large rotations; Hamming<=8 is a heuristic threshold.",
+    "Union-find chaining can merge loosely-related images (max intra-cluster distance may exceed 8).",
+    "Candidates only \u2014 visual confirmation of same-subject/augmented duplication is a separate task."
+  ]
+}

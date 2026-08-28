@@ -1,0 +1,16 @@
+{
+ "files_scanned": 809,
+ "size_candidates_hashed": 0,
+ "matches": [],
+ "errors": [],
+ "excluded": [
+  "karuna-oos-evaluation workspace",
+  "Models/5_6077903856606387784.zip",
+  "Models/New folder.zip",
+  ".git",
+  "node_modules",
+  ".venv-eval",
+  "__pycache__",
+  ".kilo"
+ ]
+}

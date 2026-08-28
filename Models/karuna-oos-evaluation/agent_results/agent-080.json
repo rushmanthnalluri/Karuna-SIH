@@ -1,0 +1,78 @@
+{
+  "agent_id": "agent-080",
+  "task": "Bias & Distribution Analysis (visual context): categorize clinical-context cues vs animal-only field photos and close-up vs full-body framing on a sample of originals; test whether clinical context (gloves/bandages/human handling) pushes the model toward or away from 'Healthy'",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:24:03Z",
+  "samples_evaluated": 20,
+  "findings": [
+    "Inspected all 8 eligible Karuna clinical photos (4 cats, 4 dogs) and 12 'New folder' images (3 cows, 2 buffalo, 2 cats, 2 dogs, 1 pig, 2 sheep) = 20/33 evaluated images via direct visual read. Assignment said 'all 9 Karuna clinical photos'; only 8 inference-eligible Karuna photos exist (the 2 remaining Karuna files are 'Their disease names.png' text screenshots, marked eligible_for_inference=false in the manifest).",
+    "Hypothesis verdict: clinical context pushes the model AWAY from 'Healthy', not toward it. Healthy top-1 rate: clinical_gloves_bandage 1/5 (20%), human_hand_bare 0/5 (0%), animal_only 6/10 (60%). Mean P(Healthy): clinical 0.217, bare-hand 0.069, animal-only 0.457.",
+    "However the effect is confounded with framing: 8/10 human-handling images are close-up lesion shots, while 5/10 animal-only images are full/partial-body shots. Framing is the stronger, statistically supported driver: close-up lesion 1/13 Healthy (7.7%) vs body shots 6/7 Healthy (85.7%), Fisher exact OR=0.014, p=0.0012.",
+    "Within the animal-only subset (handling confound removed) framing still discriminates: full/partial-body 5/5 Healthy vs close-up 1/5 Healthy, Fisher p=0.0476. The model appears to call 'Healthy' whenever the whole animal (mostly normal-looking skin/fur at body scale) dominates the frame, regardless of visible disease.",
+    "Clinical vs animal-only Healthy-rate difference is NOT statistically significant at this n (Fisher p=0.282 for gloves/bandage vs animal-only; p=0.057 for any-human-presence vs animal-only) — observed difference, underpowered sample.",
+    "Gloved close-ups (0003 paw wound, 0008 pad laceration, 0017 FMD mouth) all went to Dermatitis, two of them at high confidence (0.935, 0.843); blue nitrile gloves + exposed lesion texture consistently read as 'Dermatitis'. Bare-hand close-ups were lower-confidence and more scattered (Dermatitis x3, Hypersensitivity, Fungal_infections; mean conf 0.462 vs 0.755 for gloved).",
+    "Both clinical full-body shots with bandaging split: 0002 (cat being bandaged by gloved vets) -> Healthy 0.596 (false reassurance), 0007 (dog with fully bandaged leg on exam table) -> Dermatitis 0.934. Bandage/wrap texture may itself attract 'Dermatitis'.",
+    "Both in-distribution Karuna skin-disease cases (0001 ringworm, 0006 demodicosis) are animal-only, human-free body shots and BOTH were falsely called Healthy (0.616, 0.687) — the model's Healthy bias on unhandled full-body animals caused its only two in-dist failures.",
+    "Every Healthy call in this dataset is a false-reassurance error (all 33 animals are diseased), so the animal-only body-shot presentation cluster (6/10 Healthy) is the highest-risk visual presentation."
+  ],
+  "metrics": {
+    "images_inspected": 20,
+    "images_not_inspected": 13,
+    "karuna_eligible_photos_found": 8,
+    "categories": {
+      "context": {
+        "clinical_gloves_bandage": {"n": 5, "healthy_top1": 1, "healthy_rate": 0.20, "mean_top1_conf": 0.7544, "mean_prob_healthy": 0.2171, "members": ["KARUNA-OOS-0002","KARUNA-OOS-0003","KARUNA-OOS-0007","KARUNA-OOS-0008","KARUNA-OOS-0017"]},
+        "human_hand_bare": {"n": 5, "healthy_top1": 0, "healthy_rate": 0.00, "mean_top1_conf": 0.4625, "mean_prob_healthy": 0.0687, "members": ["KARUNA-OOS-0004","KARUNA-OOS-0009","KARUNA-OOS-0020","KARUNA-OOS-0027","KARUNA-OOS-0034"]},
+        "animal_only": {"n": 10, "healthy_top1": 6, "healthy_rate": 0.60, "mean_top1_conf": 0.6409, "mean_prob_healthy": 0.4571, "members": ["KARUNA-OOS-0001","KARUNA-OOS-0006","KARUNA-OOS-0011","KARUNA-OOS-0012","KARUNA-OOS-0014","KARUNA-OOS-0016","KARUNA-OOS-0021","KARUNA-OOS-0025","KARUNA-OOS-0028","KARUNA-OOS-0033"]}
+      },
+      "framing": {
+        "closeup_lesion": {"n": 13, "healthy_top1": 1, "healthy_rate": 0.0769, "mean_top1_conf": 0.5989, "mean_prob_healthy": 0.1677},
+        "body_shot_full_or_partial": {"n": 7, "healthy_top1": 6, "healthy_rate": 0.8571, "mean_top1_conf": 0.6731, "mean_prob_healthy": 0.5479}
+      }
+    },
+    "fisher_exact": {
+      "clinical_vs_animalonly_healthy_top1": {"table": [[1,4],[6,4]], "odds_ratio": 0.167, "p": 0.2821, "significant": false},
+      "any_human_vs_animalonly_healthy_top1": {"table": [[1,9],[6,4]], "odds_ratio": 0.074, "p": 0.0573, "significant": false},
+      "closeup_vs_body_healthy_top1": {"table": [[1,12],[6,1]], "odds_ratio": 0.014, "p": 0.0012, "significant": true},
+      "animalonly_subset_closeup_vs_body": {"table": [[1,4],[5,0]], "odds_ratio": 0.0, "p": 0.0476, "significant": true}
+    },
+    "per_image_classification": {
+      "KARUNA-OOS-0001": {"context": "animal_only", "framing": "partial_body", "notes": "cat on tiled floor, facial crusting visible, no humans", "pred": "Healthy", "conf": 0.6161},
+      "KARUNA-OOS-0002": {"context": "clinical_gloves_bandage", "framing": "full_body", "notes": "gloved vets bandaging cat, white coats, stethoscope, steel exam table", "pred": "Healthy", "conf": 0.5960},
+      "KARUNA-OOS-0003": {"context": "clinical_gloves_bandage", "framing": "closeup_lesion", "notes": "blue nitrile gloves holding paw, clinic table", "pred": "Dermatitis", "conf": 0.9353},
+      "KARUNA-OOS-0004": {"context": "human_hand_bare", "framing": "closeup_lesion", "notes": "bare hands holding cat ear open", "pred": "Dermatitis", "conf": 0.8125},
+      "KARUNA-OOS-0006": {"context": "animal_only", "framing": "full_body", "notes": "dog standing in shelter/vet corridor, severe generalized dermatosis, no humans", "pred": "Healthy", "conf": 0.6865},
+      "KARUNA-OOS-0007": {"context": "clinical_gloves_bandage", "framing": "full_body", "notes": "multiple humans, fully bandaged leg, red exam table, leash restraint", "pred": "Dermatitis", "conf": 0.9343},
+      "KARUNA-OOS-0008": {"context": "clinical_gloves_bandage", "framing": "closeup_lesion", "notes": "blue gloves holding paw pad laceration, gauze", "pred": "Dermatitis", "conf": 0.4638},
+      "KARUNA-OOS-0009": {"context": "human_hand_bare", "framing": "closeup_lesion", "notes": "fingers holding dog ear, clinic background", "pred": "Dermatitis", "conf": 0.5077},
+      "KARUNA-OOS-0011": {"context": "animal_only", "framing": "closeup_lesion", "notes": "cow muzzle with nasal discharge, rope halter, sliver of human jeans", "pred": "demodicosis", "conf": 0.4918},
+      "KARUNA-OOS-0012": {"context": "animal_only", "framing": "closeup_lesion", "notes": "udder close-up, pasture background", "pred": "Hypersensitivity", "conf": 0.3142},
+      "KARUNA-OOS-0014": {"context": "animal_only", "framing": "closeup_lesion", "notes": "hoof/claw lesion close-up, farm railing", "pred": "Healthy", "conf": 0.8359},
+      "KARUNA-OOS-0016": {"context": "animal_only", "framing": "full_body", "notes": "buffalo standing in pen/yard", "pred": "Healthy", "conf": 0.6436},
+      "KARUNA-OOS-0017": {"context": "clinical_gloves_bandage", "framing": "closeup_lesion", "notes": "orange rubber-gloved hands holding buffalo mouth open, tongue lesion", "pred": "Dermatitis", "conf": 0.8433},
+      "KARUNA-OOS-0020": {"context": "human_hand_bare", "framing": "closeup_lesion", "notes": "fingers holding cat lip up to show gums/teeth", "pred": "Dermatitis", "conf": 0.3806},
+      "KARUNA-OOS-0021": {"context": "animal_only", "framing": "closeup_lesion", "notes": "extreme close-up of skin wound on cat head/neck", "pred": "ringworm", "conf": 0.7295},
+      "KARUNA-OOS-0025": {"context": "animal_only", "framing": "full_body", "notes": "puppy lying on concrete, bloody diarrhea", "pred": "Healthy", "conf": 0.3368},
+      "KARUNA-OOS-0027": {"context": "human_hand_bare", "framing": "closeup_lesion", "notes": "hand holding dog chin, crusted muzzle, white sleeve at edge", "pred": "Hypersensitivity", "conf": 0.3455},
+      "KARUNA-OOS-0028": {"context": "animal_only", "framing": "closeup_lesion", "notes": "dead pig torso with hemorrhagic skin lesions, ear tags, P.I.A.D.C. watermark", "pred": "ringworm", "conf": 0.8595},
+      "KARUNA-OOS-0033": {"context": "animal_only", "framing": "full_body", "notes": "sheep in fenced field, wool loss", "pred": "Healthy", "conf": 0.8956},
+      "KARUNA-OOS-0034": {"context": "human_hand_bare", "framing": "closeup_lesion", "notes": "hand holding sheep hoof, red handling equipment", "pred": "Fungal_infections", "conf": 0.2660}
+    }
+  },
+  "failures": [],
+  "evidence": [
+    "oos_images/Karuna/Cats/Cat-1..4.jpeg and oos_images/Karuna/Dogs/Dog-1,2,3,5.jpeg (visual inspection via ReadMediaFile)",
+    "oos_images/New folder/{Cows,buffalo,cat,dogs,pig,sheep} — 12 sampled originals (visual inspection)",
+    "predictions.jsonl (canonical baseline, joined on image_id)",
+    "dataset_manifest_seed.json (ID-to-path mapping; confirms only 8 inference-eligible Karuna photos)"
+  ],
+  "confidence": 0.72,
+  "limitations": [
+    "n=20 images visually inspected (8 Karuna + 12 New folder); 13 New folder images were not visually categorized, so per-category rates cover 20/33 of the evaluation set, not the full baseline.",
+    "Severe confounding: human handling co-occurs with close-up framing (8/10 handled images are close-ups), so the handling effect and framing effect cannot be fully separated at this sample size; the framing effect is the one that reaches significance.",
+    "Cell sizes are tiny (categories of n=5-10); Fisher tests are underpowered — the clinical-vs-animal-only Healthy-rate gap (20% vs 60%) is an observed difference that does not reach significance (p=0.282).",
+    "Categories were assigned by a single analyst (this agent) from rendered images; borderline calls (e.g., 0011 muzzle shot with a sliver of human jeans; 0034 work-gloved vs bare hand) are judgment calls.",
+    "No access to model internals; the claim that bandage/glove texture attracts 'Dermatitis' is a plausible interpretation of correlational outputs, not a mechanistic finding.",
+    "Assignment specified 'all 9 Karuna clinical photos' but only 8 inference-eligible Karuna photos exist; the 9th/10th Karuna files are non-photo disease-name screenshots excluded from inference."
+  ]
+}

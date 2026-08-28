@@ -1,0 +1,196 @@
+{
+  "health": {
+    "status": "healthy",
+    "yolo_model_loaded": true,
+    "triage_model_loaded": true,
+    "pain_model_loaded": true,
+    "skin_model_loaded": true,
+    "diagnosis_model_loaded": true,
+    "symptom_nlp_model_loaded": true
+  },
+  "case_a_valid_image": {
+    "candidates_tried": [
+      {
+        "image": "1000010494_x16_jpg.rf.00d359d7b8fbb6e03261a661d509d0fc.jpg",
+        "status_code": 200,
+        "verdict": "VALID_SKIN_CASE",
+        "gate_passed": true
+      }
+    ],
+    "selected_image": "1000010494_x16_jpg.rf.00d359d7b8fbb6e03261a661d509d0fc.jpg",
+    "passed": true,
+    "status_code": 200,
+    "legacy_keys_present": {
+      "species": true,
+      "skinClassification": true,
+      "symptomNLP": true,
+      "triage": true,
+      "painScale": true,
+      "diagnosis": true,
+      "modelsUsed": true
+    },
+    "new_gate_keys_present": {
+      "verdict": true,
+      "quality": true,
+      "oodScore": true,
+      "calibratedConfidence": true,
+      "uncertain": true,
+      "escalate": true
+    },
+    "verdict": "VALID_SKIN_CASE",
+    "oodScore": 0.897195,
+    "calibratedConfidence": 0.837516,
+    "gate_uncertain": false,
+    "escalate": false,
+    "legacy_skin_uncertain": false,
+    "legacy_rule_raw_conf": 0.8971949815750122,
+    "case_f_consistent": true,
+    "lowConfidenceWarning": null,
+    "values": {
+      "species.detected": "Dog (Canis lupus familiaris)",
+      "skinClassification.condition": "Dermatitis (Atopic Dermatitis)",
+      "skinClassification.confidence": 0.8971949815750122,
+      "symptomNLP.condition": "Skin irritations (Acute Pruritic Lesions)",
+      "triage.severity": "URGENT",
+      "painScale.painLevel": "MODERATE",
+      "diagnosis.disease": "Parvovirus",
+      "modelsUsed": {
+        "species_yolo": true,
+        "skin_classifier": true,
+        "symptom_nlp": true,
+        "triage": true,
+        "pain": true,
+        "diagnosis": true
+      }
+    },
+    "full_response": {
+      "success": true,
+      "verdict": "VALID_SKIN_CASE",
+      "quality": {
+        "passed": true,
+        "failed_checks": [],
+        "metrics": {
+          "width": 640,
+          "height": 640,
+          "min_dim": 640,
+          "sharpness": 456.2222201139867,
+          "brightness": 97.2124072265625
+        }
+      },
+      "oodScore": 0.897195,
+      "calibratedConfidence": 0.837516,
+      "uncertain": false,
+      "escalate": false,
+      "species": {
+        "detected": "Dog (Canis lupus familiaris)",
+        "confidence": 1.0
+      },
+      "skinClassification": {
+        "condition": "Dermatitis (Atopic Dermatitis)",
+        "confidence": 0.8971949815750122,
+        "uncertain": false,
+        "lowConfidenceWarning": null
+      },
+      "symptomNLP": {
+        "condition": "Skin irritations (Acute Pruritic Lesions)",
+        "confidence": 0.883654761904762
+      },
+      "triage": {
+        "severity": "URGENT",
+        "confidence": 0.6590379596767053,
+        "estimatedCostInr": 2500
+      },
+      "painScale": {
+        "painLevel": "MODERATE",
+        "confidence": 0.93,
+        "advice": "Moderate pain. Limit somatic stress, keep isolated, and consult a vet."
+      },
+      "diagnosis": {
+        "disease": "Parvovirus",
+        "confidence": 0.1356681959495035,
+        "firstAid": "Immediate Oral Rehydration Salts (ORS) to control dehydration, warm thermal isolation.",
+        "therapeutics": "Intravenous Fluid Therapy (Ringer's Lactate), Anti-emetics (Maropitant), Broad-spectrum Antibiotics (Ceftriaxone) to prevent secondary bacteremia."
+      },
+      "modelsUsed": {
+        "species_yolo": true,
+        "skin_classifier": true,
+        "symptom_nlp": true,
+        "triage": true,
+        "pain": true,
+        "diagnosis": true
+      }
+    }
+  },
+  "case_f_uncertain_coexistence": {
+    "passed": true,
+    "legacy_skin_uncertain": false,
+    "gate_uncertain": false,
+    "escalate": false,
+    "raw_conf": 0.8971949815750122,
+    "calibrated_conf": 0.837516
+  },
+  "case_b_cattle_description": {
+    "expectation": "species != cat (word-boundary fix: 'cattle' must not trigger 'cat')",
+    "cattle": {
+      "description": "injured cattle on road",
+      "status_code": 200,
+      "gate_verdict": "VALID_SKIN_CASE",
+      "species_detected": "Bird (Aves (Class))",
+      "species_confidence": 0.2869199216365814,
+      "species_is_cat": false
+    },
+    "passed": true,
+    "neutral_control": {
+      "description": "injured animal on road",
+      "status_code": 200,
+      "gate_verdict": "VALID_SKIN_CASE",
+      "species_detected": "Bird (Aves (Class))",
+      "species_confidence": 0.2869199216365814,
+      "species_is_cat": false
+    }
+  },
+  "case_c_non_image_400": {
+    "passed": true,
+    "status_code": 400,
+    "detail": "Uploaded file is not a valid or supported image.",
+    "sanitized": true
+  },
+  "case_d_skin_model_none_503": {
+    "passed": true,
+    "status_code": 503,
+    "detail": "Skin classification model is unavailable. Image diagnosis is temporarily disabled."
+  },
+  "case_e_tiny_64x64_low_quality": {
+    "passed": true,
+    "status_code": 200,
+    "verdict": "LOW_QUALITY",
+    "reason": "LOW_IMAGE_QUALITY",
+    "failed_checks": [
+      "LOW_RESOLUTION",
+      "BLUR"
+    ],
+    "metrics": {
+      "width": 64,
+      "height": 64,
+      "min_dim": 64,
+      "sharpness": 0.0,
+      "brightness": 98.0
+    },
+    "no_fabricated_skin_condition": true,
+    "message": "This photo could not be assessed because of image quality (low resolution, blur). Please retake the photo in good lighting, holding the camera steady and close to the affected skin area."
+  },
+  "case_f_divergence_probe": {
+    "passed": true,
+    "image": "1000010494_x16_jpg.rf.27270ae6ca262a313b7ee38d0bcd5cbb.jpg",
+    "verdict": "UNCERTAIN",
+    "raw_conf": 0.5970597267150879,
+    "calibrated_conf": 0.562722,
+    "legacy_uncertain": false,
+    "gate_uncertain": true,
+    "escalate": true,
+    "warning_carries_gate_message": true,
+    "warning_text": "The automated screening could not confidently assess this photo. Its best guess is Hypersensitivity, but with low confidence (56%), and this guess may be wrong. Veterinary confirmation is recommended.",
+    "diverged": true
+  },
+  "timestamp": "2026-08-25T14:32:29Z"
+}

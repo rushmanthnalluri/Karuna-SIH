@@ -1,0 +1,36 @@
+{
+ "agent_id": "agent-031",
+ "objective": "Visually frame-classify the 69 VALIDATION Healthy images (manifest_seed.json) under the TRAIN_CURATED_v3 contract (Healthy = skin closeups only) and define a contract-aware VALIDATION scoring rule; other-class sampling descoped.",
+ "inputs": [
+  "karuna_phase2/datasets/manifest_seed.json (role=VALIDATION, class=Healthy, 69 images, read-only)",
+  "karuna_phase3/curation/healthy_audit_part1.json (harmonized framing definitions)"
+ ],
+ "changes": [
+  "Created karuna_phase3/curation/validation_healthy_framing.json: per-image {image_id, rel, framing, notes} for all 69 VALIDATION Healthy images, counts, contract-aware scoring rule"
+ ],
+ "artifacts": [
+  "karuna_phase3/curation/validation_healthy_framing.json",
+  "karuna_phase3/agent_results/agent-031.json"
+ ],
+ "metrics": {
+  "validation_healthy_total": 69,
+  "skin_closeup": 11,
+  "full_body": 30,
+  "non_skin_framing": 24,
+  "ambiguous": 4,
+  "healthy_contract_invalid_pct": 78.3,
+  "non_healthy_sampling": "descoped"
+ },
+ "seed": 42,
+ "dataset_version": "TRAIN_CURATED_v3",
+ "model_version": "n/a",
+ "evaluation_version": "p3_dev_v1",
+ "risks": [
+  "Single-reviewer visual calls; 4 ambiguous files are uninterpretable media (near-black/solid frames)",
+  "54/69 (78.3%) VALIDATION Healthy images are full_body/non_skin_framing: naive VALIDATION scoring vs 'Healthy' label penalizes contract-correct 'Unsupported' rejects; use the contract-aware rule (skin_closeup scored vs 'Healthy'; full_body|non_skin_framing scored with target 'Unsupported'; ambiguous excluded)",
+  "Other 5 VALIDATION classes not framing-audited (descoped, 359 images)"
+ ],
+ "conclusion": "Only 11/69 VALIDATION Healthy images match the v3 skin-closeup definition; 54 should score 'Unsupported' as correct, 4 ambiguous excluded. Artifact contains per-image labels and the scoring rule.",
+ "status": "completed",
+ "timestamp": "2026-08-26T09:00:04Z"
+}

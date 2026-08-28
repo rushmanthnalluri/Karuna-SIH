@@ -1,0 +1,57 @@
+{
+ "agent_id": "agent-010",
+ "task": "Dataset Intelligence + Leakage Indicators: (a) phash near-duplicate detection on 33 eligible images, (b) naming/metadata pattern review, (c) sha256 leakage sweep of D:/Karuna_Full_Project outside the eval workspace",
+ "status": "completed",
+ "timestamp": "2026-08-24T16:34:30Z",
+ "samples_evaluated": 33,
+ "findings": [
+  "(a) NEAR-DUPLICATES: imagehash.phash (64-bit DCT) computed for all 33 eligible images; all 528 pairwise Hamming distances computed. ZERO pairs at distance <= 10. Minimum observed distance is 20 (KARUNA-OOS-0007 Dog-2 bandaged leg vs KARUNA-OOS-0032 pig Glasser's Disease), far above the near-duplicate threshold. Distribution: 0 pairs <=5, 0 pairs 6-10, 0 pairs 11-15, 2 pairs 16-20, 526 pairs >20. Conclusion: no near-duplicate or duplicate images inside the eval set; every eligible image is perceptually distinct.",
+  "(b1) TWO DISJOINT LABELING SCHEMES: 'Karuna/' subtree (Cats, Dogs) uses neutral species-number filenames (Cat-1.jpeg ... Dog-5.jpeg) that carry NO disease label; the label mapping is instead stored as a screenshot image 'Their disease names.png' inside each folder (KARUNA-OOS-0005, KARUNA-OOS-0010, both marked eligible_for_inference=false). 'New folder/' subtree (Cows, buffalo, cat, dogs, pig, sheep) embeds the full diagnosis in every filename (e.g. '1.BRD.jpg', '3. Feline Infectious Peritonitis (FIP).jpg'). Label-in-filename is a leakage hazard for any pipeline that surfaces, logs, or auto-parses filenames, and makes blinded evaluation harder.",
+  "(b2) MISSING Dog-4: Karuna/Dogs contains Dog-1, Dog-2, Dog-3, Dog-5 -- Dog-4 is absent both on disk and in the manifest, with no recorded reason. Unexplained sequence gap; on-disk listing otherwise matches the manifest exactly (35 files, 0 extra, 0 missing).",
+  "(b3) CONFIRMED double-space defect: 'New folder/buffalo/2.  Foot and Mouth Disease (FMD).jpg' contains two spaces after '2.' while sibling files use one ('1. Hemorrhagic septicemia.jpg') or zero ('1.BRD.jpg').",
+  "(b4) CONFIRMED mixed-case folders: within 'New folder/', 'Cows' is capitalized while 'buffalo', 'cat', 'dogs', 'pig', 'sheep' are lowercase; across trees the same species appears as 'Karuna/Cats' vs 'New folder/cat' and 'Karuna/Dogs' vs 'New folder/dogs'. Fragile on case-sensitive filesystems and for any case-sensitive path parsing.",
+  "(b5) INCONSISTENT SEPARATORS/CASING/TYPOS within 'New folder': '1.BRD.jpg', '3.distemper.jpg', '4.Panleukopenia.jpg' (no space after number) vs spaced variants; disease names mix Title Case and lowercase ('5. milkn fever.jpg' [also a typo for 'milk fever'], '3. mastitis.jpg', '4. black quarter.jpg', '1. parvovirus.jpg', '2. lyme.jpg', '1. scrapie.jpg'); mixed extensions (.jpeg only in Karuna subtree, .jpg elsewhere, one .webp for KARUNA-OOS-0024); non-ASCII + apostrophe in '5. Glässer's Disease.jpg'; per-species 1..N numbering restarts with uneven counts (Cows 5, buffalo 4, cat 5, dogs 3, pig 5, sheep 3); top-level folder literally named 'New folder' (Windows default) indicates ad-hoc manual curation.",
+  "(b6) METADATA: 34/35 images have NO EXIF at all (no camera Make/Model/DateTime anywhere) -- consistent with web-sourced, re-saved images. Only KARUNA-OOS-0024 (.webp) carries EXIF: HostComputer='imagery4', Orientation=1, 72dpi. KARUNA-OOS-0002 (Cat-2) carries a JPEG comment 'CREATOR: gd-jpeg v1.0 (using IJG JPEG v62), quality = 75' (PHP GD re-encode). Dimensions vary wildly (235x245 up to 2048x1366), reinforcing heterogeneous web provenance rather than a curated capture protocol.",
+  "(c) LEAKAGE SWEEP: walked D:/Karuna_Full_Project excluding the eval workspace, the two Models/*.zip files, .git, node_modules, .venv-eval, __pycache__, .kilo. 809 files scanned; size-prefilter against all 35 manifest byte sizes produced 0 candidates, so 0 files were even hash-checked-eligible; sha256 matches: 0. CONCLUSION: no eval image (exact byte copy) appears anywhere else in the repository.",
+  "(c1) tiny_karuna/backend/uploads: ABSENT -- tiny_karuna/backend contains only auth_utils.py, database.py, db_models.py, main.py, requirements.txt and models/ (the 4 .joblib + skin_classifier.pt model files, no images).",
+  "(c2) No datasets/ or training-image folders exist anywhere in the repo; the only 'training'-named path is frontend/stitch_karu_animal_rescue_app/ai_training_hub/ (a UI mockup: code.html + screen.png). karuna-backend contains 0 files (empty target/ dir). The only images outside the eval workspace are app icons/launcher assets and UI screenshots.",
+  "(c3) PROVENANCE HINT (not a match): 'Models/New folder.zip' shares its name with the eval's 'New folder' subtree and is the plausible source archive; excluded from the sweep per assignment scope and not inspected."
+ ],
+ "metrics": {
+  "phash_images_hashed": 33,
+  "phash_pairs_total": 528,
+  "phash_pairs_flagged_le10": 0,
+  "phash_min_distance": 20,
+  "phash_min_distance_pair": ["KARUNA-OOS-0007", "KARUNA-OOS-0032"],
+  "phash_dist_le5": 0,
+  "phash_dist_6_10": 0,
+  "phash_dist_11_15": 0,
+  "phash_dist_16_20": 2,
+  "phash_dist_gt20": 526,
+  "manifest_entries": 35,
+  "eligible_images": 33,
+  "disk_files": 35,
+  "disk_vs_manifest_extra": 0,
+  "disk_vs_manifest_missing": 0,
+  "images_with_exif": 1,
+  "images_with_jpeg_comment": 1,
+  "leakage_files_scanned": 809,
+  "leakage_size_candidates": 0,
+  "leakage_sha256_matches": 0,
+  "leakage_scan_errors": 0
+ },
+ "failures": [],
+ "evidence": [
+  "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/agent_results/agent-010_phash.json",
+  "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/agent_results/agent-010_leakage_sweep.json",
+  "D:/Karuna_Full_Project/Models/karuna-oos-evaluation/agent_results/agent-010_metadata.json"
+ ],
+ "confidence": 0.95,
+ "limitations": [
+  "phash detects only perceptual near-duplicates; exact-duplicate check relies on manifest sha256 values (all 35 unique) rather than recomputation.",
+  "Leakage sweep is byte-exact (sha256 after size prefilter); it cannot catch re-encoded/resized copies of eval images elsewhere in the repo -- no perceptual cross-repo search was performed.",
+  ".git internals, node_modules, .venv-eval, .kilo, __pycache__ were excluded from the sweep; historical commits could theoretically contain copies and were not checked.",
+  "The two zip archives in Models/ (including the suggestively named 'New folder.zip') were excluded per assignment scope; their contents were not inspected, so archive-level provenance/leakage is unverified.",
+  "Dog-4 gap reason cannot be determined from available artifacts."
+ ]
+}

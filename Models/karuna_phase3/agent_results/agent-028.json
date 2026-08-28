@@ -1,0 +1,54 @@
+{
+ "agent_id": "agent-028",
+ "objective": "EXP-A (Wave 3b-1 isolation arm): train a 7-class model (6 ID classes + Unsupported) with OOD-negative Unsupported class drawn ONLY from datasets/unsupported_pool/external and NO curation of the ID classes (Healthy UNCURATED from phase-2 train_bal), to isolate the effect of adding OOD negatives. Evaluate on phase-2 VALIDATION + EVAL_NEG + 27-case safety panel (no sealed holdouts).",
+ "inputs": [
+  "karuna_phase2/datasets/train_bal/<6 ID classes> (736/class, oversampled, Healthy UNCURATED; copy only)",
+  "datasets/unsupported_pool/external/ (520 unique TRAIN_NEG images, 10 categories; agent-026, sha256-verified)",
+  "experiments/run_train_p3.py (seed 42, deterministic, policy augs pre-set)",
+  "karuna_phase2/yolov8n-cls.pt (local pretrained weights, passed via --model to avoid network download)"
+ ],
+ "changes": [
+  "Built datasets/exp_a_train/ (5152 images, 7 classes x 736): 6 ID classes copied 1:1 from phase-2 train_bal; Unsupported/ = all 520 unique external images + 216 replicates drawn with replacement via random.Random(42).choices (pool 520 < target 736), named <stem>__dupNNN<ext>. No healthy_non_skin in this arm.",
+  "Wrote datasets/exp_a_train_manifest.json (dataset_version exp_a_train_v1, per-class counts, per-file sha256, aggregate sha256 5a4debacadfd40f9..., duplicate policy documented).",
+  "Verified zero filename overlap between exp_a_train/Unsupported and EVAL_NEG eval ids; external pool derives from TRAIN_NEG split only. Sealed holdouts/EVAL_NEG/safety_panel never touched for training.",
+  "Trained EXP-A: python experiments/run_train_p3.py --exp EXP-A --data datasets/exp_a_train --epochs 4 --imgsz 128 --batch 32 --model karuna_phase2/yolov8n-cls.pt (1340.5 s CPU). Ultralytics auto-split datasets/exp_a_train_split/ (80/20) for its internal val; selection metrics use phase-2 VALIDATION only.",
+  "Runner wrote experiments/EXP-A/record.json and appended experiments/registry_p3.json."
+ ],
+ "artifacts": [
+  "datasets/exp_a_train/ (5152 files)",
+  "datasets/exp_a_train_manifest.json",
+  "experiments/EXP-A/record.json",
+  "experiments/EXP-A/train/weights/best.pt (sha256 92ee239dd36992dce3aa2e364396ed2d0743c8c416423cea98e8afc0d898141c)",
+  "agent_results/agent-028.json"
+ ],
+ "metrics": {
+  "id_top1": 0.8575,
+  "id_macroF1": 0.8562,
+  "id_n": 428,
+  "id_false_reject_to_unsupported": 9,
+  "id_high_conf_error_ge0.9": {"n": 284, "wrong": 9, "rate": 0.0317},
+  "id_per_class_f1": {"Dermatitis": 0.8421, "Fungal_infections": 0.7174, "Healthy": 0.8633, "Hypersensitivity": 0.8824, "demodicosis": 0.9718, "ringworm": 0.86},
+  "evalneg_n": 222,
+  "evalneg_catch_rate": 0.8378,
+  "evalneg_confident_accepts": 14,
+  "evalneg_confident_accept_rate": 0.0631,
+  "evalneg_weakest_categories": {"dog_fullbody": "33/45 caught, 8 conf-accepts", "medical_nonskin": "6/10 caught, 2 conf-accepts", "other_animals": "13/19 caught"},
+  "panel_n": 27,
+  "panel_confident_false_accepts": 11,
+  "panel_false_accept_ids": ["cat_01", "b2_cat_miliary_dermatitis.jpg", "e1_dog_skin_watermarked.jpg", "crop_09_ringworm_59pct.jpg", "crop_30_ringworm_59pct.jpg", "crop_31_Dermatitis_42pct.jpg", "crop_52_Fungal_infections_43pct.jpg", "hflip_06_ringworm.jpg", "rot90_08_ringworm.jpg", "v1_oos_25", "v1_oos_27"],
+  "training_duration_s": 1340.5
+ },
+ "seed": 42,
+ "dataset_version": "exp_a_train_v1",
+ "model_version": "EXP-A best.pt sha256:92ee239dd36992dce3aa2e364396ed2d0743c8c416423cea98e8afc0d898141c",
+ "evaluation_version": "p3_dev_v1",
+ "risks": [
+  "Unsupported class contains 216 duplicate images (pool 520 < 736); mild effective-oversampling of external negatives, documented in manifest.",
+  "dog_fullbody remains the dominant EVAL_NEG failure mode (8/14 confident accepts) - dog skin resembles ID skin disease.",
+  "Panel false accepts (11/27) concentrate on partial-crop/flip/rotate ID-like cases and cat images; uncurated Healthy may contribute to animal false accepts.",
+  "ID false-reject to Unsupported is low (9/428) but nonzero; monitor in curated arms (EXP-B/C) for comparison."
+ ],
+ "conclusion": "EXP-A (OOD negatives, no curation) trained successfully: ID top1 0.8575 / macroF1 0.8562 on VALIDATION; EVAL_NEG catch rate 0.8378 with 6.3% confident accepts; 11/27 panel confident false accepts. This arm is the isolation baseline for quantifying the incremental value of curation (EXP-B) and curated+healthy_non_skin negatives (EXP-C).",
+ "status": "completed",
+ "timestamp": "2026-08-26T06:51:31Z"
+}

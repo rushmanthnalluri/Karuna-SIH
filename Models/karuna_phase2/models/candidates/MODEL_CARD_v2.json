@@ -1,0 +1,81 @@
+{
+ "model_name": "skin_classifier_v2",
+ "version": "v2",
+ "created_utc": "2026-08-25T12:10:35Z",
+ "selected_by": "agent-054 (Team F cross-experiment selection)",
+ "selection_rule": "Highest VALIDATION macroF1 across EXP-001..EXP-007 (tie-break: weak-class recalls Fungal_infections+Hypersensitivity, then top1). Selection used VALIDATION only; holdouts (final_holdout/, FINAL_HOLDOUT_A/B) remain sealed for Team L.",
+ "source_experiment": "EXP-007",
+ "source_checkpoint": "experiments/EXP-007/train/weights/best.pt",
+ "checkpoint_file": "models/candidates/skin_classifier_v2.pt",
+ "checkpoint_sha256": "f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d",
+ "copy_hash_verified_against_source": true,
+ "architecture": {
+  "framework": "Ultralytics YOLOv8 classification",
+  "base_model": "yolov8n-cls.pt",
+  "input_size": 128,
+  "num_classes": 6,
+  "classes": ["Dermatitis", "Fungal_infections", "Healthy", "Hypersensitivity", "demodicosis", "ringworm"]
+ },
+ "training_data": {
+  "dataset": "datasets/train_bal (TRAIN_BAL_v1, class-balanced)",
+  "seed": 42,
+  "augmentations": {
+   "scale": 0.2,
+   "fliplr": 0.5,
+   "flipud": 0.0,
+   "auto_augment": null,
+   "hsv_h": 0.01,
+   "hsv_s": 0.2,
+   "hsv_v": 0.25,
+   "erasing": 0.25
+  }
+ },
+ "hyperparameters": {
+  "epochs": 4,
+  "imgsz": 128,
+  "batch": 32,
+  "workers": 2,
+  "seed": 42,
+  "deterministic": true,
+  "optimizer": "AdamW",
+  "lr0": 0.001,
+  "lrf": 0.01,
+  "weight_decay": 0.0005,
+  "dropout": 0.1,
+  "patience": 30,
+  "warmup_epochs": 3,
+  "verbose": false,
+  "scale": 0.2,
+  "fliplr": 0.5,
+  "flipud": 0.0,
+  "auto_augment": null,
+  "hsv_h": 0.01,
+  "hsv_s": 0.2,
+  "hsv_v": 0.25,
+  "erasing": 0.25
+ },
+ "training_duration_s": 1698.6,
+ "validation_metrics": {
+  "eval_tag": "VALIDATION",
+  "n_val": 428,
+  "val_top1": 0.8949,
+  "val_macroF1": 0.8799,
+  "per_class": {
+   "Dermatitis": {"precision": 0.9136, "recall": 0.8506, "f1": 0.881, "support": 87},
+   "Fungal_infections": {"precision": 0.8205, "recall": 0.6667, "f1": 0.7356, "support": 48},
+   "Healthy": {"precision": 0.8873, "recall": 0.913, "f1": 0.9, "support": 69},
+   "Hypersensitivity": {"precision": 0.8108, "recall": 0.9677, "f1": 0.8824, "support": 31},
+   "demodicosis": {"precision": 0.9663, "recall": 0.9885, "f1": 0.9773, "support": 87},
+   "ringworm": {"precision": 0.8829, "recall": 0.9245, "f1": 0.9032, "support": 106}
+  }
+ },
+ "intended_use": "6-class dog skin-condition image classifier (Karuna triage support). Candidate for final holdout evaluation by Team L and downstream deployment review; not yet validated on sealed holdouts.",
+ "known_limitations": [
+  "Label noise: training labels were cleaned/balanced heuristically; residual mislabels may cap achievable accuracy, especially for Fungal_infections (recall 0.667).",
+  "Dog-only training distribution: model must not be applied to other species, humans, or non-skin imagery; out-of-distribution inputs yield unreliable confidence.",
+  "Dup-straddle caveat: near-duplicate images may straddle train/validation splits, so VALIDATION metrics may be mildly optimistic (EXP-001 reference score 0.8621/0.8380 is leakage-inflated and not a valid comparator).",
+  "Weak classes remain Fungal_infections (support 48) and Hypersensitivity (support 31); small supports make per-class metrics unstable.",
+  "Only 4 training epochs at 128px; larger images/longer schedules untested at selection time.",
+  "VALIDATION-only selection; sealed-holdout performance (Team L) may differ."
+ ]
+}

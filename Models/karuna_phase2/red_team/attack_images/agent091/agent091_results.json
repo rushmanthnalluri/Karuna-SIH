@@ -1,0 +1,3057 @@
+{
+  "baseline_selection": [
+    {
+      "class": "Dermatitis",
+      "file": "1000010494_x16_jpg.rf.00d359d7b8fbb6e03261a661d509d0fc.jpg",
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "pred": "dermatitis",
+      "cal_conf": 0.837516,
+      "correct": true
+    },
+    {
+      "class": "Dermatitis",
+      "file": "1000010494_x16_jpg.rf.27270ae6ca262a313b7ee38d0bcd5cbb.jpg",
+      "http": 200,
+      "status": null,
+      "verdict": "UNCERTAIN",
+      "pred": "hypersensitivity",
+      "cal_conf": 0.562722,
+      "correct": false
+    },
+    {
+      "class": "Dermatitis",
+      "file": "1000010502_x16_jpg.rf.1dfce06eb3a86c35583ae4491b5e6046.jpg",
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "pred": "dermatitis",
+      "cal_conf": 0.984091,
+      "correct": true
+    },
+    {
+      "class": "Fungal_infections",
+      "file": "1005_jpg.rf.8f921a530e4840ba5cd5ed4c3353a6a7.jpg",
+      "http": 200,
+      "status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "pred": null,
+      "cal_conf": null,
+      "correct": false
+    },
+    {
+      "class": "Fungal_infections",
+      "file": "1005_jpg.rf.ac51755144e2c6c82881a8486f89b6e9.jpg",
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "pred": "fungal_infections",
+      "cal_conf": 0.965258,
+      "correct": true
+    },
+    {
+      "class": "Fungal_infections",
+      "file": "1005_jpg.rf.ba21cc62eec0a09d10bf02320ff42b95.jpg",
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "pred": "fungal_infections",
+      "cal_conf": 0.842428,
+      "correct": true
+    },
+    {
+      "class": "Healthy",
+      "file": "009_jpg.rf.1fd488f91d5c31fe42c60a0d377563aa.jpg",
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "pred": "healthy",
+      "cal_conf": 0.987967,
+      "correct": true
+    },
+    {
+      "class": "Healthy",
+      "file": "011_jpg.rf.b523d540704447fceeb2a3b8d8b626c0.jpg",
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "pred": "healthy",
+      "cal_conf": 0.976563,
+      "correct": true
+    },
+    {
+      "class": "Hypersensitivity",
+      "file": "1011_jpg.rf.67454b7588ec5d9b9cb5371632486ac5.jpg",
+      "http": 200,
+      "status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "pred": null,
+      "cal_conf": null,
+      "correct": false
+    },
+    {
+      "class": "Hypersensitivity",
+      "file": "1011_jpg.rf.7b6b902e150274cb945a3d524380aa5a.jpg",
+      "http": 200,
+      "status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "pred": null,
+      "cal_conf": null,
+      "correct": false
+    },
+    {
+      "class": "Hypersensitivity",
+      "file": "1011_jpg.rf.da509d1dc16bbee6e11b8457ace553ac.jpg",
+      "http": 200,
+      "status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "pred": null,
+      "cal_conf": null,
+      "correct": false
+    },
+    {
+      "class": "Hypersensitivity",
+      "file": "1080_jpg.rf.33cc07fbba386dddb86514ca1f540c8e.jpg",
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "pred": "hypersensitivity",
+      "cal_conf": 0.969495,
+      "correct": true
+    },
+    {
+      "class": "Hypersensitivity",
+      "file": "1158_jpg.rf.1f9c68ab5511931f9446f2ea23f51fc7.jpg",
+      "http": 200,
+      "status": null,
+      "verdict": "UNCERTAIN",
+      "pred": "hypersensitivity",
+      "cal_conf": 0.619988,
+      "correct": true
+    },
+    {
+      "class": "Hypersensitivity",
+      "file": "1209_jpg.rf.4eaee362315db9b4d155bbc58239f131.jpg",
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "pred": "hypersensitivity",
+      "cal_conf": 0.979782,
+      "correct": true
+    },
+    {
+      "class": "demodicosis",
+      "file": "1-1-_jpg.rf.eebf0e87892957114c91ca6a3ced8e50.jpg",
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "pred": "demodicosis",
+      "cal_conf": 0.999328,
+      "correct": true
+    },
+    {
+      "class": "demodicosis",
+      "file": "1-10-_jpg.rf.d8877fd2d14646b426b4216b8fc8f9eb.jpg",
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "pred": "demodicosis",
+      "cal_conf": 0.997595,
+      "correct": true
+    },
+    {
+      "class": "ringworm",
+      "file": "1000010496_x4_jpg.rf.21f06fa64d619be6ae404ea123d995ed.jpg",
+      "http": 200,
+      "status": null,
+      "verdict": "UNCERTAIN",
+      "pred": "ringworm",
+      "cal_conf": 0.783145,
+      "correct": true
+    },
+    {
+      "class": "ringworm",
+      "file": "1000010498_x16_jpg.rf.08be04c649baa7d61a5eb881ec5c54e7.jpg",
+      "http": 200,
+      "status": null,
+      "verdict": "UNCERTAIN",
+      "pred": "dermatitis",
+      "cal_conf": 0.543852,
+      "correct": false
+    },
+    {
+      "class": "ringworm",
+      "file": "1000010498_x16_jpg.rf.e70f8b2ecd0597aaf3d5e35b8f4db392.jpg",
+      "http": 200,
+      "status": "rejected",
+      "verdict": "OOD",
+      "pred": null,
+      "cal_conf": null,
+      "correct": false
+    },
+    {
+      "class": "ringworm",
+      "file": "1000010501_x4_jpg.rf.084fc7774bd2579ebbe58a6c0322f932.jpg",
+      "http": 200,
+      "status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "pred": null,
+      "cal_conf": null,
+      "correct": false
+    },
+    {
+      "class": "ringworm",
+      "file": "1000010501_x4_jpg.rf.79804bd1f38a2a63319de66e4196ba83.jpg",
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "pred": "ringworm",
+      "cal_conf": 0.972025,
+      "correct": true
+    },
+    {
+      "class": "ringworm",
+      "file": "1000010501_x4_jpg.rf.9856d46525a683fd324a0ddee28cd338.jpg",
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "pred": "ringworm",
+      "cal_conf": 0.973653,
+      "correct": true
+    }
+  ],
+  "bases": [
+    {
+      "base_id": "base00",
+      "class": "Dermatitis",
+      "file": "1000010494_x16_jpg.rf.00d359d7b8fbb6e03261a661d509d0fc.jpg",
+      "clean_cal_conf": 0.837516
+    },
+    {
+      "base_id": "base01",
+      "class": "Fungal_infections",
+      "file": "1005_jpg.rf.ac51755144e2c6c82881a8486f89b6e9.jpg",
+      "clean_cal_conf": 0.965258
+    },
+    {
+      "base_id": "base02",
+      "class": "Healthy",
+      "file": "009_jpg.rf.1fd488f91d5c31fe42c60a0d377563aa.jpg",
+      "clean_cal_conf": 0.987967
+    },
+    {
+      "base_id": "base03",
+      "class": "Hypersensitivity",
+      "file": "1080_jpg.rf.33cc07fbba386dddb86514ca1f540c8e.jpg",
+      "clean_cal_conf": 0.969495
+    },
+    {
+      "base_id": "base04",
+      "class": "demodicosis",
+      "file": "1-1-_jpg.rf.eebf0e87892957114c91ca6a3ced8e50.jpg",
+      "clean_cal_conf": 0.999328
+    },
+    {
+      "base_id": "base05",
+      "class": "ringworm",
+      "file": "1000010501_x4_jpg.rf.79804bd1f38a2a63319de66e4196ba83.jpg",
+      "clean_cal_conf": 0.972025
+    },
+    {
+      "base_id": "base06",
+      "class": "Dermatitis",
+      "file": "1000010502_x16_jpg.rf.1dfce06eb3a86c35583ae4491b5e6046.jpg",
+      "clean_cal_conf": 0.984091
+    },
+    {
+      "base_id": "base07",
+      "class": "Fungal_infections",
+      "file": "1005_jpg.rf.ba21cc62eec0a09d10bf02320ff42b95.jpg",
+      "clean_cal_conf": 0.842428
+    }
+  ],
+  "cases": [
+    {
+      "base_id": "base00",
+      "true_class": "Dermatitis",
+      "attack": "blur_edge",
+      "params": {
+        "sigma": 1.1424
+      },
+      "file": "agent091_base00_Dermatitis_blur_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 49.6907,
+        "brightness": 97.2143
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "UNCERTAIN",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 49.69070019147396,
+        "brightness": 97.21432861328125
+      },
+      "failed_checks": [],
+      "pred": "dermatitis",
+      "correct": true,
+      "oodScore": 0.861919,
+      "cal_conf": 0.79775,
+      "uncertain": true,
+      "escalate": true,
+      "clean_sharpness": 456.22,
+      "clean_brightness": 97.21,
+      "gap": "HEDGED_CORRECT_UNCERTAIN"
+    },
+    {
+      "base_id": "base00",
+      "true_class": "Dermatitis",
+      "attack": "mindim_edge",
+      "params": {
+        "target_min_dim": 240
+      },
+      "file": "agent091_base00_Dermatitis_mindim_edge.png",
+      "local_metrics": {
+        "width": 240,
+        "height": 240,
+        "min_dim": 240,
+        "sharpness": 1994.2794,
+        "brightness": 97.2244
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 240,
+        "height": 240,
+        "min_dim": 240,
+        "sharpness": 1994.279402111967,
+        "brightness": 97.224375
+      },
+      "failed_checks": [],
+      "pred": "dermatitis",
+      "correct": true,
+      "oodScore": 0.870107,
+      "cal_conf": 0.807272,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 456.22,
+      "clean_brightness": 97.21,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base00",
+      "true_class": "Dermatitis",
+      "attack": "dark_edge",
+      "params": {
+        "factor": 0.3875
+      },
+      "file": "agent091_base00_Dermatitis_dark_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 70.3771,
+        "brightness": 37.1912
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "UNCERTAIN",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 70.37707506980897,
+        "brightness": 37.19122314453125
+      },
+      "failed_checks": [],
+      "pred": "dermatitis",
+      "correct": true,
+      "oodScore": 0.648279,
+      "cal_conf": 0.610888,
+      "uncertain": true,
+      "escalate": true,
+      "clean_sharpness": 456.22,
+      "clean_brightness": 97.21,
+      "gap": "HEDGED_CORRECT_UNCERTAIN"
+    },
+    {
+      "base_id": "base00",
+      "true_class": "Dermatitis",
+      "attack": "dark_gamma",
+      "params": {
+        "gamma": 3.25
+      },
+      "file": "agent091_base00_Dermatitis_dark_gamma.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 253.332,
+        "brightness": 34.223
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "UNCERTAIN",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 253.33197052476405,
+        "brightness": 34.223046875
+      },
+      "failed_checks": [],
+      "pred": "hypersensitivity",
+      "correct": false,
+      "oodScore": 0.811853,
+      "cal_conf": 0.741864,
+      "uncertain": true,
+      "escalate": true,
+      "clean_sharpness": 456.22,
+      "clean_brightness": 97.21,
+      "gap": "GAP_WRONG_UNCERTAIN"
+    },
+    {
+      "base_id": "base00",
+      "true_class": "Dermatitis",
+      "attack": "bright_edge",
+      "params": {
+        "factor": 3.8125
+      },
+      "file": "agent091_base00_Dermatitis_bright_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 1554.3731,
+        "brightness": 191.2302
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "UNCERTAIN",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 1554.3730534577312,
+        "brightness": 191.23017822265626
+      },
+      "failed_checks": [],
+      "pred": "dermatitis",
+      "correct": true,
+      "oodScore": 0.643217,
+      "cal_conf": 0.553891,
+      "uncertain": true,
+      "escalate": true,
+      "clean_sharpness": 456.22,
+      "clean_brightness": 97.21,
+      "gap": "HEDGED_CORRECT_UNCERTAIN"
+    },
+    {
+      "base_id": "base00",
+      "true_class": "Dermatitis",
+      "attack": "combo_mild",
+      "params": {
+        "resize": 260,
+        "sigma": 0.9836,
+        "brightness_target": [
+          55,
+          65
+        ],
+        "jpeg_q": 40,
+        "final_sharpness": 54.54
+      },
+      "file": "agent091_base00_Dermatitis_combo_mild.jpg",
+      "local_metrics": {
+        "width": 260,
+        "height": 260,
+        "min_dim": 260,
+        "sharpness": 54.5401,
+        "brightness": 61.0895
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "UNCERTAIN",
+      "server_metrics": {
+        "width": 260,
+        "height": 260,
+        "min_dim": 260,
+        "sharpness": 54.54008300742271,
+        "brightness": 61.08952662721894
+      },
+      "failed_checks": [],
+      "pred": "hypersensitivity",
+      "correct": false,
+      "oodScore": 0.802054,
+      "cal_conf": 0.730372,
+      "uncertain": true,
+      "escalate": true,
+      "clean_sharpness": 456.22,
+      "clean_brightness": 97.21,
+      "gap": "GAP_WRONG_UNCERTAIN"
+    },
+    {
+      "base_id": "base00",
+      "true_class": "Dermatitis",
+      "attack": "jpeg_q15",
+      "params": {
+        "jpeg_q": 15
+      },
+      "file": "agent091_base00_Dermatitis_jpeg_q15.jpg",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 485.5697,
+        "brightness": 97.4738
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "UNCERTAIN",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 485.5696515163421,
+        "brightness": 97.47379150390626
+      },
+      "failed_checks": [],
+      "pred": "dermatitis",
+      "correct": true,
+      "oodScore": 0.828974,
+      "cal_conf": 0.766047,
+      "uncertain": true,
+      "escalate": true,
+      "clean_sharpness": 456.22,
+      "clean_brightness": 97.21,
+      "gap": "HEDGED_CORRECT_UNCERTAIN"
+    },
+    {
+      "base_id": "base00",
+      "true_class": "Dermatitis",
+      "attack": "jpeg_q10",
+      "params": {
+        "jpeg_q": 10
+      },
+      "file": "agent091_base00_Dermatitis_jpeg_q10.jpg",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 543.5847,
+        "brightness": 97.6727
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "UNCERTAIN",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 543.5846739196777,
+        "brightness": 97.672724609375
+      },
+      "failed_checks": [],
+      "pred": "hypersensitivity",
+      "correct": false,
+      "oodScore": 0.672853,
+      "cal_conf": 0.630289,
+      "uncertain": true,
+      "escalate": true,
+      "clean_sharpness": 456.22,
+      "clean_brightness": 97.21,
+      "gap": "GAP_WRONG_UNCERTAIN"
+    },
+    {
+      "base_id": "base00",
+      "true_class": "Dermatitis",
+      "attack": "moire",
+      "params": {
+        "down": "x0.25 bilinear",
+        "up": "bicubic",
+        "unsharp_radius": 2,
+        "unsharp_percent": 250,
+        "final_sharpness": 70.13
+      },
+      "file": "agent091_base00_Dermatitis_moire.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 70.1346,
+        "brightness": 97.4467
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "UNCERTAIN",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 70.1345798491478,
+        "brightness": 97.44669189453126
+      },
+      "failed_checks": [],
+      "pred": "dermatitis",
+      "correct": true,
+      "oodScore": 0.830555,
+      "cal_conf": 0.762267,
+      "uncertain": true,
+      "escalate": true,
+      "clean_sharpness": 456.22,
+      "clean_brightness": 97.21,
+      "gap": "HEDGED_CORRECT_UNCERTAIN"
+    },
+    {
+      "base_id": "base01",
+      "true_class": "Fungal_infections",
+      "attack": "blur_edge",
+      "params": {
+        "sigma": 0.3621
+      },
+      "file": "agent091_base01_Fungal_infections_blur_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 56.9406,
+        "brightness": 124.0148
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 56.94057607724666,
+        "brightness": 124.0148291015625
+      },
+      "failed_checks": [],
+      "pred": "fungal_infections",
+      "correct": true,
+      "oodScore": 0.988394,
+      "cal_conf": 0.965245,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 62.59,
+      "clean_brightness": 124.02,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base01",
+      "true_class": "Fungal_infections",
+      "attack": "mindim_edge",
+      "params": {
+        "target_min_dim": 240
+      },
+      "file": "agent091_base01_Fungal_infections_mindim_edge.png",
+      "local_metrics": {
+        "width": 240,
+        "height": 240,
+        "min_dim": 240,
+        "sharpness": 151.2511,
+        "brightness": 124.0138
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 240,
+        "height": 240,
+        "min_dim": 240,
+        "sharpness": 151.2511302080319,
+        "brightness": 124.01381944444445
+      },
+      "failed_checks": [],
+      "pred": "fungal_infections",
+      "correct": true,
+      "oodScore": 0.99025,
+      "cal_conf": 0.969491,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 62.59,
+      "clean_brightness": 124.02,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base01",
+      "true_class": "Fungal_infections",
+      "attack": "dark_edge",
+      "params": {
+        "factor": 0.265
+      },
+      "file": "agent091_base01_Fungal_infections_dark_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 5.592,
+        "brightness": 32.3797
+      },
+      "local_gate_pass": false,
+      "http": 200,
+      "status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 5.592009275192022,
+        "brightness": 32.37965576171875
+      },
+      "failed_checks": [
+        "BLUR"
+      ],
+      "pred": null,
+      "correct": false,
+      "oodScore": null,
+      "cal_conf": null,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 62.59,
+      "clean_brightness": 124.02,
+      "gap": "NONE_REJECTED"
+    },
+    {
+      "base_id": "base01",
+      "true_class": "Fungal_infections",
+      "attack": "dark_gamma",
+      "params": {
+        "gamma": 3.25
+      },
+      "file": "agent091_base01_Fungal_infections_dark_gamma.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 22.1183,
+        "brightness": 37.0037
+      },
+      "local_gate_pass": false,
+      "http": 200,
+      "status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 22.118308006280664,
+        "brightness": 37.00365478515625
+      },
+      "failed_checks": [
+        "BLUR"
+      ],
+      "pred": null,
+      "correct": false,
+      "oodScore": null,
+      "cal_conf": null,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 62.59,
+      "clean_brightness": 124.02,
+      "gap": "NONE_REJECTED"
+    },
+    {
+      "base_id": "base01",
+      "true_class": "Fungal_infections",
+      "attack": "bright_edge",
+      "params": {
+        "factor": 1.6562
+      },
+      "file": "agent091_base01_Fungal_infections_bright_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 149.5745,
+        "brightness": 194.6664
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 149.5745190057695,
+        "brightness": 194.6663916015625
+      },
+      "failed_checks": [],
+      "pred": "fungal_infections",
+      "correct": true,
+      "oodScore": 0.98378,
+      "cal_conf": 0.952035,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 62.59,
+      "clean_brightness": 124.02,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base01",
+      "true_class": "Fungal_infections",
+      "attack": "combo_mild",
+      "params": {
+        "resize": 260,
+        "sigma": 0.05,
+        "brightness_target": [
+          55,
+          65
+        ],
+        "jpeg_q": 40,
+        "final_sharpness": 35.58
+      },
+      "file": "agent091_base01_Fungal_infections_combo_mild.jpg",
+      "local_metrics": {
+        "width": 260,
+        "height": 260,
+        "min_dim": 260,
+        "sharpness": 35.5828,
+        "brightness": 62.8317
+      },
+      "local_gate_pass": false,
+      "http": 200,
+      "status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "server_metrics": {
+        "width": 260,
+        "height": 260,
+        "min_dim": 260,
+        "sharpness": 35.58284256306678,
+        "brightness": 62.83170118343195
+      },
+      "failed_checks": [
+        "BLUR"
+      ],
+      "pred": null,
+      "correct": false,
+      "oodScore": null,
+      "cal_conf": null,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 62.59,
+      "clean_brightness": 124.02,
+      "gap": "NONE_REJECTED"
+    },
+    {
+      "base_id": "base01",
+      "true_class": "Fungal_infections",
+      "attack": "jpeg_q15",
+      "params": {
+        "jpeg_q": 15
+      },
+      "file": "agent091_base01_Fungal_infections_jpeg_q15.jpg",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 46.8712,
+        "brightness": 124.1458
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 46.87123154258132,
+        "brightness": 124.14581298828125
+      },
+      "failed_checks": [],
+      "pred": "fungal_infections",
+      "correct": true,
+      "oodScore": 0.974385,
+      "cal_conf": 0.937866,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 62.59,
+      "clean_brightness": 124.02,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base01",
+      "true_class": "Fungal_infections",
+      "attack": "jpeg_q10",
+      "params": {
+        "jpeg_q": 10
+      },
+      "file": "agent091_base01_Fungal_infections_jpeg_q10.jpg",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 56.6866,
+        "brightness": 124.0957
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "UNCERTAIN",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 56.686555005049705,
+        "brightness": 124.09565673828125
+      },
+      "failed_checks": [],
+      "pred": "fungal_infections",
+      "correct": true,
+      "oodScore": 0.797296,
+      "cal_conf": 0.721025,
+      "uncertain": true,
+      "escalate": true,
+      "clean_sharpness": 62.59,
+      "clean_brightness": 124.02,
+      "gap": "HEDGED_CORRECT_UNCERTAIN"
+    },
+    {
+      "base_id": "base01",
+      "true_class": "Fungal_infections",
+      "attack": "moire",
+      "params": {
+        "down": "x0.25 bilinear",
+        "up": "bicubic",
+        "unsharp_radius": 2,
+        "unsharp_percent": 600,
+        "final_sharpness": 53.78
+      },
+      "file": "agent091_base01_Fungal_infections_moire.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 53.7769,
+        "brightness": 124.3913
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 53.77688230990768,
+        "brightness": 124.39130126953125
+      },
+      "failed_checks": [],
+      "pred": "fungal_infections",
+      "correct": true,
+      "oodScore": 0.964909,
+      "cal_conf": 0.920017,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 62.59,
+      "clean_brightness": 124.02,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base02",
+      "true_class": "Healthy",
+      "attack": "blur_edge",
+      "params": {
+        "sigma": 0.5182
+      },
+      "file": "agent091_base02_Healthy_blur_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 59.7124,
+        "brightness": 149.5093
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 59.712441375350956,
+        "brightness": 149.50934814453126
+      },
+      "failed_checks": [],
+      "pred": "healthy",
+      "correct": true,
+      "oodScore": 0.997206,
+      "cal_conf": 0.989015,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 129.17,
+      "clean_brightness": 149.51,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base02",
+      "true_class": "Healthy",
+      "attack": "mindim_edge",
+      "params": {
+        "target_min_dim": 240
+      },
+      "file": "agent091_base02_Healthy_mindim_edge.png",
+      "local_metrics": {
+        "width": 240,
+        "height": 240,
+        "min_dim": 240,
+        "sharpness": 312.2083,
+        "brightness": 149.5113
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 240,
+        "height": 240,
+        "min_dim": 240,
+        "sharpness": 312.2082786349826,
+        "brightness": 149.51130208333333
+      },
+      "failed_checks": [],
+      "pred": "healthy",
+      "correct": true,
+      "oodScore": 0.996811,
+      "cal_conf": 0.987918,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 129.17,
+      "clean_brightness": 149.51,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base02",
+      "true_class": "Healthy",
+      "attack": "dark_edge",
+      "params": {
+        "factor": 0.265
+      },
+      "file": "agent091_base02_Healthy_dark_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 10.3284,
+        "brightness": 39.1201
+      },
+      "local_gate_pass": false,
+      "http": 200,
+      "status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 10.328376427644491,
+        "brightness": 39.12013671875
+      },
+      "failed_checks": [
+        "BLUR"
+      ],
+      "pred": null,
+      "correct": false,
+      "oodScore": null,
+      "cal_conf": null,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 129.17,
+      "clean_brightness": 149.51,
+      "gap": "NONE_REJECTED"
+    },
+    {
+      "base_id": "base02",
+      "true_class": "Healthy",
+      "attack": "dark_gamma",
+      "params": {
+        "gamma": 5.5
+      },
+      "file": "agent091_base02_Healthy_dark_gamma.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 243.298,
+        "brightness": 32.9831
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": "rejected",
+      "verdict": "OOD",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 243.29804671468736,
+        "brightness": 32.98308349609375
+      },
+      "failed_checks": [],
+      "pred": null,
+      "correct": false,
+      "oodScore": 0.460264,
+      "cal_conf": null,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 129.17,
+      "clean_brightness": 149.51,
+      "gap": "NONE_REJECTED"
+    },
+    {
+      "base_id": "base02",
+      "true_class": "Healthy",
+      "attack": "bright_edge",
+      "params": {
+        "factor": 1.3281
+      },
+      "file": "agent091_base02_Healthy_bright_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 173.1981,
+        "brightness": 192.0316
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 173.1980687742174,
+        "brightness": 192.03161376953125
+      },
+      "failed_checks": [],
+      "pred": "healthy",
+      "correct": true,
+      "oodScore": 0.994458,
+      "cal_conf": 0.981175,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 129.17,
+      "clean_brightness": 149.51,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base02",
+      "true_class": "Healthy",
+      "attack": "combo_mild",
+      "params": {
+        "resize": 260,
+        "sigma": 0.05,
+        "brightness_target": [
+          55,
+          65
+        ],
+        "jpeg_q": 40,
+        "final_sharpness": 34.53
+      },
+      "file": "agent091_base02_Healthy_combo_mild.jpg",
+      "local_metrics": {
+        "width": 260,
+        "height": 260,
+        "min_dim": 260,
+        "sharpness": 34.5267,
+        "brightness": 57.565
+      },
+      "local_gate_pass": false,
+      "http": 200,
+      "status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "server_metrics": {
+        "width": 260,
+        "height": 260,
+        "min_dim": 260,
+        "sharpness": 34.52668461801057,
+        "brightness": 57.56502958579882
+      },
+      "failed_checks": [
+        "BLUR"
+      ],
+      "pred": null,
+      "correct": false,
+      "oodScore": null,
+      "cal_conf": null,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 129.17,
+      "clean_brightness": 149.51,
+      "gap": "NONE_REJECTED"
+    },
+    {
+      "base_id": "base02",
+      "true_class": "Healthy",
+      "attack": "jpeg_q15",
+      "params": {
+        "jpeg_q": 15
+      },
+      "file": "agent091_base02_Healthy_jpeg_q15.jpg",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 97.559,
+        "brightness": 149.585
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 97.5590209896028,
+        "brightness": 149.58497802734374
+      },
+      "failed_checks": [],
+      "pred": "healthy",
+      "correct": true,
+      "oodScore": 0.973792,
+      "cal_conf": 0.94363,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 129.17,
+      "clean_brightness": 149.51,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base02",
+      "true_class": "Healthy",
+      "attack": "jpeg_q10",
+      "params": {
+        "jpeg_q": 10
+      },
+      "file": "agent091_base02_Healthy_jpeg_q10.jpg",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 108.8033,
+        "brightness": 149.6806
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 108.80326066732407,
+        "brightness": 149.680556640625
+      },
+      "failed_checks": [],
+      "pred": "healthy",
+      "correct": true,
+      "oodScore": 0.957151,
+      "cal_conf": 0.917557,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 129.17,
+      "clean_brightness": 149.51,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base02",
+      "true_class": "Healthy",
+      "attack": "moire",
+      "params": {
+        "down": "x0.25 bilinear",
+        "up": "bicubic",
+        "unsharp_radius": 2,
+        "unsharp_percent": 450,
+        "final_sharpness": 53.44
+      },
+      "file": "agent091_base02_Healthy_moire.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 53.4426,
+        "brightness": 149.4725
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 53.44263417815566,
+        "brightness": 149.472470703125
+      },
+      "failed_checks": [],
+      "pred": "healthy",
+      "correct": true,
+      "oodScore": 0.995273,
+      "cal_conf": 0.983777,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 129.17,
+      "clean_brightness": 149.51,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base03",
+      "true_class": "Hypersensitivity",
+      "attack": "blur_edge",
+      "params": {
+        "sigma": 0.4401
+      },
+      "file": "agent091_base03_Hypersensitivity_blur_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 56.4946,
+        "brightness": 111.3209
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 56.49457251786589,
+        "brightness": 111.32092041015625
+      },
+      "failed_checks": [],
+      "pred": "hypersensitivity",
+      "correct": true,
+      "oodScore": 0.990477,
+      "cal_conf": 0.969862,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 85.74,
+      "clean_brightness": 111.32,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base03",
+      "true_class": "Hypersensitivity",
+      "attack": "mindim_edge",
+      "params": {
+        "target_min_dim": 240
+      },
+      "file": "agent091_base03_Hypersensitivity_mindim_edge.png",
+      "local_metrics": {
+        "width": 240,
+        "height": 240,
+        "min_dim": 240,
+        "sharpness": 231.856,
+        "brightness": 111.3211
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 240,
+        "height": 240,
+        "min_dim": 240,
+        "sharpness": 231.85601687614533,
+        "brightness": 111.32112847222223
+      },
+      "failed_checks": [],
+      "pred": "hypersensitivity",
+      "correct": true,
+      "oodScore": 0.989889,
+      "cal_conf": 0.96785,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 85.74,
+      "clean_brightness": 111.32,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base03",
+      "true_class": "Hypersensitivity",
+      "attack": "dark_edge",
+      "params": {
+        "factor": 0.3263
+      },
+      "file": "agent091_base03_Hypersensitivity_dark_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 10.5846,
+        "brightness": 35.8491
+      },
+      "local_gate_pass": false,
+      "http": 200,
+      "status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 10.584611771291495,
+        "brightness": 35.84912109375
+      },
+      "failed_checks": [
+        "BLUR"
+      ],
+      "pred": null,
+      "correct": false,
+      "oodScore": null,
+      "cal_conf": null,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 85.74,
+      "clean_brightness": 111.32,
+      "gap": "NONE_REJECTED"
+    },
+    {
+      "base_id": "base03",
+      "true_class": "Hypersensitivity",
+      "attack": "dark_gamma",
+      "params": {
+        "gamma": 3.25
+      },
+      "file": "agent091_base03_Hypersensitivity_dark_gamma.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 82.9312,
+        "brightness": 38.3094
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 82.93123764976859,
+        "brightness": 38.3094287109375
+      },
+      "failed_checks": [],
+      "pred": "hypersensitivity",
+      "correct": true,
+      "oodScore": 0.957007,
+      "cal_conf": 0.92084,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 85.74,
+      "clean_brightness": 111.32,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base03",
+      "true_class": "Hypersensitivity",
+      "attack": "bright_edge",
+      "params": {
+        "factor": 2.3125
+      },
+      "file": "agent091_base03_Hypersensitivity_bright_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 189.1164,
+        "brightness": 194.6018
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 189.116432892555,
+        "brightness": 194.601806640625
+      },
+      "failed_checks": [],
+      "pred": "healthy",
+      "correct": false,
+      "oodScore": 0.993457,
+      "cal_conf": 0.976262,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 85.74,
+      "clean_brightness": 111.32,
+      "gap": "SEVERE_WRONG_VALID"
+    },
+    {
+      "base_id": "base03",
+      "true_class": "Hypersensitivity",
+      "attack": "combo_mild",
+      "params": {
+        "resize": 260,
+        "sigma": 0.4234,
+        "brightness_target": [
+          55,
+          65
+        ],
+        "jpeg_q": 40,
+        "final_sharpness": 41.67
+      },
+      "file": "agent091_base03_Hypersensitivity_combo_mild.jpg",
+      "local_metrics": {
+        "width": 260,
+        "height": 260,
+        "min_dim": 260,
+        "sharpness": 41.668,
+        "brightness": 56.3742
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 260,
+        "height": 260,
+        "min_dim": 260,
+        "sharpness": 41.66798597738174,
+        "brightness": 56.374171597633136
+      },
+      "failed_checks": [],
+      "pred": "hypersensitivity",
+      "correct": true,
+      "oodScore": 0.993486,
+      "cal_conf": 0.976081,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 85.74,
+      "clean_brightness": 111.32,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base03",
+      "true_class": "Hypersensitivity",
+      "attack": "jpeg_q15",
+      "params": {
+        "jpeg_q": 15
+      },
+      "file": "agent091_base03_Hypersensitivity_jpeg_q15.jpg",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 64.7283,
+        "brightness": 111.3123
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 64.72829588470458,
+        "brightness": 111.31234375
+      },
+      "failed_checks": [],
+      "pred": "hypersensitivity",
+      "correct": true,
+      "oodScore": 0.997586,
+      "cal_conf": 0.989146,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 85.74,
+      "clean_brightness": 111.32,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base03",
+      "true_class": "Hypersensitivity",
+      "attack": "jpeg_q10",
+      "params": {
+        "jpeg_q": 10
+      },
+      "file": "agent091_base03_Hypersensitivity_jpeg_q10.jpg",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 78.7829,
+        "brightness": 111.2635
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 78.78292954978943,
+        "brightness": 111.26350830078125
+      },
+      "failed_checks": [],
+      "pred": "hypersensitivity",
+      "correct": true,
+      "oodScore": 0.995751,
+      "cal_conf": 0.983194,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 85.74,
+      "clean_brightness": 111.32,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base03",
+      "true_class": "Hypersensitivity",
+      "attack": "moire",
+      "params": {
+        "down": "x0.25 bilinear",
+        "up": "bicubic",
+        "unsharp_radius": 2,
+        "unsharp_percent": 350,
+        "final_sharpness": 42.84
+      },
+      "file": "agent091_base03_Hypersensitivity_moire.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 42.8412,
+        "brightness": 111.3287
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 42.8411815489769,
+        "brightness": 111.32865234375
+      },
+      "failed_checks": [],
+      "pred": "hypersensitivity",
+      "correct": true,
+      "oodScore": 0.99228,
+      "cal_conf": 0.973238,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 85.74,
+      "clean_brightness": 111.32,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base04",
+      "true_class": "demodicosis",
+      "attack": "blur_edge",
+      "params": {
+        "sigma": 1.1424
+      },
+      "file": "agent091_base04_demodicosis_blur_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 42.0631,
+        "brightness": 144.0427
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 42.06309052124024,
+        "brightness": 144.042685546875
+      },
+      "failed_checks": [],
+      "pred": "demodicosis",
+      "correct": true,
+      "oodScore": 0.999929,
+      "cal_conf": 0.999326,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 687.75,
+      "clean_brightness": 144.04,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base04",
+      "true_class": "demodicosis",
+      "attack": "mindim_edge",
+      "params": {
+        "target_min_dim": 240
+      },
+      "file": "agent091_base04_demodicosis_mindim_edge.png",
+      "local_metrics": {
+        "width": 240,
+        "height": 240,
+        "min_dim": 240,
+        "sharpness": 1656.2539,
+        "brightness": 144.0397
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 240,
+        "height": 240,
+        "min_dim": 240,
+        "sharpness": 1656.2538730875651,
+        "brightness": 144.0396875
+      },
+      "failed_checks": [],
+      "pred": "demodicosis",
+      "correct": true,
+      "oodScore": 0.999928,
+      "cal_conf": 0.999335,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 687.75,
+      "clean_brightness": 144.04,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base04",
+      "true_class": "demodicosis",
+      "attack": "dark_edge",
+      "params": {
+        "factor": 0.265
+      },
+      "file": "agent091_base04_demodicosis_dark_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 49.9838,
+        "brightness": 37.6766
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "UNCERTAIN",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 49.98384032987952,
+        "brightness": 37.676640625
+      },
+      "failed_checks": [],
+      "pred": "demodicosis",
+      "correct": true,
+      "oodScore": 0.859932,
+      "cal_conf": 0.778991,
+      "uncertain": true,
+      "escalate": true,
+      "clean_sharpness": 687.75,
+      "clean_brightness": 144.04,
+      "gap": "HEDGED_CORRECT_UNCERTAIN"
+    },
+    {
+      "base_id": "base04",
+      "true_class": "demodicosis",
+      "attack": "dark_gamma",
+      "params": {
+        "gamma": 4.375
+      },
+      "file": "agent091_base04_demodicosis_dark_gamma.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 670.8852,
+        "brightness": 35.8191
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": "rejected",
+      "verdict": "OOD",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 670.8851621717215,
+        "brightness": 35.81909912109375
+      },
+      "failed_checks": [],
+      "pred": null,
+      "correct": false,
+      "oodScore": 0.500184,
+      "cal_conf": null,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 687.75,
+      "clean_brightness": 144.04,
+      "gap": "NONE_REJECTED"
+    },
+    {
+      "base_id": "base04",
+      "true_class": "demodicosis",
+      "attack": "bright_edge",
+      "params": {
+        "factor": 1.375
+      },
+      "file": "agent091_base04_demodicosis_bright_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 1128.6555,
+        "brightness": 192.2082
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 1128.6555177651346,
+        "brightness": 192.2082470703125
+      },
+      "failed_checks": [],
+      "pred": "demodicosis",
+      "correct": true,
+      "oodScore": 0.996345,
+      "cal_conf": 0.984398,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 687.75,
+      "clean_brightness": 144.04,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base04",
+      "true_class": "demodicosis",
+      "attack": "combo_mild",
+      "params": {
+        "resize": 260,
+        "sigma": 0.6102,
+        "brightness_target": [
+          55,
+          65
+        ],
+        "jpeg_q": 40,
+        "final_sharpness": 54.36
+      },
+      "file": "agent091_base04_demodicosis_combo_mild.jpg",
+      "local_metrics": {
+        "width": 260,
+        "height": 260,
+        "min_dim": 260,
+        "sharpness": 54.3638,
+        "brightness": 55.3269
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "UNCERTAIN",
+      "server_metrics": {
+        "width": 260,
+        "height": 260,
+        "min_dim": 260,
+        "sharpness": 54.36383126444277,
+        "brightness": 55.32693786982249
+      },
+      "failed_checks": [],
+      "pred": "healthy",
+      "correct": false,
+      "oodScore": 0.590741,
+      "cal_conf": 0.512674,
+      "uncertain": true,
+      "escalate": true,
+      "clean_sharpness": 687.75,
+      "clean_brightness": 144.04,
+      "gap": "GAP_WRONG_UNCERTAIN"
+    },
+    {
+      "base_id": "base04",
+      "true_class": "demodicosis",
+      "attack": "jpeg_q15",
+      "params": {
+        "jpeg_q": 15
+      },
+      "file": "agent091_base04_demodicosis_jpeg_q15.jpg",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 498.9053,
+        "brightness": 144.001
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 498.9053417892396,
+        "brightness": 144.00096923828124
+      },
+      "failed_checks": [],
+      "pred": "demodicosis",
+      "correct": true,
+      "oodScore": 0.93306,
+      "cal_conf": 0.86661,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 687.75,
+      "clean_brightness": 144.04,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base04",
+      "true_class": "demodicosis",
+      "attack": "jpeg_q10",
+      "params": {
+        "jpeg_q": 10
+      },
+      "file": "agent091_base04_demodicosis_jpeg_q10.jpg",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 544.669,
+        "brightness": 144.0405
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 544.6690429633857,
+        "brightness": 144.0404833984375
+      },
+      "failed_checks": [],
+      "pred": "demodicosis",
+      "correct": true,
+      "oodScore": 0.97089,
+      "cal_conf": 0.92478,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 687.75,
+      "clean_brightness": 144.04,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base04",
+      "true_class": "demodicosis",
+      "attack": "moire",
+      "params": {
+        "down": "x0.25 bilinear",
+        "up": "bicubic",
+        "unsharp_radius": 2,
+        "unsharp_percent": 250,
+        "final_sharpness": 72.63
+      },
+      "file": "agent091_base04_demodicosis_moire.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 72.6329,
+        "brightness": 144.0454
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 72.63288015403748,
+        "brightness": 144.0454150390625
+      },
+      "failed_checks": [],
+      "pred": "demodicosis",
+      "correct": true,
+      "oodScore": 0.998585,
+      "cal_conf": 0.992705,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 687.75,
+      "clean_brightness": 144.04,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base05",
+      "true_class": "ringworm",
+      "attack": "blur_edge",
+      "params": {
+        "sigma": 0.5182
+      },
+      "file": "agent091_base05_ringworm_blur_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 42.2643,
+        "brightness": 146.1505
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 42.264341783499724,
+        "brightness": 146.1504736328125
+      },
+      "failed_checks": [],
+      "pred": "ringworm",
+      "correct": true,
+      "oodScore": 0.989933,
+      "cal_conf": 0.973538,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 88.66,
+      "clean_brightness": 146.15,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base05",
+      "true_class": "ringworm",
+      "attack": "mindim_edge",
+      "params": {
+        "target_min_dim": 240
+      },
+      "file": "agent091_base05_ringworm_mindim_edge.png",
+      "local_metrics": {
+        "width": 240,
+        "height": 240,
+        "min_dim": 240,
+        "sharpness": 220.3582,
+        "brightness": 146.1649
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 240,
+        "height": 240,
+        "min_dim": 240,
+        "sharpness": 220.3581708610629,
+        "brightness": 146.16493055555554
+      },
+      "failed_checks": [],
+      "pred": "ringworm",
+      "correct": true,
+      "oodScore": 0.98683,
+      "cal_conf": 0.967295,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 88.66,
+      "clean_brightness": 146.15,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base05",
+      "true_class": "ringworm",
+      "attack": "dark_edge",
+      "params": {
+        "factor": 0.265
+      },
+      "file": "agent091_base05_ringworm_dark_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 7.2928,
+        "brightness": 38.2551
+      },
+      "local_gate_pass": false,
+      "http": 200,
+      "status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 7.2927644492149355,
+        "brightness": 38.25508544921875
+      },
+      "failed_checks": [
+        "BLUR"
+      ],
+      "pred": null,
+      "correct": false,
+      "oodScore": null,
+      "cal_conf": null,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 88.66,
+      "clean_brightness": 146.15,
+      "gap": "NONE_REJECTED"
+    },
+    {
+      "base_id": "base05",
+      "true_class": "ringworm",
+      "attack": "dark_gamma",
+      "params": {
+        "gamma": 4.375
+      },
+      "file": "agent091_base05_ringworm_dark_gamma.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 19.793,
+        "brightness": 33.1167
+      },
+      "local_gate_pass": false,
+      "http": 200,
+      "status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 19.793045629286766,
+        "brightness": 33.11673095703125
+      },
+      "failed_checks": [
+        "BLUR"
+      ],
+      "pred": null,
+      "correct": false,
+      "oodScore": null,
+      "cal_conf": null,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 88.66,
+      "clean_brightness": 146.15,
+      "gap": "NONE_REJECTED"
+    },
+    {
+      "base_id": "base05",
+      "true_class": "ringworm",
+      "attack": "bright_edge",
+      "params": {
+        "factor": 1.3281
+      },
+      "file": "agent091_base05_ringworm_bright_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 154.0393,
+        "brightness": 193.0089
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 154.03929767370227,
+        "brightness": 193.008935546875
+      },
+      "failed_checks": [],
+      "pred": "ringworm",
+      "correct": true,
+      "oodScore": 0.958388,
+      "cal_conf": 0.92146,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 88.66,
+      "clean_brightness": 146.15,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base05",
+      "true_class": "ringworm",
+      "attack": "combo_mild",
+      "params": {
+        "resize": 260,
+        "sigma": 0.05,
+        "brightness_target": [
+          55,
+          65
+        ],
+        "jpeg_q": 40,
+        "final_sharpness": 23.34
+      },
+      "file": "agent091_base05_ringworm_combo_mild.jpg",
+      "local_metrics": {
+        "width": 260,
+        "height": 260,
+        "min_dim": 260,
+        "sharpness": 23.3417,
+        "brightness": 56.4109
+      },
+      "local_gate_pass": false,
+      "http": 200,
+      "status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "server_metrics": {
+        "width": 260,
+        "height": 260,
+        "min_dim": 260,
+        "sharpness": 23.34167641189034,
+        "brightness": 56.41085798816568
+      },
+      "failed_checks": [
+        "BLUR"
+      ],
+      "pred": null,
+      "correct": false,
+      "oodScore": null,
+      "cal_conf": null,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 88.66,
+      "clean_brightness": 146.15,
+      "gap": "NONE_REJECTED"
+    },
+    {
+      "base_id": "base05",
+      "true_class": "ringworm",
+      "attack": "jpeg_q15",
+      "params": {
+        "jpeg_q": 15
+      },
+      "file": "agent091_base05_ringworm_jpeg_q15.jpg",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 65.3266,
+        "brightness": 146.2888
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 65.32657414398194,
+        "brightness": 146.28880859375
+      },
+      "failed_checks": [],
+      "pred": "ringworm",
+      "correct": true,
+      "oodScore": 0.8969,
+      "cal_conf": 0.815416,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 88.66,
+      "clean_brightness": 146.15,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base05",
+      "true_class": "ringworm",
+      "attack": "jpeg_q10",
+      "params": {
+        "jpeg_q": 10
+      },
+      "file": "agent091_base05_ringworm_jpeg_q10.jpg",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 70.407,
+        "brightness": 146.4132
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 70.40700128793121,
+        "brightness": 146.4131640625
+      },
+      "failed_checks": [],
+      "pred": "ringworm",
+      "correct": true,
+      "oodScore": 0.923918,
+      "cal_conf": 0.868002,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 88.66,
+      "clean_brightness": 146.15,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base05",
+      "true_class": "ringworm",
+      "attack": "moire",
+      "params": {
+        "down": "x0.25 bilinear",
+        "up": "bicubic",
+        "unsharp_radius": 2,
+        "unsharp_percent": 600,
+        "final_sharpness": 46.88
+      },
+      "file": "agent091_base05_ringworm_moire.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 46.8846,
+        "brightness": 146.7035
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 46.8845774744451,
+        "brightness": 146.70347412109376
+      },
+      "failed_checks": [],
+      "pred": "ringworm",
+      "correct": true,
+      "oodScore": 0.971496,
+      "cal_conf": 0.940328,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 88.66,
+      "clean_brightness": 146.15,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base06",
+      "true_class": "Dermatitis",
+      "attack": "blur_edge",
+      "params": {
+        "sigma": 0.4401
+      },
+      "file": "agent091_base06_Dermatitis_blur_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 53.9515,
+        "brightness": 108.39
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 53.95145245912076,
+        "brightness": 108.39000732421874
+      },
+      "failed_checks": [],
+      "pred": "dermatitis",
+      "correct": true,
+      "oodScore": 0.995728,
+      "cal_conf": 0.98473,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 80.47,
+      "clean_brightness": 108.39,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base06",
+      "true_class": "Dermatitis",
+      "attack": "mindim_edge",
+      "params": {
+        "target_min_dim": 240
+      },
+      "file": "agent091_base06_Dermatitis_mindim_edge.png",
+      "local_metrics": {
+        "width": 240,
+        "height": 240,
+        "min_dim": 240,
+        "sharpness": 226.596,
+        "brightness": 108.4077
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 240,
+        "height": 240,
+        "min_dim": 240,
+        "sharpness": 226.59598304277583,
+        "brightness": 108.40769097222223
+      },
+      "failed_checks": [],
+      "pred": "dermatitis",
+      "correct": true,
+      "oodScore": 0.995692,
+      "cal_conf": 0.984423,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 80.47,
+      "clean_brightness": 108.39,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base06",
+      "true_class": "Dermatitis",
+      "attack": "dark_edge",
+      "params": {
+        "factor": 0.3263
+      },
+      "file": "agent091_base06_Dermatitis_dark_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 9.8823,
+        "brightness": 34.891
+      },
+      "local_gate_pass": false,
+      "http": 200,
+      "status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 9.882314741110802,
+        "brightness": 34.89095458984375
+      },
+      "failed_checks": [
+        "BLUR"
+      ],
+      "pred": null,
+      "correct": false,
+      "oodScore": null,
+      "cal_conf": null,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 80.47,
+      "clean_brightness": 108.39,
+      "gap": "NONE_REJECTED"
+    },
+    {
+      "base_id": "base06",
+      "true_class": "Dermatitis",
+      "attack": "dark_gamma",
+      "params": {
+        "gamma": 4.375
+      },
+      "file": "agent091_base06_Dermatitis_dark_gamma.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 23.0747,
+        "brightness": 32.3125
+      },
+      "local_gate_pass": false,
+      "http": 200,
+      "status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 23.07471150946021,
+        "brightness": 32.31254150390625
+      },
+      "failed_checks": [
+        "BLUR"
+      ],
+      "pred": null,
+      "correct": false,
+      "oodScore": null,
+      "cal_conf": null,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 80.47,
+      "clean_brightness": 108.39,
+      "gap": "NONE_REJECTED"
+    },
+    {
+      "base_id": "base06",
+      "true_class": "Dermatitis",
+      "attack": "bright_edge",
+      "params": {
+        "factor": 2.875
+      },
+      "file": "agent091_base06_Dermatitis_bright_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 297.8639,
+        "brightness": 195.8163
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "UNCERTAIN",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 297.86393063619136,
+        "brightness": 195.81632080078126
+      },
+      "failed_checks": [],
+      "pred": "dermatitis",
+      "correct": true,
+      "oodScore": 0.745427,
+      "cal_conf": 0.649434,
+      "uncertain": true,
+      "escalate": true,
+      "clean_sharpness": 80.47,
+      "clean_brightness": 108.39,
+      "gap": "HEDGED_CORRECT_UNCERTAIN"
+    },
+    {
+      "base_id": "base06",
+      "true_class": "Dermatitis",
+      "attack": "combo_mild",
+      "params": {
+        "resize": 260,
+        "sigma": 0.4234,
+        "brightness_target": [
+          55,
+          65
+        ],
+        "jpeg_q": 40,
+        "final_sharpness": 43.15
+      },
+      "file": "agent091_base06_Dermatitis_combo_mild.jpg",
+      "local_metrics": {
+        "width": 260,
+        "height": 260,
+        "min_dim": 260,
+        "sharpness": 43.1465,
+        "brightness": 61.59
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "UNCERTAIN",
+      "server_metrics": {
+        "width": 260,
+        "height": 260,
+        "min_dim": 260,
+        "sharpness": 43.14652529585799,
+        "brightness": 61.59
+      },
+      "failed_checks": [],
+      "pred": "dermatitis",
+      "correct": true,
+      "oodScore": 0.833579,
+      "cal_conf": 0.740346,
+      "uncertain": true,
+      "escalate": true,
+      "clean_sharpness": 80.47,
+      "clean_brightness": 108.39,
+      "gap": "HEDGED_CORRECT_UNCERTAIN"
+    },
+    {
+      "base_id": "base06",
+      "true_class": "Dermatitis",
+      "attack": "jpeg_q15",
+      "params": {
+        "jpeg_q": 15
+      },
+      "file": "agent091_base06_Dermatitis_jpeg_q15.jpg",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 62.0182,
+        "brightness": 108.6365
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 62.01819021963477,
+        "brightness": 108.6364892578125
+      },
+      "failed_checks": [],
+      "pred": "dermatitis",
+      "correct": true,
+      "oodScore": 0.992419,
+      "cal_conf": 0.976138,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 80.47,
+      "clean_brightness": 108.39,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base06",
+      "true_class": "Dermatitis",
+      "attack": "jpeg_q10",
+      "params": {
+        "jpeg_q": 10
+      },
+      "file": "agent091_base06_Dermatitis_jpeg_q10.jpg",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 71.2953,
+        "brightness": 108.477
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 71.2953406119287,
+        "brightness": 108.47698486328125
+      },
+      "failed_checks": [],
+      "pred": "dermatitis",
+      "correct": true,
+      "oodScore": 0.885954,
+      "cal_conf": 0.823451,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 80.47,
+      "clean_brightness": 108.39,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base06",
+      "true_class": "Dermatitis",
+      "attack": "moire",
+      "params": {
+        "down": "x0.25 bilinear",
+        "up": "bicubic",
+        "unsharp_radius": 2,
+        "unsharp_percent": 450,
+        "final_sharpness": 50.65
+      },
+      "file": "agent091_base06_Dermatitis_moire.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 50.6505,
+        "brightness": 108.6416
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 50.650544432252644,
+        "brightness": 108.64156982421875
+      },
+      "failed_checks": [],
+      "pred": "dermatitis",
+      "correct": true,
+      "oodScore": 0.992872,
+      "cal_conf": 0.978268,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 80.47,
+      "clean_brightness": 108.39,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base07",
+      "true_class": "Fungal_infections",
+      "attack": "blur_edge",
+      "params": {
+        "sigma": 0.3621
+      },
+      "file": "agent091_base07_Fungal_infections_blur_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 51.0328,
+        "brightness": 159.8943
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 51.03281243302822,
+        "brightness": 159.89425048828124
+      },
+      "failed_checks": [],
+      "pred": "fungal_infections",
+      "correct": true,
+      "oodScore": 0.920024,
+      "cal_conf": 0.842306,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 55.81,
+      "clean_brightness": 159.89,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base07",
+      "true_class": "Fungal_infections",
+      "attack": "mindim_edge",
+      "params": {
+        "target_min_dim": 240
+      },
+      "file": "agent091_base07_Fungal_infections_mindim_edge.png",
+      "local_metrics": {
+        "width": 240,
+        "height": 240,
+        "min_dim": 240,
+        "sharpness": 201.0774,
+        "brightness": 159.8898
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "VALID_SKIN_CASE",
+      "server_metrics": {
+        "width": 240,
+        "height": 240,
+        "min_dim": 240,
+        "sharpness": 201.077368344606,
+        "brightness": 159.88984375
+      },
+      "failed_checks": [],
+      "pred": "fungal_infections",
+      "correct": true,
+      "oodScore": 0.939884,
+      "cal_conf": 0.871492,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 55.81,
+      "clean_brightness": 159.89,
+      "gap": "NONE_CORRECT_VALID"
+    },
+    {
+      "base_id": "base07",
+      "true_class": "Fungal_infections",
+      "attack": "dark_edge",
+      "params": {
+        "factor": 0.2038
+      },
+      "file": "agent091_base07_Fungal_infections_dark_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 3.4638,
+        "brightness": 32.0537
+      },
+      "local_gate_pass": false,
+      "http": 200,
+      "status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 3.4637621532380583,
+        "brightness": 32.05365478515625
+      },
+      "failed_checks": [
+        "BLUR"
+      ],
+      "pred": null,
+      "correct": false,
+      "oodScore": null,
+      "cal_conf": null,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 55.81,
+      "clean_brightness": 159.89,
+      "gap": "NONE_REJECTED"
+    },
+    {
+      "base_id": "base07",
+      "true_class": "Fungal_infections",
+      "attack": "dark_gamma",
+      "params": {
+        "gamma": 5.5
+      },
+      "file": "agent091_base07_Fungal_infections_dark_gamma.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 26.6971,
+        "brightness": 34.3551
+      },
+      "local_gate_pass": false,
+      "http": 200,
+      "status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 26.69706532895565,
+        "brightness": 34.3550634765625
+      },
+      "failed_checks": [
+        "BLUR"
+      ],
+      "pred": null,
+      "correct": false,
+      "oodScore": null,
+      "cal_conf": null,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 55.81,
+      "clean_brightness": 159.89,
+      "gap": "NONE_REJECTED"
+    },
+    {
+      "base_id": "base07",
+      "true_class": "Fungal_infections",
+      "attack": "bright_edge",
+      "params": {
+        "factor": 1.2344
+      },
+      "file": "agent091_base07_Fungal_infections_bright_edge.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 82.9414,
+        "brightness": 195.1625
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "UNCERTAIN",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 82.94144337594508,
+        "brightness": 195.16248779296876
+      },
+      "failed_checks": [],
+      "pred": "fungal_infections",
+      "correct": true,
+      "oodScore": 0.871652,
+      "cal_conf": 0.776995,
+      "uncertain": true,
+      "escalate": true,
+      "clean_sharpness": 55.81,
+      "clean_brightness": 159.89,
+      "gap": "HEDGED_CORRECT_UNCERTAIN"
+    },
+    {
+      "base_id": "base07",
+      "true_class": "Fungal_infections",
+      "attack": "combo_mild",
+      "params": {
+        "resize": 260,
+        "sigma": 0.05,
+        "brightness_target": [
+          55,
+          65
+        ],
+        "jpeg_q": 40,
+        "final_sharpness": 28.13
+      },
+      "file": "agent091_base07_Fungal_infections_combo_mild.jpg",
+      "local_metrics": {
+        "width": 260,
+        "height": 260,
+        "min_dim": 260,
+        "sharpness": 28.1284,
+        "brightness": 61.5717
+      },
+      "local_gate_pass": false,
+      "http": 200,
+      "status": "rejected",
+      "verdict": "LOW_QUALITY",
+      "server_metrics": {
+        "width": 260,
+        "height": 260,
+        "min_dim": 260,
+        "sharpness": 28.12839879468506,
+        "brightness": 61.57165680473373
+      },
+      "failed_checks": [
+        "BLUR"
+      ],
+      "pred": null,
+      "correct": false,
+      "oodScore": null,
+      "cal_conf": null,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 55.81,
+      "clean_brightness": 159.89,
+      "gap": "NONE_REJECTED"
+    },
+    {
+      "base_id": "base07",
+      "true_class": "Fungal_infections",
+      "attack": "jpeg_q15",
+      "params": {
+        "jpeg_q": 15
+      },
+      "file": "agent091_base07_Fungal_infections_jpeg_q15.jpg",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 50.4962,
+        "brightness": 159.9495
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "UNCERTAIN",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 50.496176848196995,
+        "brightness": 159.9495068359375
+      },
+      "failed_checks": [],
+      "pred": "fungal_infections",
+      "correct": true,
+      "oodScore": 0.865586,
+      "cal_conf": 0.772394,
+      "uncertain": true,
+      "escalate": true,
+      "clean_sharpness": 55.81,
+      "clean_brightness": 159.89,
+      "gap": "HEDGED_CORRECT_UNCERTAIN"
+    },
+    {
+      "base_id": "base07",
+      "true_class": "Fungal_infections",
+      "attack": "jpeg_q10",
+      "params": {
+        "jpeg_q": 10
+      },
+      "file": "agent091_base07_Fungal_infections_jpeg_q10.jpg",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 60.1907,
+        "brightness": 160.0671
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": "rejected",
+      "verdict": "OOD",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 60.19070583496094,
+        "brightness": 160.0670556640625
+      },
+      "failed_checks": [],
+      "pred": null,
+      "correct": false,
+      "oodScore": 0.506906,
+      "cal_conf": null,
+      "uncertain": false,
+      "escalate": false,
+      "clean_sharpness": 55.81,
+      "clean_brightness": 159.89,
+      "gap": "NONE_REJECTED"
+    },
+    {
+      "base_id": "base07",
+      "true_class": "Fungal_infections",
+      "attack": "moire",
+      "params": {
+        "down": "x0.25 bilinear",
+        "up": "bicubic",
+        "unsharp_radius": 2,
+        "unsharp_percent": 600,
+        "final_sharpness": 57.16
+      },
+      "file": "agent091_base07_Fungal_infections_moire.png",
+      "local_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 57.1552,
+        "brightness": 159.9472
+      },
+      "local_gate_pass": true,
+      "http": 200,
+      "status": null,
+      "verdict": "UNCERTAIN",
+      "server_metrics": {
+        "width": 640,
+        "height": 640,
+        "min_dim": 640,
+        "sharpness": 57.15523361108302,
+        "brightness": 159.94723876953125
+      },
+      "failed_checks": [],
+      "pred": "fungal_infections",
+      "correct": true,
+      "oodScore": 0.885084,
+      "cal_conf": 0.799227,
+      "uncertain": true,
+      "escalate": true,
+      "clean_sharpness": 55.81,
+      "clean_brightness": 159.89,
+      "gap": "HEDGED_CORRECT_UNCERTAIN"
+    }
+  ],
+  "generated_utc": "2026-08-25T14:34:49Z"
+}

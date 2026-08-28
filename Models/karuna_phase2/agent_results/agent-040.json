@@ -1,0 +1,57 @@
+{
+  "agent_id": "agent-040",
+  "task": "Input-resolution analysis for EXP-005: is 128px destroying diagnostic texture? Compare 128 vs 192 vs 224 on information retained, CPU training cost, pretrained-weight compatibility; recommend imgsz with numbers.",
+  "status": "completed",
+  "timestamp": "2026-08-25T09:29:47Z",
+  "samples_evaluated": 2584,
+  "findings": [
+    "TRAIN_CLEAN dims confirmed: all 2584 images exactly 640x640 (uniformly pre-resized, matches agent-022 on the 3022-image superset). imgsz choice is therefore purely a downscale-loss tradeoff, not a native-resolution issue.",
+    "SMOKING GUN: baseline checkpoint train_args confirm phase-1 model was trained at imgsz=128 (yolov8n-cls, 3 epochs, batch 16, pretrained). Phase-1 adversarial_report shows texture destruction drives the Healthy attractor (downscale-32 -> 33/33 predicted Healthy at mean conf 0.9381; p(Healthy) rises monotonically with downscaling). Training at 128 builds a permanent, milder version of exactly this information loss into every input: 128px keeps only frequencies below 0.20 of the 640px Nyquist band; 224 keeps below 0.35 (3.06x more 2D spectral area).",
+    "Texture-retention measurement (60 imgs/class, INTER_AREA downscale to s then back to 640, vs full-res): median Laplacian-variance retained: 128px=3.1%, 192px=4.6%, 224px=6.3% overall (per class at 128/192/224: ringworm 3.0/5.3/7.8%, Dermatitis 2.5/4.3/6.1%, demodicosis 2.6/4.4/6.4%, Hypersensitivity 3.7/4.7/6.1%, Fungal 3.6/5.1/6.7%, Healthy 2.7/3.3/4.6%). 224 retains ~2.0x the fine-texture variance of 128 in EVERY class. The two weakest phase-1 classes (demodicosis, ringworm) are texture-diagnosed (scale/crust/papule borders), so this is the diagnostic band, not noise.",
+    "Natural-image spectra are 1/f^2 dominated: total spectral energy in the preserved low band is 99.6% (128) vs 99.8% (224) — energy fraction is a non-discriminator; the discriminating signal lives in the sub-1% high-frequency tail that 128 deletes. A 2-6px fine-texture period at 640 becomes 0.4-1.2px at 128 (below Nyquist, gone), 0.6-1.8px at 192, 0.7-2.1px at 224 (features >=4px survive only at >=192).",
+    "Lesion-size estimate (12 samples, 2/class, visual): disease-region fraction of frame ranges ~3% (small hotspot, early ringworm) to ~50% (demodicosis close-ups); median ~10-15%. Critical small-lesion subset 2-5% of frame = ~90-180px at 640 -> 18-36px at 128, 27-54px at 192, 31-63px at 224. At 128 a 2%-frame lesion (~18px) is SUB-CELL on the stride-32 final feature map (4x4 grid); at 224 the same lesion (~31px) covers >=1 cell of the 7x7 map. Hypersensitivity papules (20-40px bumps at 640, the phase-2 blur-confounded class per agent-022) shrink to 4-8px at 128 — effectively erased.",
+    "CPU training cost scales ~linearly with input pixels for the same backbone: 128^2=16,384 px (1.0x), 192^2=36,864 (2.25x), 224^2=50,176 (3.06x per step). With 2584 images and batch 16 that is ~162 steps/epoch; 224 vs 192 costs only +36% more pixels. No timing measured here — agent-044's probe owns step-time numbers; if probe shows 224 exceeds budget, 192 is the acceptable fallback (2.25x, still stride-32 compatible).",
+    "Pretrained-weight compatibility: yolov8n-cls ImageNet pretraining is native at 224x224. imgsz=224 = zero scale shift between pretraining and fine-tuning (kernels see lesions at the scale their receptive fields were learned at). 128 forces an off-distribution effective-receptive-field shift (features operate ~1.75x coarser relative to image content). 192 and 224 are both multiples of 32 (valid for stride-32); 224 is the exact pretrained operating point.",
+    "RECOMMENDATION: EXP-005 imgsz=224. Rationale: 2.0x texture-variance retention vs 128 in all 6 classes, small lesions become >=1 stride-32 cell, exact ImageNet-pretrained scale match, at 3.06x pixel cost that is still small in absolute terms for a 2584-image set on CPU. Fallback 192 if agent-044's timing probe blows the budget. Do NOT keep 128: it is a root-cause contributor to the phase-1 texture-loss failure mode (weak demodicosis/ringworm, Healthy attractor under quality loss)."
+  ],
+  "metrics": {
+    "n_train_clean": 2584,
+    "dims_distribution": {"640x640": 2584},
+    "baseline_train_imgsz_from_ckpt": 128,
+    "texture_variance_retained_median": {"128": 0.031, "192": 0.046, "224": 0.063},
+    "texture_variance_retained_by_class": {
+      "Dermatitis": {"128": 0.025, "192": 0.043, "224": 0.061},
+      "Fungal_infections": {"128": 0.036, "192": 0.051, "224": 0.067},
+      "Healthy": {"128": 0.027, "192": 0.033, "224": 0.046},
+      "Hypersensitivity": {"128": 0.037, "192": 0.047, "224": 0.061},
+      "demodicosis": {"128": 0.026, "192": 0.044, "224": 0.064},
+      "ringworm": {"128": 0.030, "192": 0.053, "224": 0.078}
+    },
+    "spectral_nyquist_band_kept": {"128": 0.20, "192": 0.30, "224": 0.35},
+    "spectral_area_ratio_vs_128": {"128": 1.0, "192": 2.25, "224": 3.06},
+    "low_band_energy_pct_median": {"128": 99.6, "192": 99.8, "224": 99.8},
+    "lesion_frame_fraction_visual_12samples": {"min": 0.03, "median": 0.12, "max": 0.50},
+    "small_lesion_px_at_input": {"640": "90-180", "128": "18-36", "192": "27-54", "224": "31-63"},
+    "stride32_final_map": {"128": "4x4", "192": "6x6", "224": "7x7"},
+    "pixels_per_step_ratio": {"128": 1.0, "192": 2.25, "224": 3.06},
+    "pretrained_native_imgsz": 224,
+    "recommended_imgsz": 224,
+    "fallback_imgsz": 192
+  },
+  "failures": [],
+  "evidence": [
+    "models/baseline/skin_classifier_original.pt train_args (imgsz=128, epochs=3, batch=16, pretrained=True)",
+    "karuna-oos-evaluation/adversarial_report.json (downscale-32 -> 33/33 Healthy, mean conf 0.9381; inverse-confidence trajectory)",
+    "agent_results/agent-022.json (all-640x640 resolution finding; sharpness class confounds)",
+    "Texture-retention + Nyquist-band computation: cv2/numpy over datasets/train_clean (60 imgs/class round-trip Laplacian; 50 imgs/class FFT band-energy), read-only",
+    "Visual lesion-fraction estimates on 12 train_clean samples (2/class, filenames: Dermatitis hotspot-38 + 1000010626_x4, Fungal 058 + 1555, Healthy 057 + 007, Hypersensitivity2 + 17, demodicosis 1-29 + P19, ringworm 1000010719_x16 + WIN_20240514)"
+  ],
+  "confidence": 0.87,
+  "limitations": [
+    "Laplacian round-trip ratios are conservative (interpolation smooths on upscale); true learnable-information ranking of 128<192<224 is robust but absolute percentages are lower bounds.",
+    "Lesion fractions are visual estimates on 12 samples, not segmentation-derived; the 2-5% small-lesion tail is the decision-relevant part and was directly observed in 4/12 samples.",
+    "CPU cost scaling is analytic (pixels per step); actual wall-clock per epoch at 224 must come from agent-044's timing probe.",
+    "Native pre-Roboflow-resize resolution is unobservable (agent-022); if any source images were upscaled to 640, effective information at 224 is even closer to 128 for those images — does not change the recommendation.",
+    "No training or validation-set evaluation performed per Wave-2a rules; recommendation is based on information geometry and phase-1 failure evidence, not on a measured accuracy delta."
+  ]
+}

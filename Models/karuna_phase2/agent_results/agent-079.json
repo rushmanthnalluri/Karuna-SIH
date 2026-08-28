@@ -1,0 +1,51 @@
+{
+  "agent_id": "agent-079",
+  "task": "Team I calibration integration verifier (wave-3b-ii): independently verify temperature scaling T=1.2573781426917823 integrated in production skin_gate.py — offline logits vs TestClient /predict-skin on 5 CALIBRATION images, legacy raw-confidence semantics, UNCERTAIN band edge at 0.80, and response wording",
+  "status": "completed",
+  "timestamp": "2026-08-25T16:02:37Z",
+  "samples_evaluated": 7,
+  "findings": [
+    "Model parity: tiny_karuna/backend/models/skin_classifier.pt and karuna_phase2/models/candidates/skin_classifier_v2.pt are byte-identical (sha256 f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d), so offline logits are from the exact production model.",
+    "(a)+(b) PASS: raw logits extracted offline via forward hook on the final nn.Linear of skin_classifier_v2.pt (seed 42, CPU, eval mode); expected calibrated confidence = max softmax(logits/T) matches API calibratedConfidence on all 5 CALIBRATION images with max |diff| = 2.95e-07 (< 1e-3 assert threshold).",
+    "(c) PASS: legacy 'confidence' field still equals raw max-softmax exactly (|diff| = 0.0 on all 5 images, e.g. 0.670665442943573 raw vs 0.593883 calibrated on KARUNA-DS-003046); raw semantics preserved alongside additive calibratedConfidence.",
+    "(d) PASS: UNCERTAIN band edge verified with two natural CALIBRATION images (no synthetic crop needed): KARUNA-DS-003453 calibrated conf 0.798671 (< 0.80) -> verdict UNCERTAIN, uncertain=true, escalate=true; KARUNA-DS-003255 calibrated conf 0.804139 (>= 0.80) -> verdict VALID_SKIN_CASE, uncertain=false, escalate=false. Verdicts flip exactly at the 0.80 threshold.",
+    "(e) PASS: calibrated confidence is never presented as a medical probability. VALID-case message is a plain identification ('Identified skin condition: Ringworm (Microsporum canis Infestation).'); UNCERTAIN-case warning hedges explicitly ('best guess', 'low confidence', 'this guess may be wrong', 'Veterinary confirmation is recommended.'); production gate source (skin_gate.py) uses 'screening confidence' + 'This is not a diagnosis' + DISCLAIMER field; no 'probability', 'chance of disease', or likelihood-of-illness phrasing anywhere in the responses.",
+    "Minor cosmetic note: the UNCERTAIN warning formats cal_conf with :.0%, so 0.798671 displays as '(80%)' although it is just below the 0.80 band — display rounding only, the gate decision uses the unrounded value.",
+    "Gate config confirmed: gate_thresholds.json temperature = 1.2573781426917823, uncertain_band t_high = 0.80; skin_gate.py reads T from this file and computes softmax(logits/T) on hooked final-Linear logits — identical formula to the offline reference within 5e-07."
+  ],
+  "metrics": {
+    "temperature": 1.2573781426917823,
+    "n_calibration_pool": 432,
+    "n_asserted": 5,
+    "max_abs_calibrated_conf_diff": 2.9467006212868796e-07,
+    "max_abs_raw_conf_diff": 0.0,
+    "assert_tolerance": 0.001,
+    "per_image": [
+      {"image_id": "KARUNA-DS-003675", "class": "ringworm", "expected_cal": 0.9125738081010742, "api_calibratedConfidence": 0.912574, "abs_diff": 1.9189892574988932e-07, "expected_raw_conf": 0.9604238271713257, "api_confidence": 0.9604238271713257, "verdict": "VALID_SKIN_CASE"},
+      {"image_id": "KARUNA-DS-003127", "class": "Dermatitis", "expected_cal": 0.9997517053299378, "api_calibratedConfidence": 0.999752, "abs_diff": 2.9467006212868796e-07, "expected_raw_conf": 0.9999721050262451, "api_confidence": 0.9999721050262451, "verdict": "VALID_SKIN_CASE"},
+      {"image_id": "KARUNA-DS-003046", "class": "Dermatitis", "expected_cal": 0.5938832625487934, "api_calibratedConfidence": 0.593883, "abs_diff": 2.6254879337272996e-07, "expected_raw_conf": 0.670665442943573, "api_confidence": 0.670665442943573, "verdict": "UNCERTAIN"},
+      {"image_id": "KARUNA-DS-003771", "class": "ringworm", "expected_cal": 0.9581277401768098, "api_calibratedConfidence": 0.958128, "abs_diff": 2.598231901851378e-07, "expected_raw_conf": 0.9845339059829712, "api_confidence": 0.9845339059829712, "verdict": "VALID_SKIN_CASE"},
+      {"image_id": "KARUNA-DS-003249", "class": "Fungal_infections", "expected_cal": 0.8069792665083999, "api_calibratedConfidence": 0.806979, "abs_diff": 2.66508399904275e-07, "expected_raw_conf": 0.879542887210846, "api_confidence": 0.879542887210846, "verdict": "VALID_SKIN_CASE"}
+    ],
+    "band_edge": {
+      "below": {"image_id": "KARUNA-DS-003453", "expected_cal": 0.798671475650388, "api_calibratedConfidence": 0.798671, "abs_diff": 4.756503879654872e-07, "verdict": "UNCERTAIN", "uncertain": true, "escalate": true},
+      "above": {"image_id": "KARUNA-DS-003255", "expected_cal": 0.8041391589426681, "api_calibratedConfidence": 0.804139, "abs_diff": 1.5894266802707335e-07, "verdict": "VALID_SKIN_CASE", "uncertain": false, "escalate": false}
+    }
+  },
+  "failures": [],
+  "evidence": [
+    "tiny_karuna/backend/skin_gate.py:139,178-183,275-301 (temperature read from gate_thresholds.json; _calibrated_probs softmax(logits/T); verdict/message construction)",
+    "tiny_karuna/backend/main.py:1175-1243 (/predict-skin returns confidence=top1_conf_raw, calibratedConfidence, verdict, uncertain, escalate)",
+    "tiny_karuna/backend/gate_thresholds.json (temperature 1.2573781426917823, uncertain_band.t_high 0.80)",
+    "sha256sum: backend/models/skin_classifier.pt == karuna_phase2/models/candidates/skin_classifier_v2.pt == f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d",
+    "Offline hook run: final nn.Linear forward hook on skin_classifier_v2.pt, seed 42, CPU, eval mode, torch.no_grad; 5 CALIBRATION images sampled with random.Random(42) from manifest_seed.json role=CALIBRATION (n=432), quality/MSP/Mahalanobis pre-filtered with production thresholds",
+    "TestClient run from D:/Karuna_Full_Project/tiny_karuna/backend: startup armed gate, health endpoint all models loaded, 7 POST /predict-skin all HTTP 200"
+  ],
+  "confidence": 0.97,
+  "limitations": [
+    "5-image sample covers the calibrated-confidence match but not every code path; quality-reject and OOD-reject branches were out of scope for this task.",
+    "Band-edge images were natural CALIBRATION images (0.7987 / 0.8041), not synthetic crops; behavior exactly at 0.80 (equality) was not probed since no sample lands on it — gate rule is strict '<' on unrounded value per source.",
+    "The :.0% display rounding in the UNCERTAIN warning can print '(80%)' for a sub-0.80 confidence; cosmetic only, flagged for a possible future wording tweak.",
+    "TestClient import of main.py opened the app's configured DB connections at startup (read-only schema verification); no data was written. Holdouts (final_holdout/, FINAL_HOLDOUT_A/B) were never read or evaluated."
+  ]
+}

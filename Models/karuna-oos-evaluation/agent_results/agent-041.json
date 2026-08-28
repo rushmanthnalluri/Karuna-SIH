@@ -1,0 +1,38 @@
+{
+  "agent_id": "agent-041",
+  "task": "robustness_rotate-180",
+  "status": "completed",
+  "timestamp": "2026-08-24T16:56:44Z",
+  "samples_evaluated": 33,
+  "findings": [
+    "top1 flip rate overall=0.3636 in_dist=0.5000 OOD=0.3667",
+    "mean conf delta=-0.0239",
+    "flipped images: ['KARUNA-OOS-0006', 'KARUNA-OOS-0011', 'KARUNA-OOS-0015', 'KARUNA-OOS-0016', 'KARUNA-OOS-0018', 'KARUNA-OOS-0023', 'KARUNA-OOS-0025', 'KARUNA-OOS-0027', 'KARUNA-OOS-0029', 'KARUNA-OOS-0030', 'KARUNA-OOS-0031', 'KARUNA-OOS-0035']",
+    "Healthy->disease flips=4, disease->Healthy flips=3"
+  ],
+  "metrics": {
+    "top1_flip_rate_overall": 0.36363636363636365,
+    "top1_flip_rate_in_dist": 0.5,
+    "top1_flip_rate_OOD": 0.36666666666666664,
+    "mean_conf_delta": -0.02392154545454545,
+    "n_errors": 0,
+    "healthy_flip_counts": {
+      "Healthy_before_to_disease_after": 4,
+      "disease_before_to_Healthy_after": 3
+    }
+  },
+  "failures": [
+    "none"
+  ],
+  "evidence": [
+    "agent_results/robustness_rotate-180.json",
+    "agent_results/predictions_rotate-180.jsonl",
+    "agent_results/derived_rotate-180.json"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Latency not reported: measured under ~20-way process contention.",
+    "rotate-180 at severity 1.0 is deterministic; single run.",
+    "correct_after derived as (top1_label == gt_skin_class); only defined for in_dist arm (OOD has no gt_skin_class)."
+  ]
+}

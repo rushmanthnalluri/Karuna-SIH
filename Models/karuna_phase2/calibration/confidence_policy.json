@@ -1,0 +1,104 @@
+{
+ "artifact": "confidence_communication_policy",
+ "version": "1.0",
+ "generated_utc": "2026-08-25T13:36:42Z",
+ "generated_by": "agent-078 (Team I)",
+ "model": {
+  "path": "models/candidates/skin_classifier_v2.pt",
+  "exp": "EXP-007 yolov8n-cls, train_bal+policy augs",
+  "sha256_prefix": "f1206e0f...77ed8d",
+  "validation_top1": 0.8949,
+  "validation_macroF1": 0.8799
+ },
+ "prerequisite_note": "agent-076/077 calibration artifacts were absent at run time; agent-078 computed the calibration itself (temperature scaling, seed 42, CPU) from the frozen CALIBRATION split (432 images). Method and full stats: calibration/_agent078_compute.py, calibration/_agent078_calibration_stats.json, calibration/_agent078_logits.npz. Holdouts were never touched.",
+ "calibration_method": {
+  "type": "temperature_scaling",
+  "temperature": 1.25,
+  "fit_split": "CAL_FIT: stratified seed-42 half of CALIBRATION (n=215)",
+  "eval_split": "CAL_EVAL: held-out stratified seed-42 half of CALIBRATION (n=217)",
+  "eval_nll_before_T1": 0.403,
+  "eval_nll_after": 0.3844,
+  "eval_ece_before_T1": 0.067,
+  "eval_ece_after": 0.0528,
+  "eval_top1_accuracy": 0.8664
+ },
+ "calibrated_confidence_field": {
+  "api_field_name": "calibrated_confidence",
+  "definition": "Top-1 softmax score of the skin classifier after temperature scaling (T=1.25 fitted on the CALIBRATION split).",
+  "semantics": "A monotonic model-self-consistency score. Empirically, on held-out in-distribution calibration data (CAL_EVAL), predictions with score >= 0.75 were correct 94.9% of the time.",
+  "explicitly_NOT": [
+   "NOT a medical probability or disease-risk estimate",
+   "NOT the probability that the animal has the predicted disease",
+   "NOT calibrated on out-of-distribution, low-quality, or non-canine-skin images",
+   "NOT validated on FINAL_HOLDOUT_A/B (sealed)"
+  ],
+  "required_disclaimer": "This score reflects model self-consistency on in-distribution validation data, not a medical probability."
+ },
+ "confidence_bands": {
+  "high": {
+   "rule": "calibrated_confidence >= 0.75",
+   "cal_eval_n": 176,
+   "cal_eval_correctness": 0.9489,
+   "cal_fit_n": 173,
+   "cal_fit_correctness": 0.9538,
+   "api_behavior": "Prediction may be shown with the band label 'high'. Wording must still attribute the statement to the model, never to a diagnosis."
+  },
+  "medium": {
+   "rule": "0.30 <= calibrated_confidence < 0.75",
+   "cal_eval_n": 40,
+   "cal_eval_correctness": 0.525,
+   "cal_fit_n": 41,
+   "cal_fit_correctness": 0.6341,
+   "api_behavior": "Show prediction as a suggestion only. Veterinary confirmation recommendation is MANDATORY."
+  },
+  "low": {
+   "rule": "calibrated_confidence < 0.30",
+   "cal_eval_n": 1,
+   "cal_eval_correctness": 0.0,
+   "cal_fit_n": 1,
+   "cal_fit_correctness": 1.0,
+   "note": "Nearly unobserved on in-distribution calibration data (model rarely emits scores < 0.30 in-distribution); expected to trigger mainly on OOD / poor-quality inputs. Treat band correctness as unknown, effectively unreliable.",
+   "api_behavior": "Do NOT present a class prediction as actionable. Return 'uncertain' and route to uncertainty handling (agent-066 abstention band)."
+  }
+ },
+ "empirical_correctness_table": {
+  "source": "CAL_EVAL (held-out half of CALIBRATION, n=217), temperature T=1.25",
+  "rows": [
+   {"band": "high", "conf_range": ">= 0.75", "n_eval": 176, "correctness_eval": 0.9489, "n_fit": 173, "correctness_fit": 0.9538},
+   {"band": "medium", "conf_range": "[0.30, 0.75)", "n_eval": 40, "correctness_eval": 0.525, "n_fit": 41, "correctness_fit": 0.6341},
+   {"band": "low", "conf_range": "< 0.30", "n_eval": 1, "correctness_eval": 0.0, "n_fit": 1, "correctness_fit": 1.0},
+   {"band": "ALL", "conf_range": "any", "n_eval": 217, "correctness_eval": 0.8664, "n_fit": 215, "correctness_fit": 0.893}
+  ]
+ },
+ "wording_rules": {
+  "forbidden_patterns": [
+   "NEVER state 'x% chance of disease Y' or any percentage phrased as disease probability",
+   "NEVER state 'the dog has <disease>' as a fact",
+   "NEVER present calibrated_confidence as a medical probability, risk score, or prevalence",
+   "NEVER omit the band label when a confidence value is shown"
+  ],
+  "required_patterns": [
+   "Phrase predictions as model output, e.g. 'The model suggests <class> (confidence band: high).'",
+   "Any numeric confidence display must be accompanied by: 'model score after temperature scaling; NOT a medical probability'",
+   "For medium band: MUST append 'Veterinary confirmation is recommended.'",
+   "For low band: MUST NOT show a class prediction as actionable; respond with uncertainty wording and recommend retaking the photo or consulting a veterinarian"
+  ],
+  "vet_confirmation_rule": "Veterinary confirmation is recommended whenever the band is below 'high' (i.e. calibrated_confidence < 0.75)."
+ },
+ "uncertainty_flags": {
+  "feeds": "agent-066 (abstention band, Team G)",
+  "flags": [
+   {"flag": "low_confidence", "condition": "calibrated_confidence < 0.30", "grounding": "low band; reliability unknown, expected OOD/poor-quality trigger"},
+   {"flag": "below_high_band", "condition": "calibrated_confidence < 0.75", "grounding": "medium band CAL_EVAL correctness 52.5% (n=40)"},
+   {"flag": "low_margin", "condition": "(top1_calibrated_score - top2_calibrated_score) < 0.10", "grounding": "CAL_FIT samples with margin < 0.10: correctness 57.1% (n=7; small n, directional)"}
+  ],
+  "recommended_abstention_input": "agent-066 should treat low_confidence OR low_margin as abstain-candidate signals; below_high_band alone triggers mandatory vet-confirmation wording, not abstention."
+ },
+ "limitations": [
+  "Bands fit/evaluated on a 215/217 split of the 432-image CALIBRATION set; medium/low band estimates have small n (40 and 1 on CAL_EVAL).",
+  "Low band is essentially unobserved in-distribution; its correctness is unknown, not 0%.",
+  "Calibration is in-distribution only; OOD images will be overconfident relative to true accuracy.",
+  "Not validated on sealed holdouts (FINAL_HOLDOUT_A/B).",
+  "If agent-076/077 later publish canonical calibration artifacts, this policy should be re-grounded to them."
+ ]
+}

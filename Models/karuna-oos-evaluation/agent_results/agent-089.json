@@ -1,0 +1,43 @@
+{
+  "agent_id": "agent-089",
+  "task": "Production Validation — static pipeline audit of /diagnose-image, /predict-skin, CLINICAL_SKIN mapping, model loading, and the parallel ai_service.py stub service",
+  "status": "completed",
+  "timestamp": "2026-08-24T17:16:10Z",
+  "samples_evaluated": 0,
+  "findings": [
+    "DATA FLOW (/diagnose-image, tiny_karuna/backend/main.py:761-995): upload bytes -> PIL RGB -> (1) YOLOv8n COCO species detect filtered to SPECIES_CLASSES ids (default 'dog'/0.5), then free-text keyword override sets species and forces confidence=1.0 (lines 788-794) -> (2) skin_classifier.pt YOLOv8-cls top1 name+top1conf (default 'Healthy'/0.0, lines 801-811) -> CLINICAL_SKIN lookup with .lower().strip() (line 814) -> (3) symptom_nlp_model on description (default 'Unknown'/0.0) -> (4) triage_model on {species, injury_mapping[skin_condition] + keyword overrides, desc} (default 'routine'/0.0) -> (5) pain_model on keyword-derived GCPS scores + vitals defaulted from triage severity (default 'mild'/0.0) -> (6) diagnosis_model on species + keyword symptom flags, has_lesions = (skin_condition != 'Healthy') (default 'Gastroenteritis'/0.0, line 905) -> CLINICAL_MEDICINES substring match with generic fallback -> JSON response. Every stage has a hardcoded silent default used when its model is None.",
+    "CONFIRMED SILENT-FAILURE FLAW: /predict-skin lines 1087-1088: `skin_condition = \"Healthy\"` / `skin_conf = 0.0` set before the `if skin_model is not None:` guard; if the model failed to load the endpoint returns HTTP 200 with skinClass='Healthy', confidence=0.0, and message='Identified skin condition: Healthy (Physiologically Normal Profile).' — the message asserts an identification that never happened. Same pattern in /diagnose-image lines 801-802.",
+    "FALLBACK DISTINGUISHABILITY: the None-fallback is distinguishable ONLY by confidence==0.0 exactly; there is no error flag, no 'model_loaded' field, and no schema difference in the response. In practice conf==0.0 is a reliable discriminator because a 6-class softmax top1conf is always >=1/6 (~0.167) for a real inference — but a REAL 'Healthy' prediction (observed 10/33 in baseline, e.g. KARUNA-OOS-0001 Healthy@0.616) is structurally identical to the fallback in every field except the confidence value, so clients cannot tell 'model says healthy' from 'model absent' without a threshold heuristic that is documented nowhere.",
+    "CASE-SENSITIVITY: CLINICAL_SKIN keys are all-lowercase and lookup normalizes via .lower().strip() (lines 814, 1099), so all 6 model names map correctly. injury_mapping (lines 842-849) is looked up with the RAW model class name with no normalization: keys 'Dermatitis','Fungal_infections','demodicosis','ringworm','Hypersensitivity','Healthy' exactly match the current model's r.names casing (verified against baseline probs keys in predictions.jsonl), so coverage is 6/6 today — but any retrain changing casing silently drops to the default mapped_injury='injury'.",
+    "STUB SERVICE: backend/fastapi/services/ai_service.py loads the real models at import (init_ml_models lines 43-94, called line 97) but its pipeline functions NEVER call them: diagnose_image_pipeline (287-331) returns hardcoded skinClassification 'Traumatic Laceration & Inflammation'/raw 'dermatitis'/confidence 0.91 for every image; predict_skin_clinical (375-380) ignores image bytes entirely and returns fixed 'Traumatic Laceration & Dermatitis'/0.89; triage/pain/diagnosis/symptom functions are keyword heuristics with fabricated confidences 0.89-0.95. get_health_status (lines 100-109) reports every model loaded via `model is not None or True` — always True regardless of load state, an outright false health signal.",
+    "SPECIES SUBSTRING BUG (main.py:790): `if sp in desc_lower` over ['dog','cat','cow',...] — 'cat' is checked before 'cow' and is a substring of 'cattle' (also 'scatter', 'cataract'), so a description containing 'cattle' sets detected_species='cat' with confidence forced to 1.0. ai_service.py avoids this by checking bovine keywords first (line 128).",
+    "DEPLOYMENT: all 5 joblib/pt models verified present in tiny_karuna/backend/models/ (ls 2026-08-24); yolov8n.pt is NOT present, so YOLO('yolov8n.pt') (line 145) triggers a runtime network download or a load failure handled only by a stdout print — species detection then silently defaults to 'dog'. Model-load failures anywhere are print-only; endpoints keep returning 200 with hardcoded defaults. /health in main.py reports real is-not-None state (good); ai_service.py health always lies (bad).",
+    "NO OOD GATE: neither endpoint validates that the image contains an animal or is within the 6-class label space; any image is force-classified, consistent with the OOD eval result (31/33 OOD images forced into label space, top1='Healthy' 10x on all-diseased animals). skin_conf is raw top1conf passed out as 'confidence' with no calibration or threshold.",
+    "MINOR: CORS allow_origins=['*'] with allow_credentials=True (main.py:118-124); no upload type/size validation (Image.open failure -> 500, decompression-bomb exposure); species inner-loop `break` (line 786) exits only the box loop, so a later YOLO result could overwrite the species; diagnosed_disease default 'Gastroenteritis' and triage default 'routine' are also silent None-fallbacks with conf=0.0."
+  ],
+  "metrics": {
+    "endpoints_audited": 2,
+    "support_functions_audited": 4,
+    "clinical_skin_mapping_coverage": "6/6 classes (case-insensitive lookup)",
+    "injury_mapping_coverage": "6/6 classes (case-sensitive exact match on raw model names; fragile)",
+    "silent_none_fallbacks_found": 6,
+    "stub_functions_returning_fixed_responses": 6,
+    "models_present_in_deploy_dir": "5/6 (yolov8n.pt missing, runtime download)",
+    "health_endpoint_lies": "ai_service.py only (or True on every flag)"
+  },
+  "failures": [],
+  "evidence": [
+    "tiny_karuna/backend/main.py:761-995 (/diagnose-image full pipeline)",
+    "tiny_karuna/backend/main.py:63-70 (CLINICAL_SKIN), 142-188 (load_ml_models), 801-802 + 1081-1110 (Healthy/0.0 None-fallback, quoted: skin_condition = \"Healthy\" / skin_conf = 0.0)",
+    "tiny_karuna/backend/main.py:842-850 (injury_mapping raw-name lookup), 788-794 (species substring override)",
+    "backend/fastapi/services/ai_service.py:43-97 (loads real models), 100-109 (health `or True`), 287-331 (hardcoded diagnose_image_pipeline), 375-380 (predict_skin_clinical ignores image)",
+    "ls tiny_karuna/backend/models/: diagnosis/pain/skin/symptom_nlp/triage present, yolov8n.pt absent",
+    "predictions.jsonl probs keys confirm model class-name casing: Dermatitis, Fungal_infections, Healthy, Hypersensitivity, demodicosis, ringworm"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Static analysis only; no endpoint was executed, so runtime behavior (e.g., ultralytics auto-download of yolov8n.pt) is inferred from code, not observed.",
+    "Which backend (tiny_karuna main.py vs backend/fastapi ai_service.py) actually serves production traffic was not determined; risk statements cover both.",
+    "n/a power caveat: no statistical claims made; this audit is deterministic code reading."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "agent_id": "agent-062",
+  "task": "Team G: design gate verdict decision logic mapping (quality_metrics, ood_scores, calibrated_confidence) -> verdict in {VALID_SKIN_CASE, OOD, LOW_QUALITY, UNCERTAIN}, with exact JSON response contract per verdict and message wording that never implies medical certainty; write ood/gate_logic_spec.json with full decision table + response schemas.",
+  "status": "completed",
+  "timestamp": "2026-08-25T13:27:36Z",
+  "samples_evaluated": 0,
+  "findings": [
+    "Wrote ood/gate_logic_spec.json (v1.0.0): a 4-rule, first-match-wins decision table with strict precedence R1 LOW_QUALITY -> R2 OOD -> R3 UNCERTAIN -> R4 VALID_SKIN_CASE, plus pseudocode, full response envelope + per-verdict schemas with worked examples, message wording policy, and edge-case handling.",
+    "Precedence rationale encoded: quality gates first because OOD/confidence signals are unreliable on corrupt images; OOD before uncertainty because calibrated confidence is meaningless out-of-domain; VALID is the strict remainder.",
+    "Fail-safe defaults defined: missing quality_metrics -> LOW_QUALITY; missing/unknown OOD score on quality-passed image -> OOD; missing calibrated_confidence -> UNCERTAIN with escalate=true. Boundary convention: reject OOD only when score > tau; escalate only when confidence < band_low (accept side inclusive).",
+    "Reject verdicts (LOW_QUALITY, OOD) return prediction=null and confidence=null so no label can leak through a failed gate; UNCERTAIN returns the best guess marked low_confidence=true with escalate=true; only VALID_SKIN_CASE and UNCERTAIN carry the mandatory disclaimer 'This is an automated screening result, not a veterinary diagnosis.'",
+    "Message wording policy bans certainty-implying terms (diagnosis, confirmed, certainly, 'your animal has', treatment directives) and mandates per-verdict required phrasing patterns.",
+    "Threshold values are registered symbolically with fitting methods but left null (status PENDING): ood.tau <- Team G agents 059-061 (q95 of ID scores, TRAIN_CLEAN/CALIBRATION only), uncertainty.band_low <- Team I agents 075-080 (CALIBRATION), quality pass/failed_checks contract <- Team H agents 069-074. ood/ and calibration/ were empty at time of writing; the decision logic is value-agnostic and final. No holdout data touched."
+  ],
+  "metrics": {
+    "verdicts_defined": 4,
+    "decision_rules": 4,
+    "per_verdict_response_schemas": 4,
+    "worked_examples": 4,
+    "edge_cases_specified": 6,
+    "banned_message_terms": 12,
+    "pending_threshold_values": 2
+  },
+  "failures": [],
+  "evidence": [
+    "ood/gate_logic_spec.json",
+    "validated as JSON via .venv-eval python json.load (4 rules parsed)"
+  ],
+  "confidence": 0.9,
+  "limitations": [
+    "Design artifact only: no images were scored and no thresholds were empirically validated; ood.tau and uncertainty.band_low remain PENDING sibling agents (059-061, 075-080) and quality contract PENDING Team H (069-074).",
+    "Message templates are English-only and assume a veterinary (pet skin) end-user context; localization out of scope.",
+    "Single OOD score and single calibrated confidence are assumed as inputs; ensembles of multiple OOD methods would need a small extension (combine-then-compare) not covered here."
+  ]
+}

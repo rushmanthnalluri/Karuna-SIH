@@ -1,0 +1,59 @@
+{
+  "agent_id": "agent-043",
+  "objective": "Refit temperature scaling for skin_classifier_v3 (EXP-E, 7-class) on CALIBRATION logits: stratified 50/50 split (seed 42), fit T by NLL on CAL_FIT for 7-class and 6-class-renormalized variants, evaluate NLL/ECE on CAL_EVAL, recommend deployment variant.",
+  "inputs": [
+    "karuna_phase3/models/candidates/skin_classifier_v3.pt (sha256 ce80390c...5cbd)",
+    "karuna_phase2/datasets/manifest_seed.json role=CALIBRATION (432 images, 6 ID classes)",
+    "karuna_phase3/validation/logits_v3_cal.npz (extracted by validation/extract_logits_v3_cal.py)"
+  ],
+  "changes": [
+    "created validation/extract_logits_v3_cal.py (final-Linear hook logit extraction, deterministic, CPU, seed 42)",
+    "created validation/logits_v3_cal.npz (432x7 logits + labels + ids + class names)",
+    "created validation/fit_temperature_v3.py (split, scipy bounded T fit, NLL/ECE eval)",
+    "created validation/temperature_v3.json"
+  ],
+  "artifacts": [
+    "karuna_phase3/validation/temperature_v3.json",
+    "karuna_phase3/validation/logits_v3_cal.npz",
+    "karuna_phase3/validation/extract_logits_v3_cal.py",
+    "karuna_phase3/validation/fit_temperature_v3.py"
+  ],
+  "metrics": {
+    "n_fit": 215,
+    "n_eval": 217,
+    "split_hash": "cf3869a7877d8ef4019a2ef9b3e6e6c71c36afed3d3aaba95b769079f3ff307f",
+    "T_7class": 3.5781,
+    "T_6class_variant": 2.2322,
+    "nll_fit_7class_before": 2.3098,
+    "nll_fit_7class_after": 1.1492,
+    "nll_val_7class_before": 2.2874,
+    "nll_val_7class_after": 1.1710,
+    "nll_fit_6class_before": 1.0043,
+    "nll_fit_6class_after": 0.7240,
+    "nll_val_6class_before": 1.1700,
+    "nll_val_6class_after": 0.8207,
+    "ece_10bin_7class_cal_eval_before": 0.1745,
+    "ece_10bin_7class_cal_eval_after": 0.2231,
+    "acc_cal_eval_7class": 0.7604,
+    "mean_conf_cal_eval_before": 0.9076,
+    "mean_conf_cal_eval_after": 0.6075,
+    "unsupported_prob_cal_eval_before_mean": 0.1470,
+    "unsupported_prob_cal_eval_before_max": 1.0,
+    "unsupported_prob_cal_eval_after_mean": 0.1639,
+    "unsupported_prob_cal_eval_after_max": 0.9844
+  },
+  "seed": 42,
+  "dataset_version": "manifest_seed.json sha256:fa7ed2cc24bc6596... (CALIBRATION subset, n=432)",
+  "model_version": "skin_classifier_v3 EXP-E",
+  "evaluation_version": "p3_dev_v1",
+  "risks": [
+    "Raw v3 is severely overconfident on ID calibration (mean conf 0.91 vs acc 0.76); NLL-optimal T=3.58 softens strongly.",
+    "ECE(10-bin) on CAL_EVAL worsens after T (0.175->0.223): NLL fit is dominated by a few catastrophic errors, leaving mid-bin predictions under-confident relative to top-label accuracy. NLL and ECE optima diverge for this model.",
+    ">=3 'Healthy' CALIBRATION images are predicted Unsupported with prob ~1.0 (e.g. KARUNA-DS-003386/003362/003375); these outliers drive the large T and should be reviewed as possible label/content anomalies.",
+    "T>1 mildly inflates Unsupported probability mass for ID images (mean 0.147->0.164); downstream Unsupported gating thresholds must be re-validated against scaled probabilities.",
+    "T fitted on CAL_FIT only; sealed holdouts and EVAL_NEG untouched."
+  ],
+  "conclusion": "Temperature refit succeeds on NLL: 7-class T=3.5781 cuts CAL_EVAL NLL 2.287->1.171; 6-class-renormalized variant T=2.2322 reaches 0.821. Recommend deploying the 7-class variant (T=3.5781) as primary because it preserves the Unsupported channel semantics required for OOD gating; use the 6-class variant only where the consumer renormalizes over the 6 supported classes. Caveat: top-label ECE worsens slightly (0.175->0.223) due to under-confidence after strong softening; if ECE is the binding gate metric, a smaller T (ECE-optimized) should be explored as follow-up. Unsupported stays low-probability for typical ID images after scaling (mean 0.164), but a handful of anomalous 'Healthy' images remain Unsupported-dominant and warrant data review.",
+  "status": "completed",
+  "timestamp": "2026-08-26T10:13:33Z"
+}

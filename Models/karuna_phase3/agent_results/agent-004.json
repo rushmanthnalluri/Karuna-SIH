@@ -1,0 +1,37 @@
+{
+  "agent_id": "agent-004",
+  "objective": "Visually audit train_clean Healthy images 1-117 (sorted) to quantify full-body vs skin-closeup composition and flag mislabels/attractor candidates",
+  "inputs": [
+    "karuna_phase2/datasets/train_clean/Healthy/ (349 images; audited first 117 in LC_ALL=C sorted order)"
+  ],
+  "changes": [],
+  "artifacts": [
+    "karuna_phase3/curation/healthy_audit_part1.json",
+    "karuna_phase3/agent_results/agent-004.json"
+  ],
+  "metrics": {
+    "images_reviewed": 117,
+    "skin_closeup": 30,
+    "full_body": 57,
+    "non_skin_framing": 19,
+    "ambiguous": 11,
+    "mislabeled_suspect": 0,
+    "full_body_fraction": 0.487,
+    "skin_closeup_fraction": 0.256,
+    "rotated_90_or_180_baked_in": 18,
+    "estimated_unique_source_scenes": 50,
+    "borderline_rechecked_fullres": 10
+  },
+  "seed": 42,
+  "dataset_version": "train_clean Healthy slice 1-117 (sorted), 349 total class images",
+  "model_version": "n/a (visual audit only, no model inference)",
+  "evaluation_version": "healthy-visual-audit-v1 (contact-sheet + full-res recheck)",
+  "risks": [
+    "Contact-sheet review at 480px tiles may miss subtle lesions; 10 borderline images were rechecked full-res but mild skin pathology in 'clear' images cannot be fully excluded",
+    "Labels are single-reviewer judgments; ambiguous class (11 images) should be re-adjudicated before curation decisions",
+    "HEALTHY_039 group (idx 86-88): natural pigmentation spots on pink skin verified non-lesion, but spot texture may visually mimic disease classes"
+  ],
+  "conclusion": "Confirmed the attractor hypothesis for this slice: 57/117 (49%) of Healthy training images are full-body dog shots (whole dog visible, environment/context visible), only 30/117 (26%) are true skin/coat closeups (KEEP candidates), 19 are face/paw-framed, 11 ambiguous (severe blur/pixelation/occlusion). No visible-lesion mislabels found. Additional data-quality issues: ~50 unique source scenes underlie the 117 files (heavy rf-augmentation duplication incl. 18 files with 90/180-degree rotation baked in), several near-uninterpretable blurred/overexposed files (idx 14,15,20,39,40,64,101,102). Recommendation for Wave-2 curation: drop/replace full_body and non_skin_framing images with skin closeups, deduplicate augmentation groups, discard uninterpretable files.",
+  "status": "completed",
+  "timestamp": "2026-08-25T16:51:20Z"
+}

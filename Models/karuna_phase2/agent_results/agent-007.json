@@ -1,0 +1,54 @@
+{
+  "agent_id": "agent-007",
+  "task": "Team A: detect pre-augmented duplicates in the dataset via exact-byte hashing (own sha256), identity pHash collisions, and pHash matching of flip/rotate180/small-crop variants on a stratified TRAIN sample (50/class, seed 42)",
+  "status": "completed",
+  "timestamp": "2026-08-25T07:18:33Z",
+  "samples_evaluated": 300,
+  "findings": [
+    "STRONG evidence of systematic pre-augmentation: 100% of TRAIN filenames (3022/3022) carry Roboflow augmentation suffixes '<src>_jpg.rf.<16hex>'; grouping by source stem shows 894 stems with >=2 copies inside TRAIN, i.e. 1431 of 3022 TRAIN files (47.3%) are augmented re-exports of another TRAIN image (per-class dup-stem counts: ringworm 261, demodicosis 190, Dermatitis 159, Healthy 127, Fungal_infections 93, Hypersensitivity 64).",
+    "Exact transform matches in seed-42 stratified sample (300 images, 50/class): 5 distance-0 pHash hits where one file is a horizontal flip (3) or 180-degree rotation (2) of another dataset file, in Dermatitis, Fungal_infections, Hypersensitivity, ringworm. Visually confirmed pair KARUNA-DS-000281/000282 (train/Dermatitis/IMG_4525_jpg.rf.*) is the same photo mirrored.",
+    "Wider net (pHash hamming <=5 on flipLR/rot180/crop90 variants vs all 3022 TRAIN identity hashes): 34 hits from 26/300 sampled sources (8.7%), per-class: Hypersensitivity 8, Dermatitis 7, Healthy 7, Fungal_infections 6, ringworm 5, demodicosis 1. rot180 produced the most near hits (19), flipLR 8(+3 exact), crop90 only 2.",
+    "Exact-byte duplicates (own sha256 over all 4315 files, independent of agent-001): 78 groups / 160 files; classes Fungal_infections 41 groups, Hypersensitivity 35, Dermatitis 2; 44 groups entirely inside TRAIN, 28 groups span TRAIN<->VALIDATION/CALIBRATION/FINAL_HOLDOUT_B (13 val, 8 cal, 7 holdoutB) -> byte-identical split leakage.",
+    "Identity pHash (64-bit) exact collisions within TRAIN: 153 groups covering 336 files (superset of byte dups; includes recompressed/resized identical images), concentrated in Fungal_infections.",
+    "Augmented-variant split leakage at stem level: 318 TRAIN source stems also appear in FINAL_HOLDOUT_B, 320 in VALIDATION, 299 in CALIBRATION; largest cluster Fungal_infections/Fungal_Image_1 has 14 files across all four roles -> holdout validity is compromised by near-duplicate augmentation variants even where bytes differ.",
+    "One cross-class near-duplicate: demodicosis KARUNA-DS-002060 rot180 ~ ringworm KARUNA-DS-002610 (pHash dist 2) — possible mislabel or shared source image; refer to Team B (label quality)."
+  ],
+  "metrics": {
+    "n_train_images": 3022,
+    "sample_size": 300,
+    "sample_design": "stratified 50/class, random.Random(42), per-class lists sorted by image_id",
+    "phash": "imagehash.phash 64-bit, PIL RGB; variants flipLR, rot180, center-crop 90%",
+    "variant_hits_hamming_le5": 34,
+    "variant_hits_hamming_0": 5,
+    "variant_hits_by_variant": {"flipLR": 11, "rot180": 21, "crop90": 2},
+    "unique_sample_sources_with_variant_hit": 26,
+    "variant_hit_per_class": {"Hypersensitivity": 8, "Dermatitis": 7, "Healthy": 7, "Fungal_infections": 6, "ringworm": 5, "demodicosis": 1},
+    "cross_class_variant_hits": 1,
+    "byte_dup_groups": 78,
+    "byte_dup_files": 160,
+    "byte_dup_groups_by_class": {"Fungal_infections": 41, "Hypersensitivity": 35, "Dermatitis": 2},
+    "byte_dup_groups_crossing_train_boundary": 28,
+    "identity_phash_collision_groups_train": 153,
+    "identity_phash_collision_files_train": 336,
+    "train_files_with_rf_augment_suffix": 3022,
+    "train_dup_stem_count": 894,
+    "train_redundant_augmented_copies": 1431,
+    "train_stems_also_in_roles": {"FINAL_HOLDOUT_B": 318, "VALIDATION": 320, "CALIBRATION": 299}
+  },
+  "failures": [],
+  "evidence": [
+    "datasets/raw/extracted/train/Dermatitis/IMG_4525_jpg.rf.7bebe508779f9d8a27e787f732789bff.jpg vs IMG_4525_jpg.rf.c2c16930457809b365352ee7a9f489f0.jpg (KARUNA-DS-000281/000282): visually confirmed mirror-image pair, pHash(flipLR) distance 0",
+    "Exact transform pairs (dist 0): KARUNA-DS-000820/000819 (Fungal_infections flipLR), KARUNA-DS-000899/000901 (Fungal_infections rot180), KARUNA-DS-001636/001634 (Hypersensitivity flipLR), KARUNA-DS-002553/002546 (ringworm rot180)",
+    "Cross-class suspect pair: KARUNA-DS-002060 (demodicosis) rot180 ~ KARUNA-DS-002610 (ringworm), dist 2",
+    "Byte-dup examples: KARUNA-DS-000037/000038 (Dermatitis TRAIN-TRAIN), KARUNA-DS-000731/003977 (Fungal_infections TRAIN-FINAL_HOLDOUT_B), KARUNA-DS-000735/003238 (Fungal_infections TRAIN-CALIBRATION)",
+    "Largest augmentation cluster: stem 'Fungal_Image_1' (Fungal_infections), 14 files spanning TRAIN(7)/VALIDATION(3)/CALIBRATION(2)/FINAL_HOLDOUT_B(2)",
+    "Computation: own sha256 (hashlib) over all 4315 files; imagehash.phash over all 3022 TRAIN images; 0 image load failures"
+  ],
+  "confidence": 0.95,
+  "limitations": [
+    "Transform-variant search ran on the 300-image seed-42 sample (against all TRAIN identity hashes), so dataset-wide transform-duplicate counts are a lower-bound extrapolation (~8.7% of sampled sources), not an exhaustive census.",
+    "pHash at hamming <=5 can include false positives for visually similar but distinct lesions; only the 5 distance-0 transform hits and visually verified pair should be treated as certain.",
+    "crop90 variant is a weak probe (pHash is crop-sensitive); only 2 non-exact hits, so small-crop pre-augmentation may be under-detected.",
+    "Stem analysis relies on the Roboflow '_jpg.rf.<hex>' filename convention; stems group same-source images but cannot by itself distinguish which variant transforms were applied."
+  ]
+}

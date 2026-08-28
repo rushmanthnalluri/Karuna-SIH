@@ -1,0 +1,37 @@
+{
+  "agent_id": "agent-066",
+  "task": "Team G: define UNCERTAIN escalation MSP band [t_low, t_high] from CALIBRATION data; empirical decile error rates; target escalation 15-25% of ID traffic",
+  "status": "completed",
+  "timestamp": "2026-08-25T13:37:31Z",
+  "samples_evaluated": 432,
+  "findings": [
+    "MSP is a strong error signal on CALIBRATION: error 50.0% in bottom decile (MSP<0.678), 0% in decile 4, ~5.0% above MSP 0.80 vs 12.0% baseline",
+    "Band chosen: t_low=0.30 (reject/low-info floor; near-chance MSP, zero ID calibration samples below), t_high=0.80 (UNCERTAIN below this)",
+    "Escalation 17.4% of ID traffic (target 15-25%); band error 45.3% vs 5.0% auto-accept error; band captures 65.4% of all errors",
+    "Calibration MSP distribution is heavily right-skewed (median ~0.96); the reject tier is a guardrail for degenerate/OOD inputs, not an ID cost",
+    "Alternative t_high=0.84 -> 19.9% escalation, 69.2% error capture, 4.6% accept error, if more reviewer capacity is acceptable"
+  ],
+  "metrics": {
+    "t_low": 0.3,
+    "t_high": 0.8,
+    "expected_escalation_rate": 0.1736,
+    "expected_reject_rate_id": 0.0,
+    "error_rate_in_band": 0.4533,
+    "error_rate_above_band": 0.0504,
+    "baseline_error": 0.1204,
+    "fraction_errors_captured_in_band": 0.6538,
+    "calibration_accuracy": 0.8796
+  },
+  "failures": [],
+  "evidence": [
+    "ood/uncertainty_band.json",
+    "ood/calibration_scores.npz"
+  ],
+  "confidence": 0.85,
+  "limitations": [
+    "Thresholds fit on 432 CALIBRATION images only; decile error rates have +/- ~5-10% binomial noise (43-44 imgs/decile)",
+    "t_low=0.30 is a principled floor (near-chance MSP) but not empirically validated on ID data since no calibration sample scores below 0.3128; its reject behavior should be validated against OOD/quality-gate scores by other Team G/H agents",
+    "ood/calibration_scores.npz was missing at start; built during a race with agent-061 using the same template snippet \u2014 on-disk file is agent-061's richer build (equivalent values, superset schema)",
+    "Band defined on uncalibrated MSP; Team I calibration (temp scaling) may shift MSP values and require re-derivation of thresholds on calibrated probabilities"
+  ]
+}

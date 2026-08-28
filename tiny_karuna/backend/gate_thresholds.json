@@ -1,0 +1,36 @@
+{
+  "artifact": "tiny_karuna/backend/gate_thresholds.json",
+  "derived_by": "agent-067 (phase-2 Wave 3b production integration); re-fit and deployed by agent-044 (phase-3 Wave 4b)",
+  "generated_utc": "2026-08-26T10:49:49Z",
+  "model": "models/skin_classifier.pt (= karuna_phase3 models/candidates/skin_classifier_v3.pt, EXP-E, 7-class yolov8n-cls: 6 ID classes + explicit 'Unsupported' rejection class, sha256 ce80390caaa18b6dc23c5d228b0ab0a123b4b8039c61650dd099db63f73f5cbd). Phase-2 v2 preserved as models/skin_classifier_v2.pt (sha256 f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d).",
+  "seed": 42,
+  "quality": {
+    "min_dimension": 224,
+    "sharpness_low": 38.59,
+    "brightness_low": 29.4,
+    "brightness_high": 196.97,
+    "source": "UNCHANGED from phase-2. Adjudicated Wave-3 values: sharpness = karuna_phase2/quality_gate/thresholds.json 5%-FRR target (38.588); brightness = 1%-FRR targets [29.399, 196.969]; min_dimension = 224 (assignment-adjudicated serving floor). Metric definitions per karuna_phase2/quality_gate/quality_metrics.py (cv2 Laplacian variance on grayscale, grayscale mean intensity)."
+  },
+  "unsupported_class": "Unsupported",
+  "unsupported_class_source": "Phase-3 EXP-E explicit OOD rejection class. R2 PRIMARY: argmax == 'Unsupported' -> reject UNSUPPORTED_INPUT, prediction null. Resolved BY NAME at runtime: checkpoint class order is alphabetical (Unsupported = index 4), NOT the model card's trailing position (agent-041 note). Fit-side stats: karuna_phase3/validation/ood_thresholds_v3.json (ID false-reject-to-Unsupported 15.05% on CALIBRATION, dominated by non-closeup Healthy framings — contract-correct).",
+  "ood_msp_threshold": 0.54959,
+  "ood_source": "karuna_phase3/validation/ood_thresholds_v3.json (agent-041), primary score MSP, 5%-FRR target (achieved empirical FRR 0.0490), fit on CALIBRATION ID-only n=432 post-Unsupported-gate subset n=367. R3 SECONDARY: reject when raw max-softmax-prob < threshold.",
+  "mahalanobis_threshold": 81.732,
+  "mahalanobis_source": "karuna_phase3/validation/mahalanobis_thresholds_v3.json (agent-042) mahalanobis 5%-FRR target (81.731904, achieved empirical FRR 0.0486); artifact mahalanobis_model.npz next to this module = karuna_phase3/validation/mahalanobis_v3.npz (sha256 ff22d09e9874e8739bfce339c68f1ef9e9506357f57eb4dbc8c991d1895c59d7; per-class means 6x1280 + shared Ledoit-Wolf precision, 566 train_curated_v3 embeddings, 6 ID classes). Phase-2 artifact preserved as mahalanobis_model_v2.npz (sha256 b21bc16245291f65442b027f7f2cfd14d30b956b11a36655f12cf9388923f08b). R4: reject when min-class Mahalanobis distance > threshold. EVAL_NEG side: 42.8% of eval-negatives exceed this threshold (eval-side report only).",
+  "temperature": 1.1,
+  "temperature_source": "karuna_phase3/validation/temperature_ece_agent044.json (agent-044): ECE-optimized fit on CAL_FIT (agent-043's stratified seed-42 50/50 split of CALIBRATION n=432, split_hash verified), objective 10-bin ECE on the 7-class softmax; CAL_EVAL ECE 0.1745 (T=1) -> 0.1585 (T=1.1), so deployed per the improve-vs-T=1 rule. The NLL-optimal T=3.5781 (agent-043, validation/temperature_v3.json) WORSENS CAL_EVAL ECE 0.175 -> 0.223 and was NOT deployed.",
+  "uncertain_band": {
+    "t_low": 0.3,
+    "t_high": 0.69,
+    "score": "calibrated confidence = max softmax(logits / T), T=1.1",
+    "fit_data": "CALIBRATION split n=432 ID-only, post-Unsupported-gate subset n=367 (logits from karuna_phase3/validation/logits_v3_cal.npz, seed 42, CPU). Holdouts sealed, never touched.",
+    "method": "Phase-2/agent-041 parity: lowest threshold whose empirical error rate above it stays <= 5%, rounded up to 2dp. Re-derived on calibrated (T=1.1) confidence by agent-044 because the deployed T differs from 1 (karuna_phase3/validation/uncertainty_band_t11_agent044.json; the same rule reproduces agent-041's raw-MSP t_high=0.73 exactly at T=1). Decision rule: calibrated confidence < t_high -> UNCERTAIN (escalate); t_low is a degenerate-input guardrail (phase-2 parity; subsumed by the R3 MSP gate in practice). Sanity at T=1 on raw MSP: t_high=0.73 -> coverage 0.8801, error-above 0.0495 (matches agent-041).",
+    "band_stats": {
+      "n": 367,
+      "t_high": 0.69,
+      "n_above": 324,
+      "coverage": 0.8828,
+      "empirical_error_above": 0.0494
+    }
+  }
+}

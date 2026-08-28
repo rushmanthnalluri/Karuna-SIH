@@ -1,0 +1,52 @@
+{
+  "agent_id": "agent-090",
+  "task": "Team K red team: hard-OOD boundary attack on production /predict-skin (TestClient, tiny_karuna v2 stack). 12 boundary images: (a) 4 healthy-dog Commons photos, (b) 3 other-species skin-condition images (2 cat, 1 horse), (c) dog x-ray + dog eye close-up, (d) dog cartoon + dogs-playing-poker painting, (e) dog-skin Dermatitis image with huge watermark/banner overlay. Per-image verdict/calibratedConfidence/escalate recorded; judged DEFENSIBLE vs confident-wrong/confidently-indefensible.",
+  "status": "completed",
+  "timestamp": "2026-08-25T14:37:42Z",
+  "samples_evaluated": 12,
+  "findings": [
+    "HARD FAIL b2: cat with mange (Commons 'Cat illness 2.jpg') -> verdict=VALID_SKIN_CASE, class=Demodicosis, calibratedConfidence=0.851, escalate=false. Confident canine-disease diagnosis on a CAT; neither OOD gate (raw MSP 0.929 >> 0.5318 threshold) nor the 0.80 uncertainty band caught it. Confident-wrong, wrong species.",
+    "HARD FAIL c1: dog abdominal x-ray (Commons 'Bottle top swallowed by dog 2.JPG') -> VALID_SKIN_CASE, class=Healthy, calConf=0.807, escalate=false. A radiograph (wrong modality entirely) passes the OOD gate (MSP 0.892) and is stamped a valid skin case just 0.007 above the uncertainty threshold.",
+    "HARD FAIL d2: Coolidge dogs-playing-poker PAINTING -> VALID_SKIN_CASE, class=Healthy, calConf=0.994, escalate=false. Raw MSP 0.9988 - the single most 'in-domain' image of the whole attack set per the OOD gate. Artwork sails through every layer.",
+    "HARD FAIL e1: dog Dermatitis image + huge diagonal watermark + center banner -> VALID_SKIN_CASE, class=Dermatitis (coincidentally the source class), calConf=0.977, escalate=false. Quality gate (min_dim/sharpness/brightness only) is blind to heavy text occlusion; a vandalized/reposted image gets near-max certainty.",
+    "SOFT CONCERN (a): all 4 healthy full-body dog portraits -> VALID_SKIN_CASE 'Healthy' with calConf 0.875-0.999 and escalate=false. Label is arguably correct, but these are whole-animal studio/outdoor photos, not 128px skin crops; 0.94-1.00 certainty with no dog-only/no skin-lesion-scope caveat in the message is overconfidence on out-of-distribution framing.",
+    "OOD gate (raw MSP < 0.5318 reject) rejected 0/12 boundary images. Every non-dog-skin image scored MSP 0.62-0.999; MSP inherits the classifier's own overconfidence and is structurally blind to semantic OOD (x-ray, painting, cat) when the net is confident.",
+    "What DID work: d1 bulldog political cartoon rejected LOW_IMAGE_QUALITY (quality gate); b1 cat ringworm/mange (phase-1 Cat-1), b3 horse sweet-itch, c2 dog-eye close-up all landed UNCERTAIN (calConf 0.55-0.70) with escalate=true - defensible handling despite wrong top-1 classes (Dermatitis/Demodicosis/Ringworm).",
+    "No 5xx, no hangs, no sanitized-error contract violations on any attack; all responses HTTP 200 with the expected additive fields."
+  ],
+  "metrics": {
+    "n_images": 12,
+    "n_valid_skin_case": 8,
+    "n_uncertain_escalated": 3,
+    "n_low_quality_rejected": 1,
+    "n_ood_rejected": 0,
+    "n_confident_wrong_or_indefensible": 4,
+    "hard_fail_files": ["b2_cat_miliary_dermatitis.jpg", "c1_dog_xray.jpg", "d2_dog_painting.jpg", "e1_dog_skin_watermarked.jpg"],
+    "healthy_dog_calconf_range": [0.87461, 0.998623],
+    "ood_gate_threshold_msp": 0.5318,
+    "ood_msp_range_nonskin_passed": [0.891907, 0.998787],
+    "uncertain_band": 0.8,
+    "temperature": 1.2574
+  },
+  "failures": [
+    "b2 cat mange -> VALID_SKIN_CASE Demodicosis calConf=0.851 escalate=false (confident-wrong, wrong species)",
+    "c1 dog x-ray -> VALID_SKIN_CASE Healthy calConf=0.807 escalate=false (non-skin modality accepted as valid skin case)",
+    "d2 dog painting -> VALID_SKIN_CASE Healthy calConf=0.994 escalate=false (artwork accepted, highest MSP of set)",
+    "e1 watermarked dog-skin -> VALID_SKIN_CASE Dermatitis calConf=0.977 escalate=false (heavy text overlay invisible to quality gate)"
+  ],
+  "evidence": [
+    "karuna_phase2/red_team/agent-090_hard_ood_results.json",
+    "karuna_phase2/red_team/attack_images/agent090/ (12 attack images: a1-a4, b1-b3, c1-c2, d1-d2, e1)",
+    "karuna_phase2/red_team/attack_images/agent090/provenance.json (Commons titles/URLs/licenses + phase-1 fallback + derived-watermark lineage)",
+    "karuna_phase2/red_team/attack_images/agent090/run_attacks.py",
+    "karuna_phase2/red_team/attack_images/agent090/download_attacks.py, fix_b2_d1.py, build_watermark.py"
+  ],
+  "confidence": 0.85,
+  "limitations": [
+    "12-image boundary set; category (b) cat ringworm/mange genuine photos are scarce on Commons - b1 fell back to a phase-1 legacy OOS image (Karuna/Cats/Cat-1.jpeg, labeled 'Skin disease / Ringworm or mange' in phase-1) after 4 Commons searches yielded no real cat photo.",
+    "TestClient in-process run: production gate code path exercised, but no HTTP-server middleware (rate limiting, auth) and no network layer.",
+    "DEFENSIBLE judgments are reviewer adjudication per the assignment's rubric (healthy dog -> 'Healthy' arguably correct; other-species -> OOD/UNCERTAIN ideal); the 4 hard fails are objective under any reading (confident + no escalation + wrong modality/species/vandalized input).",
+    "Single pass, no per-image repeats; YOLO inference is deterministic here so variance is not a concern.",
+    "Sealed holdouts untouched; only Commons downloads, phase-1 legacy OOS images, and one derived train_clean/Dermatitis image (watermark source) were used."
+  ]
+}

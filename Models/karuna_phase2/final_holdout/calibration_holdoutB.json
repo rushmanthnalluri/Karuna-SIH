@@ -1,0 +1,271 @@
+{
+ "artifact": "EVALUATION ARTIFACT - FINAL_HOLDOUT_B calibration (agent-097, Team L)",
+ "generated_utc": "2026-08-25T15:45:25Z",
+ "model": {
+  "file": "models/candidates/skin_classifier_v2.pt",
+  "sha256": "f1206e0fe350bad4276348d0e7af5f31d1d243b6f9d4173c6c78f3b21777ed8d"
+ },
+ "holdout": {
+  "name": "FINAL_HOLDOUT_B",
+  "n": 433,
+  "source": "datasets/manifest_seed.json role=FINAL_HOLDOUT_B"
+ },
+ "protocol": {
+  "seed": 42,
+  "device": "cpu",
+  "bins": 10,
+  "bin_convention": "(lo, hi]",
+  "temperature": 1.2573781426917823,
+  "temperature_source": "calibration/temperature.json (fit on CAL_FIT, agent-075); NOT refit here"
+ },
+ "classes": {
+  "0": "Dermatitis",
+  "1": "Fungal_infections",
+  "2": "Healthy",
+  "3": "Hypersensitivity",
+  "4": "demodicosis",
+  "5": "ringworm"
+ },
+ "metrics": {
+  "top1_accuracy": 0.8775981524249422,
+  "per_class_accuracy": {
+   "Dermatitis": {
+    "n": 66,
+    "accuracy": 0.8333333333333334
+   },
+   "Fungal_infections": {
+    "n": 54,
+    "accuracy": 0.6666666666666666
+   },
+   "Healthy": {
+    "n": 69,
+    "accuracy": 0.9565217391304348
+   },
+   "Hypersensitivity": {
+    "n": 29,
+    "accuracy": 0.7241379310344828
+   },
+   "demodicosis": {
+    "n": 100,
+    "accuracy": 0.99
+   },
+   "ringworm": {
+    "n": 115,
+    "accuracy": 0.8956521739130435
+   }
+  },
+  "raw_T1": {
+   "ece": 0.048401283268014524,
+   "mce": 0.36431679129600525,
+   "nll": 0.3539230525493622,
+   "brier_multiclass": 0.17407628893852234
+  },
+  "calibrated_T": {
+   "ece": 0.03942997261503275,
+   "mce": 0.3633699119091034,
+   "nll": 0.34187495708465576,
+   "brier_multiclass": 0.17386406660079956
+  },
+  "high_confidence_errors_calibrated": {
+   "conf_ge_0.9": {
+    "n": 293,
+    "fraction_of_holdout": 0.6767,
+    "wrong": 10,
+    "error_rate": 0.034129692832764506,
+    "mean_calibrated_conf": 0.9818410873413086
+   },
+   "conf_ge_0.8": {
+    "n": 330,
+    "fraction_of_holdout": 0.7621,
+    "wrong": 15,
+    "error_rate": 0.045454545454545456,
+    "mean_calibrated_conf": 0.9687008857727051
+   }
+  }
+ },
+ "reliability_table_raw_T1": [
+  {
+   "bin": 0,
+   "lo": 0.0,
+   "hi": 0.1,
+   "n": 0,
+   "mean_conf": null,
+   "accuracy": null,
+   "gap": null
+  },
+  {
+   "bin": 1,
+   "lo": 0.1,
+   "hi": 0.2,
+   "n": 0,
+   "mean_conf": null,
+   "accuracy": null,
+   "gap": null
+  },
+  {
+   "bin": 2,
+   "lo": 0.2,
+   "hi": 0.3,
+   "n": 0,
+   "mean_conf": null,
+   "accuracy": null,
+   "gap": null
+  },
+  {
+   "bin": 3,
+   "lo": 0.3,
+   "hi": 0.4,
+   "n": 3,
+   "mean_conf": 0.36431679129600525,
+   "accuracy": 0.0,
+   "gap": 0.36431679129600525
+  },
+  {
+   "bin": 4,
+   "lo": 0.4,
+   "hi": 0.5,
+   "n": 10,
+   "mean_conf": 0.45527735352516174,
+   "accuracy": 0.2,
+   "gap": 0.25527735352516173
+  },
+  {
+   "bin": 5,
+   "lo": 0.5,
+   "hi": 0.6,
+   "n": 24,
+   "mean_conf": 0.5536167025566101,
+   "accuracy": 0.6666666666666666,
+   "gap": 0.11304996411005652
+  },
+  {
+   "bin": 6,
+   "lo": 0.6,
+   "hi": 0.7,
+   "n": 17,
+   "mean_conf": 0.6496005058288574,
+   "accuracy": 0.5294117647058824,
+   "gap": 0.12018874112297506
+  },
+  {
+   "bin": 7,
+   "lo": 0.7,
+   "hi": 0.8,
+   "n": 28,
+   "mean_conf": 0.756136953830719,
+   "accuracy": 0.6785714285714286,
+   "gap": 0.07756552525929039
+  },
+  {
+   "bin": 8,
+   "lo": 0.8,
+   "hi": 0.9,
+   "n": 24,
+   "mean_conf": 0.8451881408691406,
+   "accuracy": 0.875,
+   "gap": 0.029811859130859375
+  },
+  {
+   "bin": 9,
+   "lo": 0.9,
+   "hi": 1.0,
+   "n": 327,
+   "mean_conf": 0.9867532253265381,
+   "accuracy": 0.9571865443425076,
+   "gap": 0.02956668098403048
+  }
+ ],
+ "reliability_table_calibrated_T": [
+  {
+   "bin": 0,
+   "lo": 0.0,
+   "hi": 0.1,
+   "n": 0,
+   "mean_conf": null,
+   "accuracy": null,
+   "gap": null
+  },
+  {
+   "bin": 1,
+   "lo": 0.1,
+   "hi": 0.2,
+   "n": 0,
+   "mean_conf": null,
+   "accuracy": null,
+   "gap": null
+  },
+  {
+   "bin": 2,
+   "lo": 0.2,
+   "hi": 0.3,
+   "n": 0,
+   "mean_conf": null,
+   "accuracy": null,
+   "gap": null
+  },
+  {
+   "bin": 3,
+   "lo": 0.3,
+   "hi": 0.4,
+   "n": 7,
+   "mean_conf": 0.3633699119091034,
+   "accuracy": 0.0,
+   "gap": 0.3633699119091034
+  },
+  {
+   "bin": 4,
+   "lo": 0.4,
+   "hi": 0.5,
+   "n": 17,
+   "mean_conf": 0.46137601137161255,
+   "accuracy": 0.6470588235294118,
+   "gap": 0.18568281215779925
+  },
+  {
+   "bin": 5,
+   "lo": 0.5,
+   "hi": 0.6,
+   "n": 23,
+   "mean_conf": 0.5477442741394043,
+   "accuracy": 0.5217391304347826,
+   "gap": 0.026005143704621703
+  },
+  {
+   "bin": 6,
+   "lo": 0.6,
+   "hi": 0.7,
+   "n": 30,
+   "mean_conf": 0.6567172408103943,
+   "accuracy": 0.6,
+   "gap": 0.05671724081039431
+  },
+  {
+   "bin": 7,
+   "lo": 0.7,
+   "hi": 0.8,
+   "n": 26,
+   "mean_conf": 0.7543942332267761,
+   "accuracy": 0.9230769230769231,
+   "gap": 0.168682689850147
+  },
+  {
+   "bin": 8,
+   "lo": 0.8,
+   "hi": 0.9,
+   "n": 37,
+   "mean_conf": 0.8646444082260132,
+   "accuracy": 0.8648648648648649,
+   "gap": 0.00022045663885172928
+  },
+  {
+   "bin": 9,
+   "lo": 0.9,
+   "hi": 1.0,
+   "n": 293,
+   "mean_conf": 0.9818410873413086,
+   "accuracy": 0.9658703071672355,
+   "gap": 0.01597078017407305
+  }
+ ],
+ "phase1_context": "Phase-1 legacy model ECE 0.367 came from a BINARY reframe protocol (confident-correct vs confident-wrong on 33 legacy images); not directly comparable to this multiclass top-label ECE on 433 dataset images."
+}
