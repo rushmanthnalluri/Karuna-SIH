@@ -1,0 +1,52 @@
+{
+ "agent_id": "agent-003",
+ "objective": "Acquire ~50 veterinary-pathology NEGATIVE images outside Karuna's 6 supported classes from Wikimedia Commons (legacy OOD category F: FMD/mastitis/hoof-disease etc. were scored ringworm/dermatitis in phases 1-3) into datasets/negatives/vet_nontarget/ with full provenance, seed 42.",
+ "inputs": [
+  "karuna_phase3/datasets/commons_fetch.py (read-only recipe import: CommonsFetcher)",
+  "karuna_phase3/datasets/ood_corpus_manifest.json + ood_negatives/*_provenance.jsonl (745 sha256 loaded as overlap/memorization guard)",
+  "Commons API categorymembers + imageinfo extmetadata, Special:FilePath?width=640"
+ ],
+ "changes": [
+  "Created datasets/negatives/vet_nontarget_fetch_agent003.py: seed-42 shuffled member order, per-category quotas, ID-domain title blocklist (dermat/ringworm/mange/pyoderma/eczema/scabies/alopecia/hot-spot), phase-3 sha256 exclusion, resume-aware idempotent re-runs, UTF-8 console fix, provenance JSONL + manifest rebuild.",
+  "Mapped assigned categories to live Commons categories (verified 2026-08-28): 'Veterinary medicine'->Veterinary pathology (in-tree; parent has 0 direct files), 'Mastitis'->Mastitis in animals (Commons 'Mastitis' is human-medicine), 'Foot and mouth disease'->Foot-and-mouth disease, 'Veterinary surgery'->Veterinary surgery, 'Animal wounds'->Wounded animals, 'Hoof diseases'->Laminitis ('Hoof diseases' does not exist).",
+  "Downloaded 57 verified RGB JPEGs (640px thumb, PIL-verified, >=20KB decoded) into 6 category subdirs of datasets/negatives/vet_nontarget/.",
+  "Curation pass after visual review: removed 5 human-medicine mastitis images (off-brief for veterinary corpus) and 1 lactating-dog torso close-up 'File:Gesaeuge - Huendin.jpg' (near ID domain; added to EXCLUDE_TITLES); topped up +7 from animal-only pools.",
+  "Restored Foot-and-mouth_disease/007_Foot_and_mouth_disease_in_mouth.jpg (file vanished from disk mid-run, external cause suspected; re-downloaded byte-identical, sha256 matched provenance).",
+  "Wrote vet_nontarget_provenance.jsonl (57 records, phase-3 schema + assigned_category) and vet_nontarget_manifest.json (dataset_version p4_corpus_v1, ids NEG-VETNT-001..057)."
+ ],
+ "artifacts": [
+  "datasets/negatives/vet_nontarget/ (57 jpgs: Veterinary_pathology 13, Mastitis_in_animals 6, Foot-and-mouth_disease 11, Veterinary_surgery 10, Wounded_animals 9, Laminitis 8)",
+  "datasets/negatives/vet_nontarget/vet_nontarget_provenance.jsonl",
+  "datasets/negatives/vet_nontarget/vet_nontarget_manifest.json",
+  "datasets/negatives/vet_nontarget_fetch_agent003.py",
+  "datasets/negatives/vet_nontarget_fetch_agent003.log",
+  "datasets/negatives/_vet_nontarget_contact_sheet_qa.png"
+ ],
+ "metrics": {
+  "n_files": 57,
+  "target_range": "45-60",
+  "per_assigned_category": {"Veterinary medicine": 13, "Mastitis": 6, "Foot and mouth disease": 11, "Veterinary surgery": 10, "Animal wounds": 9, "Hoof diseases": 8},
+  "licenses": {"CC BY 2.0": 10, "CC BY-SA 4.0": 14, "CC BY-SA 3.0": 10, "CC BY-SA 2.0": 3, "CC BY 3.0": 3, "Public domain": 12, "No restrictions": 4, "FAL": 1},
+  "integrity_sha256_rgb_verified": 57,
+  "sha256_duplicates_within_corpus": 0,
+  "phase3_sha256_overlap_hits": 0,
+  "human_medicine_removed": 5,
+  "id_domain_closeup_removed": 1,
+  "http_429_retries": 2,
+  "corpus_bytes": 9900000
+ },
+ "seed": 42,
+ "dataset_version": "p4_corpus_v1",
+ "model_version": "n/a",
+ "evaluation_version": "n/a",
+ "risks": [
+  "Category-name drift: 4 of 6 assigned category names do not exist on Commons as given; in-tree substitutes were used and documented (Veterinary pathology, Mastitis in animals, Wounded animals, Laminitis).",
+  "~8 of 57 files are contextual rather than lesion imagery (FMD memorials/road sign/outbreak map, 2 veterinarian portraits, emblem-book page, phylogenetic tree) - in-category, clearly non-ID, kept for diversity; downstream may filter if undesired.",
+  "4 Toulouse veterinary-school engravings are compositionally similar (phash-distinct, not exact duplicates).",
+  "Cross-corpus near-dup enforcement vs other phase-4 agents' downloads is deferred to the wave's contamination check; within-corpus dedup and phase-3 sha256 exclusion passed (0 hits).",
+  "No dog-skin-disease close-ups confirmed by full contact-sheet visual review; hard rule 2 satisfied. Sealed phase-2/3 data untouched; no red-team images copied (hard rule 1)."
+ ],
+ "conclusion": "57 licensed, provenance-tracked non-target veterinary-disease negatives acquired across all 6 assigned categories (verified disk==provenance==manifest, all sha256/RGB checks pass). Human-medicine and near-ID dog content curated out. Ready for the phase-4 corpus merge.",
+ "status": "completed",
+ "timestamp": "2026-08-28T16:07:55Z"
+}
