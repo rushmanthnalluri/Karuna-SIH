@@ -89,3 +89,6 @@ Thumbs.db
 *.pth
 *.onnx
 yolov8n*.pt
+
+# Local Spring and Tiny Karuna settings
+/backend/springboot/.env
